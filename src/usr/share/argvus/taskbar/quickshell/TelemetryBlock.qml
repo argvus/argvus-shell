@@ -5,6 +5,7 @@ Column {
 
     required property TelemetryData dataSource
     required property var settings
+    required property color headingColor
     required property color headerBorder
     readonly property string family: settings.fontFamily ?? "IBM Plex Mono"
     readonly property int pixelSize: settings.fontSize ?? 14
@@ -25,7 +26,7 @@ Column {
         bottomPadding: 2
         textFormat: Text.PlainText
         text: root.dataSource.heading
-        color: root.settings.accent ?? "#a8c7ff"
+        color: root.headingColor
         font.family: root.family
         font.pixelSize: root.pixelSize
         font.bold: true

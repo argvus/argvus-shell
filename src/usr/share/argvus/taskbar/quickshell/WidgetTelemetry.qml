@@ -23,8 +23,24 @@ Scope {
 
     readonly property color panelBackground: settings.background ?? "#333942"
     readonly property color accent: settings.accent ?? "#a8c7ff"
+    readonly property color headingColor: {
+        const accentLuminance = luminance(accent);
+        const backgroundLuminance = luminance(panelBackground);
+        const contrast = (Math.max(accentLuminance, backgroundLuminance) + 0.05)
+            / (Math.min(accentLuminance, backgroundLuminance) + 0.05);
+        return contrast >= 4.5 ? accent : (settings.foreground ?? "#eeeeee");
+    }
     readonly property color borderColor: borderTint(0.15)
     readonly property color headerBorderColor: borderTint(0.20)
+
+    function linearChannel(channel: real): real {
+        return channel <= 0.04045 ? channel / 12.92 : Math.pow((channel + 0.055) / 1.055, 2.4);
+    }
+
+    function luminance(value: color): real {
+        return 0.2126 * linearChannel(value.r) + 0.7152 * linearChannel(value.g)
+            + 0.0722 * linearChannel(value.b);
+    }
 
     function borderTint(alpha: real): color {
         if (settings.transparencyEnabled !== false)
@@ -139,6 +155,7 @@ Scope {
                             dataSource: providers.objectAt(index) as TelemetryData
                             settings: root.settings
                             headerBorder: root.headerBorderColor
+                            headingColor: root.headingColor
                         }
                     }
                 }
