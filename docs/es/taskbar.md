@@ -3,6 +3,8 @@ title: Barra de tareas
 description: Usa la barra de tareas ARGVUS Quickshell.
 ---
 
+Pasa el puntero sobre los elementos de la barra para ver los detalles en una burbuja. La fecha muestra los eventos de hoy si los hay y la hora muestra las alarmas y el temporizador de ARGVUS Clock. Los clics conservan sus acciones.
+
 La barra de tareas y la telemetría son superficies independientes del proceso Quickshell que administra `argvus-bars.service`. Usa `argvus-taskbar.service` y `argvus-widget-telemetry.service` para controlar cada superficie.
 
 Se comunica con los espacios de trabajo, el estado de la ventana enfocada, el reloj y el acceso al calendario, la red, Bluetooth, audio/medios, notificaciones, almacenamiento, grabación, acciones de mantención de actividad y de energía/sesión. Los módulos de estado exactos pueden verse afectados por los proveedores instalados y el hardware.

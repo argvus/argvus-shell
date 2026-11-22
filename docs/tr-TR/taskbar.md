@@ -3,6 +3,8 @@ title: Görev Çubuğu
 description: ARGVUS Quickshell görev çubuğunu kullanın.
 ---
 
+Ayrıntıları görmek için işaretçiyi çubuktaki öğelerin üzerine getirin. Tarih varsa bugünün etkinliklerini, saat ise ARGVUS Clock alarmını ve zamanlayıcısını gösterir. Tıklama işlemleri korunur.
+
 Görev çubuğu ve telemetri bileşeni, `argvus-bars.service` tarafından yönetilen Quickshell sürecindeki bağımsız yüzeylerdir. Her yüzeyi `argvus-taskbar.service` ve `argvus-widget-telemetry.service` ile denetleyin.
 
 Çalışma alanlarını, odaklanmış pencere durumunu, saat ve takvim erişimini, ağ, Bluetooth, ses/medya, bildirimler, depolama, kayıt, uyanık kalma ve güç/oturum işlemlerini iletir. Kesin durum modülleri, kurulu sağlayıcılar ve donanımdan etkilenebilir.

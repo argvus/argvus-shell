@@ -10,6 +10,7 @@ Scope {
     required property bool keyboardEnabled
     property string cpu: ""
     property string memory: ""
+    property string memoryDetails: ""
     property string keyboard: ""
     property string submap: ""
     property real previousTotal: 0
@@ -52,8 +53,20 @@ Scope {
             onStreamFinished: {
                 const total = Number(text.match(/^MemTotal:\s+(\d+)/m)?.[1]);
                 const available = Number(text.match(/^MemAvailable:\s+(\d+)/m)?.[1]);
-                if (total > 0 && Number.isFinite(available))
+                if (total > 0 && Number.isFinite(available)) {
                     root.memory = Math.round(100 * (1 - available / total)) + "%";
+                    const swapTotal = Number(text.match(/^SwapTotal:\s+(\d+)/m)?.[1]);
+                    const swapFree = Number(text.match(/^SwapFree:\s+(\d+)/m)?.[1]);
+                    const gib = value => value.toLocaleString(Qt.locale(), "f", 1);
+                    const usage = (used, size) => gib(used / 1048576) + " / " + gib(size / 1048576) + " GiB";
+                    const lines = ["RAM: " + usage(total - available, total) + " (" + root.memory + ")"];
+                    if (swapTotal > 0 && Number.isFinite(swapFree))
+                        lines.push("Swap: " + usage(swapTotal - swapFree, swapTotal));
+                    root.memoryDetails = lines.join("\n");
+                } else {
+                    root.memory = "";
+                    root.memoryDetails = "";
+                }
             }
         }
     }

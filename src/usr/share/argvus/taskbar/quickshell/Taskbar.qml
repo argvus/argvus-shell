@@ -87,6 +87,12 @@ Scope {
     readonly property var input: Pipewire.defaultAudioSource
     readonly property var output: Pipewire.defaultAudioSink
 
+    MorphingTooltipLabels {
+        id: tooltipLabels
+    }
+
+    TaskbarTooltipQueries { id: tooltipQueries }
+
     PwObjectTracker { objects: [root.input, root.output].filter(node => node != null) }
 
     readonly property var utilitySpecs: [
@@ -226,13 +232,43 @@ Scope {
         }
     }
 
+    function audioTooltip(node, inputDevice: bool): string {
+        if (!node?.audio)
+            return "";
+        const labels = tooltipLabels.values ?? {};
+        const device = (node.description || node.name || "—").replace(/[\r\n]/g, " ");
+        const role = inputDevice ? labels.input : labels.output;
+        return [
+            labels.audio ? labels.audio + " »" : "",
+            role ? role + ": " + device : device,
+            (labels.volume ? labels.volume + ": " : "") + Math.round(node.audio.volume * 100) + "%",
+            labels.muted && labels.yes && labels.no
+                ? labels.muted + ": " + (node.audio.muted ? labels.yes : labels.no) : ""
+        ].filter(Boolean).join("\n");
+    }
+
     function indicatorTooltip(indicator: TaskbarIndicator): string {
-        switch (indicator.spec.id) {
-        case "battery": return batteryTooltip();
-        case "power_profile": return PowerProfile.toString(PowerProfiles.profile);
-        case "audio_input": return input?.audio ? Math.round(input.audio.volume * 100) + "%" : "";
-        case "audio_output": return output?.audio ? Math.round(output.audio.volume * 100) + "%" : "";
-        default: return indicator.tooltip;
+        const labels = tooltipLabels.values ?? {};
+        const id = indicator.spec.id;
+        const value = indicator.label.slice(leadingIcon(indicator.label).length).trim();
+        switch (id) {
+        case "date":
+            return tooltipQueries.date ? [indicator.label, tooltipQueries.date].filter(Boolean).join("\n") : "";
+        case "audio_input": return audioTooltip(input, true);
+        case "audio_output": return audioTooltip(output, false);
+        case "battery": return [labels.battery, batteryTooltip()].filter(Boolean).join("\n");
+        case "power_profile": {
+            const profile = PowerProfiles.profile;
+            const key = profile === PowerProfile.Performance ? "performance"
+                : profile === PowerProfile.PowerSaver ? "power_saver" : "balanced";
+            return [labels.power_profile, labels[key] || PowerProfile.toString(profile)].filter(Boolean).join("\n");
+        }
+        case "memory": return [labels.memory, metrics.memoryDetails].filter(Boolean).join("\n");
+        case "cpu":
+        case "keyboard_layout": return [labels[id], metric(id)].filter(Boolean).join("\n");
+        case "cpu_temperature":
+        case "gpu_temperature": return [labels[id], value].filter(Boolean).join("\n");
+        default: return indicator.tooltip || labels[id] || value;
         }
     }
 
@@ -337,7 +373,30 @@ Scope {
                 top: root.presentation.position !== "bottom"
                 bottom: root.presentation.position === "bottom"
             }
-            WlrLayershell.namespace: "argvus-taskbar"
+            WlrLayershell.namespace: "argvus-taskbar-visual"
+            exclusionMode: ExclusionMode.Ignore
+            mask: Region { item: barContent }
+
+            PanelWindow {
+                screen: bar.modelData
+                anchors {
+                    left: true
+                    right: true
+                    top: !bar.bottomBar
+                    bottom: bar.bottomBar
+                }
+                WlrLayershell.namespace: "argvus-taskbar"
+                WlrLayershell.margins {
+                    top: root.presentation.marginTop ?? 0
+                    right: root.presentation.marginRight ?? 0
+                    bottom: root.presentation.marginBottom ?? 0
+                    left: root.presentation.marginLeft ?? 0
+                }
+                implicitHeight: bar.barHeight
+                color: "transparent"
+                mask: Region {}
+                onWindowConnected: geometryRefresh.restart()
+            }
             WlrLayershell.margins {
                 top: root.presentation.marginTop ?? 0
                 right: root.presentation.marginRight ?? 0
@@ -348,7 +407,9 @@ Scope {
             readonly property color highlight: root.presentation.accent ?? "#a8c7ff"
             readonly property color groupBorder: paletteColor(root.presentation.groupBorder,
                 Qt.rgba(highlight.r, highlight.g, highlight.b, 0.25))
-            readonly property int frameHeight: Math.max(0, height - 6)
+            readonly property bool bottomBar: root.presentation.position === "bottom"
+            readonly property int barHeight: root.presentation.height ?? 24
+            readonly property int frameHeight: Math.max(0, barHeight - 6)
             readonly property int iconBudget: Math.min(frameHeight, Math.max(1, (root.presentation.fontSize ?? 13) + root.iconSizeOffset)) + root.iconSpacing
             readonly property int frameWidth: root.presentation.borderWidth ?? 1
 
@@ -356,14 +417,23 @@ Scope {
                 return rgba ? Qt.rgba(rgba[0], rgba[1], rgba[2], rgba[3]) : fallback;
             }
             color: "transparent"
-            implicitHeight: root.presentation.height ?? 24
+            implicitHeight: barHeight + morph.capacity
 
-            Rectangle {
+            Item {
+                id: barContent
+                width: parent.width
+                height: bar.barHeight
+                y: bar.bottomBar ? morph.capacity : 0
+                z: 1
+            }
+
+            MorphingTooltipHost {
+                id: morph
                 anchors.fill: parent
-                color: Qt.rgba(bar.backgroundColor.r, bar.backgroundColor.g, bar.backgroundColor.b, root.presentation.opacity ?? 0.85)
-                radius: root.presentation.radius ?? 0
-                border.color: root.presentation.accent ?? "transparent"
-                border.width: root.presentation.borderWidth ?? 1
+                barHeight: bar.barHeight
+                bottomBar: bar.bottomBar
+                theme: root.presentation
+                backgroundColor: bar.backgroundColor
             }
 
             onWindowConnected: geometryRefresh.restart()
@@ -372,10 +442,11 @@ Scope {
                 const origin = root.layerOrigins[modelData.name];
                 if (command?.includes("{x}") && !origin)
                     return;
-                root.invoke(command, x + (origin?.x ?? 0), y + (origin?.y ?? 0));
+                root.invoke(command, x + (origin?.x ?? 0), y - barContent.y + (origin?.y ?? 0));
             }
 
             Row {
+                parent: barContent
                 id: leftItems
                 readonly property int mediaWidth: Math.max(0, Math.min(297,
                     Math.floor((bar.width - rightItems.width - widthWithoutMedia - 24)
@@ -419,7 +490,13 @@ Scope {
                             readonly property string workspaceLabel: root.projectNames[modelData?.name]?.label ?? modelData?.name ?? ""
                             glyph: root.leadingIcon(workspaceLabel)
                             label: glyph ? workspaceLabel.slice(glyph.length).trim() : workspaceLabel
-                            tooltip: root.projectNames[modelData?.name]?.tooltip ?? ""
+                            tooltip: {
+                                const project = root.projectNames[modelData?.name];
+                                const title = [tooltipLabels.values?.workspace, modelData?.id].filter(Boolean).join(" ");
+                                const windows = (modelData?.toplevels.values ?? [])
+                                    .map(window => window?.title).filter(Boolean);
+                                return [title, project?.tooltip || project?.label, ...windows].filter(Boolean).join("\n");
+                            }
                             appIcons: root.presentation.workspacePresentation === "app-icons"
                                 ? (modelData?.toplevels.values ?? []).map(window =>
                                     Quickshell.iconPath(window?.wayland?.appId ?? "", "application-x-executable"))
@@ -452,7 +529,8 @@ Scope {
                     actionable: root.media?.canTogglePlaying === true || root.media?.canRaise === true
                     mediaText: root.icons.audio_player_enabled === false || !root.media?.trackTitle
                         ? "" : ((root.media.isPlaying ? "󰎇 " : "󰏥 ") + root.media.trackTitle).slice(0, 80)
-                    tooltip: root.media?.trackArtist ?? ""
+                    tooltip: [root.media?.trackTitle, root.media?.trackArtist, root.media?.trackAlbum,
+                        root.media?.identity].filter(Boolean).join("\n")
                     onClicked: (_, _, button) => {
                         if (button === Qt.LeftButton && root.media?.canTogglePlaying)
                             root.media.togglePlaying();
@@ -463,12 +541,13 @@ Scope {
             }
 
             StyledButton {
+                parent: barContent
                 anchors.verticalCenter: parent.verticalCenter
                 styleKey: "window_title"
                 readonly property real leftEdge: leftItems.x + leftItems.width
                 readonly property real rightEdge: rightItems.x
                 x: leftEdge + Math.round((Math.max(0, rightEdge - leftEdge) - width) / 2)
-                height: bar.height
+                height: bar.barHeight
                 leftPadding: 0
                 actionable: false
                 readonly property int availableWidth: Math.floor(rightEdge - leftEdge)
@@ -481,71 +560,14 @@ Scope {
                     const submap = metrics.submap ? "[ " + metrics.submap.slice(0, 20) + " ] " : "";
                     return submap + title.slice(0, 50) + (title.length > 50 ? "…" : "");
                 }
+                tooltip: Hyprland.activeToplevel?.title || label
                 foreground: root.presentation.windowForeground ?? root.presentation.foreground ?? "white"
-            }
-
-            property TaskbarButton tooltipTarget: null
-
-            function updateTooltip(target: TaskbarButton, show: bool): void {
-                if (show) {
-                    tooltipPopup.visible = false;
-                    tooltipTarget = target;
-                    tooltipDelay.restart();
-                } else if (tooltipTarget === target) {
-                    tooltipDelay.stop();
-                    tooltipPopup.visible = false;
-                    tooltipTarget = null;
-                }
-            }
-
-            Timer {
-                id: tooltipDelay
-                interval: 350
-                onTriggered: {
-                    if (bar.tooltipTarget?.visible && bar.tooltipTarget?.tooltip)
-                        tooltipPopup.visible = true;
-                }
-            }
-
-            PopupWindow {
-                id: tooltipPopup
-                color: "transparent"
-                grabFocus: false
-                visible: false
-                anchor.item: bar.tooltipTarget
-                anchor.edges: root.presentation.position === "bottom" ? Edges.Top : Edges.Bottom
-                anchor.gravity: root.presentation.position === "bottom" ? Edges.Top : Edges.Bottom
-                anchor.adjustment: PopupAdjustment.SlideX | PopupAdjustment.FlipY
-                anchor.margins.top: 6
-                anchor.margins.bottom: 6
-                implicitWidth: Math.max(1, Math.min(320, bar.modelData.width - 12, tooltipText.implicitWidth + 16))
-                implicitHeight: tooltipText.implicitHeight + 8
-
-                Rectangle {
-                    anchors.fill: parent
-                    color: bar.backgroundColor
-                    radius: 3
-
-                    Text {
-                        id: tooltipText
-                        anchors.fill: parent
-                        anchors.leftMargin: 8
-                        anchors.rightMargin: 8
-                        anchors.topMargin: 4
-                        anchors.bottomMargin: 4
-                        text: bar.tooltipTarget?.tooltip ?? ""
-                        color: root.presentation.foreground ?? "white"
-                        font.family: root.presentation.fontFamily ?? "IBM Plex Mono"
-                        font.pixelSize: root.presentation.fontSize ?? 13
-                        wrapMode: Text.Wrap
-                        textFormat: Text.PlainText
-                    }
-                }
             }
 
             component StyledButton: TaskbarButton {
                 id: button
                 required property string styleKey
+                tooltip: tooltipLabels.values?.[styleKey] || label
                 readonly property var adjustment: root.iconAdjustments[styleKey] ?? ({})
                 marginLeft: Math.max(0, adjustment.left ?? 0)
                 marginRight: Math.max(0, adjustment.right ?? 0)
@@ -557,11 +579,14 @@ Scope {
                 animated: root.presentation.animations !== false
                 iconSize: Math.max(1, fontSize + root.iconSizeOffset + (adjustment.sizeOffset ?? 0))
                 contentSpacing: root.iconSpacing
-                onHoveredChanged: bar.updateTooltip(button, hovered && visible && tooltip !== "")
-                onVisibleChanged: if (!visible) bar.updateTooltip(button, false)
-                onTooltipChanged: if (!tooltip) bar.updateTooltip(button, false)
-                onTooltipDismissed: bar.updateTooltip(button, false)
-                Component.onDestruction: bar.updateTooltip(button, false)
+                onHoveredChanged: {
+                    if (hovered && (styleKey === "date" || styleKey === "clock"))
+                        tooltipQueries.request(styleKey);
+                    morph.hoverChanged(button);
+                }
+                onVisibleChanged: if (!visible) morph.dismiss(button)
+                onTooltipDismissed: morph.dismiss(button)
+                Component.onDestruction: morph.dismiss(button)
             }
 
             component MediaButton: StyledButton {
@@ -628,6 +653,7 @@ Scope {
             }
 
             Row {
+                parent: barContent
                 id: rightItems
                 anchors.right: parent.right
                 anchors.rightMargin: bar.frameWidth
@@ -742,6 +768,7 @@ Scope {
                     StyledButton {
                         height: dateGroup.buttonHeight
                         styleKey: "clock"
+                        tooltip: tooltipQueries.clock
                         glyph: label ? "󰅐" : ""
                         leftPadding: 0
                         label: root.icons.clock_enabled === false ? "" : Qt.formatTime(clock.date, root.presentation.timeFormat === "12h"
@@ -763,6 +790,8 @@ Scope {
                     leftPadding: Math.floor(root.iconSpacing / 2)
                     rightPadding: Math.ceil(root.iconSpacing / 2)
                     styleKey: "power"
+                    tooltip: ["lock", "suspend", "logout", "reboot", "shutdown"]
+                        .map(action => tooltipLabels.values?.[action]).filter(Boolean).join("\n")
                     glyph: "󰐥"
                     foreground: root.presentation.powerForeground ?? bar.highlight
                     onClicked: (_, _, button) => {

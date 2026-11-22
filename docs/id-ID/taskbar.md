@@ -3,6 +3,8 @@ title: Bilah Tugas
 description: Gunakan bilah tugas ARGVUS Quickshell.
 ---
 
+Arahkan penunjuk ke item pada bilah untuk melihat detail. Tanggal menampilkan acara hari ini jika ada, dan jam menampilkan alarm serta pewaktu dari ARGVUS Clock. Klik tetap menjalankan tindakan semula.
+
 Bilah tugas dan widget telemetri adalah permukaan independen dalam proses Quickshell yang dikelola `argvus-bars.service`. Gunakan `argvus-taskbar.service` dan `argvus-widget-telemetry.service` untuk mengontrol masing-masing permukaan.
 
 Ini mengkomunikasikan ruang kerja, status jendela fokus, akses jam dan kalender, jaringan, Bluetooth, audio/media, notifikasi, penyimpanan, perekaman, tindakan tetap terbangun dan daya/sesi. Modul status yang tepat dapat dipengaruhi oleh penyedia dan perangkat keras yang terpasang.

@@ -13,12 +13,16 @@ emit() {
   _artist="$(playerctl -p "$_player" metadata --format '{{ artist }}' 2>/dev/null || true)"
   _title="$(playerctl -p "$_player" metadata --format '{{ title }}' 2>/dev/null || true)"
   [ -n "$_title" ] || return 0
+  _album="$(playerctl -p "$_player" metadata --format '{{ album }}' 2>/dev/null || true)"
   _icon="$PAUSE"
   [ "$_status" = Playing ] && _icon="$PLAY"
   _track="$_title"
   [ -z "$_artist" ] || _track="$_artist — $_title"
   _text="$(printf "<span font_family='Symbols Nerd Font Mono'>%s</span> %s" "$_icon" "$_track")"
-  _tooltip="$(printf '%s — %s\n%s\n%s' "$_player" "$_status" "$_artist" "$_title")"
+  _tooltip="$_title"
+  [ -z "$_artist" ] || _tooltip="$(printf '%s\n%s' "$_tooltip" "$_artist")"
+  [ -z "$_album" ] || _tooltip="$(printf '%s\n%s' "$_tooltip" "$_album")"
+  _tooltip="$(printf '%s\n%s — %s' "$_tooltip" "$_player" "$_status")"
   jq -cn --arg text "$_text" --arg tooltip "$_tooltip" '{text:$text,tooltip:$tooltip}'
   exit 0
 }

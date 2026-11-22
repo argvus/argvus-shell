@@ -3,6 +3,8 @@ title: شريط المهام
 description: ARGVUS Quickshell.  ﻡﺎﻬﻤﻟﺍ ﻂﻳﺮﺷ ﻡﺪﺨﺘﺳﺍ
 ---
 
+مرّر المؤشر فوق عناصر الشريط لعرض التفاصيل. يعرض التاريخ أحداث اليوم إن وجدت، وتعرض الساعة منبّه ومؤقت ARGVUS Clock. تبقى إجراءات النقر كما هي.
+
 شريط المهام وأداة القياس عن بُعد سطحان مستقلان في عملية Quickshell التي تديرها `argvus-bars.service`. استخدم `argvus-taskbar.service` و`argvus-widget-telemetry.service` للتحكم في كل سطح.
 
 ```sh

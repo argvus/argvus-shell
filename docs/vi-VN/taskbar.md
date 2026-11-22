@@ -3,6 +3,8 @@ title: Thanh tác vụ
 description: Sử dụng thanh tác vụ Quickshell ARGVUS.
 ---
 
+Di chuột lên mục trên thanh tác vụ để xem chi tiết. Ngày hiển thị các sự kiện hôm nay nếu có, còn giờ hiển thị báo thức và bộ hẹn giờ của ARGVUS Clock. Thao tác bấm giữ nguyên.
+
 Thanh tác vụ và tiện ích đo từ xa là các bề mặt độc lập trong tiến trình Quickshell do `argvus-bars.service` quản lý. Dùng `argvus-taskbar.service` và `argvus-widget-telemetry.service` để điều khiển từng bề mặt.
 
 Nó truyền đạt các không gian làm việc, trạng thái cửa sổ đang được tập trung, truy cập đồng hồ và lịch, mạng, Bluetooth, âm thanh/phương tiện, thông báo, lưu trữ, ghi âm, giữ máy thức và các hành động nguồn/phiên. Các mô-đun trạng thái chính xác có thể bị ảnh hưởng bởi các nhà cung cấp và phần cứng đã được cài đặt.
