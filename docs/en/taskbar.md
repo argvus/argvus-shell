@@ -85,3 +85,5 @@ Browser playback appears only when the player identifies Spotify as the source. 
 If the check fails, the taskbar retries after 30 seconds.
 
 Click Clipboard or AI Agents in the taskbar to open its panel. Click the same icon again to close it.
+
+When the focused window belongs to a player shown in the taskbar, its window title is hidden to avoid duplicating the player. For browser playback, the title is hidden only when it identifies the current track.

@@ -91,3 +91,5 @@ Nội dung phát trong trình duyệt chỉ xuất hiện khi trình phát xác 
 Nếu kiểm tra thất bại, thanh tác vụ thử lại sau 30 giây.
 
 Nhấp biểu tượng bộ nhớ tạm hoặc tác nhân AI trên thanh tác vụ để mở bảng. Nhấp lại cùng biểu tượng để đóng.
+
+Khi cửa sổ đang được chọn thuộc trình phát hiển thị trên thanh, tiêu đề cửa sổ được ẩn để tránh trùng lặp. Trong trình duyệt, tiêu đề chỉ được ẩn khi xác định được bản nhạc hiện tại.

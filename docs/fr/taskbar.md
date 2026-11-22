@@ -82,3 +82,5 @@ La lecture dans le navigateur apparaît uniquement si le lecteur indique Spotify
 Si la vérification échoue, la barre réessaie après 30 secondes.
 
 Cliquez sur l’icône du presse-papiers ou des agents IA pour ouvrir son panneau. Cliquez de nouveau sur la même icône pour le fermer.
+
+Lorsque la fenêtre active appartient à un lecteur affiché dans la barre, son titre est masqué pour éviter les doublons. Dans le navigateur, il est masqué uniquement s’il identifie la piste en cours.

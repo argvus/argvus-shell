@@ -85,3 +85,5 @@ A mídia do navegador aparece apenas quando o player identifica o Spotify como o
 Se a consulta falhar, a barra tenta novamente após 30 segundos.
 
 Clique no ícone do Clipboard ou de AI Agents na barra para abrir o painel. Clique no mesmo ícone novamente para fechá-lo.
+
+Quando a janela focada pertence a um player exibido na taskbar, seu título é ocultado para evitar duplicação. Na reprodução pelo navegador, o título só é ocultado quando identifica a faixa atual.

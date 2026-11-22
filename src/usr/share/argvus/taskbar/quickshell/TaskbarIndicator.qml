@@ -9,6 +9,8 @@ Scope {
     property string label: spec.label ?? ""
     property string tooltip: ""
     property string status: ""
+    property string player: ""
+    property string trackTitle: ""
 
     function consume(line: string): void {
         if (spec.tooltipOnly) {
@@ -21,6 +23,8 @@ Scope {
             label = text ? (spec.prefix ?? "") + text + (spec.suffix ?? "") : "";
             tooltip = typeof value.tooltip === "string" ? value.tooltip : "";
             status = typeof value.class === "string" ? value.class : "";
+            player = typeof value.player === "string" ? value.player : "";
+            trackTitle = typeof value.trackTitle === "string" ? value.trackTitle : "";
         } catch (error) {
             console.warn("Invalid taskbar output for", spec.id, error);
         }

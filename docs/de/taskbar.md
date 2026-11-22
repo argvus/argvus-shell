@@ -82,3 +82,5 @@ Browsermedien erscheinen nur, wenn der Player Spotify als Quelle angibt. Tooltip
 Schlägt die Prüfung fehl, versucht es die Leiste nach 30 Sekunden erneut.
 
 Ein Klick auf das Symbol der Zwischenablage oder der KI-Agenten öffnet das jeweilige Fenster. Ein erneuter Klick auf dasselbe Symbol schließt es.
+
+Gehört das fokussierte Fenster zu einem angezeigten Player, wird sein Titel ausgeblendet, um Dopplungen zu vermeiden. Im Browser geschieht dies nur, wenn der Titel den aktuellen Track bezeichnet.

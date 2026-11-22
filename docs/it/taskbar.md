@@ -82,3 +82,5 @@ La riproduzione nel browser appare solo se il lettore identifica Spotify come so
 Se il controllo fallisce, la barra riprova dopo 30 secondi.
 
 Fai clic sull’icona degli appunti o degli agenti IA per aprire il pannello. Fai clic di nuovo sulla stessa icona per chiuderlo.
+
+Quando la finestra attiva appartiene a un lettore mostrato nella barra, il titolo viene nascosto per evitare duplicati. Nel browser viene nascosto solo se identifica il brano corrente.

@@ -8,6 +8,7 @@ import Quickshell.Services.Mpris
 import Quickshell.Services.Pipewire
 import Quickshell.Services.SystemTray
 import Quickshell.Services.UPower
+import "MediaWindow.js" as MediaWindow
 
 Scope {
     id: root
@@ -448,8 +449,11 @@ Scope {
             Row {
                 parent: barContent
                 id: leftItems
+                // Leave room for the focused window even while media is playing.
+                readonly property int titleReserve: Math.max(0, Math.min(160,
+                    Math.floor((bar.width - rightItems.width - widthWithoutMedia) / 3)))
                 readonly property int mediaWidth: Math.max(0, Math.min(297,
-                    Math.floor((bar.width - rightItems.width - widthWithoutMedia - 24)
+                    Math.floor((bar.width - rightItems.width - widthWithoutMedia - titleReserve - 24)
                         / Math.max(1, Number(spotifyButton.mediaText !== "") + Number(mediaButton.mediaText !== ""))) - 27 - bar.iconBudget))
                 readonly property int widthWithoutMedia: (launcherButton.visible ? launcherButton.width : 0)
                     + workspaceRow.width + 9
@@ -552,15 +556,20 @@ Scope {
                 actionable: false
                 readonly property int availableWidth: Math.floor(rightEdge - leftEdge)
                 maximumLabelWidth: Math.max(0, availableWidth - glyphWidth - contentSpacing)
-                glyph: label && maximumLabelWidth > 0 ? "" : ""
-                label: {
+                glyph: label && !mediaWindowFocused && maximumLabelWidth > 0 ? "" : ""
+                readonly property bool mediaWindowFocused: {
                     const title = String(Hyprland.activeToplevel?.title ?? "");
-                    if (!title && !metrics.submap)
-                        return "";
-                    const submap = metrics.submap ? "[ " + metrics.submap.slice(0, 20) + " ] " : "";
-                    return submap + title.slice(0, 50) + (title.length > 50 ? "…" : "");
+                    const appId = String(Hyprland.activeToplevel?.wayland?.appId ?? "");
+                    const spotify = spotifyButton.player;
+                    const hideSpotifyTitle = spotifyButton.visible && spotifyButton.mediaText !== ""
+                        && MediaWindow.matches(appId, title, spotify?.player ?? "", "", spotify?.trackTitle ?? "");
+                    const hideMediaTitle = mediaButton.visible && mediaButton.mediaText !== ""
+                        && MediaWindow.matches(appId, title, root.media?.dbusName ?? "",
+                            root.media?.desktopEntry ?? "", root.media?.trackTitle ?? "");
+                    return hideSpotifyTitle || hideMediaTitle;
                 }
-                tooltip: Hyprland.activeToplevel?.title || label
+                label: MediaWindow.displayTitle(Hyprland.activeToplevel?.title ?? "", metrics.submap, mediaWindowFocused)
+                tooltip: mediaWindowFocused ? label : (Hyprland.activeToplevel?.title || label)
                 foreground: root.presentation.windowForeground ?? root.presentation.foreground ?? "white"
             }
 

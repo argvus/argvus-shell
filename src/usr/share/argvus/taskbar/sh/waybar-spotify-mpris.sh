@@ -23,7 +23,8 @@ emit() {
   [ -z "$_artist" ] || _tooltip="$(printf '%s\n%s' "$_tooltip" "$_artist")"
   [ -z "$_album" ] || _tooltip="$(printf '%s\n%s' "$_tooltip" "$_album")"
   _tooltip="$(printf '%s\n%s — %s' "$_tooltip" "$_player" "$_status")"
-  jq -cn --arg text "$_text" --arg tooltip "$_tooltip" '{text:$text,tooltip:$tooltip}'
+  jq -cn --arg text "$_text" --arg tooltip "$_tooltip" --arg player "$_player" --arg title "$_title" \
+    '{text:$text,tooltip:$tooltip,player:$player,trackTitle:$title}'
   exit 0
 }
 

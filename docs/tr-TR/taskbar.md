@@ -91,3 +91,5 @@ Tarayıcıda oynatılan medya yalnızca oynatıcı kaynak olarak Spotify’ı bi
 Denetim başarısız olursa görev çubuğu 30 saniye sonra yeniden dener.
 
 Paneli açmak için görev çubuğundaki pano veya yapay zekâ ajanları simgesine tıklayın. Kapatmak için aynı simgeye tekrar tıklayın.
+
+Odaktaki pencere çubukta gösterilen oynatıcıya aitse tekrarları önlemek için başlığı gizlenir. Tarayıcıda başlık yalnızca geçerli parçayı belirtiyorsa gizlenir.
