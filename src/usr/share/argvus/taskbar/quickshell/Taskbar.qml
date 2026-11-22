@@ -548,7 +548,7 @@ Scope {
                 parent: barContent
                 anchors.verticalCenter: parent.verticalCenter
                 styleKey: "window_title"
-                readonly property real leftEdge: leftItems.x + leftItems.width
+                readonly property real leftEdge: leftItems.x + leftItems.width + 12
                 readonly property real rightEdge: rightItems.x
                 x: leftEdge + Math.round((Math.max(0, rightEdge - leftEdge) - width) / 2)
                 height: bar.barHeight
