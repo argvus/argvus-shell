@@ -95,3 +95,5 @@ Jika pemeriksaan gagal, bilah tugas mencoba lagi setelah 30 detik.
 Klik ikon papan klip atau agen AI di bilah tugas untuk membuka panel. Klik ikon yang sama lagi untuk menutupnya.
 
 Saat jendela yang aktif milik pemutar yang tampil di bilah, judulnya disembunyikan agar tidak berulang. Di peramban, judul hanya disembunyikan jika mengenali trek saat ini.
+
+Klik kiri ikon baki mengaktifkan aplikasi dan memfokuskan jendela yang cocok, termasuk di ruang kerja lain. Klik kanan membuka menu aplikasi jika tersedia; klik tengah dan gulir tetap menjalankan tindakan aplikasi.

@@ -87,3 +87,5 @@ Se a consulta falhar, a barra tenta novamente após 30 segundos.
 Clique no ícone da Área de Transferência ou dos Agentes de IA para abrir o painel. Clique novamente no mesmo ícone para o fechar.
 
 Quando a janela em foco pertence a um leitor apresentado na barra, o título é ocultado para evitar duplicação. No navegador, o título só é ocultado quando identifica a faixa atual.
+
+Clique com o botão esquerdo num ícone da bandeja para ativar a aplicação e focar a janela correspondente, mesmo noutro espaço de trabalho. O botão direito abre o menu da aplicação quando disponível; o botão do meio e a roda mantêm as ações da aplicação.

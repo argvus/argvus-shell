@@ -84,3 +84,5 @@ Schlägt die Prüfung fehl, versucht es die Leiste nach 30 Sekunden erneut.
 Ein Klick auf das Symbol der Zwischenablage oder der KI-Agenten öffnet das jeweilige Fenster. Ein erneuter Klick auf dasselbe Symbol schließt es.
 
 Gehört das fokussierte Fenster zu einem angezeigten Player, wird sein Titel ausgeblendet, um Dopplungen zu vermeiden. Im Browser geschieht dies nur, wenn der Titel den aktuellen Track bezeichnet.
+
+Ein Linksklick auf ein Taskleistensymbol aktiviert die Anwendung und fokussiert ihr passendes Fenster, auch auf einem anderen Arbeitsbereich. Ein Rechtsklick öffnet das verfügbare Anwendungsmenü; Mittelklick und Mausrad behalten ihre Aktionen.

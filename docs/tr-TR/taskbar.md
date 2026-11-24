@@ -93,3 +93,5 @@ Denetim başarısız olursa görev çubuğu 30 saniye sonra yeniden dener.
 Paneli açmak için görev çubuğundaki pano veya yapay zekâ ajanları simgesine tıklayın. Kapatmak için aynı simgeye tekrar tıklayın.
 
 Odaktaki pencere çubukta gösterilen oynatıcıya aitse tekrarları önlemek için başlığı gizlenir. Tarayıcıda başlık yalnızca geçerli parçayı belirtiyorsa gizlenir.
+
+Tepsi simgesine sol tıklamak uygulamayı etkinleştirir ve başka bir çalışma alanında olsa bile eşleşen pencereye odaklanır. Sağ tıklama varsa uygulama menüsünü açar; orta tıklama ve kaydırma uygulama eylemlerini korur.

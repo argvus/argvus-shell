@@ -9,6 +9,7 @@ import Quickshell.Services.Pipewire
 import Quickshell.Services.SystemTray
 import Quickshell.Services.UPower
 import "MediaWindow.js" as MediaWindow
+import "TrayWindow.js" as TrayWindow
 
 Scope {
     id: root
@@ -684,20 +685,41 @@ Scope {
 
                             height: rightItems.height
                             leftPadding: 0
-                            iconPath: modelData.status === Status.Passive ? "" : modelData.icon
+                            iconPath: trayButton.modelData && trayButton.modelData.status !== Status.Passive ? trayButton.modelData.icon : ""
                             label: ""
-                            tooltip: modelData.tooltipTitle || modelData.title
-                            onClicked: (_, _, button) => {
-                                if (button === Qt.RightButton || (button === Qt.LeftButton && modelData.onlyMenu)) {
-                                    const point = trayButton.mapToItem(bar.contentItem, 0, height);
-                                    modelData.display(bar, Math.round(point.x), Math.round(point.y));
-                                } else if (button === Qt.LeftButton) {
-                                    modelData?.activate();
+                            tooltip: trayButton.modelData?.tooltipTitle || trayButton.modelData?.title || ""
+                            function showMenu(): void {
+                                const point = trayButton.mapToItem(bar.contentItem, 0, bar.bottomBar ? 0 : height);
+                                modelData.display(bar, Math.round(point.x), Math.round(point.y));
+                            }
+
+                            onClicked: (x, y, button) => {
+                                const item = trayButton.modelData;
+                                if (!item)
+                                    return;
+                                if (button === Qt.RightButton) {
+                                    trayButton.showMenu();
                                 } else if (button === Qt.MiddleButton) {
-                                    modelData.secondaryActivate();
+                                    item.secondaryActivate();
+                                } else if (button === Qt.LeftButton) {
+                                    const window = TrayWindow.find(item.id, Hyprland.toplevels.values);
+                                    if (window) {
+                                        const address = window.lastIpcObject?.address || window.address;
+                                        Quickshell.execDetached(["argvus", "windows", "activate",
+                                            address.startsWith("0x") ? address : "0x" + address]);
+                                        return;
+                                    }
+                                    const library = item.id.toLowerCase() === "steam"
+                                        ? DesktopEntries.byId("steam")?.actions.find(action => action.id === "Library") : null;
+                                    if (library)
+                                        library.execute();
+                                    else if (item.onlyMenu)
+                                        trayButton.showMenu();
+                                    else
+                                        item.activate();
                                 }
                             }
-                            onScrolled: direction => modelData.scroll(direction * 120, false)
+                            onScrolled: direction => trayButton.modelData?.scroll(direction * 120, false)
                         }
                     }
                 }

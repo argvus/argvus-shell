@@ -82,3 +82,5 @@ Si la comprobación falla, la barra vuelve a intentarlo tras 30 segundos.
 Haz clic en el icono del portapapeles o de agentes de IA para abrir su panel. Vuelve a pulsar el mismo icono para cerrarlo.
 
 Cuando la ventana enfocada pertenece a un reproductor visible en la barra, su título se oculta para evitar duplicaciones. En el navegador, solo se oculta si identifica la pista actual.
+
+Haz clic izquierdo en un icono de la bandeja para activar la aplicación y enfocar su ventana correspondiente, incluso en otro espacio de trabajo. El clic derecho abre el menú disponible de la aplicación; el clic central y la rueda conservan sus acciones.

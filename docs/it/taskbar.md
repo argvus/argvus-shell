@@ -84,3 +84,5 @@ Se il controllo fallisce, la barra riprova dopo 30 secondi.
 Fai clic sull’icona degli appunti o degli agenti IA per aprire il pannello. Fai clic di nuovo sulla stessa icona per chiuderlo.
 
 Quando la finestra attiva appartiene a un lettore mostrato nella barra, il titolo viene nascosto per evitare duplicati. Nel browser viene nascosto solo se identifica il brano corrente.
+
+Un clic sinistro su un’icona nell’area di notifica attiva l’applicazione e la finestra corrispondente, anche in un altro spazio di lavoro. Il clic destro apre il menu disponibile; clic centrale e rotella mantengono le azioni dell’applicazione.
