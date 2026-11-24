@@ -29,7 +29,7 @@ Le contrôle de la position de la barre des tâches sélectionne actuellement **
 
 ## Transparence et flou
 
-Utilisez **Centre de contrôle → Apparence → Barre des tâches** pour configurer les Icônes utilitaires, la Transparence et le Flou. La transparence et le flou disposent chacun d'un interrupteur d'activation et d'une valeur `0–100%`. Changez les valeurs avec `+` et `-` par paliers de 5 % ; les modifications sont provisoires jusqu'à ce que **[ Appliquer ]** soit sélectionné. Les nouveaux thèmes ont par défaut les deux effets activés à `50%`.  
+Utilisez **Centre de contrôle → Apparence → Barre des tâches** pour configurer les Icônes utilitaires, la Transparence et le Flou. La transparence et le flou disposent chacun d'un interrupteur d'activation et d'une valeur `0–100%`. Changez les valeurs avec `+` et `-` par paliers de 5 % ; les modifications sont provisoires jusqu'à ce que **[ Appliquer ]** soit sélectionné. Les nouveaux thèmes ont par défaut les deux effets activés à `50%`.
 Utilisez `↑/↓` pour naviguer entre les lignes d'activation et de valeur. Appuyez sur `Tab` pour **Actions**, puis activez **[ Appliquer ]**.
 
 ## Configuration et remplacements
@@ -44,14 +44,14 @@ La barre des tâches est une surface de shell aux côtés du Panneau de configur
 
 ## Horloge et Focus
 
-Le module de temps (`clock#time`) ouvre ou masque le popup ARGVUS Clock et transmet ses coordonnées de clic racine afin qu'il puisse s'aligner avec la barre des tâches et l'écran cliqués. L'indicateur de focus possède son propre groupe `focus` entre le groupe réseau/performance (`right-1`) et la date/heure (`right-0`). Il exécute `argvus focus status --waybar --follow` sans charger GTK : lorsqu'il est inactif, il affiche l'icône du minuteur, et pendant une phase de focus ou de pause, il ajoute le `MM:SS` restant ; sa couleur identifie la phase et l'état en pause. Un clic dessus ouvre ou masque le popup Focus à la position de ce clic. Les deux popups se ferment également avec **Échap** ou un clic à l'extérieur.
+Le module de temps (`clock#time`) ouvre ou masque le popup ARGVUS Clock et transmet ses coordonnées de clic racine afin qu'il puisse s'aligner avec la barre des tâches et l'écran cliqués. L'indicateur de focus possède son propre groupe `focus` entre le groupe réseau/performance (`right-1`) et la date/heure (`right-0`). Il exécute `argvus focus status --taskbar --follow` sans charger GTK : lorsqu'il est inactif, il affiche l'icône du minuteur, et pendant une phase de focus ou de pause, il ajoute le `MM:SS` restant ; sa couleur identifie la phase et l'état en pause. Un clic dessus ouvre ou masque le popup Focus à la position de ce clic. Les deux popups se ferment également avec **Échap** ou un clic à l'extérieur.
 
 ## Rechargement
 
 Le service principal est `argvus-taskbar.service`. Lorsqu'un changement de configuration documenté nécessite un rechargement manuel, utilisez le contrôleur de session :
 
 ```sh
-argvus sessionctl restart waybar
+argvus sessionctl restart taskbar
 ```
 Les pop-ups du calendrier et du stockage amovible utilisent le contrat de coordonnées racine immuable fourni par la build ARGVUS de Quickshell pour identifier le moniteur. Le calendrier suit la surface réelle horizontale de la barre des tâches : il s'ouvre 4 pixels en dessous d'une barre supérieure ou 4 pixels au-dessus d'une barre inférieure, quel que soit l'endroit dans le module de date où il a été cliqué ; le module de date ouvre le calendrier. Ne modifiez pas la configuration d'exécution générée pour effectuer des changements permanents ; utilisez le Centre de Contrôle ou le chemin de remplacement documenté.
 

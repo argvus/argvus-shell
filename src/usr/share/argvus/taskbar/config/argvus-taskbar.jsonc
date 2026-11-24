@@ -100,7 +100,7 @@
     "on-click": "argvus clipboard"
   },
   "custom/update-status": {
-    "exec": "/usr/share/argvus/taskbar/sh/waybar-update-status.sh",
+    "exec": "/usr/share/argvus/taskbar/sh/taskbar-update-status.sh",
     "return-type": "json",
     "format": "<span font_family='Symbols Nerd Font Mono'>󰚰</span> {}",
     "interval": 3600,
@@ -167,11 +167,11 @@
     "on-click": "argvus taskbar-actions --mem"
   },
   "custom/date": {
-    "exec": "/usr/share/argvus/taskbar/sh/waybar-date.sh weekday_day_month",
+    "exec": "/usr/share/argvus/taskbar/sh/taskbar-date.sh weekday_day_month",
     "interval": 30,
     "format": "<span font_family='Symbols Nerd Font Mono'>󰸗</span> {}",
     "tooltip": false,
-    // The built-in waybar calendar tooltip is disabled on purpose: the
+    // The built-in taskbar calendar tooltip is disabled on purpose: the
     // Argvus calendar popup (argvus-taskbar-calendar) is used instead.
     // "tooltip-format": "<span>{calendar}</span>",
     // "calendar": {
@@ -185,7 +185,7 @@
     //     "today": "<span color='#ff6699'><b>{}</b></span>"
     //   }
     // },
-    "on-click": "/usr/lib/argvus/taskbar-calendar/waybar-launcher --root {x} {y}"
+    "on-click": "/usr/lib/argvus/taskbar-calendar/taskbar-launcher --root {x} {y}"
   },
   "clock#time": {
     "format": "<span font_family='Symbols Nerd Font Mono'>󰅐</span> {:L%H:%M}",
@@ -196,7 +196,7 @@
     "interval": 60
   },
   "custom/network": {
-    "exec": "argvus networkctl waybar --follow",
+    "exec": "argvus networkctl taskbar --follow",
     "return-type": "json",
     "format": "{}",
     "tooltip": true,
@@ -206,7 +206,7 @@
   },
   "custom/bluetooth": {
     "exec-if": "argvus bluetooth available",
-    "exec": "argvus bluetooth waybar",
+    "exec": "argvus bluetooth taskbar",
     "return-type": "json",
     "format": "{}",
     "hide-empty-text": true,
@@ -273,27 +273,27 @@
     "on-scroll-down": "argvus config audio volume -2"
   },
   "custom/notifications": {
-    "exec": "/usr/share/argvus/taskbar/sh/waybar-notifications.sh",
+    "exec": "/usr/share/argvus/taskbar/sh/taskbar-notifications.sh",
     "return-type": "json",
     "interval": 2,
     "on-click": "argvus notifications dnd toggle",
     "tooltip": true
   },
   "custom/focus": {
-    "exec": "argvus focus status --waybar --follow",
+    "exec": "argvus focus status --taskbar --follow",
     "return-type": "json",
     "on-click": "argvus focus --toggle --x {x} --y {y}",
     "tooltip": true
   },
   "custom/keep-awake": {
-    "exec": "/usr/share/argvus/taskbar/sh/waybar-keep-awake.sh",
+    "exec": "/usr/share/argvus/taskbar/sh/taskbar-keep-awake.sh",
     "return-type": "json",
     "interval": 2,
     "on-click": "/usr/share/argvus/power/sh/keep-awake.sh toggle",
     "tooltip": true
   },
   "custom/settings": {
-      "exec": "[ \"$(cat ${XDG_CACHE_HOME:-$HOME/.cache}/argvus/waybar/control-panel-state 2>/dev/null)\" = 'open' ] && echo '' || echo '󰍜'",
+      "exec": "[ \"$(cat ${XDG_CACHE_HOME:-$HOME/.cache}/argvus/taskbar/control-panel-state 2>/dev/null)\" = 'open' ] && echo '' || echo '󰍜'",
       "interval": 1,
       "format": "{}",
       "tooltip": false,
@@ -336,9 +336,9 @@
     "show-passive-items": false
   },
   "custom/spotify-mpris": {
-    "exec": "/usr/share/argvus/taskbar/sh/waybar-spotify-mpris.sh",
-    "on-click": "/usr/share/argvus/taskbar/sh/waybar-spotify-playpause.sh",
-    "on-click-right": "/usr/share/argvus/taskbar/sh/waybar-spotify-focus.sh",
+    "exec": "/usr/share/argvus/taskbar/sh/taskbar-spotify-mpris.sh",
+    "on-click": "/usr/share/argvus/taskbar/sh/taskbar-spotify-playpause.sh",
+    "on-click-right": "/usr/share/argvus/taskbar/sh/taskbar-spotify-focus.sh",
     "format": "{}",
     "format-paused": "{}",
     "return-type": "json",

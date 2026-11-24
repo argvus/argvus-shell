@@ -44,7 +44,7 @@ The taskbar is one shell surface alongside the Control Panel and optional teleme
 
 ## Clock and Focus
 
-The time module (`clock#time`) opens or hides the ARGVUS Clock popup and passes its root click coordinates so it can align with the clicked taskbar and monitor. The Focus indicator has its own `focus` group between the network/performance group (`right-1`) and date/time (`right-0`). It runs `argvus focus status --waybar --follow` without loading GTK: while idle it shows the timer icon, and during a focus or break phase it adds the remaining `MM:SS`; its color identifies the phase and paused state. Clicking it opens or hides the Focus popup at that click position. Both popups also close with **Esc** or a click outside.
+The time module (`clock#time`) opens or hides the ARGVUS Clock popup and passes its root click coordinates so it can align with the clicked taskbar and monitor. The Focus indicator has its own `focus` group between the network/performance group (`right-1`) and date/time (`right-0`). It runs `argvus focus status --taskbar --follow` without loading GTK: while idle it shows the timer icon, and during a focus or break phase it adds the remaining `MM:SS`; its color identifies the phase and paused state. Clicking it opens or hides the Focus popup at that click position. Both popups also close with **Esc** or a click outside.
 
 ## Reloading
 
@@ -66,7 +66,7 @@ Open projects appear as ordinary workspace buttons, labelled `Project: name`; cl
 
 The **Update Status** module has its own group between Utilities and network/performance and shows the number of available package updates. It checks official repositories on startup and hourly using `checkupdates` (from `pacman-contrib`), without upgrading packages. **Check AUR** is off by default; when enabled, it checks with `paru` or `yay`. The tooltip separates sources and reports failures; `?` means the total is incomplete. Click the module to open official updates in Packages. Configure both options under **Icons → Optional modules** and apply the taskbar draft. The module is enabled by default.
 
-The taskbar network indicator follows NetworkManager events using `argvus networkctl waybar --follow`, with an initial snapshot and automatic monitor reconnection. It no longer waits for a 10-second polling interval. Connected, limited Internet access and disconnected remain distinct states. Wi-Fi status reads cached access points without requesting a scan. `argvus networkctl waybar` emits a single Waybar JSON snapshot.
+The taskbar network indicator follows NetworkManager events using `argvus networkctl taskbar --follow`, with an initial snapshot and automatic monitor reconnection. It no longer waits for a 10-second polling interval. Connected, limited Internet access and disconnected remain distinct states. Wi-Fi status reads cached access points without requesting a scan. `argvus networkctl taskbar` emits a single Taskbar JSON snapshot.
 
 After package operations in the Control Center finish (including official and AUR upgrades), the taskbar automatically checks the remaining updates without restarting. It also checks after failures, since some packages may already have changed. The hourly check remains enabled; operations outside the Control Center are detected by that periodic check.
 

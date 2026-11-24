@@ -46,7 +46,7 @@ The taskbar configuration is owned by
 
 ## Đồng hồ và Tập trung
 
-Module thời gian (`clock#time`) mở hoặc ẩn cửa sổ bật lên ARGVUS Clock và truyền tọa độ nhấp gốc của nó để có thể căn chỉnh với thanh tác vụ và màn hình đã nhấp. Chỉ báo Focus có nhóm `focus` riêng nằm giữa nhóm mạng/hiệu suất (`right-1`) và ngày/giờ (`right-0`). Nó chạy `argvus focus status --waybar --follow` mà không tải GTK: khi nhàn rỗi, nó hiển thị biểu tượng hẹn giờ, và trong giai đoạn tập trung hoặc nghỉ, nó thêm `MM:SS` còn lại; màu sắc của nó xác định giai đoạn và trạng thái tạm dừng. Nhấp vào nó mở hoặc ẩn cửa sổ bật lên Focus tại vị trí nhấp đó. Cả hai cửa sổ bật lên cũng đóng bằng **Esc** hoặc nhấp ra ngoài.
+Module thời gian (`clock#time`) mở hoặc ẩn cửa sổ bật lên ARGVUS Clock và truyền tọa độ nhấp gốc của nó để có thể căn chỉnh với thanh tác vụ và màn hình đã nhấp. Chỉ báo Focus có nhóm `focus` riêng nằm giữa nhóm mạng/hiệu suất (`right-1`) và ngày/giờ (`right-0`). Nó chạy `argvus focus status --taskbar --follow` mà không tải GTK: khi nhàn rỗi, nó hiển thị biểu tượng hẹn giờ, và trong giai đoạn tập trung hoặc nghỉ, nó thêm `MM:SS` còn lại; màu sắc của nó xác định giai đoạn và trạng thái tạm dừng. Nhấp vào nó mở hoặc ẩn cửa sổ bật lên Focus tại vị trí nhấp đó. Cả hai cửa sổ bật lên cũng đóng bằng **Esc** hoặc nhấp ra ngoài.
 
 ## Đang tải lại
 
@@ -56,7 +56,7 @@ Dịch vụ chính là `argvus-taskbar.service`. Khi một thay đổi cấu hì
 argvus sessionctl restart taskbar
 ```
 
- for the installed and user paths.cho các đường dẫn đã cài đặt và người dùng.(/docs/argvus-waybar/) path.
+ for the installed and user paths.cho các đường dẫn đã cài đặt và người dùng.(/docs/argvus-taskbar/) path.
 
 Các tiện ích sụp xuống thành một bộ mở rộng ở chế độ di chuột và hiển thị các điều khiển được bật khi con trỏ vào. Hiển thị khay hệ thống kiểm soát các biểu tượng ứng dụng nền; khay trống không có biểu tượng hiển thị. Trình bày biểu tượng không gian làm việc hiển thị các biểu tượng ứng dụng cho các cửa sổ đang mở cùng với nhãn không gian làm việc. Các không gian làm việc dự án
 
@@ -68,7 +68,7 @@ Các dự án đang mở xuất hiện dưới dạng các nút không gian làm
 
 Mô-đun **Cập nhật Trạng thái** có nhóm riêng nằm giữa Tiện ích và mạng/hiệu suất và hiển thị số lượng gói cập nhật có sẵn. Nó kiểm tra các kho chính thức khi khởi động và mỗi giờ bằng `checkupdates` (từ `pacman-contrib`), mà không nâng cấp gói. **Kiểm tra AUR** mặc định tắt; khi bật, nó kiểm tra với `paru` hoặc `yay`. Chú giải công cụ tách các nguồn và báo cáo lỗi; `?` có nghĩa là tổng số chưa đầy đủ. Nhấp vào mô-đun để mở các bản cập nhật chính thức trong Gói. Cấu hình cả hai tùy chọn dưới **Biểu tượng → Mô-đun tùy chọn** và áp dụng bản nháp thanh tác vụ. Mô-đun được bật theo mặc định.
 
-Chỉ báo mạng trên thanh tác vụ theo dõi các sự kiện của NetworkManager sử dụng `argvus networkctl waybar --follow`, với một bản chụp ban đầu và tự động kết nối lại giám sát. Nó không còn chờ khoảng thời gian kiểm tra 10 giây nữa. Kết nối, truy cập Internet hạn chế và ngắt kết nối vẫn là các trạng thái khác nhau. Trạng thái Wi-Fi đọc các điểm truy cập đã lưu mà không yêu cầu quét. `argvus networkctl waybar` phát ra một bản chụp Waybar JSON duy nhất.
+Chỉ báo mạng trên thanh tác vụ theo dõi các sự kiện của NetworkManager sử dụng `argvus networkctl taskbar --follow`, với một bản chụp ban đầu và tự động kết nối lại giám sát. Nó không còn chờ khoảng thời gian kiểm tra 10 giây nữa. Kết nối, truy cập Internet hạn chế và ngắt kết nối vẫn là các trạng thái khác nhau. Trạng thái Wi-Fi đọc các điểm truy cập đã lưu mà không yêu cầu quét. `argvus networkctl taskbar` phát ra một bản chụp Taskbar JSON duy nhất.
 
 `argvus config`: `/layout/taskbar`, `/taskbar`, `/fonts/targets/taskbar`.
 

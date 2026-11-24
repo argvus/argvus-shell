@@ -1,4 +1,4 @@
-"""Exercise the Waybar update module with fake package commands."""
+"""Exercise the Taskbar update module with fake package commands."""
 import json
 import os
 import re
@@ -8,7 +8,7 @@ import shutil
 import tempfile
 import unittest
 
-SCRIPT = Path(__file__).resolve().parents[1] / "src/usr/share/argvus/taskbar/sh/waybar-update-status.sh"
+SCRIPT = Path(__file__).resolve().parents[1] / "src/usr/share/argvus/taskbar/sh/taskbar-update-status.sh"
 
 
 class UpdateStatusTests(unittest.TestCase):

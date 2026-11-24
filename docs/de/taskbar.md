@@ -44,14 +44,14 @@ Die Taskleiste ist eine Shell-Oberfläche neben der Systemsteuerung und dem opti
 
 ## Uhr und Fokus
 
-Das Zeitmodul (`clock#time`) öffnet oder versteckt das ARGVUS-Uhr-Popup und übergibt seine root-Klick-Koordinaten, damit es sich mit der angeklickten Taskleiste und dem Monitor ausrichten kann. Der Fokus-Indikator hat seine eigene `focus`-Gruppe zwischen der Netzwerk-/Leistungsgruppe (`right-1`) und Datum/Uhrzeit (`right-0`). Es läuft `argvus focus status --waybar --follow` ohne GTK zu laden: Während der Leerlaufzeit wird das Timer-Symbol angezeigt, und während einer Fokus- oder Pausenphase fügt es die verbleibende `MM:SS` hinzu; seine Farbe kennzeichnet die Phase und den pausierten Zustand. Ein Klick darauf öffnet oder versteckt das Fokus-Popup an dieser Klick-Position. Beide Popups schließen auch mit **Esc** oder einem Klick außerhalb.
+Das Zeitmodul (`clock#time`) öffnet oder versteckt das ARGVUS-Uhr-Popup und übergibt seine root-Klick-Koordinaten, damit es sich mit der angeklickten Taskleiste und dem Monitor ausrichten kann. Der Fokus-Indikator hat seine eigene `focus`-Gruppe zwischen der Netzwerk-/Leistungsgruppe (`right-1`) und Datum/Uhrzeit (`right-0`). Es läuft `argvus focus status --taskbar --follow` ohne GTK zu laden: Während der Leerlaufzeit wird das Timer-Symbol angezeigt, und während einer Fokus- oder Pausenphase fügt es die verbleibende `MM:SS` hinzu; seine Farbe kennzeichnet die Phase und den pausierten Zustand. Ein Klick darauf öffnet oder versteckt das Fokus-Popup an dieser Klick-Position. Beide Popups schließen auch mit **Esc** oder einem Klick außerhalb.
 
 ## Neu Laden
 
 Der Hauptdienst ist `argvus-taskbar.service`. Wenn eine dokumentierte Konfigurationsänderung ein manuelles Neuladen erfordert, verwenden Sie den Sitzungskontroller:
 
 ```sh
-argvus sessionctl restart waybar
+argvus sessionctl restart taskbar
 ```
 Kalender- und Wechselspeicher-Popups verwenden den unveränderlichen Root-Koordinaten-Vertrag, der vom ARGVUS Quickshell-Build bereitgestellt wird, um den Monitor zu identifizieren. Der Kalender folgt der tatsächlichen horizontalen Taskleisten-Oberfläche: Er öffnet sich 4 Pixel unter einer oberen Leiste oder 4 Pixel über einer unteren Leiste, unabhängig davon, wo innerhalb des Datumsmoduls geklickt wurde; das Datumsmodul öffnet den Kalender. Bearbeiten Sie die generierte Laufzeitkonfiguration nicht, um dauerhafte Änderungen vorzunehmen; verwenden Sie das Control Center oder den dokumentierten Pfad].
 

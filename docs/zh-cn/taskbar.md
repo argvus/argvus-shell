@@ -41,14 +41,14 @@ description: 使用 ARGVUS Quickshell 任务栏。
 
 ## 时钟与焦点
 
-时间模块 (`clock#time`) 打开或隐藏 ARGVUS 时钟弹出窗口，并传递其根点击坐标，以便可以与所点击的任务栏和显示器对齐。焦点指示器在网络/性能组 ( `focus` `right-1`) 和日期/时间 (`right-0`) 之间有自己的 focus 组。它运行 `argvus focus status --waybar --follow` 而无需加载 GTK：空闲时显示计时器图标，在焦点或休息阶段则添加剩余的 `MM:SS`；其颜色表示阶段和暂停状态。点击它可在该点击位置打开或隐藏焦点弹出窗口。两者弹出窗口也可以通过 **Esc** 键或点击窗口外部关闭。
+时间模块 (`clock#time`) 打开或隐藏 ARGVUS 时钟弹出窗口，并传递其根点击坐标，以便可以与所点击的任务栏和显示器对齐。焦点指示器在网络/性能组 ( `focus` `right-1`) 和日期/时间 (`right-0`) 之间有自己的 focus 组。它运行 `argvus focus status --taskbar --follow` 而无需加载 GTK：空闲时显示计时器图标，在焦点或休息阶段则添加剩余的 `MM:SS`；其颜色表示阶段和暂停状态。点击它可在该点击位置打开或隐藏焦点弹出窗口。两者弹出窗口也可以通过 **Esc** 键或点击窗口外部关闭。
 
 ## 重新加载
 
 主服务是 `argvus-taskbar.service`。当文档化的配置更改需要手动重新加载时，请使用会话控制器：
 
 ```sh
-argvus sessionctl restart waybar
+argvus sessionctl restart taskbar
 ```
 日历和可移动存储弹出窗口使用 ARGVUS Quickshell 构建提供的不可变根坐标契约来识别显示器。日历遵循实际的水平任务栏表面：无论点击日期模块的哪里，它都会在顶部栏下方 4 个像素或底部栏上方 4 个像素处打开；日期模块用于打开日历。请勿编辑生成的运行时配置以进行持久更改；请使用控制中心或文档中记录的 路径。
 

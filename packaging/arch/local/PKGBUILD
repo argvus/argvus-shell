@@ -2,7 +2,7 @@
 pkgname=argvus-taskbar
 pkgver=0.0.0
 pkgrel=1
-pkgdesc="Waybar top panel integration for the ARGVUS desktop."
+pkgdesc="Taskbar top panel integration for the ARGVUS desktop."
 arch=('any')
 url="https://github.com/argvus/argvus-taskbar"
 license=('GPL-3.0-only')

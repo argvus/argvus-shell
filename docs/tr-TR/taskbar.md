@@ -46,7 +46,7 @@ The taskbar configuration is owned by
 
 ## Saat ve Odak
 
-Zaman modülü (`clock#time`), ARGVUS Saat açılır penceresini açar veya gizler ve tıklanan görev çubuğu ve monitörle hizalanabilmesi için kök tıklama koordinatlarını iletir. Odak göstergesinin, ağ/performans grubu ( `focus` `right-1`) ile tarih/saat (`right-0`) arasında kendi focus grubu vardır. GTK yüklemeden `argvus focus status --waybar --follow` çalıştırır: boşta iken zamanlayıcı simgesini gösterir, odak veya mola aşamasında kalan `MM:SS`’yi ekler; rengi aşamayı ve duraklatılmış durumu belirtir. Üzerine tıklamak, Odak açılır penceresini o tıklama konumunda açar veya gizler. Her iki açılır pencere de **Esc** tuşuna veya dışarıya tıklamayla kapanır.
+Zaman modülü (`clock#time`), ARGVUS Saat açılır penceresini açar veya gizler ve tıklanan görev çubuğu ve monitörle hizalanabilmesi için kök tıklama koordinatlarını iletir. Odak göstergesinin, ağ/performans grubu ( `focus` `right-1`) ile tarih/saat (`right-0`) arasında kendi focus grubu vardır. GTK yüklemeden `argvus focus status --taskbar --follow` çalıştırır: boşta iken zamanlayıcı simgesini gösterir, odak veya mola aşamasında kalan `MM:SS`’yi ekler; rengi aşamayı ve duraklatılmış durumu belirtir. Üzerine tıklamak, Odak açılır penceresini o tıklama konumunda açar veya gizler. Her iki açılır pencere de **Esc** tuşuna veya dışarıya tıklamayla kapanır.
 
 ## Yeniden yükleniyor
 
@@ -56,7 +56,7 @@ Ana hizmet `argvus-taskbar.service`'dir. Belgelenmiş bir yapılandırma değiş
 argvus sessionctl restart taskbar
 ```
 
- yüklü ve kullanıcı yolları için. yüklü ve kullanıcı yolları için.(/docs/argvus-waybar/) yolu.
+ yüklü ve kullanıcı yolları için. yüklü ve kullanıcı yolları için.(/docs/argvus-taskbar/) yolu.
 
 Yardımcı programlar, fareyle üzerine gelindiğinde bir genişleticiye çöker ve işaretçi girişiyle etkin kontrolleri ortaya çıkarır. Sistem tepsisi görünürlüğü, arka plandaki uygulama simgelerini kontrol eder; boş bir tepside görünür simge yoktur. Çalışma alanı simgesi sunumu, açık pencereler için uygulama simgelerini çalışma alanı etiketleriyle birlikte gösterir.
 
@@ -68,7 +68,7 @@ Açık projeler sıradan çalışma alanı düğmeleri olarak görünür, `Proje
 
 **Güncelleme Durumu** modülünün, Araçlar ile ağ/performance arasındaki kendi grubu vardır ve mevcut paket güncellemelerinin sayısını gösterir. Başlangıçta ve saatte bir `checkupdates` (`pacman-contrib`'den) kullanarak resmi depoları kontrol eder, paketleri yükseltmez. **AUR'yi Kontrol Et** varsayılan olarak kapalıdır; etkinleştirildiğinde, `paru` veya `yay` ile kontrol eder. İpucu, kaynakları ayırır ve hataları rapor eder; `?` toplamın eksik olduğunu gösterir. Pakets'te resmi güncellemeleri açmak için modüle tıklayın. Her iki seçeneği de **Simgeler → Opsiyonel modüller** altında yapılandırın ve görev çubuğu taslağını uygulayın. Modül varsayılan olarak etkindir.
 
-Görev çubuğu ağ göstergesi, `argvus networkctl waybar --follow` kullanarak NetworkManager olaylarını takip eder, başlangıçta bir anlık görüntü alır ve otomatik izleme yeniden bağlantısı yapar. Artık 10 saniyelik tarama aralığını beklemez. Bağlandı, sınırlı internet erişimi ve bağlantı kesildi durumları ayrı durumlar olarak kalır. Wi-Fi durumu, tarama talep etmeden önbelleğe alınmış erişim noktalarını okur. `argvus networkctl waybar` tek bir Waybar JSON anlık görüntüsü yayar.
+Görev çubuğu ağ göstergesi, `argvus networkctl taskbar --follow` kullanarak NetworkManager olaylarını takip eder, başlangıçta bir anlık görüntü alır ve otomatik izleme yeniden bağlantısı yapar. Artık 10 saniyelik tarama aralığını beklemez. Bağlandı, sınırlı internet erişimi ve bağlantı kesildi durumları ayrı durumlar olarak kalır. Wi-Fi durumu, tarama talep etmeden önbelleğe alınmış erişim noktalarını okur. `argvus networkctl taskbar` tek bir Taskbar JSON anlık görüntüsü yayar.
 
 `argvus config`: `/layout/taskbar`, `/taskbar`, `/fonts/targets/taskbar`.
 

@@ -44,7 +44,7 @@ A taskbar é uma superfície do shell junto ao Control Panel e ao widget opciona
 
 ## Relógio e Focus
 
-O módulo de hora (`clock#time`) abre ou oculta o popup do ARGVUS Clock e passa as coordenadas raiz do clique para que ele se alinhe à taskbar e ao monitor clicados. O indicador do Focus tem seu próprio grupo `focus`, entre o grupo de rede/desempenho (`right-1`) e data/hora (`right-0`). Ele executa `argvus focus status --waybar --follow` sem carregar GTK: quando ocioso, mostra o ícone de timer; durante uma fase de foco ou pausa, também mostra o tempo restante `MM:SS`. A cor identifica a fase e o estado pausado. Clicar nele abre ou oculta o popup do Focus junto ao ponto clicado. Ambos os popups também fecham com **Esc** ou clique fora.
+O módulo de hora (`clock#time`) abre ou oculta o popup do ARGVUS Clock e passa as coordenadas raiz do clique para que ele se alinhe à taskbar e ao monitor clicados. O indicador do Focus tem seu próprio grupo `focus`, entre o grupo de rede/desempenho (`right-1`) e data/hora (`right-0`). Ele executa `argvus focus status --taskbar --follow` sem carregar GTK: quando ocioso, mostra o ícone de timer; durante uma fase de foco ou pausa, também mostra o tempo restante `MM:SS`. A cor identifica a fase e o estado pausado. Clicar nele abre ou oculta o popup do Focus junto ao ponto clicado. Ambos os popups também fecham com **Esc** ou clique fora.
 
 ## Recarga
 
@@ -66,7 +66,7 @@ Projetos abertos aparecem como botões de workspace comuns, com rótulo `Projeto
 
 O módulo **Estado das atualizações** tem um grupo próprio entre Utilities e rede/desempenho e mostra a quantidade de pacotes com atualização disponível. Consulta os repositórios oficiais ao iniciar e a cada hora com `checkupdates` (do pacote `pacman-contrib`), sem atualizar pacotes. **Verificar AUR** vem desativado; quando ligado, consulta com `paru` ou `yay`. A dica separa as origens e informa falhas; `?` indica uma contagem incompleta. Clique no módulo para abrir atualizações oficiais em Pacotes. Configure as opções em **Ícones → Módulos opcionais** e aplique o rascunho da taskbar. O módulo vem habilitado.
 
-O indicador de rede da taskbar acompanha os eventos do NetworkManager com `argvus networkctl waybar --follow`, com leitura inicial e reconexão automática do monitor. Ele não espera mais o intervalo de consulta de 10 segundos. Conectado, acesso limitado à internet e desconectado continuam sendo estados distintos. A consulta Wi-Fi usa os pontos de acesso em cache sem solicitar varredura. `argvus networkctl waybar` emite um único status JSON para Waybar.
+O indicador de rede da taskbar acompanha os eventos do NetworkManager com `argvus networkctl taskbar --follow`, com leitura inicial e reconexão automática do monitor. Ele não espera mais o intervalo de consulta de 10 segundos. Conectado, acesso limitado à internet e desconectado continuam sendo estados distintos. A consulta Wi-Fi usa os pontos de acesso em cache sem solicitar varredura. `argvus networkctl taskbar` emite um único status JSON para Taskbar.
 
 Ao terminar uma operação de pacotes no Control Center (incluindo upgrades oficiais e AUR), a taskbar consulta automaticamente as atualizações restantes, sem reiniciar. A consulta também ocorre após falhas, pois alguns pacotes podem já ter sido alterados. A verificação a cada hora continua ativa; operações fora do Control Center são detectadas por essa verificação periódica.
 

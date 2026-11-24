@@ -105,7 +105,7 @@ Scope {
         { id: "notifications", command: [script("notifications")], interval: 2, json: true, left: ["argvus", "notifications", "dnd", "toggle"] },
         { id: "removable_devices", command: ["argvus", "--removable-devices", "watch"], json: true, stream: true, left: ["/usr/share/argvus/removable-devices/sh/removable-devices-menu.sh", "--root", "{x}", "{y}"] },
         { id: "recording", command: ["/usr/share/argvus/hyprland/sh/hypr-screenshot.sh", "--video-full-status"], interval: 1, json: true, left: ["/usr/share/argvus/hyprland/sh/hypr-screenshot.sh", "--video-full"], right: ["/usr/share/argvus/hyprland/sh/hypr-screenshot.sh", "--video-full-stop"] },
-        { id: "bluetooth", command: ["sh", "-c", "argvus bluetooth available && exec argvus bluetooth waybar"], interval: 30, json: true, left: ["argvus", "bluetooth", "toggle"], right: ["argvus", "bluetooth", "manager"] },
+        { id: "bluetooth", command: ["sh", "-c", "argvus bluetooth available && exec argvus bluetooth taskbar"], interval: 30, json: true, left: ["argvus", "bluetooth", "toggle"], right: ["argvus", "bluetooth", "manager"] },
         { id: "clipboard", label: "󰅌", command: ["argvus", "i18n", "get", "clipboard", "title"], tooltipOnly: true, toggleCommand: ["argvus", "clipboard"] },
         { id: "audio_input",
           left: ["argvus", "--control-center", "audio", "input"], right: ["wpctl", "set-mute", "@DEFAULT_AUDIO_SOURCE@", "toggle"],
@@ -118,7 +118,7 @@ Scope {
     ]
     readonly property var rightSpecs: [
         { id: "update_status", command: [script("update-status")], prefix: "󰚰 ", interval: 3600, retryInterval: 30, json: true, left: ["argvus", "control-center", "packages", "updates"] },
-        { id: "network", command: ["argvus", "networkctl", "waybar", "--follow"], json: true, stream: true, left: ["argvus", "networkctl", "manager"], right: ["argvus", "networkctl", "toggle"] },
+        { id: "network", command: ["argvus", "networkctl", "taskbar", "--follow"], json: true, stream: true, left: ["argvus", "networkctl", "manager"], right: ["argvus", "networkctl", "toggle"] },
         { id: "keyboard_layout", label: "󰌌", left: ["argvus", "taskbar-actions", "--layout-keyboard"], right: ["argvus", "taskbar-actions", "--layout-keyboard-settings"] },
         { id: "battery" },
         { id: "power_profile" },
@@ -126,7 +126,7 @@ Scope {
         { id: "memory", label: "", left: ["argvus", "taskbar-actions", "--mem"] },
         { id: "cpu_temperature", command: ["sh", "-c", "argvus widget-telemetry block cpu-temp --available && exec argvus widget-telemetry block cpu-temp"], prefix: "", suffix: "°C", interval: 10, left: ["argvus", "taskbar-actions", "--cpu-temp"] },
         { id: "gpu_temperature", command: ["sh", "-c", "argvus widget-telemetry block gpu --available && exec argvus widget-telemetry block gpu --temp"], prefix: "󰢮 ", interval: 15, left: ["argvus", "taskbar-actions", "--gpu-temp"] },
-        { id: "focus", command: ["argvus", "focus", "status", "--waybar", "--follow"], stream: true, json: true, left: ["argvus", "focus", "--toggle", "--x", "{x}", "--y", "{y}"] },
+        { id: "focus", command: ["argvus", "focus", "status", "--taskbar", "--follow"], stream: true, json: true, left: ["argvus", "focus", "--toggle", "--x", "{x}", "--y", "{y}"] },
         { id: "date", command: [script("date"), dateFormat], prefix: "󰸗 ", interval: 30, left: ["argvus", "taskbar-calendar", "toggle", "--x", "{x}", "--y", "{y}"] }
     ]
 
@@ -284,7 +284,7 @@ Scope {
     }
 
     function script(name: string): string {
-        return "/usr/share/argvus/taskbar/sh/waybar-" + name + ".sh";
+        return "/usr/share/argvus/taskbar/sh/taskbar-" + name + ".sh";
     }
 
     function invoke(command: var, x: real, y: real): void {

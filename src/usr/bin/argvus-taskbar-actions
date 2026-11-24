@@ -1,11 +1,11 @@
 #!/usr/bin/env sh
 
-# Existing Waybar profiles call this script for the calendar. Hand that click
+# Existing Taskbar profiles call this script for the calendar. Hand that click
 # to the dedicated launcher before bootstrap and workspace discovery can delay
 # pointer capture.
-if [ "${1:-}" = "--cal" ] && [ -x /usr/lib/argvus/taskbar-calendar/waybar-launcher ]; then
+if [ "${1:-}" = "--cal" ] && [ -x /usr/lib/argvus/taskbar-calendar/taskbar-launcher ]; then
   shift
-  exec /usr/lib/argvus/taskbar-calendar/waybar-launcher "$@"
+  exec /usr/lib/argvus/taskbar-calendar/taskbar-launcher "$@"
 fi
 
 ARGVUS_BOOTSTRAP="${ARGVUS_BOOTSTRAP:-${ARGVUS_SYSTEM_CONFIG:-/usr/share/argvus}/session/sh/bootstrap.sh}"
@@ -14,7 +14,7 @@ ARGVUS_BOOTSTRAP="${ARGVUS_BOOTSTRAP:-${ARGVUS_SYSTEM_CONFIG:-/usr/share/argvus}
 # shellcheck disable=SC1091
 . /usr/share/argvus/lib/i18n.sh
 
-mkdir -p "$WAYBAR_CACHE_DIR"
+mkdir -p "$TASKBAR_CACHE_DIR"
 
 case "$XDG_SESSION_DESKTOP" in
   Hyprland)

@@ -116,7 +116,7 @@ ShellRoot {
         Taskbar {
             presentation: root.presentation.taskbar || {}
             sidebarStatePath: (Quickshell.env("XDG_CACHE_HOME") || Quickshell.env("HOME") + "/.cache")
-                              + "/argvus/waybar/control-panel-state"
+                              + "/argvus/taskbar/control-panel-state"
         }
     }
 

@@ -42,18 +42,18 @@ La barra de tareas es una superficie del shell junto con el Panel de control y e
 
 ## Reloj y enfoque
 
-El módulo de tiempo (`clock#time`) abre u oculta el popup del Reloj ARGVUS y pasa sus coordenadas raíz de clic para que pueda alinearse con la barra de tareas y el monitor en los que se hizo clic. El indicador de Enfoque tiene su propio grupo `focus` entre el grupo de red/rendimiento (`right-1`) y fecha/hora (`right-0`). Ejecuta `argvus focus status --waybar --follow` sin cargar GTK: mientras está inactivo, muestra el ícono del temporizador, y durante una fase de enfoque o descanso agrega el tiempo restante de `MM:SS`; su color identifica la fase y el estado de pausa. Hacer clic en él abre u oculta el popup de Enfoque en esa posición de clic. Ambos popups también se cierran con **Esc** o un clic fuera de ellos.
+El módulo de tiempo (`clock#time`) abre u oculta el popup del Reloj ARGVUS y pasa sus coordenadas raíz de clic para que pueda alinearse con la barra de tareas y el monitor en los que se hizo clic. El indicador de Enfoque tiene su propio grupo `focus` entre el grupo de red/rendimiento (`right-1`) y fecha/hora (`right-0`). Ejecuta `argvus focus status --taskbar --follow` sin cargar GTK: mientras está inactivo, muestra el ícono del temporizador, y durante una fase de enfoque o descanso agrega el tiempo restante de `MM:SS`; su color identifica la fase y el estado de pausa. Hacer clic en él abre u oculta el popup de Enfoque en esa posición de clic. Ambos popups también se cierran con **Esc** o un clic fuera de ellos.
 
 ## Recarga
 
 El servicio principal es `argvus-taskbar.service`. Cuando un cambio de configuración documentado requiere una recarga manual, use el controlador de sesión:
 
 ```sh
-argvus sessionctl restart waybar
+argvus sessionctl restart taskbar
 ```
 Los pop-ups del calendario y del almacenamiento extraíble usan el contrato inmutable de coordenadas raíz proporcionado por la compilación ARGVUS Quickshell para identificar el monitor. El calendario sigue la superficie horizontal real de la barra de tareas: se abre 4 píxeles debajo de una barra superior o 4 píxeles por encima de una barra inferior, independientemente de dónde se haya hecho clic dentro del módulo de fecha; el módulo de fecha abre el calendario. No edite la configuración de tiempo de ejecución generada para hacer cambios persistentes; use el Centro de Control o la ruta documentada.
 
-Las utilidades se colapsan a un expansor en modo hover y revelan los controles habilitados al entrar el puntero. La visibilidad de la bandeja del sistema controla los íconos de aplicaciones en segundo plano; una bandeja vacía no tiene íconos visibles. La presentación de íconos del espacio de trabajo muestra íconos de aplicaciones de ventanas abiertas junto a las etiquetas de los espacios de trabajo.  
+Las utilidades se colapsan a un expansor en modo hover y revelan los controles habilitados al entrar el puntero. La visibilidad de la bandeja del sistema controla los íconos de aplicaciones en segundo plano; una bandeja vacía no tiene íconos visibles. La presentación de íconos del espacio de trabajo muestra íconos de aplicaciones de ventanas abiertas junto a las etiquetas de los espacios de trabajo.
 
 ## Espacios de trabajo del proyecto
 

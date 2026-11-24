@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
-# Render Spotify MPRIS metadata as Waybar JSON, including a readable tooltip.
+# Render Spotify MPRIS metadata as Taskbar JSON, including a readable tooltip.
 # Supports native players and Spotify MediaSession instances in browsers.
 
 set -eu

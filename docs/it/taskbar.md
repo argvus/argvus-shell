@@ -29,7 +29,7 @@ Il controllo della posizione della barra delle applicazioni seleziona attualment
 
 ## Trasparenza e sfocatura
 
-Usa **Centro di Controllo → Aspetto → Barra delle applicazioni** per configurare Icone Utilità, Trasparenza e Sfocatura. Trasparenza e Sfocatura hanno ciascuno un interruttore di attivazione e un valore `0–100%`. Modifica i valori con `+` e `-` a passi del 5%; le modifiche sono bozze fino a quando non viene selezionato **[ Applica ]**. I nuovi temi predefiniti hanno entrambi gli effetti attivati a `50%`.  
+Usa **Centro di Controllo → Aspetto → Barra delle applicazioni** per configurare Icone Utilità, Trasparenza e Sfocatura. Trasparenza e Sfocatura hanno ciascuno un interruttore di attivazione e un valore `0–100%`. Modifica i valori con `+` e `-` a passi del 5%; le modifiche sono bozze fino a quando non viene selezionato **[ Applica ]**. I nuovi temi predefiniti hanno entrambi gli effetti attivati a `50%`.
 Usa `↑/↓` per spostarti tra le righe di attivazione e i valori. Premi `Tab` per **Azioni**, quindi attiva **[ Applica ]**.
 
 ## Configurazione e sovrascritture
@@ -44,14 +44,14 @@ La barra delle applicazioni è una superficie della shell insieme al Pannello di
 
 ## Orologio e Focalizzazione
 
-Il modulo time (`clock#time`) apre o nasconde il popup ARGVUS Clock e passa le coordinate di clic radice in modo che possa allinearsi con la barra delle applicazioni cliccata e il monitor. L'indicatore Focus ha il proprio gruppo `focus` tra il gruppo rete/performance (`right-1`) e data/ora (`right-0`). Esegue `argvus focus status --waybar --follow` senza caricare GTK: mentre è inattivo mostra l'icona del timer, e durante una fase di focus o pausa aggiunge il tempo rimanente `MM:SS`; il suo colore identifica la fase e lo stato di pausa. Cliccandolo si apre o si nasconde il popup Focus in quella posizione di clic. Entrambi i popup si chiudono anche con **Esc** o un clic all'esterno.
+Il modulo time (`clock#time`) apre o nasconde il popup ARGVUS Clock e passa le coordinate di clic radice in modo che possa allinearsi con la barra delle applicazioni cliccata e il monitor. L'indicatore Focus ha il proprio gruppo `focus` tra il gruppo rete/performance (`right-1`) e data/ora (`right-0`). Esegue `argvus focus status --taskbar --follow` senza caricare GTK: mentre è inattivo mostra l'icona del timer, e durante una fase di focus o pausa aggiunge il tempo rimanente `MM:SS`; il suo colore identifica la fase e lo stato di pausa. Cliccandolo si apre o si nasconde il popup Focus in quella posizione di clic. Entrambi i popup si chiudono anche con **Esc** o un clic all'esterno.
 
 ## Ricarica
 
 Il servizio principale è `argvus-taskbar.service`. Quando una modifica alla configurazione documentata richiede un ricaricamento manuale, utilizzare il controller di sessione:
 
 ```sh
-argvus sessionctl restart waybar
+argvus sessionctl restart taskbar
 ```
 I popup del calendario e della memoria removibile utilizzano il contratto a coordinate radice immutabili fornito dalla build ARGVUS di Quickshell per identificare il monitor. Il calendario segue la reale superficie orizzontale della barra delle applicazioni: si apre 4 pixel sotto una barra superiore o 4 pixel sopra una barra inferiore, indipendentemente da dove all'interno del modulo della data sia stato cliccato; il modulo della data apre il calendario. Non modificare la configurazione runtime generata per apportare cambiamenti persistenti; utilizzare il Pannello di Controllo o il percorso documentato.
 

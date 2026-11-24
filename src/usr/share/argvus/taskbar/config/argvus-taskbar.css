@@ -1,7 +1,7 @@
 @import url("../generated/theme/current/taskbar/theme.css");
-@import url("/usr/share/argvus/appearance/config/waybar/mode.css");
+@import url("/usr/share/argvus/appearance/config/taskbar/mode.css");
 
-/*  Waybar — Top Painel  */
+/*  Taskbar — Top Painel  */
 
 @define-color transparent transparent;
 @define-color th-background-effective @th-background-rgba;
@@ -16,7 +16,7 @@
   min-height: 0px;
 }
 
-window#waybar {
+window#taskbar {
   min-height: 0px;
   border-radius: 0px;
   border: 1px solid @th-decorate;
@@ -25,14 +25,14 @@ window#waybar {
   transition-duration: .5s;
 }
 
-window#waybar.empty #window {
+window#taskbar.empty #window {
   background: none;
   border: none;
   padding: 0;
   margin: 0;
 }
 
-#waybar.empty .modules-center {
+#taskbar.empty .modules-center {
   opacity: 0;
 }
 

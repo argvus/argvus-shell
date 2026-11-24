@@ -1,5 +1,5 @@
 #!/bin/sh
-# Waybar runs the checks asynchronously, without modifying the system database.
+# Taskbar runs the checks asynchronously, without modifying the system database.
 set -u
 translate() {
   argvus i18n get control-center "$1" 2>/dev/null || printf '%s' "$2"

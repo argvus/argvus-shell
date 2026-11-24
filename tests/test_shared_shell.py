@@ -45,7 +45,7 @@ case "$1 $2 $3 $4" in
     ;;
 "windows ready  ") touch "$XDG_RUNTIME_DIR/floating-ready" ;;
 "widget-telemetry toggle visible ") echo system ;;
-"networkctl waybar --follow ")
+"networkctl taskbar --follow ")
     while [ ! -e "$XDG_RUNTIME_DIR/send-network-status" ]; do sleep 0.1; done
     printf '%s\n' '{"text":"󰖩 Network connected","tooltip":"Network connected\nFixture address"}'
     exec sleep 60
