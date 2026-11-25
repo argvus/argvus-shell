@@ -47,7 +47,7 @@ snapshot=$(jq -en \
       height: ($taskbar.shape.height // 24),
       borderWidth: ($taskbar.shape.border_width // (if ($appearance.theme // "") == "slate-dark" then 0 else 1 end)),
       radius: (if $layout.variant != "spaced" then 0
-        elif $win.rounded == true then [2, [10, ($win.rounding // 4)] | min] | max
+        elif $win.rounded == true then [2, ([10, ($win.rounding // 4)] | min)] | max
         else 4 end),
       icons: ($taskbar.icons // {}),
       utilityExpanded: ($taskbar.icons.utilities.expanded // false),
