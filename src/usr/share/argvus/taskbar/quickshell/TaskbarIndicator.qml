@@ -41,7 +41,7 @@ Scope {
     }
 
     function refresh(): void {
-        if (enabled && spec.command && !provider.running)
+        if (enabled && spec.command && !spec.fallbackCommand && !provider.running)
             provider.running = true;
     }
 
@@ -51,6 +51,16 @@ Scope {
         else {
             retry.stop();
             provider.running = false;
+        }
+    }
+
+    LazyLoader {
+        active: root.enabled && !!root.spec.fallbackCommand
+
+        TaskbarNotificationSource {
+            command: root.spec.command ?? []
+            fallbackCommand: root.spec.fallbackCommand ?? []
+            onStatusReceived: line => root.consume(line)
         }
     }
 

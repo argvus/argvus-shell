@@ -84,3 +84,5 @@ Haz clic en el icono del portapapeles o de agentes de IA para abrir su panel. Vu
 Cuando la ventana enfocada pertenece a un reproductor visible en la barra, su título se oculta para evitar duplicaciones. En el navegador, solo se oculta si identifica la pista actual.
 
 Haz clic izquierdo en un icono de la bandeja para activar la aplicación y enfocar su ventana correspondiente, incluso en otro espacio de trabajo. El clic derecho abre el menú disponible de la aplicación; el clic central y la rueda conservan sus acciones.
+
+El indicador de notificaciones sigue el modo No molestar de Dunst con `argvus notifications taskbar --follow`. Si la monitorización por eventos no está disponible, la barra de tareas ejecuta el comando de estado existente cada dos segundos.

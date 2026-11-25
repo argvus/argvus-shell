@@ -68,6 +68,8 @@ O módulo **Estado das atualizações** tem um grupo próprio entre Utilities e 
 
 O indicador de rede da taskbar acompanha os eventos do NetworkManager com `argvus networkctl taskbar --follow`, com leitura inicial e reconexão automática do monitor. Ele não espera mais o intervalo de consulta de 10 segundos. Conectado, acesso limitado à internet e desconectado continuam sendo estados distintos. A consulta Wi-Fi usa os pontos de acesso em cache sem solicitar varredura. `argvus networkctl taskbar` emite um único status JSON para Taskbar.
 
+O indicador de notificações acompanha o modo Não incomodar do Dunst com `argvus notifications taskbar --follow`. Quando a monitorização por eventos está indisponível, a barra de tarefas usa o comando de estado existente de dois em dois segundos.
+
 Ao terminar uma operação de pacotes no Control Center (incluindo atualizações oficiais e AUR), a taskbar consulta automaticamente as atualizações restantes, sem reiniciar. A consulta também ocorre após falhas, pois alguns pacotes podem já ter sido alterados. A verificação a cada hora continua ativa; operações fora do Control Center são detetadas por essa verificação periódica.
 
 ### Navegação de workspaces por monitor

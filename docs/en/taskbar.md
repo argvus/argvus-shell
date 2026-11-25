@@ -68,6 +68,8 @@ The **Update Status** module has its own group between Utilities and network/per
 
 The taskbar network indicator follows NetworkManager events using `argvus networkctl taskbar --follow`, with an initial snapshot and automatic monitor reconnection. It no longer waits for a 10-second polling interval. Connected, limited Internet access and disconnected remain distinct states. Wi-Fi status reads cached access points without requesting a scan. `argvus networkctl taskbar` emits a single Taskbar JSON snapshot.
 
+The notification indicator reads Do Not Disturb from Dunst using `argvus notifications taskbar --follow`. When event monitoring is unavailable, the taskbar uses the existing status command every two seconds.
+
 After package operations in the Control Center finish (including official and AUR upgrades), the taskbar automatically checks the remaining updates without restarting. It also checks after failures, since some packages may already have changed. The hourly check remains enabled; operations outside the Control Center are detected by that periodic check.
 
 ### Monitor-local workspace navigation

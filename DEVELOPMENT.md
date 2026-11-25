@@ -179,6 +179,23 @@ From a Wayland session with `grim` installed, run the smoke test on a nested Hyp
 ARGVUS_TEST_SHARED_BARS=1 dbus-run-session -- python3 -m unittest discover -s tests -p test_shared_shell.py
 ```
 
+## Notification indicator
+
+The taskbar starts one `argvus notifications taskbar --follow` process for all
+outputs. Status lines carry `text`, `tooltip` and `class`. A line with
+`{"fallback":true}` enables the existing two-second status check. The next
+status line stops it. A dispatcher that exits before sending a protocol line
+uses the legacy path until the indicator is recreated.
+
+Use a locally built ARGVUS dispatcher and the installed Dunst helpers for the
+pilot test. It starts a private D-Bus, nested Hyprland and Dunst, and tests
+multi-output rendering and the transition back from the legacy path.
+
+```sh
+ARGVUS_TEST_NOTIFICATIONS_BINARY=/path/to/argvus \
+  python3 -m unittest discover -s tests -p test_notifications_pilot.py
+```
+
 The test checks all three layer namespaces, whether they share a PID, telemetry collection, Floating readiness, independent taskbar and telemetry visibility, and rendered taskbar indicators after startup and preference changes.
 
 The shared bars unit defaults to Qt Quick software rendering. In the nested

@@ -107,7 +107,9 @@ Scope {
             + "if [ \"$agent\" != /usr/bin/argvus-ai ]; then argvus-ai status --check || exit 1; fi; "
             + "exec argvus-ai status"], interval: 5, json: true,
           toggleCommand: ["env", "ARGVUS_AI_MANAGED_MENU=1", "argvus-ai", "menu"] },
-        { id: "notifications", command: [script("notifications")], interval: 2, json: true, left: ["argvus", "notifications", "dnd", "toggle"] },
+        { id: "notifications", command: ["argvus", "notifications", "taskbar", "--follow"],
+          stream: true, json: true, fallbackCommand: [script("notifications")],
+          left: ["argvus", "notifications", "dnd", "toggle"] },
         { id: "removable_devices", command: ["argvus", "--removable-devices", "watch"], json: true, stream: true, left: ["/usr/share/argvus/removable-devices/sh/removable-devices-menu.sh", "--root", "{x}", "{y}"] },
         { id: "recording", command: ["/usr/share/argvus/hyprland/sh/hypr-screenshot.sh", "--video-full-status"], interval: 1, json: true, left: ["/usr/share/argvus/hyprland/sh/hypr-screenshot.sh", "--video-full"], right: ["/usr/share/argvus/hyprland/sh/hypr-screenshot.sh", "--video-full-stop"] },
         { id: "bluetooth", command: ["sh", "-c", "argvus bluetooth available && exec argvus bluetooth taskbar"], interval: 30, json: true, left: ["argvus", "bluetooth", "toggle"], right: ["argvus", "bluetooth", "manager"] },

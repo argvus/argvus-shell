@@ -70,6 +70,8 @@ Mô-đun **Cập nhật Trạng thái** có nhóm riêng nằm giữa Tiện íc
 
 Chỉ báo mạng trên thanh tác vụ theo dõi các sự kiện của NetworkManager sử dụng `argvus networkctl taskbar --follow`, với một bản chụp ban đầu và tự động kết nối lại giám sát. Nó không còn chờ khoảng thời gian kiểm tra 10 giây nữa. Kết nối, truy cập Internet hạn chế và ngắt kết nối vẫn là các trạng thái khác nhau. Trạng thái Wi-Fi đọc các điểm truy cập đã lưu mà không yêu cầu quét. `argvus networkctl taskbar` phát ra một bản chụp Taskbar JSON duy nhất.
 
+Chỉ báo thông báo theo dõi chế độ Không làm phiền của Dunst bằng `argvus notifications taskbar --follow`. Khi không thể theo dõi sự kiện, thanh tác vụ chạy lệnh kiểm tra trạng thái hiện có mỗi hai giây.
+
 `argvus config`: `/layout/taskbar`, `/taskbar`, `/fonts/targets/taskbar`.
 
 `$XDG_RUNTIME_DIR/argvus/bars/presentation.json` ← `argvus sessionctl bars-presentation`.

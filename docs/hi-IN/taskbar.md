@@ -70,6 +70,8 @@ argvus sessionctl restart taskbar
 
 टास्कबार नेटवर्क संकेतक NetworkManager घटनाओं का पालन करता है `argvus networkctl taskbar --follow` का उपयोग करके, प्रारंभिक स्नैपशॉट और स्वचालित मॉनिटर पुन: कनेक्शन के साथ। यह अब 10-सेकंड की मतदान अंतराल की प्रतीक्षा नहीं करता। कनेक्टेड, सीमित इंटरनेट एक्सेस और डिस्कनेक्टेड अलग-अलग स्थितियाँ बनी रहती हैं। वाई-फाई स्थिति कैश किए गए एक्सेस पॉइंट पढ़ती है बिना स्कैन अनुरोध किए। `argvus networkctl taskbar` एकल Taskbar JSON स्नैपशॉट उत्पन्न करता है।
 
+सूचना संकेतक `argvus notifications taskbar --follow` से Dunst के परेशान न करें मोड पर नज़र रखता है। इवेंट-आधारित निगरानी उपलब्ध न होने पर टास्कबार हर दो सेकंड में मौजूदा स्थिति कमांड चलाता है।
+
 `argvus config`: `/layout/taskbar`, `/taskbar`, `/fonts/targets/taskbar`.
 
 `$XDG_RUNTIME_DIR/argvus/bars/presentation.json` ← `argvus sessionctl bars-presentation`.

@@ -86,3 +86,5 @@ Fai clic sull’icona degli appunti o degli agenti IA per aprire il pannello. Fa
 Quando la finestra attiva appartiene a un lettore mostrato nella barra, il titolo viene nascosto per evitare duplicati. Nel browser viene nascosto solo se identifica il brano corrente.
 
 Un clic sinistro su un’icona nell’area di notifica attiva l’applicazione e la finestra corrispondente, anche in un altro spazio di lavoro. Il clic destro apre il menu disponibile; clic centrale e rotella mantengono le azioni dell’applicazione.
+
+L’indicatore delle notifiche segue la modalità Non disturbare di Dunst con `argvus notifications taskbar --follow`. Se il monitoraggio tramite eventi non è disponibile, la barra delle applicazioni usa il comando di stato esistente ogni due secondi.

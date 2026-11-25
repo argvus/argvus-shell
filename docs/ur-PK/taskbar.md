@@ -63,6 +63,8 @@ argvus sessionctl restart taskbar
 
 ایک ابتدائی سنیپ شاٹ اور خودکار مانیٹر کے دوبارہ کنکشن کے ساتھ۔ اب یہ 10 سیکنڈ کے پولنگ وقفے کا انتظار نہیں کرتا۔ منسلک، محدود انٹرنیٹ تک رسائی اور منقطع الگ الگ ریاستیں رہیں۔ Wi-Fi اسٹیٹس اسکین کی درخواست کیے بغیر کیشڈ رسائی پوائنٹس کو پڑھتا ہے۔ `checkupdates` argvus networkctl taskbar argvus networkctl taskbar -- فالو کریں؟  yay paru `pacman-contrib` `paru` `yay` `?` `argvus networkctl taskbar --follow` `argvus networkctl taskbar` ایک Taskbar JSON سنیپ شاٹ خارج کرتا ہے۔
 
+اطلاعات کا اشارہ `argvus notifications taskbar --follow` کے ذریعے Dunst کے «پریشان نہ کریں» موڈ پر نظر رکھتا ہے۔ ایونٹس کی نگرانی دستیاب نہ ہو تو ٹاسک بار ہر دو سیکنڈ بعد موجودہ اسٹیٹس کمانڈ چلاتا ہے۔
+
 
 انسٹال اور صارف کے راستوں کے لیے۔ انسٹال کردہ اور صارف کے راستوں کے لیے۔(/docs/argvus-taskbar/) پاتھ۔
 
