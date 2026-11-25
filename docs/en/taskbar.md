@@ -93,3 +93,5 @@ Click Clipboard or AI Agents in the taskbar to open its panel. Click the same ic
 When the focused window belongs to a player shown in the taskbar, its window title is hidden to avoid duplicating the player. For browser playback, the title is hidden only when it identifies the current track.
 
 Left-click a tray icon to activate its application and focus its matching window, including on another workspace. Right-click opens the application menu when available; middle-click and scrolling remain application actions.
+
+The taskbar Control Panel button, the shortcut, and the IPC command open the interactive Morphing panel inside the taskbar process; Esc or clicking outside closes it.

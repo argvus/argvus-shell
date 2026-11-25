@@ -99,3 +99,5 @@ Control Center-এ প্যাকেজের কাজ শেষ হলে (�
 ফোকাসে থাকা উইন্ডোটি বারে দেখানো প্লেয়ারের হলে পুনরাবৃত্তি এড়াতে তার শিরোনাম লুকানো হয়। ব্রাউজারে বর্তমান ট্র্যাক শনাক্ত হলেই কেবল শিরোনাম লুকানো হয়।
 
 ট্রে আইকনে বাম ক্লিক অ্যাপ সক্রিয় করে এবং অন্য ওয়ার্কস্পেসেও তার সংশ্লিষ্ট উইন্ডোতে ফোকাস করে। ডান ক্লিক উপলব্ধ অ্যাপ মেনু খোলে; মাঝের ক্লিক ও স্ক্রল অ্যাপের কাজ বজায় রাখে।
+
+The taskbar Control Panel button, the shortcut, and the IPC command open the interactive Morphing panel inside the taskbar process; Esc or clicking outside closes it.

@@ -95,3 +95,5 @@ Taskbar.
 يتابع مؤشر الإشعارات وضع «عدم الإزعاج» في Dunst عبر `argvus notifications taskbar --follow`. عند تعذّر المراقبة عبر الأحداث، يشغّل شريط المهام أمر الحالة الحالي كل ثانيتين.
 
 يستقبل مؤشر التسجيل الحالة من الأمر `argvus hypr-screenshot status --taskbar --follow`. عند تعذّر المراقبة بالأحداث، يستخدم شريط المهام أمر الحالة الحالي كل ثانية.
+
+The taskbar Control Panel button, the shortcut, and the IPC command open the interactive Morphing panel inside the taskbar process; Esc or clicking outside closes it.

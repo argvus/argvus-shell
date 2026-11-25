@@ -93,3 +93,5 @@ Clique no ícone da Área de Transferência ou dos Agentes de IA para abrir o pa
 Quando a janela em foco pertence a um leitor apresentado na barra, o título é ocultado para evitar duplicação. No navegador, o título só é ocultado quando identifica a faixa atual.
 
 Clique com o botão esquerdo num ícone da bandeja para ativar a aplicação e focar a janela correspondente, mesmo noutro espaço de trabalho. O botão direito abre o menu da aplicação quando disponível; o botão do meio e a roda mantêm as ações da aplicação.
+
+O botão Control Panel da barra, o atalho e o comando IPC abrem o painel Morphing interativo no processo da barra; Esc ou clicar fora fecha o painel.

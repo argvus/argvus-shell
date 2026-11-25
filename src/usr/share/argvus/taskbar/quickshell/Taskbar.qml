@@ -65,6 +65,40 @@ Scope {
     required property var presentation
     property bool displayed: true
     property var layerOrigins: ({})
+    property string activeSidebarScreen: ""
+    signal sidebarCommand(string action, string targetScreen)
+
+    function closeCompetingPopups(): void {
+        invoke(["gapplication", "action", "sh.argvus.Focus", "close"], 0, 0);
+        invoke(["gapplication", "action", "sh.argvus.Clock", "close"], 0, 0);
+        invoke(["argvus", "taskbar-calendar", "hide"], 0, 0);
+    }
+
+    function toggleSidebar(): void {
+        if (activeSidebarScreen !== "")
+            closeSidebar();
+        else
+            openSidebar();
+    }
+
+    function openSidebar(): void {
+        closeCompetingPopups();
+        const target = Hyprland.focusedMonitor?.name ?? Quickshell.screens[0]?.name ?? "";
+        if (target !== "")
+            sidebarCommand("open", target);
+    }
+
+    function closeSidebar(): void {
+        sidebarCommand("close", "");
+    }
+
+    function reloadSidebarTheme(): void {
+        sidebarCommand("reload-theme", "");
+    }
+
+    function reloadSidebarCards(): void {
+        sidebarCommand("reload-cards", "");
+    }
     readonly property var battery: UPower.displayDevice
     readonly property int batteryPercent: Math.round((battery?.percentage ?? 0) * 100)
     property string sidebarStatePath
@@ -386,7 +420,11 @@ Scope {
             }
             WlrLayershell.namespace: "argvus-taskbar-visual"
             exclusionMode: ExclusionMode.Ignore
-            mask: Region { item: barContent }
+            WlrLayershell.keyboardFocus: morph.panelOpen ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
+            mask: Region {
+                item: barContent
+                Region { item: morph.panelInput; intersection: Intersection.Combine }
+            }
 
             PanelWindow {
                 screen: bar.modelData
@@ -442,9 +480,34 @@ Scope {
                 id: morph
                 anchors.fill: parent
                 barHeight: bar.barHeight
+                screenHeight: bar.modelData.height - (root.presentation.marginTop ?? 0) - (root.presentation.marginBottom ?? 0)
                 bottomBar: bar.bottomBar
                 theme: root.presentation
                 backgroundColor: bar.backgroundColor
+                onPanelOpenChanged: {
+                    if (panelOpen) {
+                        root.activeSidebarScreen = bar.modelData.name;
+                        root.sidebarCommand("close-others", bar.modelData.name);
+                    } else if (root.activeSidebarScreen === bar.modelData.name) {
+                        root.activeSidebarScreen = "";
+                    }
+                }
+            }
+
+            Connections {
+                target: root
+                function onSidebarCommand(action: string, targetScreen: string): void {
+                    if (action === "open" && bar.modelData.name === targetScreen)
+                        morph.openPanel(sidebarButton, true);
+                    else if (action === "close")
+                        morph.closePanel();
+                    else if (action === "close-others" && bar.modelData.name !== targetScreen)
+                        morph.closePanel();
+                    else if (action === "reload-theme")
+                        morph.reloadTheme();
+                    else if (action === "reload-cards")
+                        morph.reloadCards();
+                }
             }
 
             onWindowConnected: geometryRefresh.restart()
@@ -604,7 +667,11 @@ Scope {
                     morph.hoverChanged(button);
                 }
                 onVisibleChanged: if (!visible) morph.dismiss(button)
-                onTooltipDismissed: morph.dismiss(button)
+                onTooltipDismissed: {
+                    morph.dismiss(button);
+                    if (styleKey !== "sidebar")
+                        morph.panelOpen = false;
+                }
                 Component.onDestruction: morph.dismiss(button)
             }
 
@@ -845,11 +912,15 @@ Scope {
                     label: ""
                     leftPadding: Math.floor(root.iconSpacing / 2)
                     rightPadding: Math.ceil(root.iconSpacing / 2)
+                    id: sidebarButton
                     styleKey: "sidebar"
-                    glyph: sidebar.text().trim() === "open" ? "" : "󰍜"
+                    glyph: morph.panelOpen || sidebar.text().trim() === "open" ? "" : "󰍜"
                     onClicked: (_, _, button) => {
-                        if (button === Qt.LeftButton)
-                            root.invoke(["argvus", "taskbar-actions", "--sidebar-toggle"], 0, 0);
+                        if (button === Qt.LeftButton) {
+                            if (!morph.panelOpen)
+                                root.closeCompetingPopups();
+                            morph.togglePanel(sidebarButton);
+                        }
                     }
                 }
             }

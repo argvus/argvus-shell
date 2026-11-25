@@ -101,3 +101,5 @@ Klik ikon papan klip atau agen AI di bilah tugas untuk membuka panel. Klik ikon 
 Saat jendela yang aktif milik pemutar yang tampil di bilah, judulnya disembunyikan agar tidak berulang. Di peramban, judul hanya disembunyikan jika mengenali trek saat ini.
 
 Klik kiri ikon baki mengaktifkan aplikasi dan memfokuskan jendela yang cocok, termasuk di ruang kerja lain. Klik kanan membuka menu aplikasi jika tersedia; klik tengah dan gulir tetap menjalankan tindakan aplikasi.
+
+The taskbar Control Panel button, the shortcut, and the IPC command open the interactive Morphing panel inside the taskbar process; Esc or clicking outside closes it.

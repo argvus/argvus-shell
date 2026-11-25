@@ -99,3 +99,5 @@ Paneli açmak için görev çubuğundaki pano veya yapay zekâ ajanları simgesi
 Odaktaki pencere çubukta gösterilen oynatıcıya aitse tekrarları önlemek için başlığı gizlenir. Tarayıcıda başlık yalnızca geçerli parçayı belirtiyorsa gizlenir.
 
 Tepsi simgesine sol tıklamak uygulamayı etkinleştirir ve başka bir çalışma alanında olsa bile eşleşen pencereye odaklanır. Sağ tıklama varsa uygulama menüsünü açar; orta tıklama ve kaydırma uygulama eylemlerini korur.
+
+The taskbar Control Panel button, the shortcut, and the IPC command open the interactive Morphing panel inside the taskbar process; Esc or clicking outside closes it.

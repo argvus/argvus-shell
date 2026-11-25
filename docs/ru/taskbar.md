@@ -88,3 +88,5 @@ argvus sessionctl restart taskbar
 Индикатор уведомлений отслеживает режим «Не беспокоить» в Dunst через `argvus notifications taskbar --follow`. Если отслеживание событий недоступно, панель задач каждые две секунды запускает прежнюю команду проверки состояния.
 
 Индикатор записи получает состояние через `argvus hypr-screenshot status --taskbar --follow`. Если отслеживание событий недоступно, панель задач запускает прежнюю команду проверки состояния раз в секунду.
+
+The taskbar Control Panel button, the shortcut, and the IPC command open the interactive Morphing panel inside the taskbar process; Esc or clicking outside closes it.

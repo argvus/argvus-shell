@@ -90,3 +90,5 @@ Un clic gauche sur une icône de la zone de notification active l’application 
 L’indicateur de notifications suit le mode Ne pas déranger de Dunst avec `argvus notifications taskbar --follow`. Si la surveillance par événements est indisponible, la barre des tâches interroge la commande d’état existante toutes les deux secondes.
 
 L’indicateur d’enregistrement reçoit son état via `argvus hypr-screenshot status --taskbar --follow`. Si le suivi par événements est indisponible, la barre des tâches exécute la commande d’état existante chaque seconde.
+
+Le bouton Control Panel de la barre, le raccourci et la commande IPC ouvrent le panneau Morphing interactif dans le processus de la barre ; Échap ou un clic à l'extérieur le ferme.

@@ -44,3 +44,5 @@ builds, checksums, and releases.
 ## License
 
 SPDX: `GPL-3.0-only`. See [LICENSE](LICENSE).
+
+The Control Panel button loads the installed panel QML into the taskbar’s Morphing surface. For local development, set `ARGVUS_CONTROL_PANEL_QML` to the directory containing `EmbeddedPanel.qml` before starting the taskbar Quickshell process. The existing shortcut still opens the standalone sidebar during this transition.

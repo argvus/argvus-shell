@@ -87,3 +87,5 @@ Control Center 中的软件包操作结束后（包括官方仓库和 AUR 升级
 通知指示器通过 `argvus notifications taskbar --follow` 跟踪 Dunst 的勿扰模式。无法监听事件时，任务栏每两秒运行一次原有的状态查询命令。
 
 录制指示器通过 `argvus hypr-screenshot status --taskbar --follow` 获取状态。无法监控事件时，任务栏每秒运行一次原有的状态查询命令。
+
+The taskbar Control Panel button, the shortcut, and the IPC command open the interactive Morphing panel inside the taskbar process; Esc or clicking outside closes it.

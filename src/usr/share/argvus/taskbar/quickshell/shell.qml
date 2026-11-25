@@ -159,4 +159,42 @@ ShellRoot {
             root.telemetryRefreshRequested();
         }
     }
+
+    IpcHandler {
+        target: "sidebar"
+
+        function toggle(): void {
+            const bar = taskbar.item as Taskbar;
+            if (bar)
+                bar.toggleSidebar();
+        }
+
+        function open(): void {
+            const bar = taskbar.item as Taskbar;
+            if (bar)
+                bar.openSidebar();
+        }
+
+        function close(): void {
+            const bar = taskbar.item as Taskbar;
+            if (bar)
+                bar.closeSidebar();
+        }
+
+        function reloadCards(): void {
+            const bar = taskbar.item as Taskbar;
+            if (bar)
+                bar.reloadSidebarCards();
+        }
+    }
+
+    IpcHandler {
+        target: "theme"
+
+        function reload(): void {
+            const bar = taskbar.item as Taskbar;
+            if (bar)
+                bar.reloadSidebarTheme();
+        }
+    }
 }

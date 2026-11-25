@@ -99,3 +99,5 @@ Nhấp biểu tượng bộ nhớ tạm hoặc tác nhân AI trên thanh tác v�
 Khi cửa sổ đang được chọn thuộc trình phát hiển thị trên thanh, tiêu đề cửa sổ được ẩn để tránh trùng lặp. Trong trình duyệt, tiêu đề chỉ được ẩn khi xác định được bản nhạc hiện tại.
 
 Nhấp trái biểu tượng khay để kích hoạt ứng dụng và tập trung cửa sổ tương ứng, kể cả ở không gian làm việc khác. Nhấp phải mở trình đơn ứng dụng nếu có; nhấp giữa và cuộn vẫn thực hiện thao tác của ứng dụng.
+
+The taskbar Control Panel button, the shortcut, and the IPC command open the interactive Morphing panel inside the taskbar process; Esc or clicking outside closes it.

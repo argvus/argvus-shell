@@ -99,3 +99,5 @@ Control Center में पैकेज कार्य पूरा होन�
 जब फ़ोकस की गई विंडो बार में दिखने वाले प्लेयर की होती है, तो दोहराव से बचने के लिए उसका शीर्षक छिपता है। ब्राउज़र में शीर्षक केवल वर्तमान ट्रैक की पहचान होने पर छिपता है।
 
 ट्रे आइकन पर बायाँ क्लिक ऐप सक्रिय करता है और दूसरे वर्कस्पेस सहित उसकी संबंधित विंडो पर फ़ोकस करता है। दायाँ क्लिक उपलब्ध ऐप मेनू खोलता है; मध्य क्लिक और स्क्रॉल ऐप की कार्रवाइयाँ बनाए रखते हैं।
+
+The taskbar Control Panel button, the shortcut, and the IPC command open the interactive Morphing panel inside the taskbar process; Esc or clicking outside closes it.

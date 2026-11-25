@@ -95,3 +95,5 @@ Control Center میں پیکیج کے کام مکمل ہونے پر (بشمول 
 جب فوکس شدہ ونڈو بار میں دکھائے گئے پلیئر کی ہو تو تکرار سے بچنے کے لیے اس کا عنوان چھپ جاتا ہے۔ براؤزر میں عنوان صرف موجودہ ٹریک کی شناخت ہونے پر چھپتا ہے۔
 
 ٹرے آئیکن پر بایاں کلک ایپ کو فعال کر کے اس کی متعلقہ ونڈو پر فوکس کرتا ہے، چاہے وہ دوسرے ورک اسپیس میں ہو۔ دایاں کلک دستیاب ایپ مینو کھولتا ہے؛ درمیانی کلک اور اسکرول ایپ کے اعمال برقرار رکھتے ہیں۔
+
+The taskbar Control Panel button, the shortcut, and the IPC command open the interactive Morphing panel inside the taskbar process; Esc or clicking outside closes it.

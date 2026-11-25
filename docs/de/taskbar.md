@@ -90,3 +90,5 @@ Ein Linksklick auf ein Taskleistensymbol aktiviert die Anwendung und fokussiert 
 Die Benachrichtigungsanzeige verfolgt den Nicht-stören-Modus von Dunst mit `argvus notifications taskbar --follow`. Ist die ereignisbasierte Überwachung nicht verfügbar, fragt die Taskleiste den Status alle zwei Sekunden mit dem bisherigen Befehl ab.
 
 Die Aufnahmeanzeige erhält ihren Status über `argvus hypr-screenshot status --taskbar --follow`. Ist die Ereignisüberwachung nicht verfügbar, führt die Taskleiste den bisherigen Statusbefehl jede Sekunde aus.
+
+Die Control-Panel-Schaltfläche der Taskbar, die Tastenkombination und der IPC-Befehl öffnen das interaktive Morphing-Panel im Taskbar-Prozess; Esc oder ein Klick außerhalb schließt es.

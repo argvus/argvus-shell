@@ -93,3 +93,5 @@ Clique no ícone do Clipboard ou de AI Agents na barra para abrir o painel. Cliq
 Quando a janela focada pertence a um player exibido na taskbar, seu título é ocultado para evitar duplicação. Na reprodução pelo navegador, o título só é ocultado quando identifica a faixa atual.
 
 Clique com o botão esquerdo em um ícone da bandeja para ativar o aplicativo e focar sua janela correspondente, inclusive em outro workspace. O botão direito abre o menu do aplicativo quando disponível; o botão do meio e a rolagem mantêm as ações do aplicativo.
+
+O botão Control Panel da barra, o atalho e o comando IPC abrem o painel Morphing interativo no processo da barra; Esc ou clicar fora fecha o painel.
