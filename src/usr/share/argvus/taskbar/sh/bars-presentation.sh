@@ -44,6 +44,8 @@ snapshot=$(jq -en \
       marginRight: ($bar.margin_right // 0),
       marginBottom: ($bar.margin_bottom // 2),
       marginLeft: ($bar.margin_left // 0),
+      windowGapTop: (if $layout.variant == "spaced" then ($win.gaps_out_top // 0) else 0 end),
+      windowGapBottom: (if $layout.variant == "spaced" then ($win.gaps_out_bottom // 0) else 0 end),
       height: ($taskbar.shape.height // 24),
       borderWidth: ($taskbar.shape.border_width // (if ($appearance.theme // "") == "slate-dark" then 0 else 1 end)),
       radius: (if $layout.variant != "spaced" then 0

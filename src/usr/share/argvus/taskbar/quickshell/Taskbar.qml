@@ -480,7 +480,8 @@ Scope {
                 id: morph
                 anchors.fill: parent
                 barHeight: bar.barHeight
-                screenHeight: bar.modelData.height - (root.presentation.marginTop ?? 0) - (root.presentation.marginBottom ?? 0)
+                screenHeight: bar.modelData.height - (bar.bottomBar ? (root.presentation.marginBottom ?? 0) : (root.presentation.marginTop ?? 0))
+                oppositeGap: bar.bottomBar ? (root.presentation.windowGapTop ?? 0) : (root.presentation.windowGapBottom ?? 0)
                 bottomBar: bar.bottomBar
                 theme: root.presentation
                 backgroundColor: bar.backgroundColor

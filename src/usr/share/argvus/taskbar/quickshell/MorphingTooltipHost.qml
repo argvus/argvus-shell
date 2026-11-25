@@ -9,8 +9,9 @@ Item {
     required property var theme
     required property color backgroundColor
     required property int screenHeight
+    required property int oppositeGap
     readonly property int tooltipCapacity: Math.ceil(fontSize * 9 + 24)
-    readonly property int capacity: Math.max(tooltipCapacity, screenHeight - barHeight - 24)
+    readonly property int capacity: Math.max(tooltipCapacity, screenHeight - barHeight - oppositeGap + 4)
     property bool panelOpen: false
     property real panelDepth: panelOpen ? Math.max(0, capacity - 4) : 0
     property bool panelLoaded: false
