@@ -72,6 +72,8 @@ argvus sessionctl restart taskbar
 
 सूचना संकेतक `argvus notifications taskbar --follow` से Dunst के परेशान न करें मोड पर नज़र रखता है। इवेंट-आधारित निगरानी उपलब्ध न होने पर टास्कबार हर दो सेकंड में मौजूदा स्थिति कमांड चलाता है।
 
+रिकॉर्डिंग संकेतक को स्थिति `argvus hypr-screenshot status --taskbar --follow` से मिलती है। इवेंट निगरानी उपलब्ध न होने पर टास्कबार हर सेकंड मौजूदा स्थिति कमांड चलाता है।
+
 `argvus config`: `/layout/taskbar`, `/taskbar`, `/fonts/targets/taskbar`.
 
 `$XDG_RUNTIME_DIR/argvus/bars/presentation.json` ← `argvus sessionctl bars-presentation`.

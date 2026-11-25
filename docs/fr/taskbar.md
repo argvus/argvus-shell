@@ -88,3 +88,5 @@ Lorsque la fenêtre active appartient à un lecteur affiché dans la barre, son 
 Un clic gauche sur une icône de la zone de notification active l’application et sa fenêtre correspondante, même sur un autre espace de travail. Le clic droit ouvre son menu s’il est disponible ; le clic central et la molette conservent leurs actions.
 
 L’indicateur de notifications suit le mode Ne pas déranger de Dunst avec `argvus notifications taskbar --follow`. Si la surveillance par événements est indisponible, la barre des tâches interroge la commande d’état existante toutes les deux secondes.
+
+L’indicateur d’enregistrement reçoit son état via `argvus hypr-screenshot status --taskbar --follow`. Si le suivi par événements est indisponible, la barre des tâches exécute la commande d’état existante chaque seconde.

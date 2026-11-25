@@ -72,6 +72,8 @@ argvus sessionctl restart taskbar
 
 বিজ্ঞপ্তির সূচকটি `argvus notifications taskbar --follow` দিয়ে Dunst-এর বিরক্ত করবেন না মোড অনুসরণ করে। ইভেন্ট পর্যবেক্ষণ সম্ভব না হলে টাস্কবার প্রতি দুই সেকেন্ডে বিদ্যমান স্থিতি কমান্ড চালায়।
 
+রেকর্ডিং সূচক `argvus hypr-screenshot status --taskbar --follow` থেকে অবস্থা পায়। ইভেন্ট পর্যবেক্ষণ সম্ভব না হলে টাস্কবার প্রতি সেকেন্ডে বিদ্যমান স্ট্যাটাস কমান্ড চালায়।
+
 `argvus config`: `/layout/taskbar`, `/taskbar`, `/fonts/targets/taskbar`.
 
 `$XDG_RUNTIME_DIR/argvus/bars/presentation.json` ← `argvus sessionctl bars-presentation`.

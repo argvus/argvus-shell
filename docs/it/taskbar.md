@@ -88,3 +88,5 @@ Quando la finestra attiva appartiene a un lettore mostrato nella barra, il titol
 Un clic sinistro su un’icona nell’area di notifica attiva l’applicazione e la finestra corrispondente, anche in un altro spazio di lavoro. Il clic destro apre il menu disponibile; clic centrale e rotella mantengono le azioni dell’applicazione.
 
 L’indicatore delle notifiche segue la modalità Non disturbare di Dunst con `argvus notifications taskbar --follow`. Se il monitoraggio tramite eventi non è disponibile, la barra delle applicazioni usa il comando di stato esistente ogni due secondi.
+
+L’indicatore di registrazione riceve lo stato da `argvus hypr-screenshot status --taskbar --follow`. Se il monitoraggio degli eventi non è disponibile, la barra delle applicazioni esegue il comando di stato esistente ogni secondo.

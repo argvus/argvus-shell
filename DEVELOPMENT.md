@@ -179,6 +179,8 @@ From a Wayland session with `grim` installed, run the smoke test on a nested Hyp
 ARGVUS_TEST_SHARED_BARS=1 dbus-run-session -- python3 -m unittest discover -s tests -p test_shared_shell.py
 ```
 
+The test checks all three layer namespaces, whether they share a PID, telemetry collection, Floating readiness, independent taskbar and telemetry visibility, and rendered taskbar indicators after startup and preference changes.
+
 ## Notification indicator
 
 The taskbar starts one `argvus notifications taskbar --follow` process for all
@@ -196,7 +198,29 @@ ARGVUS_TEST_NOTIFICATIONS_BINARY=/path/to/argvus \
   python3 -m unittest discover -s tests -p test_notifications_pilot.py
 ```
 
-The test checks all three layer namespaces, whether they share a PID, telemetry collection, Floating readiness, independent taskbar and telemetry visibility, and rendered taskbar indicators after startup and preference changes.
+## Recording source
+
+The recording indicator follows the recorder unit and its pause marker through
+`argvus hypr-screenshot status --taskbar --follow`. The provider is shared across
+outputs. A fallback line starts the unchanged one-second status check until
+the stream publishes its next valid status.
+
+Run the isolated Quickshell test from this repository:
+
+```sh
+python3 -B -m unittest discover -s tests -p test_recording_source.py
+```
+
+Set `ARGVUS_TEST_RECORDING_NESTED=1` in a Wayland session to also run the
+two-output Hyprland test.
+
+From the `argvus` repository, run the private D-Bus integration test with
+PyGObject and a locally built dispatcher:
+
+```sh
+ARGVUS_TEST_RECORDING_BINARY="$PWD/target/debug/argvus" \
+  python3 crates/argvus-cli/tests/recording_taskbar.py
+```
 
 The shared bars unit defaults to Qt Quick software rendering. In the nested
 Hyprland comparison it reduced the PSS of the shared process with telemetry

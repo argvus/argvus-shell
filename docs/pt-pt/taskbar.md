@@ -70,6 +70,8 @@ O indicador de rede da taskbar acompanha os eventos do NetworkManager com `argvu
 
 O indicador de notificações acompanha o modo Não incomodar do Dunst com `argvus notifications taskbar --follow`. Quando a monitorização por eventos está indisponível, a barra de tarefas usa o comando de estado existente de dois em dois segundos.
 
+O indicador de gravação recebe o estado de `argvus hypr-screenshot status --taskbar --follow`. Quando a monitorização por eventos está indisponível, a barra de tarefas executa o comando de estado existente a cada segundo.
+
 Ao terminar uma operação de pacotes no Control Center (incluindo atualizações oficiais e AUR), a taskbar consulta automaticamente as atualizações restantes, sem reiniciar. A consulta também ocorre após falhas, pois alguns pacotes podem já ter sido alterados. A verificação a cada hora continua ativa; operações fora do Control Center são detetadas por essa verificação periódica.
 
 ### Navegação de workspaces por monitor

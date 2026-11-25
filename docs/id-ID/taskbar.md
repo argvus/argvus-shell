@@ -74,6 +74,8 @@ Indikator jaringan di taskbar mengikuti peristiwa NetworkManager menggunakan `ar
 
 Indikator notifikasi memantau mode Jangan Ganggu Dunst dengan `argvus notifications taskbar --follow`. Jika pemantauan berbasis peristiwa tidak tersedia, bilah tugas menjalankan perintah status yang ada setiap dua detik.
 
+Indikator perekaman menerima status dari `argvus hypr-screenshot status --taskbar --follow`. Jika pemantauan peristiwa tidak tersedia, bilah tugas menjalankan perintah status yang ada setiap detik.
+
 `argvus config`: `/layout/taskbar`, `/taskbar`, `/fonts/targets/taskbar`.
 
 `$XDG_RUNTIME_DIR/argvus/bars/presentation.json` ← `argvus sessionctl bars-presentation`.

@@ -88,3 +88,5 @@ Gehört das fokussierte Fenster zu einem angezeigten Player, wird sein Titel aus
 Ein Linksklick auf ein Taskleistensymbol aktiviert die Anwendung und fokussiert ihr passendes Fenster, auch auf einem anderen Arbeitsbereich. Ein Rechtsklick öffnet das verfügbare Anwendungsmenü; Mittelklick und Mausrad behalten ihre Aktionen.
 
 Die Benachrichtigungsanzeige verfolgt den Nicht-stören-Modus von Dunst mit `argvus notifications taskbar --follow`. Ist die ereignisbasierte Überwachung nicht verfügbar, fragt die Taskleiste den Status alle zwei Sekunden mit dem bisherigen Befehl ab.
+
+Die Aufnahmeanzeige erhält ihren Status über `argvus hypr-screenshot status --taskbar --follow`. Ist die Ereignisüberwachung nicht verfügbar, führt die Taskleiste den bisherigen Statusbefehl jede Sekunde aus.

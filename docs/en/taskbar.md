@@ -70,6 +70,8 @@ The taskbar network indicator follows NetworkManager events using `argvus networ
 
 The notification indicator reads Do Not Disturb from Dunst using `argvus notifications taskbar --follow`. When event monitoring is unavailable, the taskbar uses the existing status command every two seconds.
 
+The recording indicator receives status from `argvus hypr-screenshot status --taskbar --follow`. When event monitoring is unavailable, the taskbar runs the existing status command once per second.
+
 After package operations in the Control Center finish (including official and AUR upgrades), the taskbar automatically checks the remaining updates without restarting. It also checks after failures, since some packages may already have changed. The hourly check remains enabled; operations outside the Control Center are detected by that periodic check.
 
 ### Monitor-local workspace navigation

@@ -72,6 +72,8 @@ Chỉ báo mạng trên thanh tác vụ theo dõi các sự kiện của Network
 
 Chỉ báo thông báo theo dõi chế độ Không làm phiền của Dunst bằng `argvus notifications taskbar --follow`. Khi không thể theo dõi sự kiện, thanh tác vụ chạy lệnh kiểm tra trạng thái hiện có mỗi hai giây.
 
+Chỉ báo ghi hình nhận trạng thái từ `argvus hypr-screenshot status --taskbar --follow`. Khi không thể theo dõi sự kiện, thanh tác vụ chạy lệnh trạng thái hiện có mỗi giây.
+
 `argvus config`: `/layout/taskbar`, `/taskbar`, `/fonts/targets/taskbar`.
 
 `$XDG_RUNTIME_DIR/argvus/bars/presentation.json` ← `argvus sessionctl bars-presentation`.
