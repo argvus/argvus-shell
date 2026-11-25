@@ -226,3 +226,8 @@ The shared bars unit defaults to Qt Quick software rendering. In the nested
 Hyprland comparison it reduced the PSS of the shared process with telemetry
 from 193.0 MiB to 137.4 MiB. Measure again on the target hardware when comparing
 CPU, graphics and memory costs.
+
+The Keep Awake indicator runs `taskbar-keep-awake.sh` every two seconds. The
+script reads the request and observed Hypridle status through `status-json`
+and shows an error tooltip if application is pending or unavailable. Older
+power helpers remain compatible through the textual `status` command.
