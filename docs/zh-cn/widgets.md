@@ -24,7 +24,7 @@ description: 配置可选的系统遥测小部件。
 当 DRM/sysfs 暴露受支持的 NVIDIA、AMD 或 Intel GPU，并且安装了 `btop` 时，将显示 GPU 温度模块。其值是可以归因于检测到的 GPU 中的最高有效温度；当没有传感器暴露时，它显示 `N/A`。点击它会通过 `argvus tui-terminal` 使用 `taskbar-monitor` 配置文件在 Kitty 中打开仅 GPU 的 btop 面板。按 `q` 或 `Esc` 关闭；本地化底部标签显示 `Press q to close`。btop 1.4.7 支持最多六个 GPU 框。NVIDIA 指标需要 btop GPU 支持和 NVML；AMD 需要 btop GPU 支持和 ROCm SMI；Intel 需要可读的 sysfs 接口。当链接的 hwmon 传感器暴露时，NVIDIA nouveau、AMD 和 Intel 温度才会显示。ARGVUS 不会更改权限或添加特权助手。任务栏包依赖于 btop；制造商提供程序仍为可选。
 
 
-组/右侧-2 中的可选 AI 代理图标打开 argvus-ai 菜单。它每五秒检查一次，如果助手缺失或没有可用的代理（argvus-ai status --check），则隐藏。当 mise 存在时，Claude 可作为可安装选项提供。选择它会打开 ARGVUS 终端，如果当前用户配置中缺失，则安装它，然后将其二进制目录加入进程 PATH 并启动它。不使用任何软件包安装钩子。重新加载工具栏以加载更新的系统配置；用户副本不会被覆盖。
+组/右侧-2 中的可选 AI 代理图标打开 argvus-ai 菜单。它每五秒检查一次，如果助手缺失或没有可用的代理，则隐藏。当 mise 存在时，Claude 可作为可安装选项提供。选择它会打开 ARGVUS 终端，如果当前用户配置中缺失，则安装它，然后将其二进制目录加入进程 PATH 并启动它。不使用任何软件包安装钩子。重新加载工具栏以加载更新的系统配置；用户副本不会被覆盖。
 
 AI 启动器使用 nf-md-robot (U+F06A9) 与 Symbols Nerd Font Mono。外观投影器在组/右侧-2 中保留它，与麦克风和音频控制一起显示。
 

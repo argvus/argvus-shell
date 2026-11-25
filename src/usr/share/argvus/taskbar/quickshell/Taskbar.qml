@@ -101,7 +101,12 @@ Scope {
         { id: "spotify", command: [script("spotify-mpris")], interval: 5, json: true,
           left: [script("spotify-playpause")], right: [script("spotify-focus")] },
         { id: "mode", command: ["argvus", "window-mode-menu", "--status"], interval: 2, json: true, left: ["argvus", "window-mode-menu"] },
-        { id: "ai_agents", command: ["sh", "-c", "command -v argvus-ai >/dev/null && argvus-ai status --check && exec argvus-ai status"], interval: 5, json: true, toggleCommand: ["env", "ARGVUS_AI_MANAGED_MENU=1", "argvus-ai", "menu"] },
+        { id: "ai_agents", command: ["sh", "-c",
+            // The packaged status already discovers agents and returns empty JSON when none are available.
+            "agent=$(command -v argvus-ai) || exit 1; "
+            + "if [ \"$agent\" != /usr/bin/argvus-ai ]; then argvus-ai status --check || exit 1; fi; "
+            + "exec argvus-ai status"], interval: 5, json: true,
+          toggleCommand: ["env", "ARGVUS_AI_MANAGED_MENU=1", "argvus-ai", "menu"] },
         { id: "notifications", command: [script("notifications")], interval: 2, json: true, left: ["argvus", "notifications", "dnd", "toggle"] },
         { id: "removable_devices", command: ["argvus", "--removable-devices", "watch"], json: true, stream: true, left: ["/usr/share/argvus/removable-devices/sh/removable-devices-menu.sh", "--root", "{x}", "{y}"] },
         { id: "recording", command: ["/usr/share/argvus/hyprland/sh/hypr-screenshot.sh", "--video-full-status"], interval: 1, json: true, left: ["/usr/share/argvus/hyprland/sh/hypr-screenshot.sh", "--video-full"], right: ["/usr/share/argvus/hyprland/sh/hypr-screenshot.sh", "--video-full-stop"] },
