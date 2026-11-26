@@ -14,6 +14,7 @@ Shape {
     required property real stroke
     required property color borderColor
     required property color fillColor
+    property color panelFillColor: "transparent"
 
     readonly property real inset: stroke / 2
     readonly property real edge: Math.max(inset, barHeight - inset)
@@ -30,7 +31,18 @@ Shape {
 
     preferredRendererType: Shape.CurveRenderer
 
+    LinearGradient {
+        id: panelGradient
+        x1: 0
+        x2: 0
+        y1: root.screenY(root.edge)
+        y2: root.screenY(root.edge + 13)
+        GradientStop { position: 0; color: root.fillColor }
+        GradientStop { position: 1; color: root.panelFillColor }
+    }
+
     ShapePath {
+        fillGradient: root.panelFillColor.a > 0 ? panelGradient : null
         fillColor: root.fillColor
         strokeColor: root.borderColor
         strokeWidth: root.stroke > 0 ? root.stroke : -1

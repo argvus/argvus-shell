@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import "MorphingContrast.js" as Contrast
 import QtQuick.Controls
 import Quickshell.Io
 import QtQuick.Layouts
@@ -79,22 +80,22 @@ FocusScope {
 
     LayoutMirroring.enabled: snapshot.rtl === true
     LayoutMirroring.childrenInherit: true
-    readonly property color foreground: panelTheme.calendar?.foreground ?? panelTheme.foreground ?? "white"
+    readonly property color morphingFill: Contrast.panelFill(panelTheme)
+    readonly property color foreground: Contrast.readableInk(panelTheme.calendar?.foreground ?? panelTheme.foreground ?? "white")
     readonly property color accent: panelTheme.calendar?.focus ?? panelTheme.accent ?? "#8eb9c4"
+    readonly property color accentInk: Contrast.readableInk(accent)
     readonly property real elementRadius: panelTheme.borderWidth === 0 ? 6 : 0
-    readonly property color surface: panelTheme.calendar?.surface ?? panelTheme.systemBackground ?? "#30343b"
-    readonly property color subtle: Qt.rgba(foreground.r, foreground.g, foreground.b, 0.06)
-    readonly property color divider: Qt.rgba(foreground.r, foreground.g, foreground.b, 0.16)
-    readonly property color accentForeground: {
-        const luminance = 0.2126 * accent.r + 0.7152 * accent.g + 0.0722 * accent.b
-        return panelTheme.selectedForeground ?? (luminance > 0.55 ? "#17191d" : "#ffffff")
-    }
+    readonly property color surface: Contrast.limitBrightness(
+        panelTheme.calendar?.surface ?? panelTheme.systemBackground ?? "#30343b", 0.30)
+    readonly property color subtle: Qt.alpha(foreground, 0.10)
+    readonly property color divider: Qt.alpha(foreground, 0.24)
+    readonly property color accentForeground: Contrast.accentForeground(accent)
     palette.windowText: foreground
     palette.text: foreground
     palette.buttonText: foreground
     palette.highlight: panelTheme.calendar?.focus ?? panelTheme.accent ?? "#a8c7ff"
-    palette.base: panelTheme.background ?? "#252830"
-    palette.button: panelTheme.calendar?.surface ?? panelTheme.systemBackground ?? "#30343b"
+    palette.base: surface
+    palette.button: surface
 
     Keys.onPressed: event => {
         if (choosingFile)
@@ -180,22 +181,26 @@ FocusScope {
         id: control
         property string glyph: ""
         property bool primary: false
+        readonly property bool accentFill: enabled && (checked || down || primary)
+        readonly property color buttonInk: accentFill ? root.accentForeground : enabled
+            ? root.foreground : Qt.tint(root.foreground, Qt.alpha(root.surface, 0.35))
         property int labelSize: root.snapshot.settings?.font_size ?? root.panelTheme.fontSize ?? 13
         implicitWidth: Math.max(32, contentItem.implicitWidth + 14)
         implicitHeight: Math.max(32, contentItem.implicitHeight + 12)
         background: Rectangle {
             radius: root.elementRadius
-            color: control.checked || control.down || control.primary ? root.accent
-                : control.hovered || control.visualFocus ? root.subtle : root.surface
+            color: control.accentFill ? root.accent
+                : control.hovered || control.visualFocus ? Qt.tint(root.surface, root.subtle) : root.surface
             border.width: control.visualFocus || control.checked || control.highlighted || control.primary ? 2 : 1
-            border.color: control.visualFocus || control.checked || control.highlighted || control.primary ? root.accent : root.divider
+            border.color: control.enabled && (control.visualFocus || control.checked || control.highlighted || control.primary)
+                ? root.accentInk : root.divider
         }
         contentItem: RowLayout {
             spacing: control.glyph !== "" && control.text !== "" ? 7 : 0
             Text {
                 visible: control.glyph !== ""
                 text: control.glyph
-                color: control.checked || control.down || control.primary ? root.accentForeground : root.accent
+                color: control.accentFill || !control.enabled ? control.buttonInk : root.accentInk
                 font.family: "Symbols Nerd Font Mono"
                 font.pixelSize: control.labelSize
             }
@@ -204,7 +209,7 @@ FocusScope {
                 Layout.fillWidth: true
                 horizontalAlignment: control.glyph === "" ? Text.AlignHCenter : Text.AlignLeft
                 textFormat: Text.PlainText
-                color: control.checked || control.down || control.primary ? root.accentForeground : root.foreground
+                color: control.buttonInk
                 font.bold: control.font.bold
                 font.family: root.snapshot.settings?.font_family ?? root.panelTheme.applicationFontFamily ?? "monospace"
                 font.pixelSize: control.labelSize
@@ -263,7 +268,7 @@ FocusScope {
 
         PanelLabel {
             text: heading.glyph
-            color: root.accent
+            color: root.accentInk
             font.family: "Symbols Nerd Font Mono"
         }
         PanelLabel { text: heading.title; font.bold: true; font.pixelSize: 15 }
@@ -383,13 +388,13 @@ FocusScope {
                         font.weight: Font.DemiBold
                     }
                     Item { Layout.fillWidth: true }
-                    PanelLabel { text: "\uf073"; color: root.accent; font.family: "Symbols Nerd Font Mono"; font.pixelSize: 12 }
+                    PanelLabel { text: "\uf073"; color: root.accentInk; font.family: "Symbols Nerd Font Mono"; font.pixelSize: 12 }
                     PanelLabel {
                         Layout.fillWidth: true
                         horizontalAlignment: Text.AlignRight
                         wrapMode: Text.NoWrap
                         text: (root.snapshot.title ?? "").toLocaleUpperCase()
-                        color: root.accent
+                        color: root.accentInk
                         font.bold: true
                         font.pixelSize: 17
                         font.letterSpacing: 0.5
@@ -453,7 +458,8 @@ FocusScope {
                                         Text {
                                             anchors.centerIn: parent
                                             text: dayButton.text
-                                            color: dayButton.checked || dayButton.down ? root.accentForeground : root.foreground
+                                            color: dayButton.checked || dayButton.down ? root.accentForeground
+                                                : dayButton.modelData.in_month ? root.foreground : Qt.tint(root.foreground, Qt.alpha(root.surface, 0.19))
                                             font.family: scroll.font.family
                                             font.pixelSize: dayButton.labelSize
                                             font.bold: dayButton.checked || dayButton.highlighted
@@ -466,13 +472,12 @@ FocusScope {
                                             width: 4
                                             height: 4
                                             radius: Math.min(2, root.elementRadius)
-                                            color: dayButton.checked || dayButton.down ? root.accentForeground : root.accent
+                                            color: dayButton.checked || dayButton.down ? root.accentForeground : root.accentInk
                                         }
                                     }
                                     Accessible.name: modelData.label
                                     checked: modelData.selected
                                     highlighted: modelData.current
-                                    opacity: modelData.in_month ? 1 : 0.58
                                     onClicked: connection.send("select", modelData.date)
                                 }
                             }
@@ -503,7 +508,7 @@ FocusScope {
                                 anchors.fill: parent
                                 id: dateSummary
                                 anchors.margins: 14
-                                PanelLabel { text: "\uf073"; color: root.accent; font.family: "Symbols Nerd Font Mono"; font.pixelSize: 17 }
+                                PanelLabel { text: "\uf073"; color: root.accentInk; font.family: "Symbols Nerd Font Mono"; font.pixelSize: 17 }
                                 Rectangle { Layout.preferredWidth: 2; Layout.fillHeight: true; color: root.accent }
                                 ColumnLayout {
                                     Layout.fillWidth: true
@@ -524,7 +529,7 @@ FocusScope {
                                 spacing: 8
                                 anchors.margins: 14
                                 RowLayout {
-                                    PanelLabel { text: "\uf03a"; color: root.accent; font.family: "Symbols Nerd Font Mono" }
+                                    PanelLabel { text: "\uf03a"; color: root.accentInk; font.family: "Symbols Nerd Font Mono" }
                                     PanelLabel { text: root.label("Events"); font.bold: true; font.pixelSize: 12 }
                                     Item { Layout.fillWidth: true }
                                     PanelLabel { text: "(" + String(root.snapshot.event_count ?? 0) + ")"; opacity: 0.75 }
@@ -579,7 +584,7 @@ FocusScope {
                                 id: statusContent
                                 spacing: 8
                                 anchors.margins: 14
-                                PanelLabel { text: "\uf080  " + root.label("Status").toUpperCase(); font.family: "Symbols Nerd Font Mono"; font.bold: true; color: root.accent; font.letterSpacing: 1 }
+                                PanelLabel { text: "\uf080  " + root.label("Status").toUpperCase(); font.family: "Symbols Nerd Font Mono"; font.bold: true; color: root.accentInk; font.letterSpacing: 1 }
                                 Rectangle { Layout.fillWidth: true; implicitHeight: 1; color: root.divider }
                                 RowLayout {
                                     PanelLabel { text: root.label("Events") }
@@ -755,7 +760,7 @@ FocusScope {
                             }
                             background: Rectangle {
                                 radius: root.elementRadius
-                                color: localeOption.highlighted ? root.subtle : root.surface
+                                color: localeOption.highlighted ? Qt.tint(root.surface, root.subtle) : root.surface
                                 border.color: localeOption.highlighted ? root.accent : "transparent"
                             }
                         }

@@ -338,6 +338,8 @@ Item {
         corner: root.theme.radius ?? 0
         stroke: root.theme.borderWidth ?? 1
         borderColor: root.theme.accent ?? "transparent"
+        panelFillColor: root.panelOpen
+            ? (root.panelContent?.morphingFill ?? "transparent") : "transparent"
         fillColor: Qt.rgba(root.backgroundColor.r, root.backgroundColor.g, root.backgroundColor.b, root.theme.opacity ?? 0.85)
     }
 

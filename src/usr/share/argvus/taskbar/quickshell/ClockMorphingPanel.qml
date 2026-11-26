@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import "MorphingContrast.js" as Contrast
 import QtQuick.Controls
 import QtQuick.Layouts
 
@@ -13,8 +14,8 @@ FocusScope {
     readonly property bool wideLayout: width >= 730
     readonly property int elementRadius: panelTheme.borderWidth === 0 ? 6 : 0
     readonly property color accent: palette.highlight
-    readonly property color line: Qt.rgba(foreground.r, foreground.g, foreground.b, 0.18)
-    readonly property color cardColor: Qt.rgba(foreground.r, foreground.g, foreground.b, 0.055)
+    readonly property color line: Qt.alpha(foreground, 0.24)
+    readonly property color cardColor: Qt.alpha(foreground, 0.10)
     readonly property var pageIcons: ({
         clock: "\uf017", world: "\uf0ac", stopwatch: "\uf252", timer: "\uf250",
         alarms: "\uf0f3", settings: "\uf013", add_city: "\uf067", alarm_editor: "\uf044"
@@ -100,13 +101,16 @@ FocusScope {
 
     LayoutMirroring.enabled: snapshot.rtl === true
     LayoutMirroring.childrenInherit: true
-    readonly property color foreground: panelTheme.time?.foreground ?? panelTheme.foreground ?? "white"
+    readonly property color morphingFill: Contrast.panelFill(panelTheme)
+    readonly property color foreground: Contrast.readableInk(panelTheme.time?.foreground ?? panelTheme.foreground ?? "white")
+    readonly property color accentInk: Contrast.readableInk(accent)
+    readonly property color surface: Contrast.limitBrightness(panelTheme.time?.surface ?? panelTheme.systemBackground ?? "#30343b", 0.30)
     palette.windowText: foreground
     palette.text: foreground
     palette.buttonText: foreground
     palette.highlight: panelTheme.time?.focus ?? panelTheme.accent ?? "#a8c7ff"
-    palette.base: panelTheme.background ?? "#252830"
-    palette.button: panelTheme.time?.surface ?? panelTheme.systemBackground ?? "#30343b"
+    palette.base: surface
+    palette.button: surface
 
     Keys.onPressed: event => {
         if (event.key === Qt.Key_Escape) {
@@ -193,7 +197,7 @@ FocusScope {
             radius: root.elementRadius
             color: control.checked || control.down ? Qt.alpha(root.accent, 0.22)
                 : control.hovered ? root.cardColor : "transparent"
-            border.color: control.checked || control.visualFocus ? root.accent : root.line
+            border.color: control.checked || control.visualFocus ? root.accentInk : root.line
             opacity: control.enabled ? 1 : 0.45
         }
         contentItem: RowLayout {
@@ -201,7 +205,7 @@ FocusScope {
             Label {
                 visible: control.glyph !== ""
                 text: control.glyph
-                color: root.accent
+                color: root.accentInk
                 font.family: "Symbols Nerd Font Mono"
             }
             Label {
@@ -236,7 +240,7 @@ FocusScope {
         id: section
         required property string glyph
         required property string title
-        Label { text: section.glyph; color: root.accent; font.family: "Symbols Nerd Font Mono" }
+        Label { text: section.glyph; color: root.accentInk; font.family: "Symbols Nerd Font Mono" }
         PanelLabel { Layout.fillWidth: true; text: section.title; font.weight: Font.DemiBold; font.pixelSize: 15 }
     }
 
@@ -294,7 +298,7 @@ FocusScope {
                     implicitHeight: brand.implicitHeight + 8
                     radius: root.elementRadius
                     color: Qt.alpha(root.accent, 0.20)
-                    border.color: root.accent
+                    border.color: root.accentInk
                     PanelLabel { id: brand; anchors.centerIn: parent; text: "ARGVUS"; font.bold: true }
                 }
                 SectionTitle { glyph: root.pageIcons.clock; title: root.label("page.clock") }

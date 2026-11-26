@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import "MorphingContrast.js" as Contrast
 import QtQuick.Controls
 import QtQuick.Layouts
 
@@ -48,21 +49,16 @@ FocusScope {
     LayoutMirroring.childrenInherit: true
 
     // ── Theme-aware color tokens ──────────────────────────────────────
-    readonly property color foreground: panelTheme.time?.foreground ?? panelTheme.foreground ?? "white"
+    readonly property color morphingFill: Contrast.panelFill(panelTheme)
+    readonly property color foreground: Contrast.readableInk(panelTheme.time?.foreground ?? panelTheme.foreground ?? "white")
+    readonly property color accentInk: Contrast.readableInk(accent)
     readonly property color accent: panelTheme.time?.focus ?? panelTheme.accent ?? "#8eb9c4"
     readonly property real elementRadius: Math.max(0, panelTheme.elementRadius ?? panelTheme.radius ?? 0)
-    readonly property color accentForeground: {
-        const luminance = 0.2126 * accent.r + 0.7152 * accent.g + 0.0722 * accent.b
-        return panelTheme.selectedForeground ?? (luminance > 0.55 ? "#17191d" : "#ffffff")
-    }
-    readonly property color surface: panelTheme.time?.surface ?? panelTheme.systemBackground ?? Qt.darker(palette.base, 1.18)
-    readonly property color subtle: Qt.rgba(foreground.r, foreground.g, foreground.b, 0.08)
-    readonly property color divider: Qt.rgba(foreground.r, foreground.g, foreground.b, 0.12)
-    // Softer contrast for card backgrounds — slightly more visible than
-    // subtle but still subordinate to the main surface.
-    readonly property color cardBackground: Qt.rgba(foreground.r, foreground.g, foreground.b, 0.05)
-    // Tab pill when active — uses accent at low opacity so it adapts to
-    // any theme while keeping the text readable.
+    readonly property color accentForeground: Contrast.accentForeground(accent)
+    readonly property color surface: Contrast.limitBrightness(panelTheme.time?.surface ?? panelTheme.systemBackground ?? "#30343b", 0.30)
+    readonly property color subtle: Qt.alpha(foreground, 0.08)
+    readonly property color divider: Qt.alpha(foreground, 0.24)
+    readonly property color cardBackground: Qt.alpha(foreground, 0.10)
     readonly property color tabActive: Qt.rgba(accent.r, accent.g, accent.b, 0.18)
     readonly property color tabActiveBorder: Qt.rgba(accent.r, accent.g, accent.b, 0.35)
 
@@ -70,8 +66,8 @@ FocusScope {
     palette.text: foreground
     palette.buttonText: foreground
     palette.highlight: accent
-    palette.base: panelTheme.background ?? "#252830"
-    palette.button: panelTheme.time?.surface ?? panelTheme.systemBackground ?? "#30343b"
+    palette.base: surface
+    palette.button: surface
 
     Keys.onPressed: event => {
         if (event.key === Qt.Key_Escape) {
@@ -131,12 +127,12 @@ FocusScope {
         background: Rectangle {
             radius: root.elementRadius
             color: pill.checked ? (pill.accent ? root.tabActive : root.subtle) : "transparent"
-            border.width: pill.checked ? 1 : 0
-            border.color: pill.checked ? (pill.accent ? root.tabActiveBorder : root.divider) : "transparent"
+            border.width: pill.checked || pill.visualFocus ? 1 : 0
+            border.color: pill.visualFocus || pill.checked ? root.accentInk : "transparent"
         }
         contentItem: Label {
             text: pill.text
-            color: pill.checked ? root.accentForeground : root.foreground
+            color: root.foreground
             font: pill.font
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
