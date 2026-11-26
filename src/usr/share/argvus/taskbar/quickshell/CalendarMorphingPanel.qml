@@ -11,7 +11,10 @@ FocusScope {
     property string initialPage: ""
     property bool focusOnOpen: true
     readonly property int preferredWidth: 940
-    readonly property int preferredHeight: page === "calendar" ? 640 : 620
+    readonly property int preferredHeight: Math.ceil(Math.min(
+        Math.max(0, pageContent.implicitHeight) + 40,
+        Math.max(1, panelCapacity)))
+    property int panelCapacity: 640
     readonly property bool wideLayout: width >= 730
     readonly property var snapshot: connection.snapshot ?? ({})
     readonly property bool auxiliaryFocus: choosingFile || (localeList.popup?.visible ?? false)
@@ -446,7 +449,7 @@ FocusScope {
                                 delegate: PanelButton {
                                     required property var modelData
                                     Layout.fillWidth: true
-                                    Layout.preferredHeight: root.wideLayout ? 55 : 34
+                                    Layout.preferredHeight: root.wideLayout ? 42 : 34
                                     Layout.minimumWidth: 12
                                     labelSize: 13
                                     checkable: true

@@ -10,7 +10,10 @@ FocusScope {
     property string initialPage: ""
     property bool focusOnOpen: true
     readonly property int preferredWidth: 940
-    readonly property int preferredHeight: 640
+    readonly property int preferredHeight: Math.ceil(Math.min(
+        Math.max(0, pageContent.implicitHeight) + 40,
+        Math.max(1, panelCapacity)))
+    property int panelCapacity: 640
     readonly property bool wideLayout: width >= 730
     readonly property real elementRadius: Math.max(0, panelTheme.elementRadius ?? panelTheme.radius ?? 0)
     readonly property color accent: palette.highlight
@@ -288,6 +291,7 @@ FocusScope {
         visible: connection.ready
 
         ColumnLayout {
+            id: pageContent
             width: scroll.availableWidth
             spacing: 14
 
