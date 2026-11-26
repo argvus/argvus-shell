@@ -102,13 +102,13 @@ FocusScope {
     LayoutMirroring.enabled: snapshot.rtl === true
     LayoutMirroring.childrenInherit: true
     readonly property color morphingFill: Contrast.panelFill(panelTheme)
-    readonly property color foreground: Contrast.readableInk(panelTheme.time?.foreground ?? panelTheme.foreground ?? "white")
+    readonly property color foreground: Contrast.readableInk(panelTheme.calendar?.foreground ?? panelTheme.foreground ?? "white")
     readonly property color accentInk: Contrast.readableInk(accent)
-    readonly property color surface: Contrast.limitBrightness(panelTheme.time?.surface ?? panelTheme.systemBackground ?? "#30343b", 0.30)
+    readonly property color surface: Contrast.limitBrightness(panelTheme.calendar?.surface ?? panelTheme.systemBackground ?? "#30343b", 0.30)
     palette.windowText: foreground
     palette.text: foreground
     palette.buttonText: foreground
-    palette.highlight: panelTheme.time?.focus ?? panelTheme.accent ?? "#a8c7ff"
+    palette.highlight: panelTheme.calendar?.focus ?? panelTheme.accent ?? "#a8c7ff"
     palette.base: surface
     palette.button: surface
 
@@ -384,6 +384,7 @@ FocusScope {
                     spacing: 14
 
                     ClockCard {
+                        color: root.surface
                         SectionTitle { glyph: root.pageIcons.clock; title: root.label("page.clock") }
                         PanelLabel {
                             Layout.fillWidth: true
@@ -396,6 +397,7 @@ FocusScope {
                     }
 
                     ClockCard {
+                        color: root.surface
                         SectionTitle { glyph: root.pageIcons.alarms; title: root.label("page.alarms") }
                         PanelLabel { Layout.fillWidth: true; text: root.snapshot.next ?? "" }
                         ClockButton {
