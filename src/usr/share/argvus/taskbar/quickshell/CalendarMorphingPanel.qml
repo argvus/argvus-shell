@@ -84,7 +84,7 @@ FocusScope {
     readonly property color foreground: Contrast.readableInk(panelTheme.calendar?.foreground ?? panelTheme.foreground ?? "white")
     readonly property color accent: panelTheme.calendar?.focus ?? panelTheme.accent ?? "#8eb9c4"
     readonly property color accentInk: Contrast.readableInk(accent)
-    readonly property real elementRadius: panelTheme.borderWidth === 0 ? 6 : 0
+    readonly property real elementRadius: Math.max(0, panelTheme.elementRadius ?? panelTheme.radius ?? 0)
     readonly property color surface: Contrast.limitBrightness(
         panelTheme.calendar?.surface ?? panelTheme.systemBackground ?? "#30343b", 0.30)
     readonly property color subtle: Qt.alpha(foreground, 0.10)

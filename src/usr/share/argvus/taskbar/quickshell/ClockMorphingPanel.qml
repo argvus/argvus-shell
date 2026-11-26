@@ -12,7 +12,7 @@ FocusScope {
     readonly property int preferredWidth: 940
     readonly property int preferredHeight: 640
     readonly property bool wideLayout: width >= 730
-    readonly property int elementRadius: panelTheme.borderWidth === 0 ? 6 : 0
+    readonly property real elementRadius: Math.max(0, panelTheme.elementRadius ?? panelTheme.radius ?? 0)
     readonly property color accent: palette.highlight
     readonly property color line: Qt.alpha(foreground, 0.24)
     readonly property color cardColor: Qt.alpha(foreground, 0.10)
@@ -297,11 +297,24 @@ FocusScope {
                     implicitWidth: brand.implicitWidth + 16
                     implicitHeight: brand.implicitHeight + 8
                     radius: root.elementRadius
-                    color: Qt.alpha(root.accent, 0.20)
-                    border.color: root.accentInk
-                    PanelLabel { id: brand; anchors.centerIn: parent; text: "ARGVUS"; font.bold: true }
+                    color: root.accent
+                    Layout.alignment: Qt.AlignVCenter
+                    Label {
+                        id: brand
+                        anchors.centerIn: parent
+                        text: "ARGVUS"
+                        color: Contrast.accentForeground(root.accent)
+                        font.bold: true
+                        font.weight: Font.DemiBold
+                        textFormat: Text.PlainText
+                    }
                 }
-                SectionTitle { glyph: root.pageIcons.clock; title: root.label("page.clock") }
+                PanelLabel {
+                    text: root.label("page.clock")
+                    font.pixelSize: 20
+                    font.weight: Font.DemiBold
+                    Layout.alignment: Qt.AlignVCenter
+                }
                 Item { Layout.fillWidth: true }
                 ClockButton {
                     visible: root.page === "settings" || !root.pages.includes(root.page)
