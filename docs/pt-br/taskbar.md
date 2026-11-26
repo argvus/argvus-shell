@@ -44,7 +44,7 @@ A taskbar é uma superfície do shell junto ao Control Panel e ao widget opciona
 
 ## Relógio e Focus
 
-O módulo de hora (`clock#time`) abre ou oculta o popup do ARGVUS Clock e passa as coordenadas raiz do clique para que ele se alinhe à taskbar e ao monitor clicados. O indicador do Focus tem seu próprio grupo `focus`, entre o grupo de rede/desempenho (`right-1`) e data/hora (`right-0`). Ele executa `argvus focus status --taskbar --follow` sem carregar GTK: quando ocioso, mostra o ícone de timer; durante uma fase de foco ou pausa, também mostra o tempo restante `MM:SS`. A cor identifica a fase e o estado pausado. Clicar nele abre ou oculta o popup do Focus junto ao ponto clicado. Ambos os popups também fecham com **Esc** ou clique fora.
+O módulo de hora (`clock#time`) abre ou oculta o popup do ARGVUS Clock e passa as coordenadas raiz do clique para que ele se alinhe à taskbar e ao monitor clicados. O indicador do Focus tem seu próprio grupo `focus`, entre o grupo de rede/desempenho (`right-1`) e data/hora (`right-0`). Ele executa `argvus focus status --taskbar --follow` sem carregar GTK: quando ocioso, mostra o ícone de timer; durante uma fase de foco ou pausa, também mostra o tempo restante `MM:SS`. A cor identifica a fase e o estado pausado. Passar o mouse sobre o indicador abre o painel Focus Morphing integrado. Ele fecha cinco segundos depois que o ponteiro sai do indicador e do painel; clicar no indicador também continua alternando o painel. Ambos os popups também fecham com **Esc** ou clique fora.
 
 ## Recarga
 

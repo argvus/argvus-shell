@@ -56,6 +56,9 @@ snapshot=$(jq -en \
       radius: (if $layout.variant != "spaced" then 0
         elif $win.rounded == true then [2, ([10, ($win.rounding // 4)] | min)] | max
         else 4 end),
+      elementRadius: (if $win.rounded == true then [2, ([10, ($win.rounding // 4)] | min)] | max
+        elif $layout.variant == "spaced" then 4
+        else 0 end),
       icons: ($taskbar.icons // {}),
       utilityExpanded: ($taskbar.icons.utilities.expanded // false),
       workspacePresentation: ($taskbar.workspaces.presentation // "labels"),

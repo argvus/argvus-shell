@@ -44,7 +44,7 @@ The taskbar is one shell surface alongside the Control Panel and optional teleme
 
 ## Clock and Focus
 
-The time module (`clock#time`) opens or hides the ARGVUS Clock popup and passes its root click coordinates so it can align with the clicked taskbar and monitor. The Focus indicator has its own `focus` group between the network/performance group (`right-1`) and date/time (`right-0`). It runs `argvus focus status --taskbar --follow` without loading GTK: while idle it shows the timer icon, and during a focus or break phase it adds the remaining `MM:SS`; its color identifies the phase and paused state. Clicking it opens or hides the Focus popup at that click position. Both popups also close with **Esc** or a click outside.
+The time module (`clock#time`) opens or hides the ARGVUS Clock popup and passes its root click coordinates so it can align with the clicked taskbar and monitor. The Focus indicator has its own `focus` group between the network/performance group (`right-1`) and date/time (`right-0`). It runs `argvus focus status --taskbar --follow` without loading GTK: while idle it shows the timer icon, and during a focus or break phase it adds the remaining `MM:SS`; its color identifies the phase and paused state. Hovering over the indicator opens the embedded Focus Morphing panel. It closes five seconds after the pointer leaves both the indicator and panel; clicking the indicator still toggles it. Both popups also close with **Esc** or a click outside.
 
 ## Reloading
 

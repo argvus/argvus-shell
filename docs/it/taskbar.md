@@ -44,7 +44,7 @@ La barra delle applicazioni è una superficie della shell insieme al Pannello di
 
 ## Orologio e Focalizzazione
 
-Il modulo time (`clock#time`) apre o nasconde il popup ARGVUS Clock e passa le coordinate di clic radice in modo che possa allinearsi con la barra delle applicazioni cliccata e il monitor. L'indicatore Focus ha il proprio gruppo `focus` tra il gruppo rete/performance (`right-1`) e data/ora (`right-0`). Esegue `argvus focus status --taskbar --follow` senza caricare GTK: mentre è inattivo mostra l'icona del timer, e durante una fase di focus o pausa aggiunge il tempo rimanente `MM:SS`; il suo colore identifica la fase e lo stato di pausa. Cliccandolo si apre o si nasconde il popup Focus in quella posizione di clic. Entrambi i popup si chiudono anche con **Esc** o un clic all'esterno.
+Il modulo time (`clock#time`) apre o nasconde il popup ARGVUS Clock e passa le coordinate di clic radice in modo che possa allinearsi con la barra delle applicazioni cliccata e il monitor. L'indicatore Focus ha il proprio gruppo `focus` tra il gruppo rete/performance (`right-1`) e data/ora (`right-0`). Esegue `argvus focus status --taskbar --follow` senza caricare GTK: mentre è inattivo mostra l'icona del timer, e durante una fase di focus o pausa aggiunge il tempo rimanente `MM:SS`; il suo colore identifica la fase e lo stato di pausa. Passando il puntatore sull’indicatore si apre il pannello Focus Morphing integrato. Si chiude cinque secondi dopo che il puntatore ha lasciato sia l’indicatore sia il pannello; facendo clic sull’indicatore è ancora possibile alternarne lo stato. Entrambi i popup si chiudono anche con **Esc** o un clic all'esterno.
 
 ## Ricarica
 

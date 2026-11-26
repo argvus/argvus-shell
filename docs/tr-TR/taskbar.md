@@ -46,7 +46,7 @@ The taskbar configuration is owned by
 
 ## Saat ve Odak
 
-Zaman modülü (`clock#time`), ARGVUS Saat açılır penceresini açar veya gizler ve tıklanan görev çubuğu ve monitörle hizalanabilmesi için kök tıklama koordinatlarını iletir. Odak göstergesinin, ağ/performans grubu ( `focus` `right-1`) ile tarih/saat (`right-0`) arasında kendi focus grubu vardır. GTK yüklemeden `argvus focus status --taskbar --follow` çalıştırır: boşta iken zamanlayıcı simgesini gösterir, odak veya mola aşamasında kalan `MM:SS`’yi ekler; rengi aşamayı ve duraklatılmış durumu belirtir. Üzerine tıklamak, Odak açılır penceresini o tıklama konumunda açar veya gizler. Her iki açılır pencere de **Esc** tuşuna veya dışarıya tıklamayla kapanır.
+Zaman modülü (`clock#time`), ARGVUS Saat açılır penceresini açar veya gizler ve tıklanan görev çubuğu ve monitörle hizalanabilmesi için kök tıklama koordinatlarını iletir. Odak göstergesinin, ağ/performans grubu ( `focus` `right-1`) ile tarih/saat (`right-0`) arasında kendi focus grubu vardır. GTK yüklemeden `argvus focus status --taskbar --follow` çalıştırır: boşta iken zamanlayıcı simgesini gösterir, odak veya mola aşamasında kalan `MM:SS`’yi ekler; rengi aşamayı ve duraklatılmış durumu belirtir. İşaretçinin göstergenin üzerine getirilmesi yerleşik Focus Morphing panelini açar. İşaretçi hem göstergeden hem panelden ayrıldıktan beş saniye sonra kapanır; göstergeye tıklamak da paneli açıp kapatır. Her iki açılır pencere de **Esc** tuşuna veya dışarıya tıklamayla kapanır.
 
 ## Yeniden yükleniyor
 

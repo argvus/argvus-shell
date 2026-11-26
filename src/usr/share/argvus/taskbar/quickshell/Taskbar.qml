@@ -460,7 +460,7 @@ Scope {
                 return true;
             }
 
-            function presentApplication(kind: string, action: string, page: string, position: var): bool {
+            function presentApplication(kind: string, action: string, page: string, position: var, takeFocus = true): bool {
                 const anchor = kind === "focus" ? focusButton : kind === "clock" ? clockButton : dateButton;
                 if (!anchor.visible || anchor.width <= 0)
                     return false;
@@ -491,7 +491,7 @@ Scope {
                 root.closeCompetingPopups(kind);
                 const source = kind === "focus" ? "FocusMorphingPanel.qml"
                     : kind === "clock" ? "ClockMorphingPanel.qml" : "CalendarMorphingPanel.qml";
-                morph.showContent(anchor, kind, Qt.resolvedUrl(source), page, false);
+                morph.showContent(anchor, kind, Qt.resolvedUrl(source), page, false, takeFocus);
                 return true;
             }
 
@@ -585,6 +585,11 @@ Scope {
                 windowActive: bar.contentItem.Window.active
                 theme: root.presentation
                 backgroundColor: bar.backgroundColor
+                onFocusHovered: button => {
+                    const position = bar.absolutePosition(button.width / 2, button.height / 2);
+                    if (!bar.presentApplication("focus", "show", "", position, false))
+                        root.invoke(["argvus", "focus", "--toggle", "--x", String(position?.x ?? 0), "--y", String(position?.y ?? 0)], 0, 0);
+                }
                 onLoadFailed: kind => { if (kind !== "sidebar") bar.fallback() }
                 onBackendFailed: (_, wasReady) => { if (!wasReady) bar.fallback() }
                 onPanelOpenChanged: {

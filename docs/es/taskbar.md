@@ -42,7 +42,7 @@ La barra de tareas es una superficie del shell junto con el Panel de control y e
 
 ## Reloj y enfoque
 
-El módulo de tiempo (`clock#time`) abre u oculta el popup del Reloj ARGVUS y pasa sus coordenadas raíz de clic para que pueda alinearse con la barra de tareas y el monitor en los que se hizo clic. El indicador de Enfoque tiene su propio grupo `focus` entre el grupo de red/rendimiento (`right-1`) y fecha/hora (`right-0`). Ejecuta `argvus focus status --taskbar --follow` sin cargar GTK: mientras está inactivo, muestra el ícono del temporizador, y durante una fase de enfoque o descanso agrega el tiempo restante de `MM:SS`; su color identifica la fase y el estado de pausa. Hacer clic en él abre u oculta el popup de Enfoque en esa posición de clic. Ambos popups también se cierran con **Esc** o un clic fuera de ellos.
+El módulo de tiempo (`clock#time`) abre u oculta el popup del Reloj ARGVUS y pasa sus coordenadas raíz de clic para que pueda alinearse con la barra de tareas y el monitor en los que se hizo clic. El indicador de Enfoque tiene su propio grupo `focus` entre el grupo de red/rendimiento (`right-1`) y fecha/hora (`right-0`). Ejecuta `argvus focus status --taskbar --follow` sin cargar GTK: mientras está inactivo, muestra el ícono del temporizador, y durante una fase de enfoque o descanso agrega el tiempo restante de `MM:SS`; su color identifica la fase y el estado de pausa. Al pasar el puntero sobre el indicador se abre el panel Focus Morphing integrado. Se cierra cinco segundos después de que el puntero salga tanto del indicador como del panel; hacer clic en el indicador también lo alterna. Ambos popups también se cierran con **Esc** o un clic fuera de ellos.
 
 ## Recarga
 

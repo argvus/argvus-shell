@@ -7,6 +7,7 @@ FocusScope {
     id: root
     property var panelTheme: ({})
     property string initialPage: ""
+    property bool focusOnOpen: true
     readonly property int preferredWidth: 940
     readonly property int preferredHeight: page === "timer" ? 640 : 620
     readonly property var snapshot: connection.snapshot ?? ({})
@@ -49,6 +50,11 @@ FocusScope {
     // ── Theme-aware color tokens ──────────────────────────────────────
     readonly property color foreground: panelTheme.time?.foreground ?? panelTheme.foreground ?? "white"
     readonly property color accent: panelTheme.time?.focus ?? panelTheme.accent ?? "#8eb9c4"
+    readonly property real elementRadius: Math.max(0, panelTheme.elementRadius ?? panelTheme.radius ?? 0)
+    readonly property color accentForeground: {
+        const luminance = 0.2126 * accent.r + 0.7152 * accent.g + 0.0722 * accent.b
+        return panelTheme.selectedForeground ?? (luminance > 0.55 ? "#17191d" : "#ffffff")
+    }
     readonly property color surface: panelTheme.time?.surface ?? panelTheme.systemBackground ?? Qt.darker(palette.base, 1.18)
     readonly property color subtle: Qt.rgba(foreground.r, foreground.g, foreground.b, 0.08)
     readonly property color divider: Qt.rgba(foreground.r, foreground.g, foreground.b, 0.12)
@@ -94,7 +100,7 @@ FocusScope {
     MorphingClient {
         id: connection
         command: "focus"
-        onReadyChanged: if (ready) root.focusContent()
+        onReadyChanged: if (ready && root.focusOnOpen) root.focusContent()
         onFailed: root.backendFailed(ready)
         onQuitAccepted: root.closeRequested()
     }
@@ -114,9 +120,7 @@ FocusScope {
         textFormat: Text.PlainText
     }
 
-    // Pill-shaped tab button used in the top navigation bar and the
-    // mode selector. The checked state uses the accent-tinted background
-    // so it adapts to every theme.
+    // Boxed tabs echo the inverse-color selection used by ARGVUS TUI.
     component PillTab: Button {
         id: pill
         property bool accent: false
@@ -125,14 +129,15 @@ FocusScope {
         topPadding: 5
         bottomPadding: 5
         background: Rectangle {
-            radius: 14
+            radius: root.elementRadius
             color: pill.checked ? (pill.accent ? root.tabActive : root.subtle) : "transparent"
             border.width: pill.checked ? 1 : 0
             border.color: pill.checked ? (pill.accent ? root.tabActiveBorder : root.divider) : "transparent"
         }
         contentItem: Label {
             text: pill.text
-            color: pill.checked ? root.accent : root.foreground
+            color: pill.checked && pill.accent ? root.accentForeground
+                : pill.checked ? root.accent : root.foreground
             font: pill.font
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
@@ -140,11 +145,11 @@ FocusScope {
         }
     }
 
-    // Rounded card container used for the right-side information panels
-    // (Quick Summary, Session Details, Presets).
+    // Theme geometry controls card corners: Sticky is square, while
+    // Spaced follows the effective Control Center rounding setting.
     component InfoCard: Rectangle {
         default property alias content: cardColumn.data
-        radius: 14
+        radius: root.elementRadius
         color: root.cardBackground
         border.color: root.divider
         border.width: 1
@@ -195,15 +200,15 @@ FocusScope {
         topPadding: 7
         bottomPadding: 7
         background: Rectangle {
-            radius: 10
-            color: actionBtn.primary ? root.accent : root.subtle
-            border.color: actionBtn.primary ? "transparent" : root.divider
-            border.width: actionBtn.primary ? 0 : 1
+            radius: root.elementRadius
+            color: actionBtn.primary ? root.accent : "transparent"
+            border.color: actionBtn.primary ? root.accent : (actionBtn.visualFocus ? root.accent : root.divider)
+            border.width: 1
             opacity: actionBtn.enabled ? 1 : 0.4
         }
         contentItem: Label {
             text: actionBtn.text
-            color: actionBtn.primary ? root.palette.base : root.foreground
+            color: actionBtn.primary ? root.accentForeground : root.foreground
             font.family: actionBtn.font.family
             font.pixelSize: actionBtn.font.pixelSize
             font.weight: actionBtn.primary ? Font.DemiBold : Font.Normal
@@ -227,15 +232,43 @@ FocusScope {
             to: parent.maximum
             value: parent.current
             editable: true
+            background: Rectangle {
+                radius: root.elementRadius
+                color: root.cardBackground
+                border.color: input.visualFocus ? root.accent : root.divider
+            }
             onValueModified: root.preference(parent.field, value)
         }
     }
 
     component SettingToggle: CheckBox {
+        id: toggle
         required property string field
         required property bool current
         Layout.fillWidth: true
         checked: current
+        indicator: Rectangle {
+            implicitWidth: 18
+            implicitHeight: 18
+            x: toggle.mirrored ? toggle.width - width : 0
+            y: toggle.topPadding + (toggle.availableHeight - height) / 2
+                                    radius: root.elementRadius
+            color: toggle.checked ? root.accent : "transparent"
+            border.color: toggle.visualFocus || toggle.checked ? root.accent : root.divider
+            Text {
+                anchors.centerIn: parent
+                visible: toggle.checked
+                text: "✓"
+                color: root.accentForeground
+                font.pixelSize: 13
+                font.bold: true
+            }
+        }
+        contentItem: PanelLabel {
+            text: toggle.text
+            leftPadding: toggle.indicator.width + toggle.spacing
+            verticalAlignment: Text.AlignVCenter
+        }
         onToggled: root.preference(field, checked)
     }
 
@@ -265,17 +298,24 @@ FocusScope {
                     spacing: 10
                     Layout.fillWidth: true
 
-                    // ARGVUS logo glyph — uses the same icon font as the
-                    // taskbar. The character is the ARGVUS triangle mark.
-                    Label {
-                        text: "󰣇"
+                    Rectangle {
+                        radius: root.elementRadius
                         color: root.accent
-                        font.pixelSize: 22
-                        textFormat: Text.PlainText
+                        implicitWidth: brandName.implicitWidth + 16
+                        implicitHeight: brandName.implicitHeight + 8
                         Layout.alignment: Qt.AlignVCenter
+                        Label {
+                            id: brandName
+                            anchors.centerIn: parent
+                            text: "ARGVUS"
+                            color: root.accentForeground
+                            font.bold: true
+                            font.weight: Font.DemiBold
+                            textFormat: Text.PlainText
+                        }
                     }
                     PanelLabel {
-                        text: root.label("app.name")
+                        text: root.label("app.name").replace(/^ARGVUS\s*/i, "")
                         font.pixelSize: 20
                         font.weight: Font.DemiBold
                         Layout.alignment: Qt.AlignVCenter
@@ -509,7 +549,7 @@ FocusScope {
                         Rectangle {
                             Layout.fillWidth: true
                             height: 6
-                            radius: 3
+                            radius: root.elementRadius
                             color: root.subtle
                             Rectangle {
                                 width: parent.width * Math.max(0, Math.min(1, root.snapshot.progress ?? 0))
@@ -565,7 +605,7 @@ FocusScope {
                                 checked: root.snapshot.preset === modelData
                                 onClicked: root.preference("preset", modelData)
                                 background: Rectangle {
-                                    radius: 10
+                                    radius: root.elementRadius
                                     color: parent.checked ? root.tabActive : "transparent"
                                     border.color: parent.checked ? root.tabActiveBorder : "transparent"
                                     border.width: parent.checked ? 1 : 0

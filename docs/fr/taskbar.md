@@ -44,7 +44,7 @@ La barre des tâches est une surface de shell aux côtés du Panneau de configur
 
 ## Horloge et Focus
 
-Le module de temps (`clock#time`) ouvre ou masque le popup ARGVUS Clock et transmet ses coordonnées de clic racine afin qu'il puisse s'aligner avec la barre des tâches et l'écran cliqués. L'indicateur de focus possède son propre groupe `focus` entre le groupe réseau/performance (`right-1`) et la date/heure (`right-0`). Il exécute `argvus focus status --taskbar --follow` sans charger GTK : lorsqu'il est inactif, il affiche l'icône du minuteur, et pendant une phase de focus ou de pause, il ajoute le `MM:SS` restant ; sa couleur identifie la phase et l'état en pause. Un clic dessus ouvre ou masque le popup Focus à la position de ce clic. Les deux popups se ferment également avec **Échap** ou un clic à l'extérieur.
+Le module de temps (`clock#time`) ouvre ou masque le popup ARGVUS Clock et transmet ses coordonnées de clic racine afin qu'il puisse s'aligner avec la barre des tâches et l'écran cliqués. L'indicateur de focus possède son propre groupe `focus` entre le groupe réseau/performance (`right-1`) et la date/heure (`right-0`). Il exécute `argvus focus status --taskbar --follow` sans charger GTK : lorsqu'il est inactif, il affiche l'icône du minuteur, et pendant une phase de focus ou de pause, il ajoute le `MM:SS` restant ; sa couleur identifie la phase et l'état en pause. Le survol de l’indicateur ouvre le panneau Focus Morphing intégré. Il se ferme cinq secondes après que le pointeur a quitté l’indicateur et le panneau ; un clic sur l’indicateur permet toujours de l’ouvrir ou de le fermer. Les deux popups se ferment également avec **Échap** ou un clic à l'extérieur.
 
 ## Rechargement
 

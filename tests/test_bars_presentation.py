@@ -71,7 +71,7 @@ class BarsPresentationTests(unittest.TestCase):
             self.assertEqual(presentation["taskbar"]["calendar"]["focus"], "#66a4cc")
             self.assertEqual(
                 {key: presentation["taskbar"][key] for key in (
-                    "marginTop", "marginRight", "marginBottom", "marginLeft", "radius"
+                    "marginTop", "marginRight", "marginBottom", "marginLeft", "radius", "elementRadius"
                 )},
                 {
                     "marginTop": 18,
@@ -79,8 +79,22 @@ class BarsPresentationTests(unittest.TestCase):
                     "marginBottom": 18,
                     "marginLeft": 18,
                     "radius": 4,
+                    "elementRadius": 4,
                 },
             )
+
+            settings["layout"]["variant"] = "sticky"
+            settings_path.write_text(json.dumps(settings))
+            subprocess.run([str(SCRIPT)], env=env, check=True, capture_output=True, text=True)
+            presentation = json.loads((runtime / "argvus/bars/presentation.json").read_text())
+            self.assertEqual(presentation["taskbar"]["radius"], 0)
+            self.assertEqual(presentation["taskbar"]["elementRadius"], 4)
+
+            settings["layout"]["window"]["rounded"] = False
+            settings_path.write_text(json.dumps(settings))
+            subprocess.run([str(SCRIPT)], env=env, check=True, capture_output=True, text=True)
+            presentation = json.loads((runtime / "argvus/bars/presentation.json").read_text())
+            self.assertEqual(presentation["taskbar"]["elementRadius"], 0)
 
 
 if __name__ == "__main__":

@@ -46,8 +46,10 @@ Item {
     property url contentSource
     signal loadFailed(string kind)
     signal backendFailed(string kind, bool wasReady)
+    signal focusHovered(TaskbarButton button)
     readonly property bool controlPanelOpen: panelOpen && panelKind === "sidebar"
     property bool panelLoaded: false
+    property bool takePanelFocus: true
     readonly property alias panelInput: panelMask
     readonly property bool panelVisible: panelOpen || panelDepth > 0.5
     readonly property string controlPanelSource: "file://" + (Quickshell.env("ARGVUS_CONTROL_PANEL_QML")
@@ -58,7 +60,7 @@ Item {
         showContent(button, "sidebar", controlPanelSource, "", fromShortcut)
     }
 
-    function showContent(button: TaskbarButton, kind: string, source: url, page: string, fromShortcut: bool): void {
+    function showContent(button: TaskbarButton, kind: string, source: url, page: string, fromShortcut: bool, takeFocus = true): void {
         if (!button?.visible || button.width <= 0)
             return
         presentationId++
@@ -70,6 +72,7 @@ Item {
         target = button
         panelKind = kind
         initialPage = page
+        takePanelFocus = takeFocus
         contentSource = source
         opening = false
         focusedOnce = windowActive
@@ -81,7 +84,8 @@ Item {
             updatePointerDismissal()
         else if (kind === "sidebar" && fromShortcut && !panelHover.hovered && !button.hovered)
             shortcutGraceTimer.restart()
-        focusPanel()
+        if (takePanelFocus)
+            focusPanel()
     }
 
     function closePanel(): void {
@@ -221,6 +225,8 @@ Item {
             if (root.candidate?.hovered && root.candidate.visible) {
                 if (root.candidate.styleKey === "sidebar") {
                     root.openPanel(root.candidate, false);
+                } else if (root.candidate.styleKey === "focus") {
+                    root.focusHovered(root.candidate);
                 } else {
                     root.target = root.candidate;
                     root.opening = true;
@@ -361,8 +367,10 @@ Item {
                 else {
                     content.panelTheme = Qt.binding(() => root.theme)
                     content.initialPage = Qt.binding(() => root.initialPage)
+                    if (root.panelKind === "focus")
+                        content.focusOnOpen = root.takePanelFocus
                 }
-                if (root.panelOpen)
+                if (root.panelOpen && root.takePanelFocus)
                     content.focusContent()
             }
             onStatusChanged: if (status === Loader.Error) {
