@@ -136,8 +136,7 @@ FocusScope {
         }
         contentItem: Label {
             text: pill.text
-            color: pill.checked && pill.accent ? root.accentForeground
-                : pill.checked ? root.accent : root.foreground
+            color: pill.checked ? root.accentForeground : root.foreground
             font: pill.font
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
@@ -296,7 +295,7 @@ FocusScope {
                 // App title
                 RowLayout {
                     spacing: 10
-                    Layout.fillWidth: true
+                    Layout.alignment: Qt.AlignLeft | Qt.AlignVCenter
 
                     Rectangle {
                         radius: root.elementRadius
@@ -315,18 +314,21 @@ FocusScope {
                         }
                     }
                     PanelLabel {
-                        text: root.label("app.name").replace(/^ARGVUS\s*/i, "")
+                        text: "Focus"
                         font.pixelSize: 20
                         font.weight: Font.DemiBold
                         Layout.alignment: Qt.AlignVCenter
                     }
                 }
 
+                Item { Layout.fillWidth: true }
+
                 // Top-level navigation pills
                 Row {
                     id: navigation
                     spacing: 4
-                    Layout.alignment: Qt.AlignVCenter
+                    Layout.alignment: Qt.AlignRight | Qt.AlignVCenter
+                    Layout.fillWidth: false
                     activeFocusOnTab: true
 
                     PillTab {
@@ -444,16 +446,28 @@ FocusScope {
                             }
                         }
 
+                        TextMetrics {
+                            id: remainingMetrics
+                            text: remaining.text
+                            font.family: root.panelTheme.applicationFontFamily ?? root.panelTheme.fontFamily ?? "sans-serif"
+                            font.pixelSize: 48
+                            font.weight: Font.Light
+                            font.letterSpacing: 2
+                        }
+
                         ColumnLayout {
                             anchors.centerIn: parent
                             spacing: 2
                             PanelLabel {
                                 id: remaining
                                 Layout.alignment: Qt.AlignHCenter
+                                Layout.maximumWidth: 180
                                 text: root.snapshot.remaining ?? ""
-                                font.pixelSize: 48
+                                wrapMode: Text.NoWrap
+                                font.pixelSize: Math.max(28, Math.min(48,
+                                    168 * 48 / Math.max(168, remainingMetrics.width)))
                                 font.weight: Font.Light
-                                font.letterSpacing: 2
+                                font.letterSpacing: 1.5
                             }
                             PanelLabel {
                                 id: status
