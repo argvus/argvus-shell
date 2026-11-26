@@ -90,3 +90,7 @@ Control Center의 패키지 작업(공식 저장소 및 AUR 업그레이드 포�
 녹화 표시기는 `argvus hypr-screenshot status --taskbar --follow`에서 상태를 받습니다. 이벤트 감시를 사용할 수 없으면 작업 표시줄이 기존 상태 명령을 매초 실행합니다.
 
 The taskbar Control Panel button, the shortcut, and the IPC command open the interactive Morphing panel inside the taskbar process; Esc or clicking outside closes it.
+
+## 작업 표시줄 미리 보기
+
+Focus는 기본적으로 작업 표시줄에 내장됩니다. Clock과 Calendar의 내장 패널도 사용해 보려면 작업 표시줄의 Quickshell을 `ARGVUS_MORPHING_PREVIEW=1`로 시작하세요. 좌표가 없는 명령은 포커스된 모니터에서 열립니다. 내장 패널은 작업 표시줄 테마와 앱 설정을 따릅니다. 미리 보기 플래그가 없으면 Clock과 Calendar는 계속 GTK 창을 사용하며, 내장 패널이 연결할 수 없을 때 GTK가 대체 수단이 됩니다.

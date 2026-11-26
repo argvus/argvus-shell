@@ -103,3 +103,7 @@ Saat jendela yang aktif milik pemutar yang tampil di bilah, judulnya disembunyik
 Klik kiri ikon baki mengaktifkan aplikasi dan memfokuskan jendela yang cocok, termasuk di ruang kerja lain. Klik kanan membuka menu aplikasi jika tersedia; klik tengah dan gulir tetap menjalankan tindakan aplikasi.
 
 The taskbar Control Panel button, the shortcut, and the IPC command open the interactive Morphing panel inside the taskbar process; Esc or clicking outside closes it.
+
+## Pratinjau bilah tugas
+
+Focus terintegrasi ke bilah tugas secara bawaan. Untuk mencoba panel Clock dan Calendar yang terintegrasi juga, jalankan Quickshell bilah tugas dengan `ARGVUS_MORPHING_PREVIEW=1`. Perintah tanpa koordinat memakai monitor yang sedang aktif. Panel terintegrasi mengikuti tema bilah tugas dan preferensi aplikasi. Tanpa flag pratinjau, Clock dan Calendar tetap memakai jendela GTK, dan GTK tetap menjadi cadangan saat panel terintegrasi tidak dapat terhubung.

@@ -97,3 +97,7 @@ Control Center میں پیکیج کے کام مکمل ہونے پر (بشمول 
 ٹرے آئیکن پر بایاں کلک ایپ کو فعال کر کے اس کی متعلقہ ونڈو پر فوکس کرتا ہے، چاہے وہ دوسرے ورک اسپیس میں ہو۔ دایاں کلک دستیاب ایپ مینو کھولتا ہے؛ درمیانی کلک اور اسکرول ایپ کے اعمال برقرار رکھتے ہیں۔
 
 The taskbar Control Panel button, the shortcut, and the IPC command open the interactive Morphing panel inside the taskbar process; Esc or clicking outside closes it.
+
+## ٹاسک بار کا پیش منظر
+
+Focus بطور طے شدہ ٹاسک بار میں مربوط ہے۔ Clock اور Calendar کے مربوط پینل بھی آزمانے کے لیے ٹاسک بار کا Quickshell، `ARGVUS_MORPHING_PREVIEW=1` کے ساتھ شروع کریں۔ مقام دیے بغیر کمانڈ فوکس والے مانیٹر پر کھلتی ہے۔ مربوط پینل ٹاسک بار کی تھیم اور ایپ کی ترجیحات استعمال کرتے ہیں۔ پیش منظر فلیگ کے بغیر Clock اور Calendar اپنی GTK ونڈوز استعمال کرتے رہتے ہیں، اور مربوط پینل کے منسلک نہ ہو سکنے پر GTK متبادل رہتا ہے۔

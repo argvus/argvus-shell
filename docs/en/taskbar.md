@@ -95,3 +95,7 @@ When the focused window belongs to a player shown in the taskbar, its window tit
 Left-click a tray icon to activate its application and focus its matching window, including on another workspace. Right-click opens the application menu when available; middle-click and scrolling remain application actions.
 
 The taskbar Control Panel button, the shortcut, and the IPC command open the interactive Morphing panel inside the taskbar process; Esc or clicking outside closes it.
+
+## Taskbar preview
+
+Focus is embedded in the taskbar by default. To also try the embedded Clock and Calendar panels, start the Taskbar’s Quickshell process with `ARGVUS_MORPHING_PREVIEW=1`. Commands without coordinates use the focused monitor. Embedded panels use the Taskbar theme and application preferences. Without the preview flag, Clock and Calendar keep using their GTK windows, and GTK remains the fallback whenever an embedded panel cannot attach.

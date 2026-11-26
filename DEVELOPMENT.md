@@ -231,3 +231,17 @@ The Keep Awake indicator runs `taskbar-keep-awake.sh` every two seconds. The
 script reads the request and observed Hypridle status through `status-json`
 and shows an error tooltip if application is pending or unavailable. Older
 power helpers remain compatible through the textual `status` command.
+
+## Embedded Taskbar panels
+
+The shared Morphing host loads the Control Panel and the Focus panel by default; the Clock and Calendar panels load in preview mode. Set `ARGVUS_MORPHING_PREVIEW=1` in the Taskbar process to enable them. `morphing.present` accepts a versioned JSON object with `kind`, `action`, optional `anchor` and optional `page`. It reports whether the shell accepted the request. `morphing.current` reports the active screen and backend readiness. If the application cannot attach, the Taskbar starts the existing GTK presentation. The `sidebar` IPC remains available for Control Panel callers. The application sockets are owned by the Rust applications.
+
+
+Build the application commands in the workspace with
+`cargo build -p argvus-clock -p argvus-focus -p argvus-taskbar-calendar`.
+Run the nested Wayland check from the Taskbar checkout.
+
+```sh
+ARGVUS_TEST_SHARED_BARS=1 ARGVUS_TEST_MORPHING_BIN=/path/to/argvus/target/debug \
+  python3 -m unittest discover -s tests -p test_shared_shell.py -k test_morphing_frontends
+```

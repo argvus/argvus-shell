@@ -95,3 +95,7 @@ Quando a janela em foco pertence a um leitor apresentado na barra, o título é 
 Clique com o botão esquerdo num ícone da bandeja para ativar a aplicação e focar a janela correspondente, mesmo noutro espaço de trabalho. O botão direito abre o menu da aplicação quando disponível; o botão do meio e a roda mantêm as ações da aplicação.
 
 O botão Control Panel da barra, o atalho e o comando IPC abrem o painel Morphing interativo no processo da barra; Esc ou clicar fora fecha o painel.
+
+## Pré-visualização na barra de tarefas
+
+O Focus é integrado na barra de tarefas por predefinição. Para experimentar também os painéis integrados do Clock e Calendar, inicie o Quickshell da barra de tarefas com `ARGVUS_MORPHING_PREVIEW=1`. Os comandos sem coordenadas usam o monitor com foco. Os painéis integrados seguem o tema da barra e as preferências da aplicação. Sem a flag de pré-visualização, o Clock e o Calendar continuam a usar as janelas GTK, e o GTK continua a ser o recurso sempre que um painel integrado não consegue ligar-se.

@@ -90,3 +90,7 @@ Control Center でのパッケージ操作（公式リポジトリと AUR の更
 録画インジケーターは `argvus hypr-screenshot status --taskbar --follow` から状態を受け取ります。イベント監視が利用できない場合、タスクバーは既存の状態取得コマンドを毎秒実行します。
 
 The taskbar Control Panel button, the shortcut, and the IPC command open the interactive Morphing panel inside the taskbar process; Esc or clicking outside closes it.
+
+## タスクバーのプレビュー
+
+Focus は既定でタスクバーに組み込まれます。Clock と Calendar の組み込みパネルも試すには、タスクバーの Quickshell を `ARGVUS_MORPHING_PREVIEW=1` で起動します。座標を指定しないコマンドはフォーカス中のモニターで開きます。組み込みパネルはタスクバーのテーマとアプリ設定を使います。プレビューフラグがない場合、Clock と Calendar は引き続き GTK ウィンドウを使い、組み込みパネルが接続できないときは GTK がフォールバックになります。

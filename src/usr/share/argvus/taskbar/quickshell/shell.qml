@@ -161,6 +161,28 @@ ShellRoot {
     }
 
     IpcHandler {
+        target: "morphing"
+
+        function current(): string {
+            const bar = taskbar.item as Taskbar;
+            return JSON.stringify(bar?.activeApplication() ?? {});
+        }
+
+        function present(payload: string): string {
+            const bar = taskbar.item as Taskbar;
+            let request;
+            try {
+                request = JSON.parse(payload);
+            } catch (_) {
+                return "unavailable";
+            }
+            if (request?.version !== 1)
+                return "incompatible";
+            return bar ? bar.presentApplication(request) : "unavailable";
+        }
+    }
+
+    IpcHandler {
         target: "sidebar"
 
         function toggle(): void {
@@ -193,8 +215,10 @@ ShellRoot {
 
         function reload(): void {
             const bar = taskbar.item as Taskbar;
-            if (bar)
+            if (bar) {
                 bar.reloadSidebarTheme();
+                debounce.restart();
+            }
         }
     }
 }

@@ -101,3 +101,7 @@ Control Center-এ প্যাকেজের কাজ শেষ হলে (�
 ট্রে আইকনে বাম ক্লিক অ্যাপ সক্রিয় করে এবং অন্য ওয়ার্কস্পেসেও তার সংশ্লিষ্ট উইন্ডোতে ফোকাস করে। ডান ক্লিক উপলব্ধ অ্যাপ মেনু খোলে; মাঝের ক্লিক ও স্ক্রল অ্যাপের কাজ বজায় রাখে।
 
 The taskbar Control Panel button, the shortcut, and the IPC command open the interactive Morphing panel inside the taskbar process; Esc or clicking outside closes it.
+
+## টাস্কবার প্রিভিউ
+
+Focus ডিফল্টভাবে টাস্কবারে সমন্বিত থাকে। Clock ও Calendar-এর সমন্বিত প্যানেলও পরীক্ষা করতে `ARGVUS_MORPHING_PREVIEW=1` দিয়ে টাস্কবারের Quickshell চালু করুন। অবস্থান দেওয়া না থাকলে সক্রিয় পর্দায় খুলবে। সমন্বিত ভিউ টাস্কবার থিম ও অ্যাপের সেটিংস ব্যবহার করে। প্রিভিউ ফ্ল্যাগ ছাড়া Clock ও Calendar তাদের GTK উইন্ডো ব্যবহার করে, এবং সমন্বিত প্যানেল সংযোগ করতে না পারলে GTK বিকল্প হিসেবে থাকে।

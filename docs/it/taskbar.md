@@ -92,3 +92,7 @@ L’indicatore delle notifiche segue la modalità Non disturbare di Dunst con `a
 L’indicatore di registrazione riceve lo stato da `argvus hypr-screenshot status --taskbar --follow`. Se il monitoraggio degli eventi non è disponibile, la barra delle applicazioni esegue il comando di stato esistente ogni secondo.
 
 Il pulsante Control Panel della barra, la scorciatoia e il comando IPC aprono il pannello Morphing interattivo nel processo della barra; Esc o un clic esterno lo chiude.
+
+## Anteprima nella barra delle applicazioni
+
+Focus è integrato nella barra delle applicazioni per impostazione predefinita. Per provare anche i pannelli integrati di Clock e Calendar, avvia Quickshell della barra delle applicazioni con `ARGVUS_MORPHING_PREVIEW=1`. I comandi senza coordinate usano il monitor attivo. I pannelli integrati seguono il tema della barra e le preferenze dell’app. Senza l’opzione di anteprima, Clock e Calendar continuano a usare le rispettive finestre GTK, e GTK resta la soluzione di riserva quando un pannello integrato non riesce a collegarsi.

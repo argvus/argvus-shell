@@ -90,3 +90,7 @@ argvus sessionctl restart taskbar
 Индикатор записи получает состояние через `argvus hypr-screenshot status --taskbar --follow`. Если отслеживание событий недоступно, панель задач запускает прежнюю команду проверки состояния раз в секунду.
 
 The taskbar Control Panel button, the shortcut, and the IPC command open the interactive Morphing panel inside the taskbar process; Esc or clicking outside closes it.
+
+## Предпросмотр в панели задач
+
+Focus по умолчанию встроен в панель задач. Чтобы также попробовать встроенные панели Clock и Calendar, запустите Quickshell панели задач с `ARGVUS_MORPHING_PREVIEW=1`. Команды без координат открывают панель на активном мониторе. Встроенные панели используют тему панели задач и настройки приложений. Без флага предпросмотра Clock и Calendar продолжают использовать окна GTK, а GTK остаётся резервным вариантом, если встроенная панель не может подключиться.

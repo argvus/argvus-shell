@@ -6,6 +6,32 @@ Item {
     id: root
     required property int barHeight
     required property bool bottomBar
+    required property bool windowActive
+    readonly property bool activatingKeyboard: keyboardGrace.running
+    readonly property bool externalKeyboard: panelContent?.choosingFile === true
+    property bool focusedOnce: false
+    property real lastCalendarDismissal: 0
+    property int presentationId: 0
+    readonly property var panelContent: panelLoader.item
+    readonly property string currentPage: panelContent?.page ?? ""
+    readonly property bool ready: !!panelContent && (controlPanelOpen || panelContent.backendReady === true)
+
+    onWindowActiveChanged: {
+        if (!panelOpen)
+            return
+        if (windowActive) {
+            focusedOnce = true
+        } else if (panelKind === "taskbar-calendar" && focusedOnce && !activatingKeyboard
+                   && !panelHover.hovered && !panelContent?.auxiliaryFocus) {
+            lastCalendarDismissal = Date.now()
+            closePanel()
+        }
+    }
+
+    Timer {
+        id: keyboardGrace
+        interval: root.panelKind === "taskbar-calendar" ? 800 : 180
+    }
     required property var theme
     required property color backgroundColor
     required property int screenHeight
@@ -13,49 +39,95 @@ Item {
     readonly property int tooltipCapacity: Math.ceil(fontSize * 9 + 24)
     readonly property int capacity: Math.max(tooltipCapacity, screenHeight - barHeight - oppositeGap + 4)
     property bool panelOpen: false
-    property real panelDepth: panelOpen ? Math.max(0, capacity - 4) : 0
+    property real panelDepth: panelOpen && !externalKeyboard ? Math.min(Math.max(0, capacity - 4),
+        panelContent?.preferredHeight ?? capacity - 4) : 0
+    property string panelKind: ""
+    property string initialPage: ""
+    property url contentSource
+    signal loadFailed(string kind)
+    signal backendFailed(string kind, bool wasReady)
+    readonly property bool controlPanelOpen: panelOpen && panelKind === "sidebar"
     property bool panelLoaded: false
     readonly property alias panelInput: panelMask
     readonly property bool panelVisible: panelOpen || panelDepth > 0.5
-    readonly property string panelSource: "file://" + (Quickshell.env("ARGVUS_CONTROL_PANEL_QML")
+    readonly property string controlPanelSource: "file://" + (Quickshell.env("ARGVUS_CONTROL_PANEL_QML")
         || (Quickshell.env("ARGVUS_SYSTEM_CONFIG") || "/usr/share/argvus")
         + "/control-panel/config/quickshell/argvus-control-panel") + "/EmbeddedPanel.qml"
 
     function openPanel(button: TaskbarButton, fromShortcut = false): void {
-        openDelay.stop(); closeDelay.stop(); panelCloseDelay.stop(); shortcutGraceTimer.stop(); candidate = null
+        showContent(button, "sidebar", controlPanelSource, "", fromShortcut)
+    }
+
+    function showContent(button: TaskbarButton, kind: string, source: url, page: string, fromShortcut: bool): void {
+        if (!button?.visible || button.width <= 0)
+            return
+        presentationId++
+        openDelay.stop()
+        closeDelay.stop()
+        panelCloseDelay.stop()
+        shortcutGraceTimer.stop()
+        candidate = null
         target = button
+        panelKind = kind
+        initialPage = page
+        contentSource = source
         opening = false
-        panelLoaded = true
+        focusedOnce = windowActive
         panelOpen = true
-        if (fromShortcut && !panelHover.hovered && !button.hovered)
+        panelLoaded = true
+        if (kind !== "sidebar")
+            keyboardGrace.restart()
+        if (kind !== "sidebar" && kind !== "taskbar-calendar")
+            updatePointerDismissal()
+        else if (kind === "sidebar" && fromShortcut && !panelHover.hovered && !button.hovered)
             shortcutGraceTimer.restart()
+        focusPanel()
     }
 
     function closePanel(): void {
         openDelay.stop(); closeDelay.stop(); panelCloseDelay.stop(); shortcutGraceTimer.stop()
+        keyboardGrace.stop()
         panelOpen = false
+        if (panelKind !== "sidebar")
+            panelLoaded = false
+    }
+
+    function updatePointerDismissal(): void {
+        if (panelKind === "sidebar" || panelKind === "taskbar-calendar")
+            return
+        if (panelOpen && !panelHover.hovered && !target?.hovered)
+            panelCloseDelay.restart()
+        else
+            panelCloseDelay.stop()
     }
 
     function togglePanel(button: TaskbarButton): void {
-        if (panelOpen)
+        if (controlPanelOpen)
             closePanel()
         else
             openPanel(button, true)
     }
 
+    function requestPage(page: string): void {
+        if (panelKind === "clock" && page !== "") {
+            initialPage = page
+            panelContent?.showPage(page)
+        }
+    }
+
     function focusPanel(): void {
-        if (panelLoader.item)
-            panelLoader.item.focusContent()
+        if (panelContent)
+            panelContent.focusContent()
     }
 
     function reloadTheme(): void {
-        if (panelLoader.item)
-            panelLoader.item.reloadTheme()
+        if (panelKind === "sidebar" && panelContent)
+            panelContent.reloadTheme()
     }
 
     function reloadCards(): void {
-        if (panelLoader.item)
-            panelLoader.item.reloadCards()
+        if (panelKind === "sidebar" && panelContent)
+            panelContent.reloadCards()
     }
 
     readonly property int fontSize: theme.fontSize ?? 13
@@ -65,7 +137,7 @@ Item {
     property bool opening: false
     readonly property bool shown: !panelVisible && opening && !!target?.tooltip.trim()
     readonly property int duration: shown ? (depth > 0 ? 200 : 180) : 150
-    readonly property real desiredWidth: Math.min(Math.max(0, width - 40), (panelVisible ? (panelLoader.item?.preferredWidth ?? 350) : Math.min(360, Math.max(180, tooltip.implicitWidth + 24))))
+    readonly property real desiredWidth: Math.min(Math.max(0, width - 40), (panelVisible ? (panelContent?.preferredWidth ?? 350) : Math.min(360, Math.max(180, tooltip.implicitWidth + 24))))
     readonly property real edgeInset: Math.max(0, theme.radius ?? 0) + 16
     property real center: {
         if (!target)
@@ -76,11 +148,16 @@ Item {
         const inset = Math.min(width / 2, desiredWidth / 2 + edgeInset);
         return Math.max(inset, Math.min(width - inset, x));
     }
-    property real span: shown || panelOpen ? desiredWidth : 0
+    property real span: shown || (panelOpen && !externalKeyboard) ? desiredWidth : 0
     property real depth: panelVisible ? panelDepth : (shown ? Math.min(tooltipCapacity - 2, tooltip.implicitHeight + 24) : 0)
-    property real neck: shown || panelOpen ? 13 : 0
+    property real neck: shown || (panelOpen && !externalKeyboard) ? 13 : 0
 
     function hoverChanged(button: TaskbarButton): void {
+        if (panelOpen && panelKind !== "sidebar") {
+            if (target === button)
+                updatePointerDismissal();
+            return;
+        }
         if (button.styleKey === "sidebar") {
             if (button.hovered && button.visible) {
                 closeDelay.stop();
@@ -118,6 +195,14 @@ Item {
         }
     }
 
+    function invalidate(button: TaskbarButton): void {
+        dismiss(button)
+        if (target === button) {
+            closePanel()
+            target = null
+        }
+    }
+
     function dismiss(button: TaskbarButton): void {
         if (candidate === button) {
             candidate = null;
@@ -152,7 +237,7 @@ Item {
 
     Timer {
         id: panelCloseDelay
-        interval: 180
+        interval: root.panelKind === "sidebar" ? 180 : 5000
         onTriggered: {
             if (root.panelOpen && !shortcutGraceTimer.running && !panelHover.hovered && !root.target?.hovered)
                 root.closePanel();
@@ -237,12 +322,13 @@ Item {
         id: panelMask
         x: root.center - root.span / 2 + 3
         y: root.bottomBar ? root.capacity - root.depth + 3 : root.barHeight + 3
-        width: root.panelOpen ? Math.max(0, root.span - 6) : 0
-        height: root.panelOpen ? Math.max(0, root.depth - 6) : 0
+        width: root.panelOpen && !root.externalKeyboard ? Math.max(0, root.span - 6) : 0
+        height: root.panelOpen && !root.externalKeyboard ? Math.max(0, root.depth - 6) : 0
     }
 
     Item {
         id: panelArea
+        visible: !root.externalKeyboard
         x: root.center - root.span / 2 + 3
         y: root.bottomBar ? root.capacity - root.depth + 3 : root.barHeight + 3
         width: root.panelVisible ? Math.max(0, root.span - 6) : 0
@@ -251,7 +337,9 @@ Item {
         HoverHandler {
             id: panelHover
             onHoveredChanged: {
-                if (hovered) {
+                if (root.panelKind !== "sidebar") {
+                    root.updatePointerDismissal();
+                } else if (hovered) {
                     shortcutGraceTimer.stop();
                     panelCloseDelay.stop();
                 } else if (root.panelOpen && !shortcutGraceTimer.running && !root.target?.hovered) {
@@ -262,23 +350,53 @@ Item {
         Loader {
             id: panelLoader
             width: Math.max(1, root.desiredWidth - 6)
-            height: Math.max(1, root.capacity - 10)
+            height: Math.max(1, Math.min(root.capacity - 10, (root.panelContent?.preferredHeight ?? root.capacity) - 6))
             active: root.panelLoaded
-            source: root.panelSource
+            source: root.contentSource
             visible: root.panelVisible
             onLoaded: {
-                item.sidebarVisible = Qt.binding(() => root.panelOpen)
+                const content = root.panelContent
+                if (root.panelKind === "sidebar")
+                    content.sidebarVisible = Qt.binding(() => root.controlPanelOpen)
+                else {
+                    content.panelTheme = Qt.binding(() => root.theme)
+                    content.initialPage = Qt.binding(() => root.initialPage)
+                }
                 if (root.panelOpen)
-                    item.focusContent()
+                    content.focusContent()
             }
             onStatusChanged: if (status === Loader.Error) {
-                console.warn("Cannot load Control Panel:", source)
-                root.panelOpen = false
-                root.panelLoaded = false
+                console.warn("Cannot load taskbar panel:", source)
+                const kind = root.panelKind
+                const id = root.presentationId
+                Qt.callLater(() => {
+                    if (status === Loader.Error && root.presentationId === id) {
+                        root.closePanel()
+                        root.panelLoaded = false
+                        root.loadFailed(kind)
+                    }
+                })
             }
             Connections {
                 target: panelLoader.item
-                function onCloseRequested(): void { root.panelOpen = false }
+                ignoreUnknownSignals: true
+                function onCloseRequested(): void { root.closePanel() }
+                function onKeyboardRequested(): void {
+                    if (root.panelOpen) {
+                        keyboardGrace.restart()
+                        root.focusPanel()
+                    }
+                }
+                function onBackendFailed(wasReady: bool): void {
+                    const kind = root.panelKind
+                    const id = root.presentationId
+                    Qt.callLater(() => {
+                        if (root.panelOpen && root.presentationId === id) {
+                            root.closePanel()
+                            root.backendFailed(kind, wasReady)
+                        }
+                    })
+                }
             }
         }
     }

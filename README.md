@@ -45,4 +45,4 @@ builds, checksums, and releases.
 
 SPDX: `GPL-3.0-only`. See [LICENSE](LICENSE).
 
-The Control Panel button loads the installed panel QML into the taskbar’s Morphing surface. For local development, set `ARGVUS_CONTROL_PANEL_QML` to the directory containing `EmbeddedPanel.qml` before starting the taskbar Quickshell process. The existing shortcut still opens the standalone sidebar during this transition.
+The Control Panel button loads the installed panel QML into the taskbar’s Morphing surface. For local development, set `ARGVUS_CONTROL_PANEL_QML` to the directory containing `EmbeddedPanel.qml` before starting the taskbar Quickshell process. The Sidebar IPC accepts the existing Control Panel shortcut. Focus is embedded in the taskbar by default; set `ARGVUS_MORPHING_PREVIEW=1` in the Taskbar process to also try the embedded Clock and Calendar panels with a matching `argvus` package.

@@ -13,7 +13,7 @@ SCRIPT = Path(__file__).resolve().parents[1] / "src/usr/share/argvus/taskbar/sh/
 
 
 class BarsPresentationTests(unittest.TestCase):
-    def test_spaced_mode_projects_taskbar_margins_and_rounding(self):
+    def test_spaced_mode_projects_taskbar_geometry_and_panel_theme(self):
         Path("/tmp/argvus").mkdir(exist_ok=True)
         with tempfile.TemporaryDirectory(dir="/tmp/argvus") as directory:
             root = Path(directory)
@@ -42,8 +42,15 @@ class BarsPresentationTests(unittest.TestCase):
                 "appearance": {"theme": "argvus-dark"},
                 "taskbar": {"shape": {"height": 24}},
                 "effects": {},
-                "fonts": {"targets": {}},
+                "fonts": {"targets": {"apps": {"family": "Inter", "size": 14}}},
             }
+            theme = root / "data/generated/theme/current"
+            for consumer, stylesheet in {
+                "time": "@define-color time_break #5fb38a;\n@define-color time_fg #e8e8e8;\n",
+                "taskbar-calendar": "@define-color argvus_accent #66a4cc;\n",
+            }.items():
+                (theme / consumer).mkdir(parents=True)
+                (theme / consumer / "theme.css").write_text(stylesheet)
             settings_path = root / "settings.json"
             settings_path.write_text(json.dumps(settings))
             env = dict(
@@ -57,6 +64,11 @@ class BarsPresentationTests(unittest.TestCase):
             subprocess.run([str(SCRIPT)], env=env, check=True, capture_output=True, text=True)
             presentation = json.loads((runtime / "argvus/bars/presentation.json").read_text())
 
+            self.assertEqual(presentation["taskbar"]["applicationFontFamily"], "Inter")
+            self.assertEqual(presentation["taskbar"]["applicationFontSize"], 14)
+            self.assertEqual(presentation["taskbar"]["time"]["shortBreak"], "#5fb38a")
+            self.assertEqual(presentation["taskbar"]["time"]["foreground"], "#e8e8e8")
+            self.assertEqual(presentation["taskbar"]["calendar"]["focus"], "#66a4cc")
             self.assertEqual(
                 {key: presentation["taskbar"][key] for key in (
                     "marginTop", "marginRight", "marginBottom", "marginLeft", "radius"

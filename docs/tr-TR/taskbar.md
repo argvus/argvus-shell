@@ -101,3 +101,7 @@ Odaktaki pencere çubukta gösterilen oynatıcıya aitse tekrarları önlemek i�
 Tepsi simgesine sol tıklamak uygulamayı etkinleştirir ve başka bir çalışma alanında olsa bile eşleşen pencereye odaklanır. Sağ tıklama varsa uygulama menüsünü açar; orta tıklama ve kaydırma uygulama eylemlerini korur.
 
 The taskbar Control Panel button, the shortcut, and the IPC command open the interactive Morphing panel inside the taskbar process; Esc or clicking outside closes it.
+
+## Görev çubuğu önizlemesi
+
+Focus varsayılan olarak görev çubuğuna yerleşiktir. Yerleşik Clock ve Calendar panellerini de denemek için görev çubuğunun Quickshell sürecini `ARGVUS_MORPHING_PREVIEW=1` ile başlatın. Koordinat verilmeyen komutlar odaktaki monitörü kullanır. Yerleşik paneller görev çubuğu temasını ve uygulama ayarlarını izler. Önizleme bayrağı olmadan Clock ve Calendar GTK pencerelerini kullanmaya devam eder ve yerleşik panel bağlanamadığında GTK yedek olarak kalır.

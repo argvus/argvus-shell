@@ -65,17 +65,45 @@ Scope {
     required property var presentation
     property bool displayed: true
     property var layerOrigins: ({})
-    property string activeSidebarScreen: ""
+    property string activePanelScreen: ""
     signal sidebarCommand(string action, string targetScreen)
+    property var panelWindows: ({})
+    readonly property bool morphingPreview: Quickshell.env("ARGVUS_MORPHING_PREVIEW") === "1"
 
-    function closeCompetingPopups(): void {
-        invoke(["gapplication", "action", "sh.argvus.Focus", "close"], 0, 0);
-        invoke(["gapplication", "action", "sh.argvus.Clock", "close"], 0, 0);
-        invoke(["argvus", "taskbar-calendar", "hide"], 0, 0);
+    function activeApplication(): var {
+        return panelWindows[activePanelScreen]?.activeApplication() ?? {};
+    }
+
+    function presentApplication(request: var): string {
+        const { kind, action, page, anchor } = request;
+        if (!displayed || (kind !== "focus" && !morphingPreview) || !["focus", "clock", "taskbar-calendar"].includes(kind) || !["show", "toggle", "hide"].includes(action))
+            return "unavailable";
+        if (action === "hide") {
+            return panelWindows[activePanelScreen]?.hideApplication(kind) ? "accepted" : "unavailable";
+        }
+        if (anchor && (!Number.isInteger(anchor.x) || !Number.isInteger(anchor.y)))
+            return "unavailable";
+        const screen = anchor
+            ? Quickshell.screens.find(screen => anchor.x >= screen.x && anchor.x < screen.x + screen.width
+                && anchor.y >= screen.y && anchor.y < screen.y + screen.height)?.name
+            : Hyprland.focusedMonitor?.name ?? Quickshell.screens[0]?.name;
+        if (!screen || !panelWindows[screen])
+            return "unavailable";
+        return panelWindows[screen].presentApplication(kind, action, page ?? "", anchor)
+            ? "accepted" : "unavailable";
+    }
+
+    function closeCompetingPopups(selected = ""): void {
+        if (selected !== "focus")
+            invoke(["gapplication", "action", "sh.argvus.Focus", "close"], 0, 0);
+        if (selected !== "clock")
+            invoke(["gapplication", "action", "sh.argvus.Clock", "close"], 0, 0);
+        if (selected !== "taskbar-calendar")
+            invoke(["env", "ARGVUS_TASKBAR_GTK=1", "argvus", "taskbar-calendar", "hide"], 0, 0);
     }
 
     function toggleSidebar(): void {
-        if (activeSidebarScreen !== "")
+        if (activePanelScreen !== "")
             closeSidebar();
         else
             openSidebar();
@@ -404,6 +432,76 @@ Scope {
             property bool revealed: false
             readonly property bool expanded: root.presentation.utilityExpanded === true || revealed
 
+            property string registeredScreen: ""
+            Component.onCompleted: {
+                registeredScreen = modelData.name
+                root.panelWindows[registeredScreen] = bar
+            }
+            Component.onDestruction: {
+                if (root.panelWindows[registeredScreen] === bar) {
+                    delete root.panelWindows[registeredScreen]
+                    if (root.activePanelScreen === registeredScreen)
+                        root.activePanelScreen = ""
+                }
+            }
+
+            property var gtkFallback: null
+
+            function activeApplication(): var {
+                return morph.panelOpen
+                    ? { kind: morph.panelKind, screen: registeredScreen, ready: morph.ready, page: morph.currentPage }
+                    : {};
+            }
+
+            function hideApplication(kind: string): bool {
+                if (!morph.panelOpen || morph.panelKind !== kind)
+                    return false;
+                morph.closePanel();
+                return true;
+            }
+
+            function presentApplication(kind: string, action: string, page: string, position: var): bool {
+                const anchor = kind === "focus" ? focusButton : kind === "clock" ? clockButton : dateButton;
+                if (!anchor.visible || anchor.width <= 0)
+                    return false;
+                if (kind === "taskbar-calendar" && action === "toggle"
+                    && Date.now() - morph.lastCalendarDismissal < 400)
+                    return true;
+                if (morph.panelOpen && morph.panelKind === kind) {
+                    if (action === "toggle")
+                        morph.closePanel();
+                    else {
+                        morph.requestPage(page);
+                        morph.focusPanel();
+                    }
+                    return true;
+                }
+                gtkFallback = ["env", "ARGVUS_TASKBAR_GTK=1", "argvus", kind];
+                if (kind === "clock" && page)
+                    gtkFallback.push("--page", page);
+                if (kind === "taskbar-calendar")
+                    gtkFallback.push("show");
+                if (position) {
+                    gtkFallback.push("--x", String(position.x), "--y", String(position.y));
+                    if (Number.isInteger(position.bar_bottom))
+                        gtkFallback.push("--bar-bottom", String(position.bar_bottom));
+                    if (Number.isInteger(position.bar_right))
+                        gtkFallback.push("--bar-right", String(position.bar_right));
+                }
+                root.closeCompetingPopups(kind);
+                const source = kind === "focus" ? "FocusMorphingPanel.qml"
+                    : kind === "clock" ? "ClockMorphingPanel.qml" : "CalendarMorphingPanel.qml";
+                morph.showContent(anchor, kind, Qt.resolvedUrl(source), page, false);
+                return true;
+            }
+
+            function fallback(): void {
+                if (gtkFallback) {
+                    root.invoke(gtkFallback, 0, 0);
+                    gtkFallback = null;
+                }
+            }
+
             Timer {
                 id: revealDelay
                 interval: 80
@@ -420,7 +518,8 @@ Scope {
             }
             WlrLayershell.namespace: "argvus-taskbar-visual"
             exclusionMode: ExclusionMode.Ignore
-            WlrLayershell.keyboardFocus: morph.panelOpen ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
+            WlrLayershell.keyboardFocus: !morph.panelOpen || morph.externalKeyboard ? WlrKeyboardFocus.None
+                : morph.activatingKeyboard ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.OnDemand
             mask: Region {
                 item: barContent
                 Region { item: morph.panelInput; intersection: Intersection.Combine }
@@ -480,17 +579,20 @@ Scope {
                 id: morph
                 anchors.fill: parent
                 barHeight: bar.barHeight
-                screenHeight: bar.modelData.height - (bar.bottomBar ? (root.presentation.marginBottom ?? 0) : (root.presentation.marginTop ?? 0))
+                screenHeight: (bar.modelData?.height ?? 0) - (bar.bottomBar ? (root.presentation.marginBottom ?? 0) : (root.presentation.marginTop ?? 0))
                 oppositeGap: bar.bottomBar ? (root.presentation.windowGapTop ?? 0) : (root.presentation.windowGapBottom ?? 0)
                 bottomBar: bar.bottomBar
+                windowActive: bar.contentItem.Window.active
                 theme: root.presentation
                 backgroundColor: bar.backgroundColor
+                onLoadFailed: kind => { if (kind !== "sidebar") bar.fallback() }
+                onBackendFailed: (_, wasReady) => { if (!wasReady) bar.fallback() }
                 onPanelOpenChanged: {
                     if (panelOpen) {
-                        root.activeSidebarScreen = bar.modelData.name;
-                        root.sidebarCommand("close-others", bar.modelData.name);
-                    } else if (root.activeSidebarScreen === bar.modelData.name) {
-                        root.activeSidebarScreen = "";
+                        root.activePanelScreen = bar.registeredScreen;
+                        root.sidebarCommand("close-others", bar.registeredScreen);
+                    } else if (root.activePanelScreen === bar.registeredScreen) {
+                        root.activePanelScreen = "";
                     }
                 }
             }
@@ -498,11 +600,11 @@ Scope {
             Connections {
                 target: root
                 function onSidebarCommand(action: string, targetScreen: string): void {
-                    if (action === "open" && bar.modelData.name === targetScreen)
+                    if (action === "open" && bar.registeredScreen === targetScreen)
                         morph.openPanel(sidebarButton, true);
                     else if (action === "close")
                         morph.closePanel();
-                    else if (action === "close-others" && bar.modelData.name !== targetScreen)
+                    else if (action === "close-others" && bar.registeredScreen !== targetScreen)
                         morph.closePanel();
                     else if (action === "reload-theme")
                         morph.reloadTheme();
@@ -512,6 +614,12 @@ Scope {
             }
 
             onWindowConnected: geometryRefresh.restart()
+
+            function absolutePosition(x: real, y: real): var {
+                const origin = root.layerOrigins[modelData.name];
+                return origin ? { x: Math.round(x + origin.x), y: Math.round(y - barContent.y + origin.y) }
+                    : { x: Math.round(x + modelData.x), y: Math.round(y + modelData.y) };
+            }
 
             function invoke(command: var, x: real, y: real): void {
                 const origin = root.layerOrigins[modelData.name];
@@ -649,7 +757,6 @@ Scope {
 
             component StyledButton: TaskbarButton {
                 id: button
-                required property string styleKey
                 tooltip: tooltipLabels.values?.[styleKey] || label
                 readonly property var adjustment: root.iconAdjustments[styleKey] ?? ({})
                 marginLeft: Math.max(0, adjustment.left ?? 0)
@@ -667,13 +774,14 @@ Scope {
                         tooltipQueries.request(styleKey);
                     morph.hoverChanged(button);
                 }
-                onVisibleChanged: if (!visible) morph.dismiss(button)
+                onVisibleChanged: if (!visible || width <= 0) morph.invalidate(button)
+                onWidthChanged: if (width <= 0) morph.invalidate(button)
                 onTooltipDismissed: {
                     morph.dismiss(button);
-                    if (styleKey !== "sidebar")
-                        morph.panelOpen = false;
+                    if (morph.controlPanelOpen && styleKey !== "sidebar")
+                        morph.closePanel();
                 }
-                Component.onDestruction: morph.dismiss(button)
+                Component.onDestruction: morph.invalidate(button)
             }
 
             component MediaButton: StyledButton {
@@ -730,6 +838,10 @@ Scope {
                 onClicked: (x, y, button) => {
                     if (button === Qt.LeftButton && providerId === "power_profile")
                         root.cyclePowerProfile();
+                    else if (button === Qt.LeftButton && (providerId === "focus" || providerId === "date")
+                        && (providerId === "focus" || root.morphingPreview) && bar.presentApplication(providerId === "focus" ? "focus" : "taskbar-calendar",
+                            "toggle", "", bar.absolutePosition(x, y)))
+                        return;
                     else if (button === Qt.LeftButton && indicator?.spec.toggleCommand)
                         indicator.togglePicker();
                     else
@@ -865,16 +977,25 @@ Scope {
 
                 Chip {
                     id: focusGroup
-                    IndicatorButton { providerId: "focus"; height: focusGroup.buttonHeight }
+                    IndicatorButton {
+                        id: focusButton
+                        providerId: "focus"
+                        height: focusGroup.buttonHeight
+                    }
                 }
 
                 Chip {
                     id: dateGroup
                     horizontalPadding: 19
                     buttonSpacing: root.iconSpacing
-                    IndicatorButton { providerId: "date"; height: dateGroup.buttonHeight }
+                    IndicatorButton {
+                        id: dateButton
+                        providerId: "date"
+                        height: dateGroup.buttonHeight
+                    }
                     StyledButton {
                         height: dateGroup.buttonHeight
+                        id: clockButton
                         styleKey: "clock"
                         tooltip: tooltipQueries.clock
                         glyph: label ? "󰅐" : ""
@@ -886,7 +1007,8 @@ Scope {
                         fontFamily: root.presentation.fontFamily ?? "IBM Plex Mono"
                         fontSize: root.presentation.fontSize ?? 13
                         onClicked: (x, y, button) => {
-                            if (button === Qt.LeftButton)
+                            if (button === Qt.LeftButton && (!root.morphingPreview
+                                || !bar.presentApplication("clock", "toggle", "", bar.absolutePosition(x, y))))
                                 bar.invoke(["argvus", "clock", "--toggle", "--x", "{x}", "--y", "{y}"], x, y);
                         }
                     }
@@ -915,10 +1037,10 @@ Scope {
                     rightPadding: Math.ceil(root.iconSpacing / 2)
                     id: sidebarButton
                     styleKey: "sidebar"
-                    glyph: morph.panelOpen || sidebar.text().trim() === "open" ? "" : "󰍜"
+                    glyph: morph.controlPanelOpen || sidebar.text().trim() === "open" ? "" : "󰍜"
                     onClicked: (_, _, button) => {
                         if (button === Qt.LeftButton) {
-                            if (!morph.panelOpen)
+                            if (!morph.controlPanelOpen)
                                 root.closeCompetingPopups();
                             morph.togglePanel(sidebarButton);
                         }

@@ -26,7 +26,16 @@ class SharedShellTest(unittest.TestCase):
         with tempfile.TemporaryDirectory(dir="/tmp/argvus") as directory:
             self.check_shell(Path(directory))
 
-    def check_shell(self, root):
+    @unittest.skipUnless(
+        os.environ.get("ARGVUS_TEST_MORPHING_BIN") and shutil.which("wtype"),
+        "requires ARGVUS_TEST_MORPHING_BIN and wtype",
+    )
+    def test_morphing_frontends(self):
+        Path("/tmp/argvus").mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(dir="/tmp/argvus") as directory:
+            self.check_shell(Path(directory), self.check_morphing)
+
+    def check_shell(self, root, check=None):
         parent = Path(os.environ["XDG_RUNTIME_DIR"]) / os.environ["WAYLAND_DISPLAY"]
         runtime = root / "argvus/bars"
         runtime.mkdir(parents=True)
@@ -87,7 +96,7 @@ esac
                 ))
                 env["WAYLAND_DISPLAY"] = next(path.name for path in root.glob("wayland-*") if path.is_socket())
                 env["HYPRLAND_INSTANCE_SIGNATURE"] = next(root.glob("hypr/*/.socket.sock")).parent.name
-                self.check_surfaces(root, runtime, env)
+                (check or self.check_surfaces)(root, runtime, env)
             finally:
                 self.stop(compositor)
 
@@ -130,6 +139,156 @@ esac
                 self.fail(f"{error}\n{(root / 'shell.log').read_text()}")
             finally:
                 self.stop(shell)
+
+    def check_morphing(self, root, runtime, env):
+        commands = Path(env["ARGVUS_TEST_MORPHING_BIN"])
+        wrapper = root / "bin" / "argvus"
+        wrapper.unlink()
+        wrapper.write_text(
+            r"""#!/bin/sh
+case "$1 $2" in
+  "focus status") printf '%s\n' '{"text":"Focus","status":"focus"}'; exec sleep 60 ;;
+esac
+if [ "$1" = clock ] && [ -e "$XDG_RUNTIME_DIR/old-clock" ]; then
+  shift
+  exec /usr/lib/argvus/commands/clock "$@"
+fi
+if [ -n "${ARGVUS_TEST_MORPHING_DISPATCHER:-}" ]; then
+  exec "$ARGVUS_TEST_MORPHING_DISPATCHER" "$@"
+fi
+case "$1" in
+  focus|clock|taskbar-calendar)
+    name="$1"; shift
+    exec "$ARGVUS_TEST_MORPHING_BIN/argvus-$name" "$@"
+    ;;
+esac
+"""
+        )
+        wrapper.chmod(0o755)
+        for name in ("focus", "clock", "taskbar-calendar"):
+            self.assertTrue((commands / f"argvus-{name}").is_file())
+        (runtime / "taskbar.active").write_text("enabled\n")
+        (runtime / "presentation.json").write_text(json.dumps({
+            "taskbar": {"height": 28, "position": "bottom", "animations": False}
+        }))
+        calendar_state = root / "state/argvus/taskbar/calendar"
+        calendar_state.mkdir(parents=True)
+        (calendar_state / "events-enabled").write_text("true\n")
+        env.update(
+            ARGVUS_MORPHING_PREVIEW="1",
+            ARGVUS_SYSTEM_CONFIG=str(SHELL.parents[1]),
+            ARGVUS_CONTROL_PANEL_QML=env.get(
+                "ARGVUS_CONTROL_PANEL_QML",
+                "/usr/share/argvus/control-panel/config/quickshell/argvus-control-panel",
+            ),
+            GTK_A11Y="none",
+            XDG_DATA_DIRS="/usr/local/share:/usr/share",
+            XDG_DATA_HOME=str(root / "data"),
+            XDG_STATE_HOME=str(root / "state"),
+            QT_QUICK_CONTROLS_STYLE="Basic",
+        )
+        daemon = subprocess.Popen(
+            ["dbus-daemon", "--session", "--nofork", "--print-address"],
+            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, env=env,
+        )
+        env["DBUS_SESSION_BUS_ADDRESS"] = daemon.stdout.readline().strip()
+        config = ["qs", "-p", str(SHELL)]
+
+        def ipc(*command):
+            return subprocess.check_output(
+                config + ["ipc", "call", *command], env=env, text=True, timeout=3,
+                stderr=subprocess.DEVNULL,
+            ).strip()
+
+        def current():
+            return json.loads(ipc("morphing", "current"))
+
+        def present(kind, action="show", **options):
+            request = json.dumps({"version": 1, "kind": kind, "action": action, **options})
+            return ipc("morphing", "present", request)
+
+        with (root / "morphing.log").open("w") as log:
+            shell = subprocess.Popen(config, env=env, stdout=log, stderr=log)
+            try:
+                self.wait_for(lambda: ipc("bars", "active", "taskbar") == "true")
+                self.assertEqual(ipc("morphing", "present", '{"version":2}'), "incompatible")
+                for kind in ("clock", "focus", "taskbar-calendar"):
+                    self.assertEqual(present(kind), "accepted")
+                    self.wait_for(lambda: current().get("kind") == kind and current().get("ready"))
+                    layers = subprocess.check_output(["hyprctl", "-j", "layers"], env=env, text=True)
+                    self.assertNotIn(f'"namespace": "argvus-{kind}"', layers)
+                    if kind == "focus":
+                        subprocess.run(["wtype", "-k", "space"], env=env, check=True, timeout=2)
+                        focus_status = root / "argvus/focus/status.json"
+                        self.wait_for(lambda: focus_status.exists() and json.loads(
+                            focus_status.read_text()
+                        )["state"] == "running")
+                self.assertEqual(json.loads(focus_status.read_text())["state"], "running")
+                subprocess.run(
+                    ["gapplication", "action", "sh.argvus.Focus", "cancel"],
+                    env=env, check=True, timeout=3,
+                )
+                subprocess.run(["wtype", "-k", "n"], env=env, check=True, timeout=2)
+                self.wait_for(lambda: current().get("page") == "editor")
+                subprocess.run(["wtype", "-k", "Escape"], env=env, check=True, timeout=2)
+                self.wait_for(lambda: current().get("page") == "calendar")
+                subprocess.run(["wtype", "-k", "Escape"], env=env, check=True, timeout=2)
+                self.wait_for(lambda: current() == {})
+
+                def hypr(*arguments):
+                    return subprocess.check_output(["hyprctl", *arguments], env=env, text=True, timeout=3)
+
+                self.assertEqual(hypr("output", "create", "headless", "TEST-MORPH").strip(), "ok")
+                self.assertEqual(hypr(
+                    "eval",
+                    'hl.monitor({output="TEST-MORPH", mode="1280x720", position="-1024x0", scale=1.25})',
+                ).strip(), "ok")
+                self.wait_for(lambda: any(
+                    monitor["name"] == "TEST-MORPH" and monitor["x"] < 0 and monitor["scale"] == 1.25
+                    for monitor in json.loads(hypr("-j", "monitors"))
+                ))
+                self.wait_for(lambda: present("clock", page="timer", anchor={"x": -15, "y": 100}) == "accepted")
+                self.wait_for(lambda: current().get("ready") and current().get("screen") == "TEST-MORPH")
+                self.assertEqual(hypr("output", "remove", "TEST-MORPH").strip(), "ok")
+                self.wait_for(lambda: current() == {})
+
+                settings = json.dumps({"taskbar": {"height": 26, "position": "top", "animations": False}})
+                (runtime / "presentation.json").write_text(settings)
+                self.wait_for(lambda: ipc("bars", "hasPresentation", settings) == "true")
+                subprocess.run(["argvus", "clock", "--page", "timer"], env=env, check=True, timeout=3)
+                self.wait_for(lambda: current().get("page") == "timer" and current().get("ready"))
+                subprocess.run(["wtype", "-M", "ctrl", "-k", "2", "-m", "ctrl"], env=env, check=True, timeout=2)
+                self.wait_for(lambda: current().get("page") == "world")
+                subprocess.run(["argvus", "clock", "--page", "timer"], env=env, check=True, timeout=3)
+                self.wait_for(lambda: current().get("page") == "timer")
+                self.assertEqual(present("clock", action="toggle"), "accepted")
+                self.wait_for(lambda: current() == {})
+                self.assertEqual(present("clock", anchor={"x": -12345, "y": -12345}), "unavailable")
+                ipc("sidebar", "open")
+                self.wait_for(lambda: current().get("kind") == "sidebar" and current().get("ready"))
+                ipc("sidebar", "close")
+                self.wait_for(lambda: current() == {})
+                if Path("/usr/lib/argvus/commands/clock").exists():
+                    (root / "old-clock").touch()
+                    # The older build only understands the public GTK command.
+                    self.assertEqual(present("clock", page="world"), "accepted")
+                    self.wait_for(lambda: (
+                        current() == {} and '"namespace": "argvus-clock"' in hypr("-j", "layers")
+                    ))
+                    subprocess.run(
+                        ["gapplication", "action", "sh.argvus.Clock", "close"],
+                        env=env, check=True, timeout=3,
+                    )
+                self.assertNotIn("TypeError", (root / "morphing.log").read_text())
+            except (AssertionError, subprocess.SubprocessError) as error:
+                self.fail(f"{error}\n{(root / 'morphing.log').read_text()}")
+            finally:
+                self.stop(shell)
+                self.stop(daemon)
+                daemon.stdout.close()
+                document_mount = root / "doc"
+                if document_mount.is_mount():
+                    subprocess.run(["fusermount3", "-u", str(document_mount)], check=True, timeout=3)
 
     def check_indicators(self, root, runtime, env, config):
         def publish(**settings):

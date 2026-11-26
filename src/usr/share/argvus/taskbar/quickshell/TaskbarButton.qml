@@ -7,6 +7,7 @@ Item {
     readonly property int glyphSize: iconSize
     property int glyphWidth: glyphSize
     property string tooltip: ""
+    property string styleKey: ""
     property string iconPath: ""
     property int contentSpacing: 3
     property int iconSize: 22

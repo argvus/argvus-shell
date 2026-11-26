@@ -92,3 +92,7 @@ L’indicateur de notifications suit le mode Ne pas déranger de Dunst avec `arg
 L’indicateur d’enregistrement reçoit son état via `argvus hypr-screenshot status --taskbar --follow`. Si le suivi par événements est indisponible, la barre des tâches exécute la commande d’état existante chaque seconde.
 
 Le bouton Control Panel de la barre, le raccourci et la commande IPC ouvrent le panneau Morphing interactif dans le processus de la barre ; Échap ou un clic à l'extérieur le ferme.
+
+## Aperçu dans la barre des tâches
+
+Focus est intégré à la barre des tâches par défaut. Pour essayer également les panneaux intégrés de Clock et Calendar, lancez Quickshell de la barre des tâches avec `ARGVUS_MORPHING_PREVIEW=1`. Les commandes sans coordonnées utilisent l’écran actif. Les panneaux intégrés suivent le thème de la barre et les préférences de l’application. Sans l’option d’aperçu, Clock et Calendar continuent d’utiliser leurs fenêtres GTK, et GTK reste la solution de secours lorsqu’un panneau intégré ne peut pas se connecter.

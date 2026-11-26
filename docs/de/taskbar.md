@@ -92,3 +92,7 @@ Die Benachrichtigungsanzeige verfolgt den Nicht-stören-Modus von Dunst mit `arg
 Die Aufnahmeanzeige erhält ihren Status über `argvus hypr-screenshot status --taskbar --follow`. Ist die Ereignisüberwachung nicht verfügbar, führt die Taskleiste den bisherigen Statusbefehl jede Sekunde aus.
 
 Die Control-Panel-Schaltfläche der Taskbar, die Tastenkombination und der IPC-Befehl öffnen das interaktive Morphing-Panel im Taskbar-Prozess; Esc oder ein Klick außerhalb schließt es.
+
+## Taskbar-Vorschau
+
+Focus ist standardmäßig in die Taskbar integriert. Um zusätzlich die integrierten Ansichten von Clock und Calendar auszuprobieren, den Quickshell-Prozess der Taskbar mit `ARGVUS_MORPHING_PREVIEW=1` starten. Ohne Koordinaten öffnen Befehle den Bereich auf dem fokussierten Bildschirm. Die integrierte Ansicht verwendet das Taskbar-Theme und die App-Einstellungen. Ohne das Vorschau-Flag verwenden Clock und Calendar weiterhin ihre GTK-Fenster, und GTK bleibt die Ausweichlösung, wenn eine integrierte Ansicht keine Verbindung herstellen kann.

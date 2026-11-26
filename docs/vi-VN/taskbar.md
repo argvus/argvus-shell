@@ -101,3 +101,7 @@ Khi cửa sổ đang được chọn thuộc trình phát hiển thị trên tha
 Nhấp trái biểu tượng khay để kích hoạt ứng dụng và tập trung cửa sổ tương ứng, kể cả ở không gian làm việc khác. Nhấp phải mở trình đơn ứng dụng nếu có; nhấp giữa và cuộn vẫn thực hiện thao tác của ứng dụng.
 
 The taskbar Control Panel button, the shortcut, and the IPC command open the interactive Morphing panel inside the taskbar process; Esc or clicking outside closes it.
+
+## Xem trước trên thanh tác vụ
+
+Focus được tích hợp sẵn vào thanh tác vụ theo mặc định. Để thử cả các bảng Clock và Calendar tích hợp, hãy khởi chạy Quickshell của thanh tác vụ với `ARGVUS_MORPHING_PREVIEW=1`. Lệnh không có tọa độ sử dụng màn hình đang được lấy nét. Các bảng tích hợp dùng chủ đề thanh tác vụ và tùy chọn của ứng dụng. Không có cờ xem trước, Clock và Calendar tiếp tục dùng cửa sổ GTK, và GTK vẫn là phương án dự phòng khi bảng tích hợp không thể kết nối.

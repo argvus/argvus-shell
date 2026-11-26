@@ -95,3 +95,7 @@ Quando a janela focada pertence a um player exibido na taskbar, seu título é o
 Clique com o botão esquerdo em um ícone da bandeja para ativar o aplicativo e focar sua janela correspondente, inclusive em outro workspace. O botão direito abre o menu do aplicativo quando disponível; o botão do meio e a rolagem mantêm as ações do aplicativo.
 
 O botão Control Panel da barra, o atalho e o comando IPC abrem o painel Morphing interativo no processo da barra; Esc ou clicar fora fecha o painel.
+
+## Prévia na Taskbar
+
+O Focus é integrado à Taskbar por padrão. Para experimentar também os painéis integrados de Clock e Calendar, inicie o Quickshell da Taskbar com `ARGVUS_MORPHING_PREVIEW=1`. Comandos sem coordenadas usam o monitor em foco. Os painéis integrados usam o tema da Taskbar e as preferências do aplicativo. Sem a flag de prévia, Clock e Calendar continuam usando as janelas GTK, e o GTK permanece como fallback sempre que um painel integrado não conseguir conectar.

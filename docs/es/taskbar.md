@@ -90,3 +90,7 @@ El indicador de notificaciones sigue el modo No molestar de Dunst con `argvus no
 El indicador de grabación recibe el estado de `argvus hypr-screenshot status --taskbar --follow`. Si la supervisión por eventos no está disponible, la barra de tareas ejecuta el comando de estado existente cada segundo.
 
 El botón Control Panel de la barra, el atajo y el comando IPC abren el panel Morphing interactivo en el proceso de la barra; Esc o hacer clic fuera lo cierra.
+
+## Vista previa en la barra de tareas
+
+Focus está integrado en la barra de tareas de forma predeterminada. Para probar también los paneles integrados de Clock y Calendar, inicia Quickshell de la barra de tareas con `ARGVUS_MORPHING_PREVIEW=1`. Los comandos sin coordenadas usan la pantalla enfocada. Los paneles integrados usan el tema de la barra y las preferencias de la aplicación. Sin la opción de vista previa, Clock y Calendar siguen usando sus ventanas GTK, y GTK sigue siendo la alternativa cuando un panel integrado no puede conectarse.

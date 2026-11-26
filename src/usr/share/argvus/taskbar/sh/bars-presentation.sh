@@ -10,10 +10,13 @@ mkdir -p "$runtime"
 settings=$(argvus config bars-config)
 taskbar_palette=$(cat "$theme/taskbar/theme.css" 2>/dev/null || :)
 telemetry_palette=$(cat "$theme/widget-telemetry/theme.css" 2>/dev/null || :)
+time_palette=$(cat "$theme/time/theme.css" 2>/dev/null || :)
+calendar_palette=$(cat "$theme/taskbar-calendar/theme.css" 2>/dev/null || :)
 
 snapshot=$(jq -en \
   --argjson settings "$settings" \
   --arg taskbar_palette "$taskbar_palette" --arg telemetry_palette "$telemetry_palette" \
+  --arg time_palette "$time_palette" --arg calendar_palette "$calendar_palette" \
   --arg launcher "$theme/taskbar/menu.svg" '
   def palette:
     [split("\n")[] | capture("^@define-color +(?<key>[^ ]+) +(?<value>[^;]+);")]
@@ -37,6 +40,8 @@ snapshot=$(jq -en \
   ($layout.window // {}) as $win |
   ($taskbar_palette | palette) as $bar_colors |
   ($telemetry_palette | palette) as $telemetry_colors |
+  ($time_palette | palette) as $time_colors |
+  ($calendar_palette | palette) as $calendar_colors |
   {
     taskbar: {
       position: ($bar.position // "top"),
@@ -63,6 +68,21 @@ snapshot=$(jq -en \
         else $launcher end),
       fontFamily: $fonts.taskbar.family,
       fontSize: $fonts.taskbar.size,
+      applicationFontFamily: $fonts.apps.family,
+      applicationFontSize: $fonts.apps.size,
+      time: {
+        foreground: $time_colors.time_fg,
+        surface: $time_colors.time_surface,
+        focus: $time_colors.time_accent,
+        shortBreak: $time_colors.time_break,
+        longBreak: $time_colors.time_long_break,
+        danger: $time_colors.time_danger
+      },
+      calendar: {
+        foreground: $calendar_colors.argvus_fg,
+        surface: $calendar_colors.argvus_surface,
+        focus: $calendar_colors.argvus_accent
+      },
       background: ($bar_colors["th-background"] // "#252830"),
       opacity: transparency("taskbar"; 15),
       foreground: $bar_colors["th-foreground"],
