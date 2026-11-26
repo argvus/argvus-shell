@@ -76,7 +76,7 @@ Scope {
 
     function presentApplication(request: var): string {
         const { kind, action, page, anchor } = request;
-        if (!displayed || (kind !== "focus" && !morphingPreview) || !["focus", "clock", "taskbar-calendar"].includes(kind) || !["show", "toggle", "hide"].includes(action))
+        if (!displayed || (kind === "taskbar-calendar" && !morphingPreview) || !["focus", "clock", "taskbar-calendar"].includes(kind) || !["show", "toggle", "hide"].includes(action))
             return "unavailable";
         if (action === "hide") {
             return panelWindows[activePanelScreen]?.hideApplication(kind) ? "accepted" : "unavailable";
@@ -468,6 +468,11 @@ Scope {
                     && Date.now() - morph.lastCalendarDismissal < 400)
                     return true;
                 if (morph.panelOpen && morph.panelKind === kind) {
+                    if (kind === "clock" && takeFocus && !morph.takePanelFocus) {
+                        morph.activatePanelKeyboard();
+                        morph.requestPage(page);
+                        return true;
+                    }
                     if (action === "toggle")
                         morph.closePanel();
                     else {
@@ -590,6 +595,9 @@ Scope {
                     const position = bar.absolutePosition(button.width / 2, button.height / 2);
                     if (!bar.presentApplication("focus", "show", "", position, false))
                         root.invoke(["argvus", "focus", "--toggle", "--x", String(position?.x ?? 0), "--y", String(position?.y ?? 0)], 0, 0);
+                }
+                onClockHovered: button => {
+                    bar.presentApplication("clock", "show", "", bar.absolutePosition(button.width / 2, button.height / 2), false);
                 }
                 onCalendarHovered: button => {
                     const position = bar.absolutePosition(button.width / 2, button.height / 2);
@@ -1017,8 +1025,7 @@ Scope {
                         fontFamily: root.presentation.fontFamily ?? "IBM Plex Mono"
                         fontSize: root.presentation.fontSize ?? 13
                         onClicked: (x, y, button) => {
-                            if (button === Qt.LeftButton && (!root.morphingPreview
-                                || !bar.presentApplication("clock", "toggle", "", bar.absolutePosition(x, y))))
+                            if (button === Qt.LeftButton && !bar.presentApplication("clock", "toggle", "", bar.absolutePosition(x, y)))
                                 bar.invoke(["argvus", "clock", "--toggle", "--x", "{x}", "--y", "{y}"], x, y);
                         }
                     }

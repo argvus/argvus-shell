@@ -15,6 +15,20 @@ Item {
     property int presentationId: 0
     readonly property var panelContent: panelLoader.item
     readonly property string currentPage: panelContent?.page ?? ""
+    readonly property bool calendarDismissalPaused: panelKind === "taskbar-calendar"
+        && (calendarSettingsGrace.running || panelContent?.auxiliaryFocus === true)
+
+    onCurrentPageChanged: {
+        if (panelOpen && panelKind === "taskbar-calendar" && currentPage === "settings")
+            calendarSettingsGrace.restart()
+    }
+    onCalendarDismissalPausedChanged: updatePointerDismissal()
+
+    Timer {
+        id: calendarSettingsGrace
+        interval: 3000
+    }
+
     readonly property bool ready: !!panelContent && (controlPanelOpen || panelContent.backendReady === true)
 
     onWindowActiveChanged: {
@@ -23,7 +37,7 @@ Item {
         if (windowActive) {
             focusedOnce = true
         } else if (panelKind === "taskbar-calendar" && focusedOnce && !pointerOpenedCalendar && !activatingKeyboard
-                   && !panelHover.hovered && !panelContent?.auxiliaryFocus) {
+                   && !panelHover.hovered && !calendarDismissalPaused) {
             lastCalendarDismissal = Date.now()
             closePanel()
         }
@@ -48,6 +62,7 @@ Item {
     signal loadFailed(string kind)
     signal backendFailed(string kind, bool wasReady)
     signal focusHovered(TaskbarButton button)
+    signal clockHovered(TaskbarButton button)
     signal calendarHovered(TaskbarButton button)
     property bool calendarHoverEnabled: false
     readonly property bool controlPanelOpen: panelOpen && panelKind === "sidebar"
@@ -82,8 +97,10 @@ Item {
         focusedOnce = windowActive
         panelOpen = true
         panelLoaded = true
-        if (kind !== "sidebar")
+        if (kind !== "sidebar" && (kind !== "clock" || takeFocus))
             keyboardGrace.restart()
+        else if (kind === "clock")
+            keyboardGrace.stop()
         if (kind !== "sidebar" && kind !== "taskbar-calendar")
             updatePointerDismissal()
         else if (kind === "sidebar" && fromShortcut && !panelHover.hovered && !button.hovered)
@@ -95,6 +112,7 @@ Item {
     function closePanel(): void {
         openDelay.stop(); closeDelay.stop(); panelCloseDelay.stop(); shortcutGraceTimer.stop()
         keyboardGrace.stop()
+        calendarSettingsGrace.stop()
         panelOpen = false
         if (panelKind !== "sidebar")
             panelLoaded = false
@@ -104,7 +122,7 @@ Item {
     function updatePointerDismissal(): void {
         if (panelKind === "sidebar" || (panelKind === "taskbar-calendar" && !pointerOpenedCalendar))
             return
-        if (panelOpen && !panelHover.hovered && !target?.hovered)
+        if (panelOpen && !calendarDismissalPaused && !panelHover.hovered && !target?.hovered)
             panelCloseDelay.restart()
         else
             panelCloseDelay.stop()
@@ -122,6 +140,13 @@ Item {
             initialPage = page
             panelContent?.showPage(page)
         }
+    }
+
+    function activatePanelKeyboard(): void {
+        takePanelFocus = true
+        keyboardGrace.restart()
+        focusPanel()
+        updatePointerDismissal()
     }
 
     function focusPanel(): void {
@@ -240,6 +265,8 @@ Item {
                     root.openPanel(root.candidate, false);
                 } else if (root.candidate.styleKey === "focus") {
                     root.focusHovered(root.candidate);
+                } else if (root.candidate.styleKey === "clock") {
+                    root.clockHovered(root.candidate);
                 } else if (root.candidate.styleKey === "date" && root.calendarHoverEnabled) {
                     root.calendarHovered(root.candidate);
                 } else {
@@ -260,9 +287,11 @@ Item {
 
     Timer {
         id: panelCloseDelay
-        interval: root.panelKind === "sidebar" ? 180 : 5000
+        interval: root.panelKind === "sidebar" ? 180
+            : (["focus", "clock", "taskbar-calendar"].includes(root.panelKind))
+                && !root.takePanelFocus ? 80 : 5000
         onTriggered: {
-            if (root.panelOpen && !shortcutGraceTimer.running && !panelHover.hovered && !root.target?.hovered)
+            if (root.panelOpen && !root.calendarDismissalPaused && !shortcutGraceTimer.running && !panelHover.hovered && !root.target?.hovered)
                 root.closePanel();
         }
     }
@@ -384,10 +413,8 @@ Item {
                 else {
                     content.panelTheme = Qt.binding(() => root.theme)
                     content.initialPage = Qt.binding(() => root.initialPage)
-                    if (root.panelKind === "focus")
-                        content.focusOnOpen = root.takePanelFocus
-                    else if (root.panelKind === "taskbar-calendar")
-                        content.focusOnOpen = root.takePanelFocus
+                    if (["focus", "clock", "taskbar-calendar"].includes(root.panelKind))
+                        content.focusOnOpen = Qt.binding(() => root.takePanelFocus)
                 }
                 if (root.panelOpen && root.takePanelFocus)
                     content.focusContent()
