@@ -585,10 +585,15 @@ Scope {
                 windowActive: bar.contentItem.Window.active
                 theme: root.presentation
                 backgroundColor: bar.backgroundColor
+                calendarHoverEnabled: root.morphingPreview
                 onFocusHovered: button => {
                     const position = bar.absolutePosition(button.width / 2, button.height / 2);
                     if (!bar.presentApplication("focus", "show", "", position, false))
                         root.invoke(["argvus", "focus", "--toggle", "--x", String(position?.x ?? 0), "--y", String(position?.y ?? 0)], 0, 0);
+                }
+                onCalendarHovered: button => {
+                    const position = bar.absolutePosition(button.width / 2, button.height / 2);
+                    bar.presentApplication("taskbar-calendar", "show", "", position, false);
                 }
                 onLoadFailed: kind => { if (kind !== "sidebar") bar.fallback() }
                 onBackendFailed: (_, wasReady) => { if (!wasReady) bar.fallback() }

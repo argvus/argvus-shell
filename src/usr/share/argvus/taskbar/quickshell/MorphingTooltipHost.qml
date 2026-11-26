@@ -10,6 +10,7 @@ Item {
     readonly property bool activatingKeyboard: keyboardGrace.running
     readonly property bool externalKeyboard: panelContent?.choosingFile === true
     property bool focusedOnce: false
+    property bool pointerOpenedCalendar: false
     property real lastCalendarDismissal: 0
     property int presentationId: 0
     readonly property var panelContent: panelLoader.item
@@ -21,7 +22,7 @@ Item {
             return
         if (windowActive) {
             focusedOnce = true
-        } else if (panelKind === "taskbar-calendar" && focusedOnce && !activatingKeyboard
+        } else if (panelKind === "taskbar-calendar" && focusedOnce && !pointerOpenedCalendar && !activatingKeyboard
                    && !panelHover.hovered && !panelContent?.auxiliaryFocus) {
             lastCalendarDismissal = Date.now()
             closePanel()
@@ -47,6 +48,8 @@ Item {
     signal loadFailed(string kind)
     signal backendFailed(string kind, bool wasReady)
     signal focusHovered(TaskbarButton button)
+    signal calendarHovered(TaskbarButton button)
+    property bool calendarHoverEnabled: false
     readonly property bool controlPanelOpen: panelOpen && panelKind === "sidebar"
     property bool panelLoaded: false
     property bool takePanelFocus: true
@@ -73,6 +76,7 @@ Item {
         panelKind = kind
         initialPage = page
         takePanelFocus = takeFocus
+        pointerOpenedCalendar = kind === "taskbar-calendar" && !takeFocus
         contentSource = source
         opening = false
         focusedOnce = windowActive
@@ -94,10 +98,11 @@ Item {
         panelOpen = false
         if (panelKind !== "sidebar")
             panelLoaded = false
+        pointerOpenedCalendar = false
     }
 
     function updatePointerDismissal(): void {
-        if (panelKind === "sidebar" || panelKind === "taskbar-calendar")
+        if (panelKind === "sidebar" || (panelKind === "taskbar-calendar" && !pointerOpenedCalendar))
             return
         if (panelOpen && !panelHover.hovered && !target?.hovered)
             panelCloseDelay.restart()
@@ -157,9 +162,18 @@ Item {
     property real neck: shown || (panelOpen && !externalKeyboard) ? 13 : 0
 
     function hoverChanged(button: TaskbarButton): void {
-        if (panelOpen && panelKind !== "sidebar") {
-            if (target === button)
+        if (panelOpen) {
+            if (target === button) {
                 updatePointerDismissal();
+            } else if (button.hovered && button.visible) {
+                closeDelay.stop();
+                panelCloseDelay.stop();
+                candidate = button;
+                openDelay.restart();
+            } else if (candidate === button) {
+                candidate = null;
+                openDelay.stop();
+            }
             return;
         }
         if (button.styleKey === "sidebar") {
@@ -181,7 +195,6 @@ Item {
             }
             return;
         }
-        if (panelVisible) return;
         if (button.hovered && button.visible) {
             closeDelay.stop();
             candidate = button;
@@ -227,7 +240,11 @@ Item {
                     root.openPanel(root.candidate, false);
                 } else if (root.candidate.styleKey === "focus") {
                     root.focusHovered(root.candidate);
+                } else if (root.candidate.styleKey === "date" && root.calendarHoverEnabled) {
+                    root.calendarHovered(root.candidate);
                 } else {
+                    if (root.panelOpen)
+                        root.closePanel();
                     root.target = root.candidate;
                     root.opening = true;
                 }
@@ -368,6 +385,8 @@ Item {
                     content.panelTheme = Qt.binding(() => root.theme)
                     content.initialPage = Qt.binding(() => root.initialPage)
                     if (root.panelKind === "focus")
+                        content.focusOnOpen = root.takePanelFocus
+                    else if (root.panelKind === "taskbar-calendar")
                         content.focusOnOpen = root.takePanelFocus
                 }
                 if (root.panelOpen && root.takePanelFocus)
