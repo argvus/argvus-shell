@@ -417,7 +417,7 @@ Scope {
             required property var modelData
 
             spec: modelData
-            enabled: root.icons[spec.id + "_enabled"] !== false
+            enabled: (spec.id === "mode" ? root.icons.mode_enabled === true : root.icons[spec.id + "_enabled"] !== false)
                 && (spec.id !== "spotify" || root.icons.audio_player_enabled !== false)
         }
     }

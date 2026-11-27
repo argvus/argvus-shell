@@ -57,6 +57,8 @@ Her monitörde, ana görev çubuğunun karşı tarafındaki kenarda ikinci bir Q
 
 `SUPER + Alt + Up` ana çubuğu üstte, pencere çubuğunu altta yerleştirir. `SUPER + Alt + Down` ise tersini yapar. Bir yönü tekrar etmek, konumları değiştirmez. Tile’da sadece ana çubuk vardır. Tile’a geri dönmek, pencere çubuğu kaldırılmadan önce tüm simge durumuna küçültülmüş pencereleri geri getirir ve ardından orijinal döşeme/serbest politika korunur.
 
+Pencere modu simgesi varsayılan olarak gizlidir; Control Center → Appearance → Taskbar → Icons → Optional modules bölümünden açın.
+
 Minimize etme, rezerve edilmiş `special:argvus-minimized` çalışma alanını kullanır. Bu çalışma alanını manuel olarak kullanmayın. `argvus windows service` işlemi, kimliği, orijinal çalışma alanını/monitörü, geometrisini, tam ekran/masimleştirme ve sabitleme durumunu `$XDG_RUNTIME_DIR/argvus` altında her kompozitör örneğine özgü bir çalışma zamanı kaydında kaydeder. Kayıtlar bir servis yeniden başlatması veya yapılandırma yeniden yüklemesini geçirir, ancak kompozitör oturumlarını geçmez. Bir pencere kapatıldığında kaydı silinir. Bir monitör kaybolursa, geri yükleme mevcut bir çıktı kullanır. Eksik veya başarısız bir geri kazanım çubuğu, yeni minimize işlemlerini engeller; başarısız geri yükleme kaydı ve geri kazanım çubuğunu korur.
 
 Oturum `argvus-windows.service` ve `argvus-window-bar.service` adlı öğelere sahiptir. İkincisi Quickshell alt öğesini Tile içinde pasif tutar. hyprbars eklentisi `argvus-hyprland` tarafından paketlenmiştir, Hyprland 0.57.0 ABI için x86_64 üzerinde oluşturulmuştur; kullanıcı ev dizininde derlenmemiştir. Eklentiyi bir compositor ABI güncellemesi ile yeniden derleyin.

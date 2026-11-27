@@ -59,6 +59,8 @@ Sebuah Quickshell kedua muncul di setiap monitor, di sisi yang berlawanan dengan
 
 `SUPER + Alt + Up` menempatkan bilah utama di atas dan bilah jendela di bawah. `SUPER + Alt + Down` melakukan sebaliknya. Mengulangi suatu arah tidak mengubah posisi. Tile hanya memiliki bilah utama. Kembali ke Tile memulihkan semua jendela yang diminimalkan sebelum menghapus bilah jendela, dan kemudian mempertahankan kebijakan tile/floating asli.
 
+Ikon mode jendela tersembunyi secara default; aktifkan di Control Center → Appearance → Taskbar → Icons → Optional modules.
+
 Minimisasi menggunakan workspace cadangan `special:argvus-minimized`. Jangan gunakan workspace itu secara manual. Proses `argvus windows service` mencatat identitas, workspace/monitor asli, geometri, layar penuh/maksimalisasi, dan status pin dalam registry runtime spesifik-instansi compositor di bawah `$XDG_RUNTIME_DIR/argvus`. Catatan tetap ada saat layanan dimulai ulang atau konfigurasi dimuat ulang, tetapi tidak melintasi sesi compositor. Menutup jendela menghapus catatannya. Jika sebuah monitor hilang, pemulihan menggunakan output yang tersedia. Bar pemulihan yang hilang atau gagal mencegah minimisasi baru; pemulihan yang gagal mempertahankan catatan dan bar pemulihan.
 
 Sesi memiliki `argvus-windows.service` dan `argvus-window-bar.service`. Yang terakhir menjaga child Quickshell-nya tetap dorman di Tile. Plugin hyprbars dibundel oleh `argvus-hyprland`, dibuat untuk Hyprland 0.57.0 ABI di x86_64; itu tidak dikompilasi di direktori home pengguna. Bangun ulang plugin dengan pembaruan ABI compositor.

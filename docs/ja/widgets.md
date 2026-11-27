@@ -44,6 +44,8 @@ AI ランチャーは Symbols Nerd Font Mono の nf-md-robot (U+F06A9) を使用
 
 `SUPER + Alt + Up`はメインバーを上に、ウィンドウバーを下に配置します。`SUPER + Alt + Down`はその逆を行います。同じ方向を繰り返すと、位置は変更されません。タイルにはメインバーのみがあります。タイルに戻ると、ウィンドウバーを削除する前にすべての最小化されたウィンドウを復元し、その後、元のタイル/フローティングのポリシーを保持します。
 
+ウィンドウモードのアイコンは既定で非表示です。Control Center → Appearance → Taskbar → Icons → Optional modules で有効にできます。
+
 最小化は予約された `special:argvus-minimized` ワークスペースを使用します。そのワークスペースを手動で使用しないでください。`argvus windows service` プロセスは、識別情報、元のワークスペース/モニター、ジオメトリ、全画面/最大化状態、およびピン状態を、コンポジタインスタンス固有のランタイムレジストリの `$XDG_RUNTIME_DIR/argvus` 下に記録します。記録はサービスの再起動や設定の再読み込み後も保持されますが、コンポジタセッションをまたぐことはありません。ウィンドウを閉じると、その記録は削除されます。モニターが消えた場合、復元は利用可能な出力を使用します。欠落または復旧に失敗したバーは新しい最小化を防ぎます。復元に失敗しても記録と復旧バーは保持されます。
 
 セッションは `argvus-windows.service` および `argvus-window-bar.service` を所有します。後者は Quickshell の子を Tile 内で休止状態に保ちます。hyprbars プラグインは `argvus-hyprland` によってバンドルされ、x86_64 上の Hyprland 0.57.0 ABI 用にビルドされています。ユーザーのホームディレクトリでコンパイルされたものではありません。コンポジタ ABI のアップデート時にはプラグインを再ビルドしてください。コマンド: `argvus windows list --json`、`watch --json`、`position top|bottom`、`restore-all`、および `minimize|restore|activate|maximize|close ADDRESS`。ウィンドウアドレスはリストから取得されます。`position top --persist` はメインバーを再起動せずに設定を保存/適用します。構成および実行時のエラーの詳細はジャーナルに書き込まれます。表示可能なアクションの失敗も翻訳された通知として表示されます。
