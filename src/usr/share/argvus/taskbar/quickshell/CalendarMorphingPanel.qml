@@ -184,6 +184,7 @@ FocusScope {
         id: control
         property string glyph: ""
         property bool primary: false
+        property bool thinBorder: false
         readonly property bool accentFill: enabled && (checked || down || primary)
         readonly property color buttonInk: accentFill ? root.accentForeground : enabled
             ? root.foreground : Qt.tint(root.foreground, Qt.alpha(root.surface, 0.35))
@@ -194,7 +195,8 @@ FocusScope {
             radius: root.elementRadius
             color: control.accentFill ? root.accent
                 : control.hovered || control.visualFocus ? Qt.tint(root.surface, root.subtle) : root.surface
-            border.width: control.visualFocus || control.checked || control.highlighted || control.primary ? 2 : 1
+            border.width: control.thinBorder ? 1
+                : control.visualFocus || control.checked || control.highlighted || control.primary ? 2 : 1
             border.color: control.enabled && (control.visualFocus || control.checked || control.highlighted || control.primary)
                 ? root.accentInk : root.divider
         }
@@ -391,7 +393,6 @@ FocusScope {
                         font.weight: Font.DemiBold
                     }
                     Item { Layout.fillWidth: true }
-                    PanelLabel { text: "\uf073"; color: root.accentInk; font.family: "Symbols Nerd Font Mono"; font.pixelSize: 12 }
                     PanelLabel {
                         Layout.fillWidth: true
                         horizontalAlignment: Text.AlignRight
@@ -421,7 +422,7 @@ FocusScope {
                             spacing: 8
                             PanelButton { labelSize: 14; Layout.preferredWidth: 36; Layout.preferredHeight: 32; text: "«"; Accessible.name: root.label("PreviousYear"); onClicked: connection.send("year", -1) }
                             PanelButton { labelSize: 14; Layout.preferredWidth: 36; Layout.preferredHeight: 32; text: "‹"; Accessible.name: root.label("PreviousMonth"); onClicked: connection.send("month", -1) }
-                            PanelButton { labelSize: 14; Layout.preferredHeight: 32; glyph: "\uf05b"; text: root.label("Today"); primary: true; onClicked: connection.send("today") }
+                            PanelButton { labelSize: 14; Layout.preferredHeight: 32; glyph: "\uf05b"; text: root.label("Today"); primary: true; thinBorder: true; onClicked: connection.send("today") }
                             PanelButton { labelSize: 14; Layout.preferredWidth: 36; Layout.preferredHeight: 32; text: "›"; Accessible.name: root.label("NextMonth"); onClicked: connection.send("month", 1) }
                             PanelButton { labelSize: 14; Layout.preferredWidth: 36; Layout.preferredHeight: 32; text: "»"; Accessible.name: root.label("NextYear"); onClicked: connection.send("year", 1) }
                         }
@@ -453,6 +454,7 @@ FocusScope {
                                     Layout.minimumWidth: 12
                                     labelSize: 13
                                     checkable: true
+                                    thinBorder: true
                                     leftPadding: 1
                                     rightPadding: 1
                                     id: dayButton
