@@ -683,7 +683,7 @@ Scope {
                     rightPadding: 4
 
                     Repeater {
-                        model: Workspaces.entries(Hyprland.workspaces.values, root.minimizedWorkspaces, bar.monitor?.name ?? "")
+                        model: Workspaces.entries(Hyprland.workspaces.values, root.minimizedWorkspaces, bar.monitor?.name ?? "", root.projectNames)
                         delegate: StyledButton {
                             styleKey: "workspace"
                             required property var modelData

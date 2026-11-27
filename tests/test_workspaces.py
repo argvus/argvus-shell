@@ -18,7 +18,7 @@ const live = [{name:'1', monitor:{name:'DP-1'}}, {name:'special:argvus-minimized
 const origins = [{name:'1',output:'DP-1'}, {name:'2',output:'DP-1'},
     {name:'project-argvus',output:'DP-1'}, {name:'project-argvus',output:'DP-1'},
     {name:'3',output:'HDMI-A-1'}];
-process.stdout.write(JSON.stringify(context.entries(live, origins, 'DP-1').map(w => [w.name, !!w.live])));
+process.stdout.write(JSON.stringify(context.entries(live, origins, 'DP-1', {'project-argvus': {}}).map(w => [w.name, !!w.live])));
 '''
         result = subprocess.check_output(['node', '-e', code, str(SCRIPT)], text=True)
-        self.assertEqual(json.loads(result), [['1', True], ['2', False], ['project-argvus', False]])
+        self.assertEqual(json.loads(result), [['project-argvus', False], ['1', True], ['2', False]])
