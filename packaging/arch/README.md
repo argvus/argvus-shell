@@ -1,6 +1,6 @@
 # Arch packaging layout
 
-The local and remote PKGBUILDs create the same `argvus-panels` package:
+The local and remote PKGBUILDs create the same `argvus-shell` package:
 
 | Path | Purpose | Source |
 | --- | --- | --- |

@@ -74,7 +74,7 @@ Faire défiler l'icône de volume de la barre des tâches et utiliser les touche
 
 `argvus-control-panel.service` est lancé par `argvus-session`. Ouvrir et fermer le panneau modifie l'état du panneau de la session, mais ne signifie pas que chaque action sur une carte est une configuration persistante. Les actions réseau, audio, alimentation et affichage peuvent être transmises à leurs fournisseurs ou à la session de bureau actuelle.
 
-Voir [barre des tâches et panneaux](/docs/argvus-panels/taskbar/) pour la relation entre le panneau, les marges de la barre des tâches et la disposition des fenêtres.
+Voir [barre des tâches et panneaux](/docs/argvus-shell/taskbar/) pour la relation entre le panneau, les marges de la barre des tâches et la disposition des fenêtres.
 
 ## Lumière nocturne
 

@@ -5,7 +5,7 @@ import shutil
 import subprocess
 import unittest
 
-SCRIPT = Path(__file__).resolve().parents[1] / 'src/usr/share/argvus/panels/qml/taskbar/Workspaces.js'
+SCRIPT = Path(__file__).resolve().parents[1] / 'src/usr/share/argvus/shell/qml/taskbar/Workspaces.js'
 
 @unittest.skipUnless(shutil.which('node'), 'requires node')
 class WorkspacesTest(unittest.TestCase):

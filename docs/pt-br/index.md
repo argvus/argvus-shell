@@ -76,7 +76,7 @@ O scroll no ícone de volume da taskbar e as teclas de mídia usam `argvus confi
 
 `argvus-control-panel.service` é iniciado pelo `argvus-session`. Abrir e fechar o painel altera o estado do painel na sessão, mas não significa que toda ação dos cards seja uma configuração persistente. Ações de rede, áudio, energia e display podem ser encaminhadas aos providers ou à sessão desktop atual.
 
-Veja [taskbar e painéis](/pt/docs/argvus-panels/taskbar/) para a relação entre painel, margens da taskbar e layout das janelas.
+Veja [taskbar e painéis](/pt/docs/argvus-shell/taskbar/) para a relação entre painel, margens da taskbar e layout das janelas.
 
 ## Luz noturna
 

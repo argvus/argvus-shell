@@ -6,7 +6,7 @@ description: Optionale System-Telemetrie-Widgets konfigurieren.
 
 Verwenden Sie **Systemsteuerung → Erscheinungsbild → Widget-Telemetrie**, um die Fläche zu aktivieren und einzelne Blöcke ein- oder auszuschalten. Wenn ein Block deaktiviert wird, wird dieses Telemetriemodul im Quickshell-Profil ausgeblendet; es wird kein Paket deinstalliert und der Rest der Sitzung läuft weiter. Der Hauptschalter steuert die Telemetriefläche insgesamt.
 
-Taskleiste und Telemetrie sind unabhängige Oberflächen im Quickshell-Prozess von `argvus-panels.service`. Die Dienste `argvus-taskbar.service` und `argvus-widget-telemetry.service` steuern die einzelnen Oberflächen.
+Taskleiste und Telemetrie sind unabhängige Oberflächen im Quickshell-Prozess von `argvus-shell.service`. Die Dienste `argvus-taskbar.service` und `argvus-widget-telemetry.service` steuern die einzelnen Oberflächen.
 
 `/effects/widget_telemetry_enabled` · `widget-telemetry-blocks`
 

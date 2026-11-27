@@ -10,7 +10,7 @@ import time
 import unittest
 
 
-SHELL = Path(__file__).resolve().parents[1] / "src/usr/share/argvus/panels/qml"
+SHELL = Path(__file__).resolve().parents[1] / "src/usr/share/argvus/shell/qml"
 SURFACES = ("taskbar", "widget-telemetry", "window-bar")
 
 

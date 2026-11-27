@@ -14,7 +14,7 @@ import unittest
 
 from test_notifications_pilot import process
 
-QML = Path(__file__).resolve().parents[1] / "src/usr/share/argvus/panels/qml"
+QML = Path(__file__).resolve().parents[1] / "src/usr/share/argvus/shell/qml"
 
 
 @unittest.skipUnless(shutil.which("qs") and shutil.which("dbus-run-session"),

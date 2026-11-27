@@ -78,7 +78,7 @@ Görev çubuğu ses simgesinde kaydırma ve medya tuşları kullanımı
 
 `/audio` argvus-session `argvus-control-panel.service` tarafından başlatıldı. Panelin açılıp kapanması oturum panelinin durumunu değiştirir ancak her kart eyleminin kalıcı yapılandırma olduğu anlamına gelmez. Ağ, ses, güç ve görüntüleme eylemleri sağlayıcılarına veya mevcut masaüstü oturumuna devredilebilir.
 
-Panel, görev çubuğu kenar boşlukları ve pencere düzeni arasındaki ilişki için [görev çubuğu ve panellere](/docs/argvus-panels/taskbar/) bakın.
+Panel, görev çubuğu kenar boşlukları ve pencere düzeni arasındaki ilişki için [görev çubuğu ve panellere](/docs/argvus-shell/taskbar/) bakın.
 
 ## Gece Lambası
 

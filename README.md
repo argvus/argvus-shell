@@ -1,6 +1,8 @@
-# ARGVUS Panels
+# ARGVUS Shell
 
-ARGVUS Panels is the Quickshell project for the ARGVUS desktop's panel surfaces:
+ARGVUS Shell — A keyboard-first desktop shell built with Quickshell for the ARGVUS Desktop Environment.
+
+ARGVUS Shell is the Quickshell project for the ARGVUS Desktop Environment's surfaces:
 ARGVUS Taskbar, ARGVUS Telemetry, ARGVUS Control Panel, and ARGVUS Floating
 Window Bar. Morphing Tooltips host the embedded surfaces in the shared shell.
 

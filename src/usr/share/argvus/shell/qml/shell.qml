@@ -94,7 +94,7 @@ ShellRoot {
 
     Process {
         id: projection
-        command: [(Quickshell.env("ARGVUS_SYSTEM_CONFIG") || "/usr/share/argvus") + "/panels/sh/shared/bars-presentation.sh"]
+        command: [(Quickshell.env("ARGVUS_SYSTEM_CONFIG") || "/usr/share/argvus") + "/shell/sh/shared/bars-presentation.sh"]
     }
 
     Instantiator {

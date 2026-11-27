@@ -6,7 +6,7 @@ description: 配置可选的系统遥测小部件。
 
 使用 **控制中心 → 外观 → 小部件遥测** 来启用该界面，并打开或关闭各个模块。禁用某个模块会将该遥测模块从 Quickshell 配置文件中隐藏；它不会卸载软件包或停止其他会话。主开关控制整个遥测界面。
 
-任务栏和遥测组件是由 `argvus-panels.service` 管理的 Quickshell 进程中的独立界面。使用 `argvus-taskbar.service` 和 `argvus-widget-telemetry.service` 分别控制它们。
+任务栏和遥测组件是由 `argvus-shell.service` 管理的 Quickshell 进程中的独立界面。使用 `argvus-taskbar.service` 和 `argvus-widget-telemetry.service` 分别控制它们。
 
 `/effects/widget_telemetry_enabled` · `widget-telemetry-blocks`
 

@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import "../src/usr/share/argvus/panels/qml/taskbar/TrayWindow.js" as TrayWindow
+import "../src/usr/share/argvus/shell/qml/taskbar/TrayWindow.js" as TrayWindow
 
 TestCase {
     name: "TrayWindow"

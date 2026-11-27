@@ -6,7 +6,7 @@ description: 선택적 시스템 텔레메트리 위젯을 구성합니다.
 
 **제어 센터 → 외관 → 위젯 텔레메트리**를 사용하여 표면을 활성화하고 개별 블록을 켜거나 끌 수 있습니다. 블록을 비활성화하면 해당 텔레메트리 모듈이 Quickshell 프로필에서 숨겨지지만, 패키지를 제거하거나 나머지 세션을 중지하지 않습니다. 마스터 토글은 텔레메트리 표면 전체를 제어합니다.
 
-작업 표시줄과 원격 측정 위젯은 `argvus-panels.service`가 관리하는 Quickshell 프로세스의 독립된 표면입니다. 각 표면은 `argvus-taskbar.service`와 `argvus-widget-telemetry.service`로 제어합니다.
+작업 표시줄과 원격 측정 위젯은 `argvus-shell.service`가 관리하는 Quickshell 프로세스의 독립된 표면입니다. 각 표면은 `argvus-taskbar.service`와 `argvus-widget-telemetry.service`로 제어합니다.
 
 `/effects/widget_telemetry_enabled` · `widget-telemetry-blocks`
 

@@ -1,6 +1,6 @@
 # Theme consumer: rendered into every theme build as control-panel/Theme.qml.
 id = "control-panel"
-template = "panels/themes/control-panel/Theme.qml"
+template = "shell/themes/control-panel/Theme.qml"
 output = "control-panel/Theme.qml"
 # It reads the build directly, so it reloads as soon as the build is active.
 reload_stage = "build"
@@ -8,7 +8,7 @@ reload_stage = "build"
 # The panel re-reads its Theme.qml from the build.
 [reload]
 kind = "command"
-argv = ["qs", "-p", "/usr/share/argvus/panels/qml/shell.qml", "ipc", "call", "theme", "reload"]
+argv = ["qs", "-p", "/usr/share/argvus/shell/qml/shell.qml", "ipc", "call", "theme", "reload"]
 
 # Defaults for the tokens the template reads; a theme that defines one wins.
 [palette]

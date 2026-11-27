@@ -5,7 +5,7 @@ description: Use a taskbar Quickshell do ARGVUS.
 
 Passe o ponteiro sobre os elementos da taskbar para ver detalhes em uma bolha que se expande da barra. Workspaces e projetos mostram nomes e janelas. O player ativo mostra os dados da faixa. A data mostra os eventos de hoje quando houver, e a hora mostra os próximos alarmes e o timer do ARGVUS Clock. Os cliques mantêm as ações originais.
 
-A taskbar e o widget de telemetria são superfícies independentes no processo Quickshell gerenciado por `argvus-panels.service`. Use `argvus-taskbar.service` e `argvus-widget-telemetry.service` para controlar cada superfície.
+A taskbar e o widget de telemetria são superfícies independentes no processo Quickshell gerenciado por `argvus-shell.service`. Use `argvus-taskbar.service` e `argvus-widget-telemetry.service` para controlar cada superfície.
 
 Ela comunica workspaces, janela em foco, acesso ao relógio e calendário, rede, Bluetooth, áudio/mídia, notificações, armazenamento, gravação, manter acordado e ações de energia/sessão. Os módulos exatos podem depender dos providers instalados e do hardware.
 

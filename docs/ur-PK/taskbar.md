@@ -5,7 +5,7 @@ description: ARGVUS ۔ﮟﯾﺮﮐ ﻝﺎﻤﻌﺘﺳﺍ ﺭﺎﺑ ﮏﺳﺎﭨ 
 
 تفصیل دیکھنے کے لیے بار کے آئیکن پر پوائنٹر رکھیں۔ تاریخ آج کے واقعات، اگر موجود ہوں، اور وقت ARGVUS Clock کا الارم اور ٹائمر دکھاتا ہے۔ کلک اپنی اصل کارروائی کرتا ہے۔
 
-ٹاسک بار اور ٹیلی میٹری ویجیٹ `argvus-panels.service` کے زیر انتظام Quickshell عمل کی الگ سطحیں ہیں۔ ہر سطح کو `argvus-taskbar.service` اور `argvus-widget-telemetry.service` سے کنٹرول کریں۔
+ٹاسک بار اور ٹیلی میٹری ویجیٹ `argvus-shell.service` کے زیر انتظام Quickshell عمل کی الگ سطحیں ہیں۔ ہر سطح کو `argvus-taskbar.service` اور `argvus-widget-telemetry.service` سے کنٹرول کریں۔
 
 ```sh
 argvus sessionctl restart taskbar
@@ -68,7 +68,7 @@ argvus sessionctl restart taskbar
 ریکارڈنگ کا اشاریہ `argvus hypr-screenshot status --taskbar --follow` سے حالت وصول کرتا ہے۔ جب واقعات کی نگرانی دستیاب نہ ہو، ٹاسک بار ہر سیکنڈ موجودہ اسٹیٹس کمانڈ چلاتا ہے۔
 
 
-انسٹال اور صارف کے راستوں کے لیے۔ انسٹال کردہ اور صارف کے راستوں کے لیے۔(/docs/argvus-panels/) پاتھ۔
+انسٹال اور صارف کے راستوں کے لیے۔ انسٹال کردہ اور صارف کے راستوں کے لیے۔(/docs/argvus-shell/) پاتھ۔
 
 `argvus config`: `/layout/taskbar`, `/taskbar`, `/fonts/targets/taskbar`.
 

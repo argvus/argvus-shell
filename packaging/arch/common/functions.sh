@@ -25,16 +25,16 @@ arch_normalize_source_tree() {
   fi
 }
 
-arch_check_panels_payload() {
+arch_check_shell_payload() {
   local source_root="${srcdir}/${pkgname}-${pkgver}"
 
   test -x "$source_root/src/usr/bin/argvus-taskbar-actions"
-  test -f "$source_root/src/usr/share/argvus/panels/qml/shell.qml"
-  test -f "$source_root/src/usr/share/argvus/panels/qml/control-panel/shell.qml"
-  test -f "$source_root/src/usr/share/argvus/panels/themes/taskbar/menu.svg"
-  test -f "$source_root/src/usr/share/argvus/panels/themes/taskbar/theme.css"
-  test -f "$source_root/src/usr/share/argvus/panels/themes/control-panel/Theme.qml"
-  test -x "$source_root/src/usr/share/argvus/panels/sh/shared/bars-presentation.sh"
+  test -f "$source_root/src/usr/share/argvus/shell/qml/shell.qml"
+  test -f "$source_root/src/usr/share/argvus/shell/qml/control-panel/shell.qml"
+  test -f "$source_root/src/usr/share/argvus/shell/themes/taskbar/menu.svg"
+  test -f "$source_root/src/usr/share/argvus/shell/themes/taskbar/theme.css"
+  test -f "$source_root/src/usr/share/argvus/shell/themes/control-panel/Theme.qml"
+  test -x "$source_root/src/usr/share/argvus/shell/sh/shared/bars-presentation.sh"
   test -f "$source_root/src/usr/share/argvus/theme/consumers.d/taskbar.toml"
   test -f "$source_root/src/usr/share/argvus/theme/consumers.d/control-panel.toml"
 
@@ -44,23 +44,25 @@ arch_check_panels_payload() {
   done < <(find "$source_root/src" -type f -name '*.sh' -print0)
 }
 
-arch_package_panels_payload() {
+arch_package_shell_payload() {
   local source_root="${srcdir}/${pkgname}-${pkgver}"
 
   install -Dm755 "$source_root/src/usr/bin/argvus-taskbar-actions" \
     "$pkgdir/usr/lib/argvus/commands/taskbar-actions"
   install -dm755 "$pkgdir/usr/share/argvus"
-  cp -R --no-preserve=ownership "$source_root/src/usr/share/argvus/panels" \
-    "$pkgdir/usr/share/argvus/panels"
+  cp -R --no-preserve=ownership "$source_root/src/usr/share/argvus/shell" \
+    "$pkgdir/usr/share/argvus/shell"
+  test ! -e "$pkgdir/usr/share/argvus/panels"
+  ln -s shell "$pkgdir/usr/share/argvus/panels"
   install -dm755 "$pkgdir/usr/share/argvus/taskbar" "$pkgdir/usr/share/argvus/control-panel"
   cp -R --no-preserve=ownership "$source_root/src/usr/share/argvus/taskbar/." \
     "$pkgdir/usr/share/argvus/taskbar/"
-  ln -s ../panels/qml "$pkgdir/usr/share/argvus/taskbar/quickshell"
-  ln -s ../panels/sh/taskbar "$pkgdir/usr/share/argvus/taskbar/sh"
+  ln -s ../shell/qml "$pkgdir/usr/share/argvus/taskbar/quickshell"
+  ln -s ../shell/sh/taskbar "$pkgdir/usr/share/argvus/taskbar/sh"
   install -dm755 "$pkgdir/usr/share/argvus/control-panel/config/quickshell"
-  ln -s ../../../panels/qml/control-panel \
+  ln -s ../../../shell/qml/control-panel \
     "$pkgdir/usr/share/argvus/control-panel/config/quickshell/argvus-control-panel"
-  ln -s ../panels/sh/control-panel "$pkgdir/usr/share/argvus/control-panel/sh"
+  ln -s ../shell/sh/control-panel "$pkgdir/usr/share/argvus/control-panel/sh"
   install -Dm644 "$source_root/docs/architecture/control-panel-compatibility.md" \
     "$pkgdir/usr/share/argvus/control-panel/docs/README.md"
   install -dm755 "$pkgdir/usr/share/argvus/theme"
@@ -69,7 +71,7 @@ arch_package_panels_payload() {
 
   while IFS= read -r -d '' script; do
     install -Dm755 "$script" "$pkgdir${script#"$source_root/src"}"
-  done < <(find "$source_root/src/usr/share/argvus/panels/sh" -type f -name '*.sh' -print0)
+  done < <(find "$source_root/src/usr/share/argvus/shell/sh" -type f -name '*.sh' -print0)
 
   install -Dm644 "$source_root/LICENSE" \
     "$pkgdir/usr/share/licenses/$pkgname/LICENSE"

@@ -5,7 +5,7 @@ description: Utilisez la barre de tâches ARGVUS Quickshell.
 
 Survolez les éléments de la barre pour afficher leurs détails dans une bulle. La date affiche les événements du jour, le cas échéant, et l’heure affiche les alarmes et le minuteur d’ARGVUS Clock. Les clics conservent leurs actions.
 
-La barre des tâches et la télémétrie sont des surfaces indépendantes du processus Quickshell géré par `argvus-panels.service`. Utilisez `argvus-taskbar.service` et `argvus-widget-telemetry.service` pour contrôler chaque surface.
+La barre des tâches et la télémétrie sont des surfaces indépendantes du processus Quickshell géré par `argvus-shell.service`. Utilisez `argvus-taskbar.service` et `argvus-widget-telemetry.service` pour contrôler chaque surface.
 
 Elle communique les espaces de travail, l'état de la fenêtre focalisée, l'accès à l'horloge et au calendrier, le réseau, le Bluetooth, l'audio/média, les notifications, le stockage, l'enregistrement, les actions de maintien d'activité et d'alimentation/session. Les modules de statut exacts peuvent être affectés par les fournisseurs installés et le matériel.
 

@@ -3,8 +3,8 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
-SCRIPT="$ROOT_DIR/src/usr/share/argvus/panels/sh/control-panel/cards-config.sh"
-PANEL_QML="${PANEL_QML:-$ROOT_DIR/src/usr/share/argvus/panels/qml/control-panel/PanelContent.qml}"
+SCRIPT="$ROOT_DIR/src/usr/share/argvus/shell/sh/control-panel/cards-config.sh"
+PANEL_QML="${PANEL_QML:-$ROOT_DIR/src/usr/share/argvus/shell/qml/control-panel/PanelContent.qml}"
 TEMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TEMP_DIR"' EXIT
 export ARGVUS_CONFIG_HOME="$TEMP_DIR/config"

@@ -5,7 +5,7 @@ description: Use the ARGVUS Quickshell taskbar.
 
 Hover over any taskbar item to see its details in a tooltip that expands from the bar. Workspace numbers and projects show their names and windows. An active player shows track metadata. The date shows today’s events when present, and the time shows upcoming alarms and the countdown from ARGVUS Clock. Clicks continue to run the original actions.
 
-Taskbar and Widget Telemetry are independent surfaces in the Quickshell process managed by `argvus-panels.service`. Use `argvus-taskbar.service` and `argvus-widget-telemetry.service` to control each surface.
+Taskbar and Widget Telemetry are independent surfaces in the Quickshell process managed by `argvus-shell.service`. Use `argvus-taskbar.service` and `argvus-widget-telemetry.service` to control each surface.
 
 It communicates workspaces, focused-window state, clock and calendar access, network, Bluetooth, audio/media, notifications, storage, recording, keep-awake and power/session actions. The exact status modules can be affected by installed providers and hardware.
 

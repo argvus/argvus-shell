@@ -8,7 +8,7 @@ import unittest
 PANEL = Path(os.environ.get(
     "ARGVUS_CLOCK_QML",
     Path(__file__).resolve().parents[1]
-    / "src/usr/share/argvus/panels/qml/morphing/ClockMorphingPanel.qml",
+    / "src/usr/share/argvus/shell/qml/morphing/ClockMorphingPanel.qml",
 ))
 
 

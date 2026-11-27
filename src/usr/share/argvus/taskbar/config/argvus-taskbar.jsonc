@@ -100,7 +100,7 @@
     "on-click": "argvus clipboard"
   },
   "custom/update-status": {
-    "exec": "/usr/share/argvus/panels/sh/taskbar/taskbar-update-status.sh",
+    "exec": "/usr/share/argvus/shell/sh/taskbar/taskbar-update-status.sh",
     "return-type": "json",
     "format": "<span font_family='Symbols Nerd Font Mono'>󰚰</span> {}",
     "interval": 3600,
@@ -167,7 +167,7 @@
     "on-click": "argvus taskbar-actions --mem"
   },
   "custom/date": {
-    "exec": "/usr/share/argvus/panels/sh/taskbar/taskbar-date.sh weekday_day_month",
+    "exec": "/usr/share/argvus/shell/sh/taskbar/taskbar-date.sh weekday_day_month",
     "interval": 30,
     "format": "<span font_family='Symbols Nerd Font Mono'>󰸗</span> {}",
     "tooltip": false,
@@ -273,7 +273,7 @@
     "on-scroll-down": "argvus config audio volume -2"
   },
   "custom/notifications": {
-    "exec": "/usr/share/argvus/panels/sh/taskbar/taskbar-notifications.sh",
+    "exec": "/usr/share/argvus/shell/sh/taskbar/taskbar-notifications.sh",
     "return-type": "json",
     "interval": 2,
     "on-click": "argvus notifications dnd toggle",
@@ -286,7 +286,7 @@
     "tooltip": true
   },
   "custom/keep-awake": {
-    "exec": "/usr/share/argvus/panels/sh/taskbar/taskbar-keep-awake.sh",
+    "exec": "/usr/share/argvus/shell/sh/taskbar/taskbar-keep-awake.sh",
     "return-type": "json",
     "interval": 2,
     "on-click": "/usr/share/argvus/power/sh/keep-awake.sh toggle",
@@ -336,9 +336,9 @@
     "show-passive-items": false
   },
   "custom/spotify-mpris": {
-    "exec": "/usr/share/argvus/panels/sh/taskbar/taskbar-spotify-mpris.sh",
-    "on-click": "/usr/share/argvus/panels/sh/taskbar/taskbar-spotify-playpause.sh",
-    "on-click-right": "/usr/share/argvus/panels/sh/taskbar/taskbar-spotify-focus.sh",
+    "exec": "/usr/share/argvus/shell/sh/taskbar/taskbar-spotify-mpris.sh",
+    "on-click": "/usr/share/argvus/shell/sh/taskbar/taskbar-spotify-playpause.sh",
+    "on-click-right": "/usr/share/argvus/shell/sh/taskbar/taskbar-spotify-focus.sh",
     "format": "{}",
     "format-paused": "{}",
     "return-type": "json",

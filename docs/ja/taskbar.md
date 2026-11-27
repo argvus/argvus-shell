@@ -5,7 +5,7 @@ description: ARGVUS Quickshell タスクバーを使用してください。
 
 バーの項目にポインターを合わせると、詳細がツールチップに表示されます。日付は当日の予定がある場合に表示し、時刻は ARGVUS Clock のアラームとタイマーを表示します。クリック操作は従来どおりです。
 
-タスクバーとテレメトリは、`argvus-panels.service` が管理する Quickshell プロセス内の独立したサーフェスです。各サーフェスは `argvus-taskbar.service` と `argvus-widget-telemetry.service` で制御します。
+タスクバーとテレメトリは、`argvus-shell.service` が管理する Quickshell プロセス内の独立したサーフェスです。各サーフェスは `argvus-taskbar.service` と `argvus-widget-telemetry.service` で制御します。
 
 タスクバーはワークスペース、フォーカスされているウィンドウの状態、時計とカレンダーのアクセス、ネットワーク、Bluetooth、オーディオ/メディア、通知、ストレージ、録画、常時オン、電源/セッションの操作を通信します。インストールされているプロバイダーやハードウェアによって、正確なステータスモジュールは影響を受ける可能性があります。
 

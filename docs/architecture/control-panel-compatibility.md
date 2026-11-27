@@ -1,11 +1,11 @@
 # ARGVUS Control Panel compatibility
 
-ARGVUS Control Panel remains a distinct interface module in ARGVUS Panels. Its
-cards and sidebar are in `src/usr/share/argvus/panels/qml/control-panel/`; the
+ARGVUS Control Panel remains a distinct interface module in ARGVUS Shell. Its
+cards and sidebar are in `src/usr/share/argvus/shell/qml/control-panel/`; the
 Morphing Host embeds the same `PanelContent.qml` used by the independent
 sidebar. Do not copy a second QML tree into a user Quickshell directory.
 
-The normal session uses the shared `argvus-panels.service` host. The
+The normal session uses the shared `argvus-shell.service` host. The
 `argvus-control-panel.service` surface unit activates the sidebar independently
 and preserves its existing enabled/disabled setting. The Taskbar action and
 `/usr/share/argvus/control-panel/sh/toggle-sidebar.sh` compatibility path send

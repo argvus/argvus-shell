@@ -121,7 +121,7 @@ BaseCard {
         id: fetchProc
         property string requestLocation: ""
         property int requestRevision: -1
-        command: [Theme.systemConfig + "/panels/sh/control-panel/weather-fetch.sh", requestLocation]
+        command: [Theme.systemConfig + "/shell/sh/control-panel/weather-fetch.sh", requestLocation]
         onStarted: { if (!hasData) loading = true; hasError = false }
         stdout: StdioCollector {
             onStreamFinished: {

@@ -74,7 +74,7 @@ cards-config.sh move <card> <index>
 
 `argvus-control-panel.service` 由 `argvus-session` 启动。打开和关闭面板会改变会话面板状态，但这并不意味着每个卡动作都是持久配置。网络、音频、电源和显示操作可能会交给它们的提供者或当前桌面会话。
 
-请参阅 [taskbar and panels](/docs/argvus-panels/taskbar/) 了解面板、任务栏边距和窗口布局之间的关系。
+请参阅 [taskbar and panels](/docs/argvus-shell/taskbar/) 了解面板、任务栏边距和窗口布局之间的关系。
 
 ## 夜间灯光
 

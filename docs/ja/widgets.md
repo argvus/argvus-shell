@@ -6,7 +6,7 @@ description: オプションのシステムテレメトリウィジェットを�
 
 **Control Center → Appearance → Widget Telemetry**を使って、サーフェスを有効にし、個別のブロックをオンまたはオフに切り替えます。ブロックを無効にすると、そのテレメトリモジュールはQuickshellプロファイルから非表示になります。パッケージのアンインストールやセッションの他の部分の停止は行われません。マスタートグルは、テレメトリサーフェス全体を制御します。
 
-タスクバーとテレメトリは、`argvus-panels.service` が管理する Quickshell プロセス内の独立したサーフェスです。各サーフェスは `argvus-taskbar.service` と `argvus-widget-telemetry.service` で制御します。
+タスクバーとテレメトリは、`argvus-shell.service` が管理する Quickshell プロセス内の独立したサーフェスです。各サーフェスは `argvus-taskbar.service` と `argvus-widget-telemetry.service` で制御します。
 
 `/effects/widget_telemetry_enabled` · `widget-telemetry-blocks`
 

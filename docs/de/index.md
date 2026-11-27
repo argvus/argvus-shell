@@ -74,7 +74,7 @@ Das Scrollen über das Lautstärkesymbol in der Taskleiste und die Medien-Tasten
 
 `argvus-control-panel.service` wird von `argvus-session` gestartet. Das Öffnen und Schließen des Panels ändert den Zustand des Sitzungspanels, bedeutet jedoch nicht, dass jede Kartenaktion eine persistente Konfiguration ist. Netzwerk-, Audio-, Energie- und Anzeigeaktionen können an ihre Anbieter oder an die aktuelle Desktop-Sitzung übergeben werden.
 
-Siehe [Taskleiste und Panels](/docs/argvus-panels/taskbar/) für die Beziehung zwischen Panel, Taskleistenrändern und Fensterlayout.
+Siehe [Taskleiste und Panels](/docs/argvus-shell/taskbar/) für die Beziehung zwischen Panel, Taskleistenrändern und Fensterlayout.
 
 ## Nachtlicht
 

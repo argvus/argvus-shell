@@ -7,7 +7,7 @@ description: Cấu hình các tiện ích theo dõi hệ thống tùy chọn.
 
 Sử dụng **Control Center → Appearance → Widget Telemetry** để bật giao diện và bật hoặc tắt các khối riêng lẻ. Vô hiệu hóa một khối sẽ ẩn mô-đun theo dõi đó khỏi hồ sơ Quickshell; nó không gỡ cài đặt gói hay ngừng phần còn lại của phiên. Cần gạt chính điều khiển toàn bộ giao diện telemetry.
 
-Thanh tác vụ và tiện ích đo từ xa là các bề mặt độc lập trong tiến trình Quickshell do `argvus-panels.service` quản lý. Dùng `argvus-taskbar.service` và `argvus-widget-telemetry.service` để điều khiển từng bề mặt.
+Thanh tác vụ và tiện ích đo từ xa là các bề mặt độc lập trong tiến trình Quickshell do `argvus-shell.service` quản lý. Dùng `argvus-taskbar.service` và `argvus-widget-telemetry.service` để điều khiển từng bề mặt.
 
 `/effects/widget_telemetry_enabled` · `widget-telemetry-blocks`
 

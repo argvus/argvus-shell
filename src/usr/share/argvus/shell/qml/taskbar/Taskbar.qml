@@ -363,7 +363,7 @@ Scope {
 
     function script(name: string): string {
         return (Quickshell.env("ARGVUS_SYSTEM_CONFIG") || "/usr/share/argvus")
-            + "/panels/sh/taskbar/taskbar-" + name + ".sh";
+            + "/shell/sh/taskbar/taskbar-" + name + ".sh";
     }
 
     function invoke(command: var, x: real, y: real): void {

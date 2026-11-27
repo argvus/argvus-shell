@@ -1,13 +1,13 @@
 # Development
 
-ARGVUS Panels combines the former Taskbar and Control Panel projects in one
+ARGVUS Shell combines the former Taskbar and Control Panel projects in one
 Quickshell host and one Arch package. The integration keeps the original
 surface names and their runtime contracts.
 
 ## Architecture
 
 ```text
-src/usr/share/argvus/panels/
+src/usr/share/argvus/shell/
   qml/shell.qml          shared Quickshell entry point
   qml/taskbar/           Taskbar surface and its private components
   qml/telemetry/         Telemetry presentation
@@ -28,7 +28,7 @@ without measured need.
 
 The Control Panel can appear as an independent sidebar or inside Morphing
 Tooltips. Both use the same QML components. The embedded route is internal to
-Panels; it does not resolve a second checkout or an installed Control Panel
+the shell; it does not resolve a second checkout or an installed Control Panel
 package. Clock, Focus, Calendar, and other application backends remain owned
 by their existing applications.
 
@@ -67,13 +67,13 @@ transaction separately.
 The local and remote Arch PKGBUILDs share metadata and payload functions under
 `packaging/arch/common/`. The local PKGBUILD uses the generated source archive.
 The remote PKGBUILD uses the versioned GitHub source archive after the human
-operator renames the repository to `argvus/argvus-panels`.
+operator renames the repository to `argvus/argvus-shell`.
 
-The package replaces `argvus-taskbar` and `argvus-control-panel`, and provides
-their package names only to satisfy existing unversioned downstream
-dependencies. The release transition must be tested in an isolated pacman
-root/database before publishing. User configuration remains in its existing
-XDG locations.
+The package replaces `argvus-panels`, `argvus-taskbar`, and
+`argvus-control-panel`, and provides their package names only to satisfy
+existing unversioned downstream dependencies. A compatibility link keeps
+`/usr/share/argvus/panels` resolving to the canonical shell tree. User
+configuration remains in its existing XDG locations.
 
 ## Releases
 

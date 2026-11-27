@@ -4,10 +4,10 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-QML = ROOT / "src/usr/share/argvus/panels/qml"
+QML = ROOT / "src/usr/share/argvus/shell/qml"
 
 
-class PanelsArchitectureTests(unittest.TestCase):
+class ShellArchitectureTests(unittest.TestCase):
     def test_shared_host_composes_each_surface_module(self):
         shell = (QML / "shell.qml").read_text()
         for module in ("taskbar", "telemetry", "floating", "control-panel"):

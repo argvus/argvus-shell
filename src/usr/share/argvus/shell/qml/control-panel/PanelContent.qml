@@ -15,7 +15,7 @@ FocusScope {
 
     property bool sidebarVisible: false
     property bool rightToLeft: false
-    readonly property string cardsConfigScript: Theme.systemConfig + "/panels/sh/control-panel/cards-config.sh"
+    readonly property string cardsConfigScript: Theme.systemConfig + "/shell/sh/control-panel/cards-config.sh"
     property var cards: []
     property var allCards: []
     property bool bluetoothAvailable: false

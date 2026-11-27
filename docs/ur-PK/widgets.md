@@ -7,7 +7,7 @@ description:                                    ۔ﮟﯾﺩ ﺐﯿﺗﺮﺗ ﻮ�
 
 
 
-ٹاسک بار اور ٹیلی میٹری ویجیٹ `argvus-panels.service` کے زیر انتظام Quickshell عمل کی الگ سطحیں ہیں۔ ہر سطح کو `argvus-taskbar.service` اور `argvus-widget-telemetry.service` سے کنٹرول کریں۔
+ٹاسک بار اور ٹیلی میٹری ویجیٹ `argvus-shell.service` کے زیر انتظام Quickshell عمل کی الگ سطحیں ہیں۔ ہر سطح کو `argvus-taskbar.service` اور `argvus-widget-telemetry.service` سے کنٹرول کریں۔
 
 `/effects/widget_telemetry_enabled` · `widget-telemetry-blocks`
 

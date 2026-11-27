@@ -5,7 +5,7 @@ description: Usa la barra delle applicazioni ARGVUS Quickshell.
 
 Passa il puntatore sugli elementi della barra per mostrare i dettagli in un fumetto. La data mostra gli eventi di oggi, se presenti. L’orario mostra la sveglia e il timer di ARGVUS Clock. I clic mantengono le azioni originali.
 
-La barra delle applicazioni e la telemetria sono superfici indipendenti del processo Quickshell gestito da `argvus-panels.service`. Usa `argvus-taskbar.service` e `argvus-widget-telemetry.service` per controllare ogni superficie.
+La barra delle applicazioni e la telemetria sono superfici indipendenti del processo Quickshell gestito da `argvus-shell.service`. Usa `argvus-taskbar.service` e `argvus-widget-telemetry.service` per controllare ogni superficie.
 
 Comunica gli spazi di lavoro, lo stato della finestra attiva, l'accesso a orologio e calendario, rete, Bluetooth, audio/media, notifiche, archiviazione, registrazione, azioni di mantenimento attivo e alimentazione/sessione. I moduli di stato esatti possono essere influenzati dai provider installati e dall'hardware.
 

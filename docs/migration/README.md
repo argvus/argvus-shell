@@ -1,35 +1,48 @@
-# ARGVUS Panels migration
+# ARGVUS Shell migration
 
 ## Before and after
 
 `argvus-taskbar` was the Git base and hosted Taskbar, Telemetry, Floating Window
 Bar, and Morphing Tooltip QML. `argvus-control-panel` supplied the Control
 Panel module and its separate build, package, tests, and documentation. The new
-`argvus-panels` repository combines both histories into one Git DAG, provides
-one `argvus-panels` Arch package, and installs the shared shell at
-`/usr/share/argvus/panels/qml/shell.qml`.
+`argvus-shell` repository combines both histories into one Git DAG, provides
+one `argvus-shell` Arch package, and installs the shared shell at
+`/usr/share/argvus/shell/qml/shell.qml`.
 
 The interface names, taskbar configuration, card preferences, runtime marker
 directory, IPC targets, and layer-shell namespaces remain interface contracts.
 The former package names are provided for unversioned dependencies and are
-replaced/conflicted by `argvus-panels`. Compatibility symlinks keep older QML
+replaced/conflicted by `argvus-shell`. Compatibility symlinks keep older QML
 and helper paths resolvable while callers move to the canonical tree. No user
 configuration is moved or removed by package installation.
 
+## ARGVUS Shell rename
+
+The local project directory and Arch package are now `argvus-shell`; its
+canonical installed resources are under `/usr/share/argvus/shell/`. The
+`argvus-shell.service` unit is installed by `argvus-session`. The previous
+`argvus-panels` package is replaced in a normal pacman transaction, and
+`/usr/share/argvus/panels` remains a relative compatibility link to the shell
+tree. The former `argvus-panels.service` and `argvus-bars.service` unit names
+remain oneshot compatibility entry points that start the same shared host.
+
+After the operator manually renames the GitHub repository to
+`argvus/argvus-shell`, update the local origin with the command shown below.
+
 ## Source mapping
 
-| Former source | ARGVUS Panels source |
+| Former source | ARGVUS Shell source |
 | --- | --- |
-| `argvus-taskbar/.../taskbar/quickshell/shell.qml` | `src/usr/share/argvus/panels/qml/shell.qml` |
-| Taskbar QML and JS | `src/usr/share/argvus/panels/qml/taskbar/` |
-| Telemetry QML | `src/usr/share/argvus/panels/qml/telemetry/` |
-| Floating Window Bar QML | `src/usr/share/argvus/panels/qml/floating/` |
-| Morphing host and adapters | `src/usr/share/argvus/panels/qml/morphing/` |
-| Control Panel QML and `qmldir` | `src/usr/share/argvus/panels/qml/control-panel/` |
-| Common presentation projection | `src/usr/share/argvus/panels/sh/shared/` |
-| Taskbar helpers | `src/usr/share/argvus/panels/sh/taskbar/` |
-| Control Panel helpers | `src/usr/share/argvus/panels/sh/control-panel/` |
-| Taskbar and Control Panel theme templates | `src/usr/share/argvus/panels/themes/{taskbar,control-panel}/` |
+| `argvus-taskbar/.../taskbar/quickshell/shell.qml` | `src/usr/share/argvus/shell/qml/shell.qml` |
+| Taskbar QML and JS | `src/usr/share/argvus/shell/qml/taskbar/` |
+| Telemetry QML | `src/usr/share/argvus/shell/qml/telemetry/` |
+| Floating Window Bar QML | `src/usr/share/argvus/shell/qml/floating/` |
+| Morphing host and adapters | `src/usr/share/argvus/shell/qml/morphing/` |
+| Control Panel QML and `qmldir` | `src/usr/share/argvus/shell/qml/control-panel/` |
+| Common presentation projection | `src/usr/share/argvus/shell/sh/shared/` |
+| Taskbar helpers | `src/usr/share/argvus/shell/sh/taskbar/` |
+| Control Panel helpers | `src/usr/share/argvus/shell/sh/control-panel/` |
+| Taskbar and Control Panel theme templates | `src/usr/share/argvus/shell/themes/{taskbar,control-panel}/` |
 
 The taskbar default templates remain at their established system paths because
 the ARGVUS Core, appearance tools, and user-copy resolver consume them. User
@@ -45,12 +58,12 @@ authors, dates, and parent relationships remain reachable from the merge. The
 old local repositories and remote URLs remain unchanged until the operator
 finishes validation and manually renames the GitHub repository.
 
-After renaming `argvus/argvus-taskbar` to `argvus/argvus-panels` in GitHub,
+After renaming `argvus/argvus-taskbar` to `argvus/argvus-shell` in GitHub,
 update the new checkout's `origin` URL, for example:
 
 ```sh
-git -C de/argvus-panels remote set-url origin git@github.com:argvus/argvus-panels.git
-git -C de/argvus-panels remote -v
+git -C de/argvus-shell remote set-url origin git@github.com:argvus/argvus-shell.git
+git -C de/argvus-shell remote -v
 ```
 
 Do not delete or archive either old checkout until the new remote and its
@@ -59,9 +72,10 @@ push, tag publication, or repository settings change is part of this migration.
 
 ## Package publication order
 
-1. Publish the `argvus-panels` package with `provides`, `conflicts`, and
-   `replaces` for the two old package names.
-2. Publish updated dependent packages that declare `argvus-panels` directly.
+1. Publish the `argvus-shell` package with `provides`, `conflicts`, and
+   `replaces` for `argvus-panels`, `argvus-taskbar`, and
+   `argvus-control-panel`.
+2. Publish updated dependent packages that declare `argvus-shell` directly.
    Existing unversioned dependencies remain satisfiable through `provides`.
 3. Verify the package database contains the new package and transaction test
    results before announcing the upgrade.

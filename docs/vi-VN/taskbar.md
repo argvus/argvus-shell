@@ -5,7 +5,7 @@ description: Sử dụng thanh tác vụ Quickshell ARGVUS.
 
 Di chuột lên mục trên thanh tác vụ để xem chi tiết. Ngày hiển thị các sự kiện hôm nay nếu có, còn giờ hiển thị báo thức và bộ hẹn giờ của ARGVUS Clock. Thao tác bấm giữ nguyên.
 
-Thanh tác vụ và tiện ích đo từ xa là các bề mặt độc lập trong tiến trình Quickshell do `argvus-panels.service` quản lý. Dùng `argvus-taskbar.service` và `argvus-widget-telemetry.service` để điều khiển từng bề mặt.
+Thanh tác vụ và tiện ích đo từ xa là các bề mặt độc lập trong tiến trình Quickshell do `argvus-shell.service` quản lý. Dùng `argvus-taskbar.service` và `argvus-widget-telemetry.service` để điều khiển từng bề mặt.
 
 Nó truyền đạt các không gian làm việc, trạng thái cửa sổ đang được tập trung, truy cập đồng hồ và lịch, mạng, Bluetooth, âm thanh/phương tiện, thông báo, lưu trữ, ghi âm, giữ máy thức và các hành động nguồn/phiên. Các mô-đun trạng thái chính xác có thể bị ảnh hưởng bởi các nhà cung cấp và phần cứng đã được cài đặt.
 
@@ -56,7 +56,7 @@ Dịch vụ chính là `argvus-taskbar.service`. Khi một thay đổi cấu hì
 argvus sessionctl restart taskbar
 ```
 
- for the installed and user paths.cho các đường dẫn đã cài đặt và người dùng.(/docs/argvus-panels/) path.
+ for the installed and user paths.cho các đường dẫn đã cài đặt và người dùng.(/docs/argvus-shell/) path.
 
 Các tiện ích sụp xuống thành một bộ mở rộng ở chế độ di chuột và hiển thị các điều khiển được bật khi con trỏ vào. Hiển thị khay hệ thống kiểm soát các biểu tượng ứng dụng nền; khay trống không có biểu tượng hiển thị. Trình bày biểu tượng không gian làm việc hiển thị các biểu tượng ứng dụng cho các cửa sổ đang mở cùng với nhãn không gian làm việc. Các không gian làm việc dự án
 

@@ -7,7 +7,7 @@ description: İsteğe bağlı sistem telemetri bileşenlerini yapılandırın.
 
 **Kontrol Merkezi → Görünüm → Widget Telemetri** kullanarak yüzeyi etkinleştirin ve tek tek blokları açıp kapatın. Bir bloğu devre dışı bırakmak, o telemetri modülünü Quickshell profilinden gizler; bir paketi kaldırmaz veya oturumun geri kalanını durdurmaz. Ana geçiş, telemetri yüzeyini bir bütün olarak kontrol eder.
 
-Görev çubuğu ve telemetri bileşeni, `argvus-panels.service` tarafından yönetilen Quickshell sürecindeki bağımsız yüzeylerdir. Her yüzeyi `argvus-taskbar.service` ve `argvus-widget-telemetry.service` ile denetleyin.
+Görev çubuğu ve telemetri bileşeni, `argvus-shell.service` tarafından yönetilen Quickshell sürecindeki bağımsız yüzeylerdir. Her yüzeyi `argvus-taskbar.service` ve `argvus-widget-telemetry.service` ile denetleyin.
 
 `/effects/widget_telemetry_enabled` · `widget-telemetry-blocks`
 

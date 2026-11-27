@@ -9,7 +9,7 @@ import tempfile
 import unittest
 
 
-SCRIPT = Path(__file__).resolve().parents[1] / "src/usr/share/argvus/panels/sh/shared/bars-presentation.sh"
+SCRIPT = Path(__file__).resolve().parents[1] / "src/usr/share/argvus/shell/sh/shared/bars-presentation.sh"
 
 
 class BarsPresentationTests(unittest.TestCase):

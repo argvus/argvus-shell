@@ -1,8 +1,8 @@
-# ARGVUS Panels architecture
+# ARGVUS Shell architecture
 
-ARGVUS Panels owns the Quickshell surfaces shipped under
-`/usr/share/argvus/panels/`. The process entry point is `qml/shell.qml`; the
-`argvus-panels.service` user unit starts it once for the graphical session.
+ARGVUS Shell owns the Quickshell surfaces shipped under
+`/usr/share/argvus/shell/`. The process entry point is `qml/shell.qml`; the
+`argvus-shell.service` user unit starts it once for the graphical session.
 Taskbar, Telemetry, Floating Window Bar, and the independently activated
 Control Panel share that process. Surface units change activation state through
 the session controller and do not start additional permanent Quickshell hosts.

@@ -97,10 +97,10 @@ sẽ được xuống dòng, và các trường số cùng các nhập liệu c�
 Chiều cao thẻ tăng lên với văn bản xuống dòng; sử dụng cuộn theo chiều dọc để xem các thẻ phía dưới.
 Những thay đổi này giữ nguyên phông chữ đã chọn và các hành động thẻ hiện có.
 
-Xem đường dẫn người dùng và cài đặt.(/docs/argvus-panels/taskbar/) để biết đường dẫn người dùng và cài đặt.
+Xem đường dẫn người dùng và cài đặt.(/docs/argvus-shell/taskbar/) để biết đường dẫn người dùng và cài đặt.
 
 Sử dụng bảng điều khiển để xem trạng thái hiện tại và các hành động nhanh. Sử dụng [Trung tâm điều khiển](/docs/components/argvus-control-center/)khi bạn muốn thay đổi cấu hình máy tính để bàn bền vững. Ví dụ, thanh tác vụ có thể hiển thị các điều khiển về giao diện, hiển thị, mạng, âm lượng, độ sáng, thông báo, nguồn và phiên; cấu hình chi tiết về giao diện và bố cục thuộc **Trung tâm Điều khiển → Giao diện**.
-Xem[thanh tác vụ và các bảng](/docs/argvus-panels/taskbar/)cho mối quan hệ giữa bảng điều khiển, lề thanh tác vụ và bố cục cửa sổ.
+Xem[thanh tác vụ và các bảng](/docs/argvus-shell/taskbar/)cho mối quan hệ giữa bảng điều khiển, lề thanh tác vụ và bố cục cửa sổ.
 
 Thao tác xóa nhóm dùng biểu tượng có chú giải; nút xóa chung giữ nhãn.
 

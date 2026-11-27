@@ -74,7 +74,7 @@ cards-config.sh move <card> <index>
 
 `argvus-control-panel.service` は `argvus-session` によって起動されます。パネルの開閉はセッションパネルの状態を変更しますが、すべてのカード操作が永続的な設定を意味するわけではありません。ネットワーク、オーディオ、電源、ディスプレイの操作は、それぞれの提供者または現在のデスクトップセッションに渡される場合があります。
 
-パネル、タスクバーの余白、ウィンドウのレイアウト間の関係については [taskbar and panels](/docs/argvus-panels/taskbar/) を参照してください。
+パネル、タスクバーの余白、ウィンドウのレイアウト間の関係については [taskbar and panels](/docs/argvus-shell/taskbar/) を参照してください。
 
 ## ナイトライト
 

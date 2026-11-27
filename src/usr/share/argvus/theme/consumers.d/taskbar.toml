@@ -1,6 +1,6 @@
 # Theme consumer: rendered into every theme build as taskbar/theme.css.
 id = "taskbar"
-template = "panels/themes/taskbar/theme.css"
+template = "shell/themes/taskbar/theme.css"
 output = "taskbar/theme.css"
 # It reads the build directly, so it reloads as soon as the build is active.
 reload_stage = "build"

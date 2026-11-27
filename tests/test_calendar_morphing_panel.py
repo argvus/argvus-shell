@@ -4,7 +4,7 @@ from pathlib import Path
 import unittest
 
 
-PANEL = Path(__file__).resolve().parents[1] / "src/usr/share/argvus/panels/qml/morphing/CalendarMorphingPanel.qml"
+PANEL = Path(__file__).resolve().parents[1] / "src/usr/share/argvus/shell/qml/morphing/CalendarMorphingPanel.qml"
 
 
 class CalendarMorphingPanelTests(unittest.TestCase):
