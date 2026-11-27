@@ -15,12 +15,16 @@ Item {
     property int presentationId: 0
     readonly property var panelContent: panelLoader.item
     readonly property string currentPage: panelContent?.page ?? ""
+    property string previousCalendarPage: ""
     readonly property bool calendarDismissalPaused: panelKind === "taskbar-calendar"
         && (calendarSettingsGrace.running || panelContent?.auxiliaryFocus === true)
 
     onCurrentPageChanged: {
-        if (panelOpen && panelKind === "taskbar-calendar" && currentPage === "settings")
-            calendarSettingsGrace.restart()
+        if (panelOpen && panelKind === "taskbar-calendar") {
+            if (currentPage === "settings" || (previousCalendarPage === "settings" && currentPage === "calendar"))
+                calendarSettingsGrace.restart()
+            previousCalendarPage = currentPage
+        }
     }
     onCalendarDismissalPausedChanged: updatePointerDismissal()
 
@@ -113,6 +117,7 @@ Item {
         openDelay.stop(); closeDelay.stop(); panelCloseDelay.stop(); shortcutGraceTimer.stop()
         keyboardGrace.stop()
         calendarSettingsGrace.stop()
+        previousCalendarPage = ""
         panelOpen = false
         if (panelKind !== "sidebar")
             panelLoaded = false

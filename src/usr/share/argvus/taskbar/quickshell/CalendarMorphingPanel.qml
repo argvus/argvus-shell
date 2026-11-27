@@ -12,7 +12,7 @@ FocusScope {
     property bool focusOnOpen: true
     readonly property int preferredWidth: 940
     readonly property int preferredHeight: Math.ceil(Math.min(
-        Math.max(0, pageContent.implicitHeight) + 40,
+        Math.max(0, pageContent.implicitHeight) + 56,
         Math.max(1, panelCapacity)))
     property int panelCapacity: 640
     readonly property bool wideLayout: width >= 730
