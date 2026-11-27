@@ -1,0 +1,54 @@
+"""Keep the Clock summary cards read-only and their top navigation available."""
+
+import os
+from pathlib import Path
+import unittest
+
+
+PANEL = Path(os.environ.get(
+    "ARGVUS_CLOCK_QML",
+    Path(__file__).resolve().parents[1]
+    / "src/usr/share/argvus/taskbar/quickshell/ClockMorphingPanel.qml",
+))
+
+
+class ClockMorphingPanelTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.source = PANEL.read_text()
+
+    def test_summary_cards_keep_content_without_navigation_buttons(self):
+        overview_start = self.source.index(
+            'GridLayout {\n                visible: root.page === "clock"'
+        )
+        overview_end = self.source.index(
+            '\n            ClockCard {\n                visible: root.page === "world"', overview_start
+        )
+        overview = self.source[overview_start:overview_end]
+        summary_start = overview.index("Layout.fillWidth: !root.wideLayout")
+        summaries = overview[summary_start:]
+
+        self.assertIn("root.snapshot.cities", summaries)
+        self.assertIn("root.timer.remaining", summaries)
+        self.assertIn("root.stopwatchText", summaries)
+        self.assertNotIn("ClockButton {", summaries)
+
+        timer_card = summaries.split(
+            'ClockCard {\n                        SectionTitle { glyph: root.pageIcons.timer;', 1
+        )[1].split("\n                    ClockCard {", 1)[0]
+        self.assertIn("ProgressBar {", timer_card)
+        self.assertIn("Layout.preferredHeight: 4", timer_card)
+        self.assertIn("value: 1 - (root.timer.progress ?? 0)", timer_card)
+        self.assertIn('Accessible.name: root.label("timer.progress")', timer_card)
+
+    def test_top_tabs_still_navigate_to_all_clock_pages(self):
+        self.assertIn(
+            'readonly property var pages: ["clock", "world", "stopwatch", "timer", "alarms", "settings"]',
+            self.source,
+        )
+        self.assertIn("model: root.pages", self.source)
+        self.assertIn("onClicked: root.showPage(modelData)", self.source)
+
+
+if __name__ == "__main__":
+    unittest.main()

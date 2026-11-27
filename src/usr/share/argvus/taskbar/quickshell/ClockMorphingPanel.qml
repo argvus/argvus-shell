@@ -437,19 +437,23 @@ FocusScope {
                                 PanelLabel { text: overviewCity.modelData.time; font.bold: true }
                             }
                         }
-                        ClockButton { glyph: "\uf0ac"; text: root.label("page.world"); onClicked: root.showPage("world") }
                     }
 
                     ClockCard {
                         SectionTitle { glyph: root.pageIcons.timer; title: root.label("page.timer") }
                         PanelLabel { visible: root.timer.status !== "ready"; text: root.timer.remaining ?? ""; font.pixelSize: 22 }
-                        ClockButton { glyph: root.pageIcons.timer; text: root.label("page.timer"); onClicked: root.showPage("timer") }
+                        ProgressBar {
+                            Layout.fillWidth: true
+                            Layout.preferredHeight: 4
+                            visible: root.timer.status !== "ready"
+                            value: 1 - (root.timer.progress ?? 0)
+                            Accessible.name: root.label("timer.progress")
+                        }
                     }
 
                     ClockCard {
                         SectionTitle { glyph: root.pageIcons.stopwatch; title: root.label("page.stopwatch") }
                         PanelLabel { visible: root.stopwatch.started === true; text: root.stopwatchText; font.pixelSize: 22 }
-                        ClockButton { glyph: root.pageIcons.stopwatch; text: root.label("page.stopwatch"); onClicked: root.showPage("stopwatch") }
                     }
                 }
             }
