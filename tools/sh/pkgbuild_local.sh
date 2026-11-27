@@ -83,13 +83,14 @@ cp "$PKGBUILD" "$generated_pkgbuild"
 sha256="$(sha256sum "$archive" | awk '{print $1}')"
 sed -i "s/^sha256sums=.*/sha256sums=(\"${sha256}\")/" "$generated_pkgbuild"
 
+# Avoid reporting an older package as the result of this build.
 find "$DIST_DIR" -maxdepth 1 -type f \
-  -name "${pkgname}-${pkgver}-*.pkg.tar.zst" -delete
+	-name "${pkgname}-${pkgver}-*.pkg.tar.zst" -delete
 
 makepkg -p "$generated_pkgbuild" "${flags[@]}" "$@"
 
 mapfile -t package_files < <(find "$DIST_DIR" -maxdepth 1 -type f \
-  -name "${pkgname}-${pkgver}-*.pkg.tar.zst" -print | sort)
+	-name "${pkgname}-${pkgver}-*.pkg.tar.zst" -print | sort)
 if (( ${#package_files[@]} != 1 )); then
 	printf 'error: expected exactly one package in %s, found %s\n' \
 		"$DIST_DIR" "${#package_files[@]}" >&2

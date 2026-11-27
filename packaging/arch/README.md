@@ -1,15 +1,16 @@
 # Arch packaging layout
 
-This package keeps two PKGBUILDs because they use different source inputs:
+The local and remote PKGBUILDs create the same `argvus-panels` package:
 
-| Path | Use | Source |
+| Path | Purpose | Source |
 | --- | --- | --- |
-| `local/PKGBUILD` | local working-tree builds | generated local archive |
-| `remote/PKGBUILD` | tagged releases | GitHub tag archive |
+| `local/PKGBUILD` | Local build and transaction tests | Deterministic working-tree archive |
+| `remote/PKGBUILD` | Release workflow | Versioned GitHub tag archive |
 
-Both files share package metadata and payload logic through
-`common/functions.sh`. `prepare()` normalizes GitHub's extracted directory to
-`${pkgname}-${pkgver}` before `check()` and `package()` run.
+Both use `common/functions.sh` for source normalization, payload checks, and
+package installation. The local build calculates a real checksum. The remote
+release workflow regenerates and verifies the archive checksum before
+packaging.
 
-Keep generated archives, checksums, `src/`, `pkg/`, and packages out of Git.
-Run `make validate && make build` before a release.
+Keep generated archives, checksums, `src/`, `pkg/`, and package files out of
+Git. Run `make validate && make build` before release preparation.

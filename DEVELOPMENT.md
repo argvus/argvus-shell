@@ -1,247 +1,88 @@
 # Development
 
-Guide for developers who want to install, build, compile and publish this
-package (part of the [ARGVUS](https://gitlab.com/argvus/) organization).
+ARGVUS Panels combines the former Taskbar and Control Panel projects in one
+Quickshell host and one Arch package. The integration keeps the original
+surface names and their runtime contracts.
 
-## Project layout
-
-```text
-packaging/
-  arch/
-    remote/       PKGBUILD used by GitHub Actions (release built from a tag)
-    local/     PKGBUILD used for local builds (from the working tree)
-src/           package payload (usr/ tree that is installed into /usr/)
-tools/
-  sh/
-    pkgbuild_local.sh   creates the local archive and runs makepkg
-    validate.sh         required repository and metadata checks
-packaging/arch/common/
-  functions.sh          shared source-tree normalization for both PKGBUILDs
-build/         build outputs (git-ignored)
-  artifacts/   source .tar.gz + src/ + pkg/ (kept for inspection)
-  dist/        final .pkg.tar.zst (ready to install / publish)
-.github/workflows/
-  ci.yml       validates PKGBUILDs (push/PR)
-  release.yml  build + signing + publish to argvus/packages (tags v*)
-```
-
-## Prerequisites (development machine)
-
-Arch-based system with `make`, `git`, `gnupg` and the `base-devel` group.
-
-```sh
-sudo pacman -S --needed base-devel git gnupg make pacman-contrib shellcheck
-```
-
-- `pacman-contrib` provides `updpkgsums` (regenerates PKGBUILD checksums).
-- `shellcheck` validates the repository shell scripts and the shared Arch
-  packaging functions.
-- Optional: `namcap`
-  (package linting), and cspell (local spellcheck). CI installs all of them.
-
-## Local build
-
-```sh
-make build
-```
-
-What happens:
-
-1. The script creates `build/artifacts/<pkgname>-<pkgver>.tar.gz` from the
-   working tree (excludes `.git`, `tools/`, `build/` and old artifacts).
-2. The `sha256` of that archive is computed and injected into a copy of the
-   temporary PKGBUILD copy in `packaging/arch/local/` (discarded when done) —
-   `sha256sums` never uses `SKIP`.
-3. `makepkg` runs with `BUILDDIR`/`SRCDEST` pointed at `build/artifacts` and
-   `PKGDEST` at `build/dist`, validating the checksum ("Passed").
-
-Result:
+## Architecture
 
 ```text
-build/dist/<pkgname>-<pkgver>-1-any.pkg.tar.zst   # ready-to-use package
-build/artifacts/...                               # source tar.gz + src/ + pkg/
+src/usr/share/argvus/panels/
+  qml/shell.qml          shared Quickshell entry point
+  qml/taskbar/           Taskbar surface and its private components
+  qml/telemetry/         Telemetry presentation
+  qml/control-panel/     Control Panel cards and presentations
+  qml/floating/          existing Floating Window Bar
+  qml/morphing/          embedded surface host and transitions
+  qml/shared/            proven cross-surface components and services
+  themes/                panel theme templates and resources
+  assets/                panel-owned visual assets
 ```
 
-Install the locally built package:
+The host composes surfaces and owns their process lifecycle. Modules import
+shared resources explicitly and do not depend on another module's internals.
+Keep state providers in their owning module unless multiple consumers have
+equivalent event coverage, failure recovery, and lifecycle requirements.
+Use the existing event-driven providers; do not add polling or subprocesses
+without measured need.
 
-```sh
-make install
-```
+The Control Panel can appear as an independent sidebar or inside Morphing
+Tooltips. Both use the same QML components. The embedded route is internal to
+Panels; it does not resolve a second checkout or an installed Control Panel
+package. Clock, Focus, Calendar, and other application backends remain owned
+by their existing applications.
 
-Clean build outputs:
+## Development environment
 
-```sh
-make clean
-```
+Use the versions recorded by `.ai/skills/argvus-requirements` in the workflow
+root. Quickshell 0.3.2 is the current reference version.
 
-## Validation
+For local development, tests use the repository source tree. Runtime tests that
+need graphics should use a nested Hyprland compositor and a private D-Bus
+session. Do not restart the active desktop session for development checks.
 
-```sh
-make validate   # shellcheck, PKGBUILD parsing, and whitespace checks
-make lint       # local static checks
-make spellcheck # optional local cspell check
-```
-
-`ci.yml` runs `make validate`, builds the local package as an unprivileged
-packager, runs `namcap` on the resulting package, and performs a cspell
-spellcheck (config in `cspell.json`, dictionary in `.cspell/`).
-
-## Checksums, signing and validation
-
-- There is no `SKIP`: `sha256sums` is always a real digest, computed at build
-  time (local) or via `updpkgsums` (release CI).
-- Releases are GPG-signed (package `.sig`, `argvus.db.tar.gz`,
-  `argvus.files.tar.gz`, `argvus.db`, `argvus.files`).
-- Keep `sha256sums=()` **empty** in the repository (no `SKIP` in the PKGBUILD
-  line): the real value is generated by the build.
-
-## Prepare the GPG key
-
-Generate a dedicated key (e.g. for `argvus/packages`):
-
-```sh
-gpg --full-generate-key            # RSA 4096, no expiry recommended
-gpg --list-secret-keys --with-colons | grep ^sec:   # note the KEY_ID
-```
-
-Export the private key in ASCII-armored form (this is what the workflow
-imports):
-
-```sh
-gpg --armor --export-secret-keys KEY_ID
-```
-
-## Configure the GitHub secrets
-
-In **Settings → Secrets and variables → Actions** of the repository:
-
-| Secret | Value |
-| --- | --- |
-| `GPG_PRIVATE_KEY` | output of `gpg --armor --export-secret-keys KEY_ID` (full PEM block) |
-| `GPG_KEY_ID` | expected key ID/fingerprint for the signing key |
-| `GPG_PASSPHRASE` | non-empty passphrase of the GPG signing key |
-| `PACKAGES_REPO_TOKEN` | PAT with `contents:write` scope on the `argvus/packages` repo |
-
-`GPG_PASSPHRASE` must be non-empty; the release workflow rejects an empty passphrase.
-
-## Publish a release
-
-1. Fill in `url` in `packaging/arch/remote/PKGBUILD` with the real repository:
-   - GitHub: `url="https://github.com/argvus/argvus-taskbar"` (the source uses
-     `${url}/archive/refs/tags/v${pkgver}.tar.gz`). `prepare()` normalizes the
-     GitHub top-level directory before packaging.
-   - GitLab: adjust `source=` to the format
-     GitHub tags are named `v${pkgver}` for this repository.
-   - Without `url`, the release **fails on purpose** in GitHub Actions with a
-     clear message.
-2. Check versions/metadata in `packaging/arch/local/PKGBUILD` and
-   `packaging/arch/remote/PKGBUILD`.
-3. Create and push the tag:
-
-   ```sh
-   git tag v0.1.0
-   git push origin v0.1.0
-   ```
-
-   The release workflow can also be started manually by selecting an existing
-   `v*` tag as its `tag` input. This is useful for a controlled rebuild.
-
-4. `release.yml` runs: `updpkgsums` (validates the source) → `makepkg`
-   (produces the `.zst`) → GPG signing → `actions/upload-artifact` →
-   `repo-add` → commit/push in `argvus/packages` (`public/arch/x86_64`).
-
-## Local checks before committing
+## Build and validation
 
 ```sh
 make validate
+make lint
+make test
 make build
 ```
 
-## Troubleshooting
+- `validate` checks shell syntax, ShellCheck, QML imports, PKGBUILD metadata,
+  installed paths in the staged payload, and whitespace.
+- `lint` runs available static checks without rewriting source.
+- `test` runs the retained Taskbar and Control Panel tests plus migration
+  regression coverage.
+- `build` creates a deterministic local source archive, computes its real
+  SHA-256 checksum, and packages the working tree without network access.
 
-- **`sudo` inside `make install` during the build**: the `package()` of the
-  PKGBUILDs installs files directly (`install -Dm755 ...`), without depending
-  on the Makefile `install` target. If an old build shows this error again,
-  make sure `package()` does not call `make install`.
-- **`libfakeroot.so ... LD_PRELOAD`**: usually follows the `sudo` error
-  above; it goes away after the previous step.
-- **Release fails at "Retrieving sources"**: empty `url`, a missing `v*` tag,
-  or an archive URL format that does not match the host (GitHub vs GitLab) —
-  see the release section.
+Builds run as an ordinary user. `make install` is an explicit local package
+installation target and requires the operator to authorize the package
+transaction separately.
 
-See also [CONTRIBUTING.md](https://github.com/argvus/.github/blob/main/CONTRIBUTING.md) for the contribution workflow.
+## Packaging
 
-## Shared bars smoke test
+The local and remote Arch PKGBUILDs share metadata and payload functions under
+`packaging/arch/common/`. The local PKGBUILD uses the generated source archive.
+The remote PKGBUILD uses the versioned GitHub source archive after the human
+operator renames the repository to `argvus/argvus-panels`.
 
-From a Wayland session with `grim` installed, run the smoke test on a nested Hyprland compositor and a private session bus.
+The package replaces `argvus-taskbar` and `argvus-control-panel`, and provides
+their package names only to satisfy existing unversioned downstream
+dependencies. The release transition must be tested in an isolated pacman
+root/database before publishing. User configuration remains in its existing
+XDG locations.
 
-```sh
-ARGVUS_TEST_SHARED_BARS=1 dbus-run-session -- python3 -m unittest discover -s tests -p test_shared_shell.py
-```
+## Releases
 
-The test checks all three layer namespaces, whether they share a PID, telemetry collection, Floating readiness, independent taskbar and telemetry visibility, and rendered taskbar indicators after startup and preference changes.
+CI validates and builds local source without fetching the project repository.
+Release Actions package a version tag, run namcap, sign the package, and update
+the existing `argvus/packages` repository using its configured secrets. Release
+workflows must not print secret values and are not run as part of local
+migration validation.
 
-## Notification indicator
-
-The taskbar starts one `argvus notifications taskbar --follow` process for all
-outputs. Status lines carry `text`, `tooltip` and `class`. A line with
-`{"fallback":true}` enables the existing two-second status check. The next
-status line stops it. A dispatcher that exits before sending a protocol line
-uses the legacy path until the indicator is recreated.
-
-Use a locally built ARGVUS dispatcher and the installed Dunst helpers for the
-pilot test. It starts a private D-Bus, nested Hyprland and Dunst, and tests
-multi-output rendering and the transition back from the legacy path.
-
-```sh
-ARGVUS_TEST_NOTIFICATIONS_BINARY=/path/to/argvus \
-  python3 -m unittest discover -s tests -p test_notifications_pilot.py
-```
-
-## Recording source
-
-The recording indicator follows the recorder unit and its pause marker through
-`argvus hypr-screenshot status --taskbar --follow`. The provider is shared across
-outputs. A fallback line starts the unchanged one-second status check until
-the stream publishes its next valid status.
-
-Run the isolated Quickshell test from this repository:
-
-```sh
-python3 -B -m unittest discover -s tests -p test_recording_source.py
-```
-
-Set `ARGVUS_TEST_RECORDING_NESTED=1` in a Wayland session to also run the
-two-output Hyprland test.
-
-From the `argvus` repository, run the private D-Bus integration test with
-PyGObject and a locally built dispatcher:
-
-```sh
-ARGVUS_TEST_RECORDING_BINARY="$PWD/target/debug/argvus" \
-  python3 crates/argvus-cli/tests/recording_taskbar.py
-```
-
-The shared bars unit defaults to Qt Quick software rendering. In the nested
-Hyprland comparison it reduced the PSS of the shared process with telemetry
-from 193.0 MiB to 137.4 MiB. Measure again on the target hardware when comparing
-CPU, graphics and memory costs.
-
-The Keep Awake indicator runs `taskbar-keep-awake.sh` every two seconds. The
-script reads the request and observed Hypridle status through `status-json`
-and shows an error tooltip if application is pending or unavailable. Older
-power helpers remain compatible through the textual `status` command.
-
-## Embedded Taskbar panels
-
-The shared Morphing host loads the Control Panel, Focus and Clock by default. Hovering over the time opens Clock. Set `ARGVUS_MORPHING_PREVIEW=1` in the Taskbar process to enable the embedded Calendar. `morphing.present` accepts a versioned JSON object with `kind`, `action`, optional `anchor` and optional `page`. It reports whether the shell accepted the request. `morphing.current` reports the active screen and backend readiness. If the application cannot attach, the Taskbar starts the existing GTK presentation. The `sidebar` IPC remains available for Control Panel callers. The application sockets are owned by the Rust applications.
-
-
-Build the application commands in the workspace with
-`cargo build -p argvus-clock -p argvus-focus -p argvus-taskbar-calendar`.
-Run the nested Wayland check from the Taskbar checkout.
-
-```sh
-ARGVUS_TEST_SHARED_BARS=1 ARGVUS_TEST_MORPHING_BIN=/path/to/argvus/target/debug \
-  python3 -m unittest discover -s tests -p test_shared_shell.py -k test_morphing_frontends
-```
+Do not publish tags or packages during the repository migration. After local
+validation, the operator renames the GitHub repository and updates the local
+remote URL as described in `docs/migration/remote-repository.md`.
