@@ -29,6 +29,17 @@ class CalendarMorphingPanelTests(unittest.TestCase):
         self.assertIn('text: root.label("Today"); primary: true; thinBorder: true', self.source)
         self.assertIn("checkable: true\n                                    thinBorder: true", self.source)
 
+    def test_add_event_action_is_in_the_events_card_header(self):
+        agenda_start = self.source.index("id: agendaContent")
+        list_start = self.source.index(
+            'model: root.page === "calendar" ? root.snapshot.events ?? []', agenda_start
+        )
+        header = self.source[agenda_start:list_start]
+        self.assertIn('root.label("Events")', header)
+        self.assertIn('root.label("AddEvent")', header)
+        self.assertIn("root.snapshot.can_add === true", header)
+        self.assertNotIn("Layout.alignment: Qt.AlignLeft", header)
+
 
 if __name__ == "__main__":
     unittest.main()

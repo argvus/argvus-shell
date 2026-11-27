@@ -536,8 +536,19 @@ FocusScope {
                                 RowLayout {
                                     PanelLabel { text: "\uf03a"; color: root.accentInk; font.family: "Symbols Nerd Font Mono" }
                                     PanelLabel { text: root.label("Events"); font.bold: true; font.pixelSize: 12 }
-                                    Item { Layout.fillWidth: true }
                                     PanelLabel { text: "(" + String(root.snapshot.event_count ?? 0) + ")"; opacity: 0.75 }
+                                    Item { Layout.fillWidth: true }
+                                    PanelButton {
+                                        visible: root.snapshot.events_enabled === true
+                                        glyph: "\uf271"
+                                        text: root.label("AddEvent")
+                                        Layout.preferredHeight: 32
+                                        labelSize: 12
+                                        enabled: root.snapshot.can_add === true
+                                        onClicked: connection.send("new")
+                                        ToolTip.visible: hovered && !enabled
+                                        ToolTip.text: root.label("PastDate")
+                                    }
                                 }
                                 Rectangle { Layout.fillWidth: true; implicitHeight: 1; color: root.divider }
                                 Repeater {
@@ -563,18 +574,6 @@ FocusScope {
                                         enabled: !!modelData.id
                                         onClicked: connection.send("edit", modelData.id)
                                     }
-                                }
-                                PanelButton {
-                                    visible: root.snapshot.events_enabled === true && root.wideLayout
-                                    glyph: "\uf271"
-                                    text: root.label("AddEvent")
-                                    Layout.alignment: Qt.AlignLeft
-                                    Layout.preferredHeight: 32
-                                    labelSize: 12
-                                    enabled: root.snapshot.can_add === true
-                                    onClicked: connection.send("new")
-                                    ToolTip.visible: hovered && !enabled
-                                    ToolTip.text: root.label("PastDate")
                                 }
                             }
                         }
