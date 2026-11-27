@@ -9,6 +9,7 @@ import Quickshell.Services.Pipewire
 import Quickshell.Services.SystemTray
 import Quickshell.Services.UPower
 import "MediaWindow.js" as MediaWindow
+import "Workspaces.js" as Workspaces
 import "TrayWindow.js" as TrayWindow
 
 Scope {
@@ -67,6 +68,8 @@ Scope {
     property var layerOrigins: ({})
     property string activePanelScreen: ""
     signal sidebarCommand(string action, string targetScreen)
+    property var minimizedWorkspaces: []
+    property bool floatingWindows: false
     property var panelWindows: ({})
     readonly property bool morphingPreview: Quickshell.env("ARGVUS_MORPHING_PREVIEW") === "1"
 
@@ -680,10 +683,10 @@ Scope {
                     rightPadding: 4
 
                     Repeater {
-                        model: Hyprland.workspaces.values.filter(workspace => workspace && workspace.monitor === bar.monitor).sort((a, b) => a.id - b.id)
+                        model: Workspaces.entries(Hyprland.workspaces.values, root.minimizedWorkspaces, bar.monitor?.name ?? "")
                         delegate: StyledButton {
                             styleKey: "workspace"
-                            required property HyprlandWorkspace modelData
+                            required property var modelData
 
                             height: Math.max(0, workspaceRow.height - 8)
                             y: 4
@@ -696,19 +699,24 @@ Scope {
                             label: glyph ? workspaceLabel.slice(glyph.length).trim() : workspaceLabel
                             tooltip: {
                                 const project = root.projectNames[modelData?.name];
-                                const title = [tooltipLabels.values?.workspace, modelData?.id].filter(Boolean).join(" ");
-                                const windows = (modelData?.toplevels.values ?? [])
+                                const title = [tooltipLabels.values?.workspace, modelData?.live?.id ?? modelData?.name].filter(Boolean).join(" ");
+                                const windows = root.floatingWindows ? [] : (modelData?.live?.toplevels.values ?? [])
                                     .map(window => window?.title).filter(Boolean);
                                 return [title, project?.tooltip || project?.label, ...windows].filter(Boolean).join("\n");
                             }
-                            appIcons: root.presentation.workspacePresentation === "app-icons"
-                                ? (modelData?.toplevels.values ?? []).map(window =>
+                            appIcons: !root.floatingWindows && root.presentation.workspacePresentation === "app-icons"
+                                ? (modelData?.live?.toplevels.values ?? []).map(window =>
                                     Quickshell.iconPath(window?.wayland?.appId ?? "", "application-x-executable"))
                                 : []
-                            selected: modelData?.active ?? false
-                            foreground: modelData?.urgent ? (root.presentation.danger ?? "#e06c75")
+                            selected: modelData?.live?.active ?? false
+                            foreground: modelData?.live?.urgent ? (root.presentation.danger ?? "#e06c75")
                                 : (root.presentation.foreground ?? "white")
-                            onClicked: (_, _, button) => { if (button === Qt.LeftButton) modelData?.activate(); }
+                            onClicked: (_, _, button) => { if (button === Qt.LeftButton) {
+                                if (modelData.live)
+                                    modelData.live.activate();
+                                else
+                                    Quickshell.execDetached(["hyprctl", "dispatch", "workspace", /^\d+$/.test(modelData.name) ? modelData.name : "name:" + modelData.name]);
+                            } }
                             onScrolled: direction => root.invoke(["argvus", "config", "workspace-cycle", direction > 0 ? "next" : "previous", "--monitor", "cursor"], 0, 0)
                         }
                     }
@@ -748,6 +756,7 @@ Scope {
                 parent: barContent
                 anchors.verticalCenter: parent.verticalCenter
                 styleKey: "window_title"
+                visible: !root.floatingWindows
                 readonly property real leftEdge: leftItems.x + leftItems.width + 12
                 readonly property real rightEdge: rightItems.x
                 x: leftEdge + Math.round((Math.max(0, rightEdge - leftEdge) - width) / 2)

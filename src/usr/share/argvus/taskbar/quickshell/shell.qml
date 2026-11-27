@@ -114,6 +114,8 @@ ShellRoot {
         id: taskbar
         active: taskbarActivation.text() === "enabled\n"
         Taskbar {
+            floatingWindows: floating.item?.shown ?? false
+            minimizedWorkspaces: floating.item?.snapshot?.minimized_workspaces ?? []
             presentation: root.presentation.taskbar || {}
             sidebarStatePath: (Quickshell.env("XDG_CACHE_HOME") || Quickshell.env("HOME") + "/.cache")
                               + "/argvus/taskbar/control-panel-state"

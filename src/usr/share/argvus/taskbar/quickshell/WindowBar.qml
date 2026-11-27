@@ -124,7 +124,7 @@ Scope {
                         required property string windowWorkspace
                         required property bool windowActive
                         required property bool windowMinimized
-                        width: row.width / Math.max(1, buttons.count)
+                        width: Math.min(220, row.width / Math.max(1, buttons.count))
                         height: row.height
                         text: windowTitle
                         icon.source: Quickshell.iconPath(windowIcon, "application-x-executable")
