@@ -20,10 +20,12 @@ require_command shellcheck
 cd "$ROOT_DIR"
 
 shellcheck -e SC1090 -e SC2034 tools/sh/*.sh packaging/arch/common/*.sh \
-  src/usr/bin/argvus-taskbar-actions src/usr/share/argvus/taskbar/sh/*.sh \
-  src/usr/share/argvus/control-panel/sh/*.sh
+  src/usr/bin/argvus-taskbar-actions src/usr/share/argvus/panels/sh/shared/*.sh \
+  src/usr/share/argvus/panels/sh/taskbar/*.sh \
+  src/usr/share/argvus/panels/sh/control-panel/*.sh
 bash -n tools/sh/*.sh packaging/arch/common/*.sh src/usr/bin/argvus-taskbar-actions \
-  src/usr/share/argvus/taskbar/sh/*.sh src/usr/share/argvus/control-panel/sh/*.sh
+  src/usr/share/argvus/panels/sh/shared/*.sh src/usr/share/argvus/panels/sh/taskbar/*.sh \
+  src/usr/share/argvus/panels/sh/control-panel/*.sh
 bash tools/test-cards-config.sh
 
 metadata() {

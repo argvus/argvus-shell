@@ -1,6 +1,6 @@
 import QtQuick
 import QtTest
-import "../src/usr/share/argvus/taskbar/quickshell/MediaWindow.js" as MediaWindow
+import "../src/usr/share/argvus/panels/qml/taskbar/MediaWindow.js" as MediaWindow
 
 TestCase {
     name: "MediaWindow"

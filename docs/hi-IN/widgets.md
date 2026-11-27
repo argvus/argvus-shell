@@ -7,7 +7,7 @@ description: वैकल्पिक सिस्टम टेलीमेट�
 
 सतह को सक्षम करने और व्यक्तिगत ब्लॉकों को ऑन या ऑफ करने के लिए **Control Center → Appearance → Widget Telemetry** का उपयोग करें। किसी ब्लॉक को अक्षम करने से उस टेलीमेट्री मॉड्यूल को Quickshell प्रोफ़ाइल से छिपा दिया जाता है; यह किसी पैकेज को अनइंस्टॉल नहीं करता और न ही बाकी सत्र को रोकता है। मास्टर टॉगल पूरी टेलीमेट्री सतह को नियंत्रित करता है।
 
-टास्कबार और टेलीमेट्री विजेट `argvus-bars.service` के Quickshell प्रक्रम में स्वतंत्र सतहें हैं। प्रत्येक सतह को `argvus-taskbar.service` और `argvus-widget-telemetry.service` से नियंत्रित करें।
+टास्कबार और टेलीमेट्री विजेट `argvus-panels.service` के Quickshell प्रक्रम में स्वतंत्र सतहें हैं। प्रत्येक सतह को `argvus-taskbar.service` और `argvus-widget-telemetry.service` से नियंत्रित करें।
 
 `/effects/widget_telemetry_enabled` · `widget-telemetry-blocks`
 

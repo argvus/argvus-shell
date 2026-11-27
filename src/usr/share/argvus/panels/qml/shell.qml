@@ -3,6 +3,10 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import "./taskbar"
+import "./telemetry"
+import "./floating"
+import "./control-panel" as ControlPanel
 
 ShellRoot {
     id: root
@@ -13,6 +17,55 @@ ShellRoot {
     property var presentation: ({})
     property string appliedPresentation: ""
     signal telemetryRefreshRequested()
+    readonly property bool controlPanelActive: controlPanelActivation.text() === "enabled\n"
+    property int pendingPopupClosures: 0
+    property bool controlPanelReady: false
+    property bool controlPanelVisible: false
+
+    function finishPopupClose(): void {
+        pendingPopupClosures--
+        if (pendingPopupClosures <= 0 && controlPanelActive) {
+            controlPanelReady = true
+            controlPanelVisible = true
+        }
+    }
+
+    onControlPanelActiveChanged: {
+        if (!controlPanelActive) {
+            pendingPopupClosures = 0
+            controlPanelReady = false
+            controlPanelVisible = false
+            const bar = taskbar.item as Taskbar
+            if (bar)
+                bar.closeSidebar()
+            return
+        }
+        const bar = taskbar.item as Taskbar
+        if (bar)
+            bar.closeSidebar()
+        controlPanelReady = false
+        controlPanelVisible = false
+        pendingPopupClosures = 3
+        closeFocusProcess.running = true
+        closeClockProcess.running = true
+        closeCalendarProcess.running = true
+    }
+
+    Process {
+        id: closeFocusProcess
+        command: ["gapplication", "action", "sh.argvus.Focus", "close"]
+        onExited: root.finishPopupClose()
+    }
+    Process {
+        id: closeClockProcess
+        command: ["gapplication", "action", "sh.argvus.Clock", "close"]
+        onExited: root.finishPopupClose()
+    }
+    Process {
+        id: closeCalendarProcess
+        command: ["argvus", "taskbar-calendar", "hide"]
+        onExited: root.finishPopupClose()
+    }
 
     function readSettings(contents: string): void {
         if (!contents)
@@ -41,7 +94,7 @@ ShellRoot {
 
     Process {
         id: projection
-        command: [(Quickshell.env("ARGVUS_SYSTEM_CONFIG") || "/usr/share/argvus") + "/taskbar/sh/bars-presentation.sh"]
+        command: [(Quickshell.env("ARGVUS_SYSTEM_CONFIG") || "/usr/share/argvus") + "/panels/sh/shared/bars-presentation.sh"]
     }
 
     Instantiator {
@@ -110,6 +163,22 @@ ShellRoot {
         onFileChanged: reload()
     }
 
+    FileView {
+        id: controlPanelActivation
+        path: root.runtimeDirectory + "/control-panel.active"
+        watchChanges: true
+        printErrors: false
+        onFileChanged: reload()
+    }
+
+    LazyLoader {
+        id: standaloneControlPanel
+        active: root.controlPanelActive && root.controlPanelReady && root.controlPanelVisible
+        ControlPanel.SidebarWindow {
+            sidebarVisible: root.controlPanelVisible
+        }
+    }
+
     LazyLoader {
         id: taskbar
         active: taskbarActivation.text() === "enabled\n"
@@ -130,6 +199,7 @@ ShellRoot {
             case "taskbar": return taskbar.item !== null;
             case "widget-telemetry": return telemetry.item !== null;
             case "window-bar": return floating.item !== null;
+            case "control-panel": return standaloneControlPanel.item !== null;
             default: return false;
             }
         }
@@ -189,14 +259,18 @@ ShellRoot {
 
         function toggle(): void {
             const bar = taskbar.item as Taskbar;
-            if (bar)
+            if (bar) {
+                root.controlPanelVisible = false;
                 bar.toggleSidebar();
+            }
         }
 
         function open(): void {
             const bar = taskbar.item as Taskbar;
-            if (bar)
+            if (bar) {
+                root.controlPanelVisible = false;
                 bar.openSidebar();
+            }
         }
 
         function close(): void {
@@ -209,6 +283,18 @@ ShellRoot {
             const bar = taskbar.item as Taskbar;
             if (bar)
                 bar.reloadSidebarCards();
+            const panel = standaloneControlPanel.item as ControlPanel.SidebarWindow;
+            if (panel)
+                panel.reloadCards();
+        }
+
+        function reloadLocale(): void {
+            const bar = taskbar.item as Taskbar;
+            if (bar)
+                bar.reloadSidebarLocale();
+            const panel = standaloneControlPanel.item as ControlPanel.SidebarWindow;
+            if (panel)
+                panel.reloadLocale();
         }
     }
 
@@ -221,6 +307,9 @@ ShellRoot {
                 bar.reloadSidebarTheme();
                 debounce.restart();
             }
+            const panel = standaloneControlPanel.item as ControlPanel.SidebarWindow;
+            if (panel)
+                panel.reloadTheme();
         }
     }
 }

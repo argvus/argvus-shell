@@ -16,3 +16,4 @@ packaging/arch/local/PKGBUILD.local
 packaging/arch/*/.PKGBUILD.local.*
 target/
 __pycache__/
+.pytest_cache/

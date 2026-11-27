@@ -5,7 +5,7 @@ description: 使用 ARGVUS Quickshell 任务栏。
 
 将指针悬停在任务栏项目上可查看详细信息。日期仅在今天有日程时显示提示，时间显示 ARGVUS Clock 的闹钟与计时器。点击仍执行原有操作。
 
-任务栏和遥测组件是由 `argvus-bars.service` 管理的 Quickshell 进程中的独立界面。使用 `argvus-taskbar.service` 和 `argvus-widget-telemetry.service` 分别控制它们。
+任务栏和遥测组件是由 `argvus-panels.service` 管理的 Quickshell 进程中的独立界面。使用 `argvus-taskbar.service` 和 `argvus-widget-telemetry.service` 分别控制它们。
 
 它传递工作区信息、聚焦窗口状态、时钟和日历访问、网络、蓝牙、音频/媒体、通知、存储、录制、保持唤醒以及电源/会话操作。具体的状态模块可能会受到已安装的提供程序和硬件的影响。
 

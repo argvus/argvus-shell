@@ -7,7 +7,7 @@ description: Configure optional system telemetry widgets.
 
 Use **Control Center → Appearance → Widget Telemetry** to enable the surface and turn individual blocks on or off. Disabling a block hides that telemetry module from the Quickshell profile; it does not uninstall a package or stop the rest of the session. The master toggle controls the telemetry surface as a whole.
 
-Taskbar and Widget Telemetry are independent surfaces in the Quickshell process managed by `argvus-bars.service`. Use `argvus-taskbar.service` and `argvus-widget-telemetry.service` to control each surface.
+Taskbar and Widget Telemetry are independent surfaces in the Quickshell process managed by `argvus-panels.service`. Use `argvus-taskbar.service` and `argvus-widget-telemetry.service` to control each surface.
 
 `/effects/widget_telemetry_enabled` · `widget-telemetry-blocks`
 

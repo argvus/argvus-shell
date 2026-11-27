@@ -45,6 +45,9 @@ tar -czf "$archive" \
   --mtime='UTC 1970-01-01' \
   --owner=0 --group=0 --numeric-owner \
   --exclude='./.git' \
+  --exclude='./.pytest_cache' \
+  --exclude='*/.pytest_cache' \
+  --exclude='*/__pycache__' \
   --exclude='./.release' \
   --exclude='./packages-repo' \
   --exclude='./build' \

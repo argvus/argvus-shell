@@ -47,7 +47,7 @@ argvus widget-telemetry-toggle blocks apply
 
 
 
-شريط المهام وأداة القياس عن بُعد سطحان مستقلان في عملية Quickshell التي تديرها `argvus-bars.service`. استخدم `argvus-taskbar.service` و`argvus-widget-telemetry.service` للتحكم في كل سطح.
+شريط المهام وأداة القياس عن بُعد سطحان مستقلان في عملية Quickshell التي تديرها `argvus-panels.service`. استخدم `argvus-taskbar.service` و`argvus-widget-telemetry.service` للتحكم في كل سطح.
 
 `/effects/widget_telemetry_enabled` · `widget-telemetry-blocks`
 

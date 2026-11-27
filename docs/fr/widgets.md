@@ -6,7 +6,7 @@ description: Configurer des widgets de télémétrie système optionnels.
 
 Utilisez **Centre de contrôle → Apparence → Télémétrie des widgets** pour activer la surface et activer ou désactiver les blocs individuellement. La désactivation d'un bloc masque ce module de télémétrie dans le profil Quickshell ; cela n’a pas pour effet de désinstaller un paquet ou d’arrêter le reste de la session. L'interrupteur principal contrôle la surface de télémétrie dans son ensemble.
 
-La barre des tâches et la télémétrie sont des surfaces indépendantes du processus Quickshell géré par `argvus-bars.service`. Utilisez `argvus-taskbar.service` et `argvus-widget-telemetry.service` pour contrôler chaque surface.
+La barre des tâches et la télémétrie sont des surfaces indépendantes du processus Quickshell géré par `argvus-panels.service`. Utilisez `argvus-taskbar.service` et `argvus-widget-telemetry.service` pour contrôler chaque surface.
 
 `/effects/widget_telemetry_enabled` · `widget-telemetry-blocks`
 

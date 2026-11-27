@@ -78,7 +78,7 @@ Menggulir ikon volume di taskbar dan tombol media menggunakan `argvus config aud
 
 `argvus-control-panel.service` dimulai oleh `argvus-session` `argvus config display night-light status|toggle` . Membuka dan menutup panel mengubah status panel sesi, tetapi tidak berarti bahwa setiap tindakan kartu adalah konfigurasi yang persisten. Tindakan jaringan, audio, daya, dan tampilan dapat diserahkan kepada penyedia mereka atau ke sesi desktop saat ini.
 
-Lihat [taskbar dan panel](/docs/argvus-taskbar/taskbar/) untuk hubungan antara panel, margin taskbar, dan tata letak jendela.
+Lihat [taskbar dan panel](/docs/argvus-panels/taskbar/) untuk hubungan antara panel, margin taskbar, dan tata letak jendela.
 
 ## Cahaya Malam
 

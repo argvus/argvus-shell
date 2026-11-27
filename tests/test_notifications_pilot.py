@@ -12,7 +12,7 @@ import time
 import unittest
 
 
-QML = Path(__file__).resolve().parents[1] / "src/usr/share/argvus/taskbar/quickshell"
+QML = Path(__file__).resolve().parents[1] / "src/usr/share/argvus/panels/qml"
 PILOT_BINARY = os.environ.get("ARGVUS_TEST_NOTIFICATIONS_BINARY")
 COMMANDS = ("Hyprland", "hyprctl", "qs", "grim", "dbus-daemon", "dunst", "dunstctl", "notify-send")
 

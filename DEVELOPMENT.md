@@ -50,8 +50,8 @@ make test
 make build
 ```
 
-- `validate` checks shell syntax, ShellCheck, QML imports, PKGBUILD metadata,
-  installed paths in the staged payload, and whitespace.
+- `validate` checks shell syntax, ShellCheck, PKGBUILD metadata parity, package
+  source metadata, and whitespace.
 - `lint` runs available static checks without rewriting source.
 - `test` runs the retained Taskbar and Control Panel tests plus migration
   regression coverage.
@@ -85,4 +85,4 @@ migration validation.
 
 Do not publish tags or packages during the repository migration. After local
 validation, the operator renames the GitHub repository and updates the local
-remote URL as described in `docs/migration/remote-repository.md`.
+remote URL as described in `docs/migration/README.md`.

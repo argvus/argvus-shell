@@ -5,7 +5,7 @@ description: ARGVUS 웨이바 태스크바를 사용하세요.
 
 표시줄 항목에 포인터를 올리면 세부 정보가 표시됩니다. 날짜는 오늘 일정이 있을 때만 표시하며 시간은 ARGVUS Clock의 알람과 타이머를 표시합니다. 클릭 동작은 그대로 유지됩니다.
 
-작업 표시줄과 원격 측정 위젯은 `argvus-bars.service`가 관리하는 Quickshell 프로세스의 독립된 표면입니다. 각 표면은 `argvus-taskbar.service`와 `argvus-widget-telemetry.service`로 제어합니다.
+작업 표시줄과 원격 측정 위젯은 `argvus-panels.service`가 관리하는 Quickshell 프로세스의 독립된 표면입니다. 각 표면은 `argvus-taskbar.service`와 `argvus-widget-telemetry.service`로 제어합니다.
 
 작업 표시줄은 작업 공간, 포커스된 창 상태, 시계 및 달력 접근, 네트워크, 블루투스, 오디오/미디어, 알림, 저장소, 녹화, 깨어 있기 및 전원/세션 동작을 통신합니다. 정확한 상태 모듈은 설치된 제공자와 하드웨어에 의해 영향을 받을 수 있습니다.
 

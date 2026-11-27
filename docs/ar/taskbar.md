@@ -5,7 +5,7 @@ description: ARGVUS Quickshell.  ﻡﺎﻬﻤﻟﺍ ﻂﻳﺮﺷ ﻡﺪﺨﺘﺳ
 
 مرّر المؤشر فوق عناصر الشريط لعرض التفاصيل. يعرض التاريخ أحداث اليوم إن وجدت، وتعرض الساعة منبّه ومؤقت ARGVUS Clock. تبقى إجراءات النقر كما هي.
 
-شريط المهام وأداة القياس عن بُعد سطحان مستقلان في عملية Quickshell التي تديرها `argvus-bars.service`. استخدم `argvus-taskbar.service` و`argvus-widget-telemetry.service` للتحكم في كل سطح.
+شريط المهام وأداة القياس عن بُعد سطحان مستقلان في عملية Quickshell التي تديرها `argvus-panels.service`. استخدم `argvus-taskbar.service` و`argvus-widget-telemetry.service` للتحكم في كل سطح.
 
 ```sh
 argvus sessionctl restart taskbar
@@ -64,7 +64,7 @@ The taskbar configuration is owned by
 Taskbar.
 
 
- للمسارات المثبتة والمستخدم. للمسارات المثبتة ومسارات المستخدم.(/docs/argvus-taskbar/).
+ للمسارات المثبتة والمستخدم. للمسارات المثبتة ومسارات المستخدم.(/docs/argvus-panels/).
 
 `argvus config`: `/layout/taskbar`, `/taskbar`, `/fonts/targets/taskbar`.
 

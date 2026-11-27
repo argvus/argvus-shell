@@ -9,7 +9,7 @@ Gunakan **Control Center → Appearance → Widget Telemetry** untuk mengaktifka
 
 Block selection is canonical in
 
-Bilah tugas dan widget telemetri adalah permukaan independen dalam proses Quickshell yang dikelola `argvus-bars.service`. Gunakan `argvus-taskbar.service` dan `argvus-widget-telemetry.service` untuk mengontrol masing-masing permukaan.
+Bilah tugas dan widget telemetri adalah permukaan independen dalam proses Quickshell yang dikelola `argvus-panels.service`. Gunakan `argvus-taskbar.service` dan `argvus-widget-telemetry.service` untuk mengontrol masing-masing permukaan.
 
 `/effects/widget_telemetry_enabled` · `widget-telemetry-blocks`
 
@@ -24,7 +24,7 @@ argvus widget-telemetry-toggle blocks set memory disabled
 argvus widget-telemetry-toggle blocks apply
 ```
 
-Bilah tugas dan widget telemetri adalah permukaan independen dalam proses Quickshell yang dikelola `argvus-bars.service`. Gunakan `argvus-taskbar.service` dan `argvus-widget-telemetry.service` untuk mengontrol masing-masing permukaan.
+Bilah tugas dan widget telemetri adalah permukaan independen dalam proses Quickshell yang dikelola `argvus-panels.service`. Gunakan `argvus-taskbar.service` dan `argvus-widget-telemetry.service` untuk mengontrol masing-masing permukaan.
 
 `/effects/widget_telemetry_enabled` · `widget-telemetry-blocks`
 

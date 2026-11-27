@@ -74,7 +74,7 @@ term_exec() {
 }
 
 sidebar_toggle() {
-  exec sh "$(paths_config control-panel/sh/toggle-sidebar.sh)"
+  exec sh "$(paths_config panels/sh/control-panel/toggle-sidebar.sh)"
 }
 
 case $1 in

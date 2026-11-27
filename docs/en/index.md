@@ -76,7 +76,7 @@ Scrolling on the taskbar volume icon and the media keys use `argvus config audio
 
 `argvus-control-panel.service` is started by `argvus-session`. Opening and closing the panel changes the session panel state, but does not mean that every card action is persistent configuration. Network, audio, power and display actions may be handed to their providers or to the current desktop session.
 
-See [taskbar and panels](/docs/argvus-taskbar/taskbar/) for the relationship between the panel, taskbar margins and window layout.
+See [taskbar and panels](/docs/argvus-panels/taskbar/) for the relationship between the panel, taskbar margins and window layout.
 
 ## Night Light
 

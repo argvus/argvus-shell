@@ -5,7 +5,7 @@ description: Use the ARGVUS Quickshell taskbar.
 
 Hover over any taskbar item to see its details in a tooltip that expands from the bar. Workspace numbers and projects show their names and windows. An active player shows track metadata. The date shows today’s events when present, and the time shows upcoming alarms and the countdown from ARGVUS Clock. Clicks continue to run the original actions.
 
-Taskbar and Widget Telemetry are independent surfaces in the Quickshell process managed by `argvus-bars.service`. Use `argvus-taskbar.service` and `argvus-widget-telemetry.service` to control each surface.
+Taskbar and Widget Telemetry are independent surfaces in the Quickshell process managed by `argvus-panels.service`. Use `argvus-taskbar.service` and `argvus-widget-telemetry.service` to control each surface.
 
 It communicates workspaces, focused-window state, clock and calendar access, network, Bluetooth, audio/media, notifications, storage, recording, keep-awake and power/session actions. The exact status modules can be affected by installed providers and hardware.
 
@@ -98,6 +98,6 @@ The taskbar Control Panel button, the shortcut, and the IPC command open the int
 
 ## Taskbar preview
 
-Focus and Clock are embedded in the Taskbar by default. Hover over the time to open Clock. To try the embedded Calendar, start the Taskbar’s Quickshell process with `ARGVUS_MORPHING_PREVIEW=1`. Embedded panels use the Taskbar theme and app preferences. Commands without coordinates use the focused monitor. GTK remains available when an embedded panel cannot connect. In preview mode, hovering over the date opens the Calendar Morphing panel; clicking the date toggles it. The panel closes five seconds after the pointer leaves both the button and panel. Its elements have square corners in Sticky mode unless the Control Center global corner setting enables rounding.
+Focus, Clock, and Calendar open as Morphing panels from the Taskbar. Hover over the time or date to open Clock or Calendar; click the date to toggle Calendar. Embedded panels use the Taskbar theme and app preferences. Commands without coordinates use the focused monitor. GTK remains available when an embedded panel cannot connect. The panel closes five seconds after the pointer leaves both the button and panel. Its elements have square corners in Sticky mode unless the Control Center global corner setting enables rounding.
 
 The embedded calendar uses a compact month grid, an agenda beside it on wider displays, and icon shortcuts for calendar actions. Settings stays open for three seconds during the transition and while the language list is open.

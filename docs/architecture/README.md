@@ -1,0 +1,55 @@
+# ARGVUS Panels architecture
+
+ARGVUS Panels owns the Quickshell surfaces shipped under
+`/usr/share/argvus/panels/`. The process entry point is `qml/shell.qml`; the
+`argvus-panels.service` user unit starts it once for the graphical session.
+Taskbar, Telemetry, Floating Window Bar, and the independently activated
+Control Panel share that process. Surface units change activation state through
+the session controller and do not start additional permanent Quickshell hosts.
+
+## Module boundaries
+
+- `qml/taskbar/` owns the primary Taskbar, its indicators, menu interactions,
+  and integration points for embedded surfaces.
+- `qml/telemetry/` owns metric presentation. Collectors and event sources stay
+  with their existing providers and are not duplicated here.
+- `qml/control-panel/` owns the cards and both embedded and standalone
+  presentations. Its `qmldir` keeps its Theme and Strings singletons scoped to
+  this module.
+- `qml/floating/` owns the existing Floating Window Bar. It consumes window
+  state from the shared shell and can later be replaced as a surface module.
+- `qml/morphing/` owns Morphing Tooltip hosting, focus, transitions, adapters,
+  and Clock, Focus, Calendar, and Control Panel embedding.
+- `qml/shared/` is reserved for components or services that have multiple real
+  consumers. A single-surface implementation remains in its owning module.
+- `sh/shared/` contains the common presentation projection. Surface-specific
+  shell helpers live under `sh/<surface>/`.
+
+Modules import shared resources or their public module entry points; they must
+not reach into another surface's private implementation. The root shell owns
+surface activation and process lifetime. Morphing adapters load the in-tree
+Control Panel QML, so the normal path has no checkout or package lookup.
+
+## State and integration
+
+The host reads activation markers and the projected presentation under
+`$XDG_RUNTIME_DIR/argvus/bars`. The ARGVUS Core and session controller remain
+the sources of configuration and service state. QML reacts to watched files,
+Quickshell providers, and existing IPC contracts. Keep event-driven providers
+and their recovery logic intact; compare event coverage and lifecycle before
+sharing a provider. Do not make an on-demand resource global solely to avoid a
+small amount of setup.
+
+Morphing IPC keeps the existing `morphing`, `sidebar`, `taskbar`, `telemetry`,
+and `theme` targets. Clock, Focus, and Calendar remain separate applications;
+their existing IPC and fallback presentation behavior stay in those clients.
+
+## Adding a surface
+
+Implement the surface in its module, consume existing state providers, expose
+activation through the root host, and add a session surface unit only when the
+surface needs independent lifecycle control. Preserve public layer namespaces,
+IPC targets, and XDG data paths unless a separately documented migration moves
+them. Add tests for activation, focus, teardown, fallback behavior, and package
+payload paths. Do not add an ARGVUS Dock module until its implementation is
+approved as a separate feature.

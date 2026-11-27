@@ -74,7 +74,7 @@ cards-config.sh move <card> <index>
 
 `argvus-control-panel.service`는 `argvus-session`에 의해 시작됩니다. 패널을 열고 닫으면 세션 패널 상태가 변경되지만, 이는 모든 카드 동작이 영구 구성이라는 의미는 아닙니다. 네트워크, 오디오, 전원 및 디스플레이 동작은 제공자 또는 현재 데스크탑 세션에 전달될 수 있습니다.
 
-패널, 작업 표시줄 여백 및 창 레이아웃 간의 관계에 대해서는 [taskbar and panels](/docs/argvus-taskbar/taskbar/)를 참조하십시오.
+패널, 작업 표시줄 여백 및 창 레이아웃 간의 관계에 대해서는 [taskbar and panels](/docs/argvus-panels/taskbar/)를 참조하십시오.
 
 ## 나이트 라이트
 

@@ -15,7 +15,7 @@ ARGVUS_BOOTSTRAP="${ARGVUS_BOOTSTRAP:-${ARGVUS_SYSTEM_CONFIG:-/usr/share/argvus}
 # shellcheck disable=SC1091
 . "$ARGVUS_BOOTSTRAP"
 
-BARS_SHELL="$(paths_config taskbar/quickshell/shell.qml)"
+BARS_SHELL="$(paths_config panels/qml/shell.qml)"
 
 if qs -p "$BARS_SHELL" ipc call sidebar toggle >/dev/null 2>&1; then
   exit 0

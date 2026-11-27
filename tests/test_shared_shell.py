@@ -10,7 +10,7 @@ import time
 import unittest
 
 
-SHELL = Path(__file__).resolve().parents[1] / "src/usr/share/argvus/taskbar/quickshell"
+SHELL = Path(__file__).resolve().parents[1] / "src/usr/share/argvus/panels/qml"
 SURFACES = ("taskbar", "widget-telemetry", "window-bar")
 
 
@@ -78,8 +78,11 @@ esac
             XDG_CACHE_HOME=str(root / "cache"),
             XDG_CONFIG_HOME=str(root / "config"),
             ARGVUS_CONFIG_HOME=str(root / "config"),
+            ARGVUS_SYSTEM_CONFIG=str(SHELL.parents[1]),
             QT_QPA_PLATFORM="wayland",
             QT_QUICK_BACKEND="software",
+            QT_QPA_PLATFORMTHEME="generic",
+            GTK_A11Y="none",
             PATH=f"{binary_directory}:{os.environ['PATH']}",
         )
         env.pop("HYPRLAND_INSTANCE_SIGNATURE", None)
@@ -121,9 +124,12 @@ esac
             try:
                 activate("taskbar")
                 activate("window-bar")
+                activate("control-panel")
                 self.wait_for(lambda: all("argvus-" + name in layers() for name in ("taskbar", "window-bar")))
+                self.wait_for(lambda: "argvus-control-panel" in layers())
                 self.assertNotIn("argvus-widget-telemetry", layers())
-                self.check_indicators(root, runtime, env, config)
+                if os.environ.get("ARGVUS_TEST_SKIP_INDICATOR_CAPTURE") != "1":
+                    self.check_indicators(root, runtime, env, config)
                 activate("widget-telemetry")
                 self.wait_for(lambda: all("argvus-" + name in layers() for name in SURFACES))
                 self.assertEqual({layers()["argvus-" + name] for name in SURFACES}, {shell.pid})
@@ -131,6 +137,8 @@ esac
                 self.wait_for(lambda: (root / "floating-ready").exists())
                 (runtime / "widget-telemetry.active").unlink()
                 self.wait_for(lambda: "argvus-widget-telemetry" not in layers())
+                (runtime / "control-panel.active").unlink()
+                self.wait_for(lambda: "argvus-control-panel" not in layers())
                 self.assertEqual(layers()["argvus-taskbar"], shell.pid)
                 subprocess.run(config + ["ipc", "call", "taskbar", "toggle"], env=env, check=True)
                 self.wait_for(lambda: "argvus-taskbar" not in layers())
@@ -177,10 +185,6 @@ esac
         env.update(
             ARGVUS_MORPHING_PREVIEW="1",
             ARGVUS_SYSTEM_CONFIG=str(SHELL.parents[1]),
-            ARGVUS_CONTROL_PANEL_QML=env.get(
-                "ARGVUS_CONTROL_PANEL_QML",
-                "/usr/share/argvus/control-panel/config/quickshell/argvus-control-panel",
-            ),
             GTK_A11Y="none",
             XDG_DATA_DIRS="/usr/local/share:/usr/share",
             XDG_DATA_HOME=str(root / "data"),

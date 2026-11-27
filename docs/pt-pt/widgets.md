@@ -7,7 +7,7 @@ description: Configure widgets opcionais de telemetria.
 
 Use **Control Center → Aparência → Widgets de telemetria** para ativar a superfície e ligar ou desligar blocos individuais. Desativar um bloco oculta esse módulo do perfil Quickshell; não desinstala pacotes nem interrompe o restante da sessão. O switch principal controla toda a superfície de telemetria.
 
-A barra de tarefas e o widget de telemetria são superfícies independentes no processo Quickshell gerido por `argvus-bars.service`. Use `argvus-taskbar.service` e `argvus-widget-telemetry.service` para controlar cada superfície.
+A barra de tarefas e o widget de telemetria são superfícies independentes no processo Quickshell gerido por `argvus-panels.service`. Use `argvus-taskbar.service` e `argvus-widget-telemetry.service` para controlar cada superfície.
 
 `/effects/widget_telemetry_enabled` · `widget-telemetry-blocks`
 

@@ -20,7 +20,7 @@ jobs:
     steps:
       - name: Install validation tools
         run: |
-          pacman -Syu --noconfirm --needed base-devel git namcap pacman-contrib shellcheck sudo
+          pacman -Syu --noconfirm --needed base-devel git namcap pacman-contrib python-pytest shellcheck sudo
 
       - name: Checkout source
         uses: actions/checkout@v7
@@ -30,6 +30,12 @@ jobs:
         run: |
           set -euo pipefail
           make validate
+
+      - name: Run regression tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          make test
 
       - name: Build local package
         shell: bash

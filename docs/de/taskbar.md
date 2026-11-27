@@ -5,7 +5,7 @@ description: Verwenden Sie die ARGVUS Quickshell-Taskleiste.
 
 Zeige auf Elemente der Leiste, um Details in einer Infoblase zu sehen. Das Datum zeigt heutige Termine, sofern vorhanden. Die Uhr zeigt Alarme und den Timer von ARGVUS Clock. Klicks behalten ihre Funktionen.
 
-Taskleiste und Telemetrie sind unabhängige Oberflächen im Quickshell-Prozess von `argvus-bars.service`. Die Dienste `argvus-taskbar.service` und `argvus-widget-telemetry.service` steuern die einzelnen Oberflächen.
+Taskleiste und Telemetrie sind unabhängige Oberflächen im Quickshell-Prozess von `argvus-panels.service`. Die Dienste `argvus-taskbar.service` und `argvus-widget-telemetry.service` steuern die einzelnen Oberflächen.
 
 Sie kommuniziert Arbeitsbereiche, Fokus-Fenster-Status, Uhr- und Kalenderzugriff, Netzwerk, Bluetooth, Audio/Medien, Benachrichtigungen, Speicher, Aufnahme, Aktiv-bleiben- und Strom-/Sitzungsaktionen. Die genauen Statusmodule können durch installierte Anbieter und Hardware beeinflusst werden.
 

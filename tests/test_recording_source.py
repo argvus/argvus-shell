@@ -14,7 +14,7 @@ import unittest
 
 from test_notifications_pilot import process
 
-QML = Path(__file__).resolve().parents[1] / "src/usr/share/argvus/taskbar/quickshell"
+QML = Path(__file__).resolve().parents[1] / "src/usr/share/argvus/panels/qml"
 
 
 @unittest.skipUnless(shutil.which("qs") and shutil.which("dbus-run-session"),
@@ -32,7 +32,7 @@ class RecordingSourceTest(unittest.TestCase):
             root = Path(directory)
             runtime = root / "runtime"
             runtime.mkdir(mode=0o700)
-            shutil.copyfile(QML / "TaskbarRecordingSource.qml", root / "TaskbarRecordingSource.qml")
+            shutil.copyfile(QML / "taskbar/TaskbarRecordingSource.qml", root / "TaskbarRecordingSource.qml")
             mock = root / "mock.py"
             mock.write_text("""
 import json, sys, time

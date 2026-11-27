@@ -8,7 +8,7 @@ import unittest
 
 
 MATCHER = (Path(__file__).resolve().parents[1]
-           / "src/usr/share/argvus/taskbar/quickshell/MediaWindow.js")
+           / "src/usr/share/argvus/panels/qml/taskbar/MediaWindow.js")
 
 
 @unittest.skipUnless(shutil.which("node"), "requires node")

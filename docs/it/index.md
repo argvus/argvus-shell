@@ -74,7 +74,7 @@ Scorrere sull'icona del volume nella barra delle applicazioni e usare i tasti mu
 
 `argvus-control-panel.service` viene avviato da `argvus-session`. Aprire e chiudere il pannello cambia lo stato del pannello della sessione, ma non significa che ogni azione della scheda sia una configurazione persistente. Azioni relative a rete, audio, energia e display possono essere affidate ai loro provider o alla sessione desktop corrente.
 
-Vedi [barra delle applicazioni e pannelli](/docs/argvus-taskbar/taskbar/) per la relazione tra il pannello, i margini della barra delle applicazioni e il layout delle finestre.
+Vedi [barra delle applicazioni e pannelli](/docs/argvus-panels/taskbar/) per la relazione tra il pannello, i margini della barra delle applicazioni e il layout delle finestre.
 
 ## Luce notturna
 

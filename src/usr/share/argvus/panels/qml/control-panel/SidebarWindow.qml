@@ -9,7 +9,12 @@ PanelWindow {
     id: root
 
     property bool sidebarVisible: false
-    property bool rightToLeft: false
+    readonly property bool rightToLeft: localeProvider.selectedLocale === "ar"
+        || localeProvider.selectedLocale === "ur-PK"
+    LocaleProvider { id: localeProvider }
+    function reloadLocale(): void { localeProvider.reload() }
+    function reloadTheme(): void { Theme.reloadTheme() }
+    function reloadCards(): void { content.loadCards() }
     screen: Quickshell.screens[0]
 
     // Quickshell defaults this to the shell directory name, which the compositor

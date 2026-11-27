@@ -8,6 +8,8 @@ import Quickshell.Services.Mpris
 import Quickshell.Services.Pipewire
 import Quickshell.Services.SystemTray
 import Quickshell.Services.UPower
+import "../shared/components"
+import "../morphing"
 import "MediaWindow.js" as MediaWindow
 import "Workspaces.js" as Workspaces
 import "TrayWindow.js" as TrayWindow
@@ -71,15 +73,13 @@ Scope {
     property var minimizedWorkspaces: []
     property bool floatingWindows: false
     property var panelWindows: ({})
-    readonly property bool morphingPreview: Quickshell.env("ARGVUS_MORPHING_PREVIEW") === "1"
-
     function activeApplication(): var {
         return panelWindows[activePanelScreen]?.activeApplication() ?? {};
     }
 
     function presentApplication(request: var): string {
         const { kind, action, page, anchor } = request;
-        if (!displayed || (kind === "taskbar-calendar" && !morphingPreview) || !["focus", "clock", "taskbar-calendar"].includes(kind) || !["show", "toggle", "hide"].includes(action))
+        if (!displayed || !["focus", "clock", "taskbar-calendar"].includes(kind) || !["show", "toggle", "hide"].includes(action))
             return "unavailable";
         if (action === "hide") {
             return panelWindows[activePanelScreen]?.hideApplication(kind) ? "accepted" : "unavailable";
@@ -129,6 +129,10 @@ Scope {
 
     function reloadSidebarCards(): void {
         sidebarCommand("reload-cards", "");
+    }
+
+    function reloadSidebarLocale(): void {
+        sidebarCommand("reload-locale", "");
     }
     readonly property var battery: UPower.displayDevice
     readonly property int batteryPercent: Math.round((battery?.percentage ?? 0) * 100)
@@ -358,7 +362,8 @@ Scope {
     }
 
     function script(name: string): string {
-        return "/usr/share/argvus/taskbar/sh/taskbar-" + name + ".sh";
+        return (Quickshell.env("ARGVUS_SYSTEM_CONFIG") || "/usr/share/argvus")
+            + "/panels/sh/taskbar/taskbar-" + name + ".sh";
     }
 
     function invoke(command: var, x: real, y: real): void {
@@ -497,8 +502,9 @@ Scope {
                         gtkFallback.push("--bar-right", String(position.bar_right));
                 }
                 root.closeCompetingPopups(kind);
-                const source = kind === "focus" ? "FocusMorphingPanel.qml"
-                    : kind === "clock" ? "ClockMorphingPanel.qml" : "CalendarMorphingPanel.qml";
+                const source = kind === "focus" ? "../morphing/FocusMorphingPanel.qml"
+                    : kind === "clock" ? "../morphing/ClockMorphingPanel.qml"
+                    : "../morphing/CalendarMorphingPanel.qml";
                 morph.showContent(anchor, kind, Qt.resolvedUrl(source), page, false, takeFocus);
                 return true;
             }
@@ -593,7 +599,7 @@ Scope {
                 windowActive: bar.contentItem.Window.active
                 theme: root.presentation
                 backgroundColor: bar.backgroundColor
-                calendarHoverEnabled: root.morphingPreview
+                calendarHoverEnabled: true
                 onFocusHovered: button => {
                     const position = bar.absolutePosition(button.width / 2, button.height / 2);
                     if (!bar.presentApplication("focus", "show", "", position, false))
@@ -631,6 +637,8 @@ Scope {
                         morph.reloadTheme();
                     else if (action === "reload-cards")
                         morph.reloadCards();
+                    else if (action === "reload-locale")
+                        morph.reloadLocale();
                 }
             }
 
@@ -866,7 +874,7 @@ Scope {
                     if (button === Qt.LeftButton && providerId === "power_profile")
                         root.cyclePowerProfile();
                     else if (button === Qt.LeftButton && (providerId === "focus" || providerId === "date")
-                        && (providerId === "focus" || root.morphingPreview) && bar.presentApplication(providerId === "focus" ? "focus" : "taskbar-calendar",
+                        && bar.presentApplication(providerId === "focus" ? "focus" : "taskbar-calendar",
                             "toggle", "", bar.absolutePosition(x, y)))
                         return;
                     else if (button === Qt.LeftButton && indicator?.spec.toggleCommand)

@@ -1,5 +1,5 @@
 # Theme consumer: the launcher icon of the taskbar, in the theme's accent.
 # Taskbar reads the image at start; the path through `current` never changes.
 id = "taskbar-menu"
-template = "taskbar/theme-template/menu.svg"
+template = "panels/themes/taskbar/menu.svg"
 output = "taskbar/menu.svg"

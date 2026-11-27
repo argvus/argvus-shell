@@ -1,6 +1,7 @@
 pragma ComponentBehavior: Bound
 import QtQuick
 import Quickshell
+import "../shared/components"
 
 Item {
     id: root
@@ -74,9 +75,7 @@ Item {
     property bool takePanelFocus: true
     readonly property alias panelInput: panelMask
     readonly property bool panelVisible: panelOpen || panelDepth > 0.5
-    readonly property string controlPanelSource: "file://" + (Quickshell.env("ARGVUS_CONTROL_PANEL_QML")
-        || (Quickshell.env("ARGVUS_SYSTEM_CONFIG") || "/usr/share/argvus")
-        + "/control-panel/config/quickshell/argvus-control-panel") + "/EmbeddedPanel.qml"
+    readonly property url controlPanelSource: Qt.resolvedUrl("../control-panel/EmbeddedPanel.qml")
 
     function openPanel(button: TaskbarButton, fromShortcut = false): void {
         showContent(button, "sidebar", controlPanelSource, "", fromShortcut)
@@ -167,6 +166,11 @@ Item {
     function reloadCards(): void {
         if (panelKind === "sidebar" && panelContent)
             panelContent.reloadCards()
+    }
+
+    function reloadLocale(): void {
+        if (panelKind === "sidebar" && panelContent)
+            panelContent.reloadLocale()
     }
 
     readonly property int fontSize: theme.fontSize ?? 13

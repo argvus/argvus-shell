@@ -1,4 +1,4 @@
-.PHONY: help build package install install-package clean validate lint lint-shell spellcheck
+.PHONY: help build package install install-package clean validate lint lint-shell test spellcheck
 
 .DEFAULT_GOAL := help
 
@@ -10,6 +10,7 @@ help:
 	@echo "  make clean           - remove build/ outputs"
 	@echo "  make validate        - run required repository and PKGBUILD checks"
 	@echo "  make lint            - run local static checks"
+	@echo "  make test            - run the unified Python and Quickshell smoke tests"
 	@echo "  make spellcheck      - run cspell (if installed)"
 
 build:
@@ -47,6 +48,9 @@ lint-shell:
 	@echo "Lint Shell OK"
 
 lint: lint-shell
+
+test:
+	@PYTHONDONTWRITEBYTECODE=1 python3 -m pytest -p no:cacheprovider -q tests
 
 spellcheck:
 	@if command -v cspell >/dev/null 2>&1; then \

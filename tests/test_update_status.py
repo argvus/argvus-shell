@@ -8,12 +8,12 @@ import shutil
 import tempfile
 import unittest
 
-SCRIPT = Path(__file__).resolve().parents[1] / "src/usr/share/argvus/taskbar/sh/taskbar-update-status.sh"
+SCRIPT = Path(__file__).resolve().parents[1] / "src/usr/share/argvus/panels/sh/taskbar/taskbar-update-status.sh"
 
 
 class UpdateStatusTests(unittest.TestCase):
     def test_update_module_accepts_the_control_center_refresh_signal(self):
-        config = (SCRIPT.parents[1] / 'config/argvus-taskbar.jsonc').read_text()
+        config = (SCRIPT.parents[3] / 'taskbar/config/argvus-taskbar.jsonc').read_text()
         module, _ = json.JSONDecoder().raw_decode(config.split('"custom/update-status":', 1)[1].lstrip())
         self.assertEqual(module['signal'], 10)
         self.assertEqual(module['interval'], 3600)
@@ -38,7 +38,7 @@ class UpdateStatusTests(unittest.TestCase):
             return json.loads(result.stdout)
 
     def test_update_group_shares_focus_frame_and_background(self):
-        css = (SCRIPT.parents[1] / 'config/argvus-taskbar.css').read_text()
+        css = (SCRIPT.parents[3] / 'taskbar/config/argvus-taskbar.css').read_text()
         blocks = re.findall(r'([^{}]+)\{([^{}]*)\}', css)
         shared = [(selectors, declarations) for selectors, declarations in blocks
                   if '#focus' in selectors and '#update-status' in selectors]

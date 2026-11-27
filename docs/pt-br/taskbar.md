@@ -5,7 +5,7 @@ description: Use a taskbar Quickshell do ARGVUS.
 
 Passe o ponteiro sobre os elementos da taskbar para ver detalhes em uma bolha que se expande da barra. Workspaces e projetos mostram nomes e janelas. O player ativo mostra os dados da faixa. A data mostra os eventos de hoje quando houver, e a hora mostra os próximos alarmes e o timer do ARGVUS Clock. Os cliques mantêm as ações originais.
 
-A taskbar e o widget de telemetria são superfícies independentes no processo Quickshell gerenciado por `argvus-bars.service`. Use `argvus-taskbar.service` e `argvus-widget-telemetry.service` para controlar cada superfície.
+A taskbar e o widget de telemetria são superfícies independentes no processo Quickshell gerenciado por `argvus-panels.service`. Use `argvus-taskbar.service` e `argvus-widget-telemetry.service` para controlar cada superfície.
 
 Ela comunica workspaces, janela em foco, acesso ao relógio e calendário, rede, Bluetooth, áudio/mídia, notificações, armazenamento, gravação, manter acordado e ações de energia/sessão. Os módulos exatos podem depender dos providers instalados e do hardware.
 
@@ -98,6 +98,6 @@ O botão Control Panel da barra, o atalho e o comando IPC abrem o painel Morphin
 
 ## Prévia na Taskbar
 
-Focus e Clock são integrados à Taskbar por padrão. Passe o mouse sobre a hora para abrir o Clock. Para experimentar o Calendar integrado, inicie o Quickshell da Taskbar com `ARGVUS_MORPHING_PREVIEW=1`. Os painéis seguem o tema da barra e as preferências do aplicativo. Comandos sem coordenadas usam o monitor em foco. Se a conexão falhar, a janela GTK é usada. Na prévia, passar o ponteiro sobre a data abre o painel Calendar Morphing; clicar na data alterna sua exibição. O painel fecha cinco segundos depois que o ponteiro sai do botão e do painel. No modo Sticky, os elementos têm cantos retos, a menos que a configuração global de arredondamento do Control Center habilite cantos arredondados.
+Focus, Clock e Calendar são abertos como painéis Morphing pela Taskbar. Passe o mouse sobre a hora ou a data para abrir o Clock ou o Calendar; clique na data para alternar o Calendar. Os painéis seguem o tema da barra e as preferências do aplicativo. Comandos sem coordenadas usam o monitor em foco. Se a conexão falhar, a janela GTK é usada. O painel fecha cinco segundos depois que o ponteiro sai do botão e do painel. No modo Sticky, os elementos têm cantos retos, a menos que a configuração global de arredondamento do Control Center habilite cantos arredondados.
 
 O calendário integrado tem uma grade mensal compacta, agenda lateral em telas mais largas e ícones de atalho para as ações do calendário. As configurações ficam abertas por três segundos durante a transição e enquanto a lista de idiomas estiver aberta.

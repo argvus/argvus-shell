@@ -74,7 +74,7 @@ Desplazarse sobre el ícono de volumen de la barra de tareas y usar las teclas d
 
 `argvus-control-panel.service` es iniciado por `argvus-session`. Abrir y cerrar el panel cambia el estado del panel de la sesión, pero no significa que cada acción de la tarjeta sea una configuración persistente. Las acciones de red, audio, energía y pantalla pueden ser manejadas por sus proveedores o por la sesión de escritorio actual.
 
-Ver [barra de tareas y paneles](/docs/argvus-taskbar/taskbar/) para la relación entre el panel, los márgenes de la barra de tareas y la disposición de las ventanas.
+Ver [barra de tareas y paneles](/docs/argvus-panels/taskbar/) para la relación entre el panel, los márgenes de la barra de tareas y la disposición de las ventanas.
 
 ## Luz nocturna
 
