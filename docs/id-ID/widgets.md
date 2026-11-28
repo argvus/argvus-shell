@@ -55,9 +55,7 @@ Pengaturan dibagikan dengan **Control Center → Desktop & Input → Hyprland �
 
 Mode mengambang menambahkan bilah judul ARGVUS dengan **Perkecil**, **Perbesar / Pulihkan**, dan **Tutup** pada jendela aplikasi normal. Klik ganda pada bilah judul akan mengubah status perbesaran. Dekorasi tambahan ini disembunyikan pada mode Tile dan layar penuh. Aplikasi yang menampilkan kontrolnya sendiri mungkin menampilkan kedua bilah; kontrol ARGVUS yang seragam adalah sengaja.
 
-Sebuah Quickshell kedua muncul di setiap monitor, di sisi yang berlawanan dengan taskbar utama. Bar ini hanya menampilkan jendela dari workspace saat ini pada monitor tersebut, termasuk jendela yang diminimalkan. Tab grup yang disembunyikan tidak membuat entri tambahan. Entri yang diminimalkan tetap mempertahankan asosiasi monitor/workspace aslinya. Klik jendela yang tidak aktif untuk mengaktifkannya, jendela yang aktif untuk meminimalkannya, atau jendela yang diminimalkan untuk mengembalikannya; menu konteksnya menawarkan opsi kembalikan, minimalkan, maksimalkan/kembalikan dan tutup. Ikon aplikasi yang tidak dikenal digantikan dengan simbol jendela. Mengaktifkan atau mengembalikan sebuah entri mempertahankan posisi penunjuk. Bar sekunder menggunakan CSS utama yang efektif (warna, font, border, dan pembulatan), dengan tinggi dan margin yang tercermin di sisi yang berlawanan.
-
-`SUPER + Alt + Up` menempatkan bilah utama di atas dan bilah jendela di bawah. `SUPER + Alt + Down` melakukan sebaliknya. Mengulangi suatu arah tidak mengubah posisi. Tile hanya memiliki bilah utama. Kembali ke Tile memulihkan semua jendela yang diminimalkan sebelum menghapus bilah jendela, dan kemudian mempertahankan kebijakan tile/floating asli.
+Dalam mode mengambang, ARGVUS Dock mengelompokkan aplikasi dan menampilkan item yang disematkan dalam Shell bersama. Atur posisi dan visibilitas di Pusat Kontrol.
 
 Ikon mode jendela tersembunyi secara default; aktifkan di Control Center → Appearance → Taskbar → Icons → Optional modules.
 
@@ -70,3 +68,5 @@ Commands: `argvus windows list --json`, `watch --json`, `position top|bottom`, `
 Dalam **Spaced + Floating**, jendela menghormati celah luar dan area yang dicadangkan oleh kedua bilah. Batas mencakup border dan judul, yang berada di dalam border jendela yang sama. Memaksimalkan melalui kontrol ARGVUS mengisi area ini dengan margin; memulihkan mengembalikan geometri sebelumnya, termasuk setelah restart layanan. Layar penuh tetap menggunakan seluruh output. Jendela mengambang bisa saling tumpang tindih; celah dalam pada tiling tidak memisahkan mereka.
 
 Daftar diperbarui setiap detik dan menampilkan lima proses dengan jumlah persentase penggunaan CPU terkini dan memori residen tertinggi.
+
+**ARGVUS Dock** · **Super+Alt+D** · Tampilkan dan fokuskan Dock

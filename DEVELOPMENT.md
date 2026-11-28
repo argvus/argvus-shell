@@ -12,7 +12,7 @@ src/usr/share/argvus/shell/
   qml/taskbar/           Taskbar surface and its private components
   qml/telemetry/         Telemetry presentation
   qml/control-panel/     Control Panel cards and presentations
-  qml/floating/          existing Floating Window Bar
+  qml/dock/              Dock surface, application model and interactions
   qml/morphing/          embedded surface host and transitions
   qml/shared/            proven cross-surface components and services
   themes/                panel theme templates and resources
@@ -86,3 +86,21 @@ migration validation.
 Do not publish tags or packages during the repository migration. After local
 validation, the operator renames the GitHub repository and updates the local
 remote URL as described in `docs/migration/README.md`.
+
+
+### Dock development
+
+The shared host starts the Dock through the legacy `window-bar.active` activation
+file. The window service remains responsible for minimize and restore. The Dock
+reads the canonical `dock.json` section and writes pins with `argvus config set
+/dock/pins`. Desktop Entries supply app names, icons and launch actions. The Dock
+updates the ListModel by key so title and focus changes preserve delegates.
+
+Intelligent Hide compares the resting Dock footprint against geometry in the
+shared window snapshot. It uses the service's existing refresh path and does
+not query the compositor from QML. Overlap changes during moves may only be
+observed on the next service snapshot.
+
+Run `make test` for the Shell tests and
+`QT_QPA_PLATFORM=offscreen /usr/lib/qt6/bin/qmltestrunner -input tests/tst_dock_model.qml`
+for the delegate and pin order tests.

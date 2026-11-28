@@ -11,7 +11,7 @@ import unittest
 
 
 SHELL = Path(__file__).resolve().parents[1] / "src/usr/share/argvus/shell/qml"
-SURFACES = ("taskbar", "widget-telemetry", "window-bar")
+SURFACES = ("taskbar", "widget-telemetry", "dock")
 
 
 @unittest.skipUnless(
@@ -34,6 +34,42 @@ class SharedShellTest(unittest.TestCase):
         Path("/tmp/argvus").mkdir(exist_ok=True)
         with tempfile.TemporaryDirectory(dir="/tmp/argvus") as directory:
             self.check_shell(Path(directory), self.check_morphing)
+
+    def test_dock_repositions_after_canonical_preferences_change(self):
+        Path("/tmp/argvus").mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(dir="/tmp/argvus") as directory:
+            self.check_shell(Path(directory), self.check_dock_position)
+
+    def check_dock_position(self, root, runtime, env):
+        settings = root / "config/argvus/config"
+        settings.mkdir(parents=True)
+        preferences = settings / "dock.json"
+
+        def position(edge):
+            pending = settings / ".dock.json"
+            pending.write_text(json.dumps({"position": edge, "pins": ["org.example.Pinned"]}))
+            pending.replace(preferences)
+
+        def layer_y():
+            raw = subprocess.check_output(["hyprctl", "-j", "layers"], env=env, text=True, timeout=2)
+            return next((layer["y"] for screen in json.loads(raw).values()
+                         for level in screen["levels"].values() for layer in level
+                         if layer["namespace"] == "argvus-dock"), None)
+
+        position("top")
+        (runtime / "window-bar.active").write_text("enabled\n")
+        config = ["qs", "-p", str(SHELL)]
+        with (root / "shell.log").open("w") as log:
+            shell = subprocess.Popen(config, env=env, stdout=log, stderr=log)
+            try:
+                self.wait_for(lambda: layer_y() == 0)
+                subprocess.run(config + ["ipc", "call", "dock", "focus"], check=True, env=env, timeout=2)
+                position("bottom")
+                self.wait_for(lambda: (y := layer_y()) is not None and y > 0)
+            except (AssertionError, subprocess.SubprocessError) as error:
+                self.fail(f"{error}\n{(root / 'shell.log').read_text()}")
+            finally:
+                self.stop(shell)
 
     def check_shell(self, root, check=None):
         parent = Path(os.environ["XDG_RUNTIME_DIR"]) / os.environ["WAYLAND_DISPLAY"]
@@ -125,7 +161,7 @@ esac
                 activate("taskbar")
                 activate("window-bar")
                 activate("control-panel")
-                self.wait_for(lambda: all("argvus-" + name in layers() for name in ("taskbar", "window-bar")))
+                self.wait_for(lambda: all("argvus-" + name in layers() for name in ("taskbar", "dock")))
                 self.wait_for(lambda: "argvus-control-panel" in layers())
                 self.assertNotIn("argvus-widget-telemetry", layers())
                 if os.environ.get("ARGVUS_TEST_SKIP_INDICATOR_CAPTURE") != "1":
@@ -142,7 +178,7 @@ esac
                 self.assertEqual(layers()["argvus-taskbar"], shell.pid)
                 subprocess.run(config + ["ipc", "call", "taskbar", "toggle"], env=env, check=True)
                 self.wait_for(lambda: "argvus-taskbar" not in layers())
-                self.assertEqual(layers()["argvus-window-bar"], shell.pid)
+                self.assertEqual(layers()["argvus-dock"], shell.pid)
             except (AssertionError, subprocess.SubprocessError) as error:
                 self.fail(f"{error}\n{(root / 'shell.log').read_text()}")
             finally:

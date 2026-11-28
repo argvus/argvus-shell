@@ -57,6 +57,10 @@ argvus widget-telemetry-toggle blocks apply
 
 أيقونة وضع النوافذ مخفية افتراضيًا ويمكن تفعيلها من Control Center ← Appearance ← Taskbar ← Icons ← Optional modules.
 
+في وضع النوافذ العائمة، يجمع ARGVUS Dock التطبيقات ويعرض العناصر المثبتة في Shell المشترك. يمكن ضبط الموضع والظهور من مركز التحكم.
+
 Commands:  argvus-hyprland argvus-window-bar.service argvus-windows.service $XDG_RUNTIME_DIR/argvus argvus خدمة ويندوز `special:argvus-minimized` `argvus windows service` `$XDG_RUNTIME_DIR/argvus` `argvus-windows.service` `argvus-window-bar.service` `argvus-hyprland` `argvus windows list --json`، `watch --json`، `position top|bottom`، `restore-all`، و`minimize|restore|activate|maximize|close ADDRESS`. عناوين النافذة تأتي من القائمة. `position top --persist` يخزن/يعرض التفضيلات دون إعادة تشغيل الشريط الرئيسي. تتم كتابة تفاصيل أخطاء التكوين ووقت التشغيل إلى المجلة؛ تُظهر حالات فشل الإجراء المرئي أيضًا إشعارًا مترجمًا.
 
 تُحدَّث قائمة العمليات كل ثانية وتعرض العمليات الخمس ذات أعلى مجموع لنسب استخدام المعالج مؤخرًا والذاكرة المقيمة.
+
+**ARGVUS Dock** · **Super+Alt+D** · إظهار شريط التطبيقات وتركيزه

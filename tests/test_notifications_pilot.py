@@ -109,7 +109,7 @@ exec "$ARGVUS_TEST_NOTIFICATIONS_BINARY" "$@"
         dunst_config.write_text("[global]\nforce_xwayland = false\nhistory_length = 20\n")
         qml = root / "qml"
         shutil.copytree(QML, qml)
-        taskbar = qml / "Taskbar.qml"
+        taskbar = qml / "taskbar" / "Taskbar.qml"
         taskbar.write_text(taskbar.read_text().rstrip().removesuffix("}") + """
     IpcHandler {
         target: "notificationPilot"

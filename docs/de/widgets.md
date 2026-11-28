@@ -40,9 +40,7 @@ Die Einstellung wird mit **Control Center → Desktop & Eingabe → Hyprland →
 
 Der Floating-Modus fügt normalen Anwendungsfenstern eine ARGVUS-Titelleiste mit **Minimieren**, **Maximieren / Wiederherstellen** und **Schließen** hinzu. Doppelklick auf die Titelleiste wechselt die Maximierung. Die zusätzliche Dekoration wird im Kachel- und Vollbildmodus ausgeblendet. Anwendungen, die ihre eigenen Steuerungen zeichnen, können beide Leisten anzeigen; einheitliche ARGVUS-Steuerungen sind beabsichtigt.
 
-Eine zweite Quickshell erscheint auf jedem Monitor, am gegenüberliegenden Rand der Haupttaskleiste. Sie listet nur die Fenster des aktuellen Arbeitsbereichs dieses Monitors, einschließlich der minimierten Fenster. Versteckte Gruppentabs erzeugen keine zusätzlichen Einträge. Minimierte Einträge behalten ihre ursprüngliche Monitor-/Arbeitsbereichszuordnung bei. Klicken Sie auf ein inaktives Fenster, um es zu aktivieren, auf ein aktives Fenster, um es zu minimieren, oder auf ein minimiertes Fenster, um es wiederherzustellen; sein Kontextmenü bietet Wiederherstellen, Minimieren, Maximieren/Wiederherstellen und Schließen. Symbole unbekannter Anwendungen werden durch ein Fenstersymbol ersetzt. Das Aktivieren oder Wiederherstellen eines Eintrags behält die Position des Zeigers bei. Die sekundäre Leiste verwendet die effektive primäre CSS (Farben, Schriftarten, Rahmen und Rundungen), mit ihrer Höhe und gespiegelten Abständen am gegenüberliegenden Rand.
-
-`SUPER + Alt + Up` platziert die Hauptleiste oben und die Fensterleiste unten. `SUPER + Alt + Down` macht das Gegenteil. Wird eine Richtung wiederholt, bleiben die Positionen unverändert. Kachel hat nur die Hauptleiste. Die Rückkehr zur Kachel stellt alle minimierten Fenster wieder her, bevor die Fensterleiste entfernt wird, und bewahrt dann die ursprüngliche Kachel-/Schwebe-Strategie.
+Im Floating-Modus gruppiert das ARGVUS Dock Anwendungen und zeigt angeheftete Einträge im gemeinsamen Shell-Prozess. Position und Sichtbarkeit lassen sich im Control Center einstellen.
 
 Das Fenstermodus-Symbol ist standardmäßig ausgeblendet und kann unter Control Center → Appearance → Taskbar → Icons → Optional modules aktiviert werden.
 
@@ -53,3 +51,5 @@ Die Sitzung besitzt `argvus-windows.service` und `argvus-window-bar.service`. Le
 In **Spaced + Floating** respektieren Fenster äußere Abstände und die von beiden Leisten reservierten Bereiche. Die Begrenzungen beinhalten Rahmen und Titel, der innerhalb desselben Fensterrahmens sitzt. Maximieren über ARGVUS-Steuerungen füllt diesen Bereich mit Rand; Wiederherstellen stellt die vorherige Geometrie wieder her, einschließlich nach einem Dienstneustart. Der Vollbildmodus nutzt weiterhin den gesamten Ausgang. Schwebende Fenster können sich überlappen; Kachel-Innenabstände trennen sie nicht.
 
 Die Prozessliste wird jede Sekunde aktualisiert und zeigt die fünf Prozesse mit der höchsten Summe aus aktueller CPU-Auslastung und residentem Speicheranteil.
+
+**ARGVUS Dock** · **Super+Alt+D** · Dock anzeigen und fokussieren

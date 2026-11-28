@@ -49,9 +49,7 @@ A opção é compartilhada com **Control Center → Desktop e entrada → Hyprla
 
 O modo flutuante adiciona uma barra de título ARGVUS com **Minimizar**, **Maximizar / Restaurar** e **Fechar** às janelas normais de aplicações. O clique duplo na barra alterna a maximização. A decoração adicional fica oculta em mosaico e ecrã cheia. Aplicações que desenham seus próprios controles podem exibir as duas barras; os controles ARGVUS uniformes são intencionais.
 
-Uma segunda Quickshell aparece em cada monitor, na borda oposta à taskbar principal. Ela lista apenas as janelas do workspace atual daquele monitor, incluindo as minimizadas desse workspace. Abas ocultas de grupos não geram entradas extras. As minimizadas mantêm a associação ao monitor e workspace originais. Clique em uma janela sem foco para ativá-la, na janela ativa para minimizá-la ou em uma minimizada para restaurá-la; o menu de contexto oferece restaurar, minimizar, maximizar/restaurar e fechar. Ícones de aplicações desconhecidos usam um símbolo de janela. A ativação e a restauração pela lista preservam a posição do ponteiro. A barra secundária usa o tema efetivo da principal (cores, fontes, borda e arredondamento), com altura e margens espelhadas na borda oposta.
-
-`SUPER + Alt + seta para cima` coloca a barra principal no topo e a barra de janelas no rodapé. `SUPER + Alt + seta para baixo` faz o inverso. Repetir a direção mantém as posições. Em mosaico existe apenas a barra principal. Voltar ao mosaico restaura todas as minimizadas antes de remover a barra de janelas e então preserva a política original de janelas tiled/flutuantes.
+Em Floating Windows, a ARGVUS Dock agrupa aplicações e apresenta os itens afixados no Shell partilhado. Ajuste a posição e a visibilidade no Centro de Controlo → Estilo do ambiente de trabalho → Dock.
 
 O ícone do modo de janela está oculto por predefinição. Ative-o em Control Center → Appearance → Taskbar → Icons → Optional modules.
 
@@ -64,3 +62,5 @@ Comandos: `argvus windows list --json`, `watch --json`, `position top|bottom`, `
 No modo **Spaced + Floating**, as janelas respeitam os espaços externos e as áreas reservadas pelas duas barras. O cálculo inclui a borda e o título, que fica dentro da mesma borda da janela. Maximizar pelos controles ARGVUS ocupa essa área com margens; restaurar recupera a geometria anterior, inclusive após reiniciar o serviço. Ecrã cheia continua usando o monitor inteiro. Janelas flutuantes podem se sobrepor; os espaços internos do mosaico não separam essas janelas.
 
 A secção de processos é atualizada a cada segundo e apresenta os cinco processos com a maior soma das percentagens de CPU recente e memória residente.
+
+**ARGVUS Dock** · **Super+Alt+D** · Mostrar e focar a Dock

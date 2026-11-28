@@ -5,7 +5,7 @@ import Quickshell
 import Quickshell.Io
 import "./taskbar"
 import "./telemetry"
-import "./floating"
+import "./dock"
 import "./control-panel" as ControlPanel
 
 ShellRoot {
@@ -152,7 +152,10 @@ ShellRoot {
     LazyLoader {
         id: floating
         active: floatingActivation.text() === "enabled\n"
-        WindowBar { presentation: root.presentation.taskbar || {} }
+        Dock {
+            presentation: root.presentation.dock || root.presentation.taskbar || {}
+            configPath: root.configurationDirectory + "/dock.json"
+        }
     }
 
     FileView {

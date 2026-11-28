@@ -175,7 +175,7 @@ exit 1
         hypr.write_text('hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })\n')
         qml = root / "qml"
         shutil.copytree(QML, qml)
-        taskbar = qml / "Taskbar.qml"
+        taskbar = qml / "taskbar" / "Taskbar.qml"
         taskbar.write_text(taskbar.read_text().rstrip().removesuffix("}") + """
     IpcHandler {
         target: "recordingTest"

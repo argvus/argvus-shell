@@ -53,9 +53,7 @@ Ayar, **Kontrol Merkezi → Masaüstü ve Girdi → Hyprland → Pencereler → 
 
 Yüzen mod, normal uygulama pencerelerine **Simge Durumuna Küçült**, **Büyüt / Geri Yükle** ve **Kapat** içeren bir ARGVUS başlık çubuğu ekler. Başlık çubuğuna çift tıklamak, pencereyi büyütme durumunu değiştirir. Ek dekorasyon, Döşeme ve tam ekran modunda gizlenir. Kendi kontrollerini çizen uygulamalar her iki çubuğu da gösterebilir; standart ARGVUS kontrolleri kasıtlıdır.
 
-Her monitörde, ana görev çubuğunun karşı tarafındaki kenarda ikinci bir Quickshell görünür. Sadece o monitörün mevcut çalışma alanındaki pencereleri listeler, küçültülmüş pencereler dahil. Gizli grup sekmeleri ekstra giriş oluşturmaz. Küçültülmüş girişler, orijinal monitör/çalışma alanı ilişkisini korur. Etkin olmayan bir pencereye tıklayarak etkinleştirebilir, etkin bir pencereye tıklayarak küçültebilir veya küçültülmüş bir pencereye tıklayarak geri getirebilirsiniz; bağlam menüsü geri yükle, küçült, büyüt/gönder ve kapat seçeneklerini sunar. Bilinmeyen uygulama simgeleri pencere simgesi ile varsayılan olarak gösterilir. Bir girişi etkinleştirmek veya geri yüklemek, imleç pozisyonunu korur. İkincil çubuk, etkili birincil CSS'i (renkler, yazı tipleri, kenarlık ve yuvarlama) kullanır; yüksekliği ve ters kenardaki yansıtılmış kenar boşlukları ile birlikte.
-
-`SUPER + Alt + Up` ana çubuğu üstte, pencere çubuğunu altta yerleştirir. `SUPER + Alt + Down` ise tersini yapar. Bir yönü tekrar etmek, konumları değiştirmez. Tile’da sadece ana çubuk vardır. Tile’a geri dönmek, pencere çubuğu kaldırılmadan önce tüm simge durumuna küçültülmüş pencereleri geri getirir ve ardından orijinal döşeme/serbest politika korunur.
+Yüzen pencere modunda ARGVUS Dock, uygulamaları gruplar ve sabitlenen öğeleri ortak Shell sürecinde gösterir. Konumu ve görünürlüğü Denetim Merkezi’nde ayarlayın.
 
 Pencere modu simgesi varsayılan olarak gizlidir; Control Center → Appearance → Taskbar → Icons → Optional modules bölümünden açın.
 
@@ -68,3 +66,5 @@ Commands: `argvus windows list --json`, `watch --json`, `position top|bottom`, `
 **Spaced + Floating** modunda, pencereler dış boşluklara ve her iki çubuğun ayırdığı alanlara saygı gösterir. Sınırlar, aynı pencere sınırının içinde yer alan kenarlık ve başlığı içerir. ARGVUS kontrolleri ile tam ekran yapıldığında bu alan kenar boşluklarıyla doldurulur; geri yükleme, hizmet yeniden başlatıldıktan sonra bile önceki geometrinin geri getirilmesini sağlar. Tam ekran hâlâ tüm çıktıyı kullanır. Pencereler serbest şekilde hareket edebilir; döşeme iç boşlukları onları ayırmaz.
 
 Süreç listesi her saniye güncellenir ve yakın zamandaki CPU kullanımı ile yerleşik bellek yüzdelerinin toplamı en yüksek beş süreci gösterir.
+
+**ARGVUS Dock** · **Super+Alt+D** · Dock’u göster ve odakla

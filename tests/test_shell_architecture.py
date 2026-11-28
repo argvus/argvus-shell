@@ -10,7 +10,7 @@ QML = ROOT / "src/usr/share/argvus/shell/qml"
 class ShellArchitectureTests(unittest.TestCase):
     def test_shared_host_composes_each_surface_module(self):
         shell = (QML / "shell.qml").read_text()
-        for module in ("taskbar", "telemetry", "floating", "control-panel"):
+        for module in ("taskbar", "telemetry", "dock", "control-panel"):
             self.assertIn(f'import "./{module}"', shell)
         self.assertIn("/control-panel.active", shell)
         self.assertIn('case "control-panel": return standaloneControlPanel.item !== null;', shell)
@@ -22,7 +22,7 @@ class ShellArchitectureTests(unittest.TestCase):
         self.assertTrue((QML / "control-panel/EmbeddedPanel.qml").is_file())
 
     def test_module_boundaries_have_no_nested_git_repository(self):
-        for module in ("taskbar", "telemetry", "control-panel", "floating", "morphing", "shared"):
+        for module in ("taskbar", "telemetry", "control-panel", "dock", "morphing", "shared"):
             path = QML / module
             self.assertTrue(path.is_dir())
             self.assertTrue(any(path.iterdir()), module)

@@ -39,9 +39,7 @@ La configuración se comparte con **Centro de Control → Escritorio y Entrada �
 
 El modo flotante agrega una barra de título ARGVUS con **Minimizar**, **Maximizar / Restaurar** y **Cerrar** a las ventanas de aplicaciones normales. Al hacer doble clic en la barra de título se alterna la maximización. La decoración adicional se oculta en Mosaico y pantalla completa. Las aplicaciones que dibujan sus propios controles pueden mostrar ambas barras; los controles uniformes de ARGVUS son intencionales.
 
-Una segunda Quickshell aparece en cada monitor, en el borde opuesto a la barra de tareas principal. Solo lista las ventanas del espacio de trabajo actual de ese monitor, incluyendo sus ventanas minimizadas. Las pestañas de grupo ocultas no crean entradas adicionales. Las entradas minimizadas mantienen su asociación original con el monitor/espacio de trabajo. Haz clic en una ventana inactiva para activarla, en una ventana activa para minimizarla, o en una ventana minimizada para restaurarla; su menú contextual ofrece restaurar, minimizar, maximizar/restaurar y cerrar. Los íconos de aplicaciones desconocidas se sustituyen por un símbolo de ventana. Activar o restaurar una entrada preserva la posición del puntero. La barra secundaria utiliza el CSS primario efectivo (colores, fuentes, bordes y redondeo), con su altura y márgenes reflejados en el borde opuesto.
-
-`SUPER + Alt + Up` coloca la barra principal en la parte superior y la barra de ventana en la parte inferior. `SUPER + Alt + Down` hace lo contrario. Repetir una dirección deja las posiciones sin cambios. Tile solo tiene la barra principal. Volver a Tile restaura todas las ventanas minimizadas antes de quitar la barra de ventana y luego preserva la política original de mosaico/flotante.
+En el modo flotante, el ARGVUS Dock agrupa aplicaciones y muestra los elementos fijados en el Shell compartido. Ajusta la posición y la visibilidad desde el Centro de control.
 
 El icono del modo de ventanas está oculto de forma predeterminada; actívelo en Control Center → Appearance → Taskbar → Icons → Optional modules.
 
@@ -53,3 +51,5 @@ Comandos: `argvus windows list --json`, `watch --json`, `position top|bottom`, `
 En **Espaciado + Flotante**, las ventanas respetan los huecos exteriores y las áreas reservadas por ambas barras. Los límites incluyen el borde y el título, que se encuentra dentro del mismo borde de la ventana. Maximizar a través de los controles ARGVUS llena esta área con márgenes; restaurar recupera la geometría anterior, incluso después de reiniciar un servicio. Pantalla completa aún usa toda la salida. Las ventanas flotantes pueden superponerse; los huecos internos en mosaico no las separan.
 
 La sección de procesos se actualiza cada segundo y muestra los cinco procesos con la mayor suma de los porcentajes de CPU reciente y memoria residente.
+
+**ARGVUS Dock** · **Super+Alt+D** · Mostrar y enfocar el Dock

@@ -51,9 +51,7 @@ The setting is shared with **Control Center → Desktop & Input → Hyprland →
 
 Floating mode adds an ARGVUS title bar with **Minimize**, **Maximize / Restore**, and **Close** to normal application windows. Double-clicking the title bar toggles maximization. The additional decoration is hidden in Tile and fullscreen. Applications that draw their own controls may display both bars; uniform ARGVUS controls are intentional.
 
-A second Quickshell appears on every monitor, on the edge opposite the main taskbar. It lists only the windows of that monitor's current workspace, including its minimized windows. Hidden group tabs do not create extra entries. Minimized entries retain their original monitor/workspace association. Click an inactive window to activate it, an active window to minimize it, or a minimized window to restore it; its context menu offers restore, minimize, maximize/restore and close. Unknown application icons fall back to a window symbol. Activating or restoring an entry preserves the pointer position. The secondary bar uses the effective primary theme (colors, fonts, border and rounding), with its height and mirrored margins on the opposite edge.
-
-`SUPER + Alt + Up` places the main bar at the top and the window bar at the bottom. `SUPER + Alt + Down` does the reverse. Repeating a direction leaves the positions unchanged. Tile has only the main bar. Returning to Tile restores all minimized windows before removing the window bar, and then preserves the original tiled/floating policy.
+In Floating Windows, the ARGVUS Dock groups applications and displays pinned items in the shared Shell. Set its edge and visibility in Control Center → Desktop Style → Dock.
 
 The window mode icon is hidden by default. Enable it under Control Center → Appearance → Taskbar → Icons → Optional modules.
 
@@ -66,3 +64,5 @@ Commands: `argvus windows list --json`, `watch --json`, `position top|bottom`, `
 In **Spaced + Floating**, windows respect outer gaps and the areas reserved by both bars. The bounds include the border and title, which sits inside the same window border. Maximizing through ARGVUS controls fills this area with margins; restoring recovers the previous geometry, including after a service restart. Fullscreen still uses the whole output. Floating windows may overlap; tiling inner gaps do not separate them.
 
 Processes refreshes every second and shows the five processes with the highest sum of recent CPU and resident memory percentages.
+
+In Floating Windows, the shared host presents the ARGVUS Dock. **Super+Alt+D** reveals it and transfers keyboard focus. The legacy service name remains the activation contract.

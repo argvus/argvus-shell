@@ -51,9 +51,7 @@ Cài đặt được chia sẻ với **Control Center → Desktop & Input → Hy
 
 Chế độ nổi thêm một thanh tiêu đề ARGVUS với **Thu nhỏ**, **Phóng to / Khôi phục** và **Đóng** cho các cửa sổ ứng dụng bình thường. Nháy đúp vào thanh tiêu đề sẽ chuyển đổi giữa trạng thái phóng to và khôi phục. Trang trí bổ sung này sẽ ẩn trong chế độ Tile và toàn màn hình. Các ứng dụng tự vẽ các điều khiển của riêng chúng có thể hiển thị cả hai thanh; các điều khiển ARGVUS đồng bộ là có chủ ý.
 
-Một thanh Quickshell thứ hai xuất hiện trên mỗi màn hình, ở cạnh đối diện với thanh tác vụ chính. Nó chỉ liệt kê các cửa sổ của không gian làm việc hiện tại trên màn hình đó, bao gồm cả các cửa sổ bị thu nhỏ. Các tab nhóm ẩn không tạo thêm mục bổ sung. Các mục bị thu nhỏ giữ nguyên liên kết màn hình/không gian làm việc ban đầu của chúng. Nhấp vào cửa sổ không hoạt động để kích hoạt nó, cửa sổ đang hoạt động để thu nhỏ nó, hoặc cửa sổ đang thu nhỏ để khôi phục nó; menu ngữ cảnh của cửa sổ cung cấp các tùy chọn khôi phục, thu nhỏ, phóng to/khôi phục và đóng. Biểu tượng ứng dụng không xác định sẽ hiển thị biểu tượng cửa sổ thay thế. Kích hoạt hoặc khôi phục mục giữ nguyên vị trí con trỏ. Thanh phụ sử dụng CSS chính hiệu quả (màu sắc, phông chữ, viền và bo góc), với chiều cao và lề phản chiếu ở cạnh đối diện.
-
-`SUPER + Alt + Up` đặt thanh chính ở trên cùng và thanh cửa sổ ở dưới cùng. `SUPER + Alt + Down` làm ngược lại. Lặp lại một hướng sẽ giữ nguyên vị trí. Tile chỉ có thanh chính. Quay lại Tile sẽ khôi phục tất cả các cửa sổ đã thu nhỏ trước khi loại bỏ thanh cửa sổ, sau đó giữ nguyên chính sách xếp gạch/lơ lửng ban đầu.
+Trong chế độ cửa sổ nổi, ARGVUS Dock nhóm ứng dụng và hiển thị các mục đã ghim trong Shell dùng chung. Chỉnh vị trí và chế độ hiển thị trong Trung tâm điều khiển.
 
 Biểu tượng chế độ cửa sổ bị ẩn theo mặc định; bật tại Control Center → Appearance → Taskbar → Icons → Optional modules.
 
@@ -66,3 +64,5 @@ Commands: `argvus windows list --json`, `watch --json`, `position top|bottom`, `
 Trong **Spaced + Floating**, các cửa sổ tuân theo khoảng trống bên ngoài và các khu vực được cả hai thanh dành riêng. Phạm vi bao gồm viền và tiêu đề, nằm bên trong cùng một viền cửa sổ. Phóng to thông qua điều khiển ARGVUS sẽ lấp đầy khu vực này với các lề; khôi phục sẽ lấy lại hình học trước đó, bao gồm cả sau khi khởi động lại dịch vụ. Toàn màn hình vẫn sử dụng toàn bộ đầu ra. Các cửa sổ nổi có thể chồng lên nhau; khoảng trống bên trong khi xếp gạch không tách chúng ra.
 
 Danh sách cập nhật mỗi giây và hiển thị năm tiến trình có tổng tỷ lệ sử dụng CPU gần đây và tỷ lệ bộ nhớ thường trú cao nhất.
+
+**ARGVUS Dock** · **Super+Alt+D** · Hiện và chuyển tiêu điểm đến Dock

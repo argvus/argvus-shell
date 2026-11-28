@@ -3,12 +3,13 @@
 ARGVUS Shell — A keyboard-first desktop shell built with Quickshell for the ARGVUS Desktop Environment.
 
 ARGVUS Shell is the Quickshell project for the ARGVUS Desktop Environment's surfaces:
-ARGVUS Taskbar, ARGVUS Telemetry, ARGVUS Control Panel, and ARGVUS Floating
-Window Bar. Morphing Tooltips host the embedded surfaces in the shared shell.
+ARGVUS Taskbar, ARGVUS Telemetry, ARGVUS Control Panel, and ARGVUS Dock. Morphing Tooltips host the embedded surfaces in the shared shell.
 
 The shell uses one Quickshell process. Each surface retains its own activation
-and presentation behavior. The Floating Window Bar remains the existing
-interface; the ARGVUS Dock is not part of this project version.
+and presentation behavior. In Floating Windows, the Dock groups running
+applications and preserves pinned applications in user-defined order. Press
+**Super+Alt+D** to reveal and focus it, or open **Control Center → Desktop
+Style → Dock** to configure it.
 
 ## Build and validate
 

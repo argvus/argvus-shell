@@ -1,0 +1,100 @@
+.pragma library
+
+function identity(window) {
+    const candidates = [window.desktop_entry, window.app_id, window.class, window.initial_class];
+    for (const candidate of candidates) {
+        const value = String(candidate ?? "").trim();
+        if (!value) continue;
+        return value.replace(/^application:/i, "").toLowerCase().replace(/\.desktop$/i, "");
+    }
+    return "";
+}
+
+function groups(windows, resolve) {
+    const byId = new Map();
+    for (const window of windows ?? []) {
+        const entry = resolve ? resolve(window) : null;
+        const key = entry ? desktopKey(entry.id) : identity(window);
+        if (!key || !window.address) continue;
+        if (!byId.has(key)) byId.set(key, { key, label: entry?.name || window.app_id || window.class || key, icon: entry?.icon || window.desktop_entry || window.app_id || window.class || "application-x-executable", desktopId: entry?.id || "", windows: [] });
+        byId.get(key).windows.push(window);
+    }
+    return [...byId.values()];
+}
+
+function merge(previous, windows) {
+    const next = groups(windows);
+    const old = new Map((previous ?? []).map(app => [app.key, app]));
+    return next.map(app => {
+        const stable = old.get(app.key);
+        return stable ? Object.assign(stable, app) : app;
+    });
+}
+
+function dockItems(pinned, running) {
+    const active = new Map((running ?? []).map(app => [app.key, app]));
+    const pins = (pinned ?? []).map(pin => {
+        const app = active.get(pin.id);
+        return { key: pin.id, id: pin.id, label: app?.label ?? pin.name ?? pin.id, icon: app?.icon ?? pin.icon ?? pin.id, windows: app?.windows ?? [], pinned: true };
+    });
+    const pinnedIds = new Set(pins.map(app => app.key));
+    return { pinned: pins, running: (running ?? []).filter(app => !pinnedIds.has(app.key)).map(app => Object.assign(app, { pinned: false })) };
+}
+
+function desktopKey(id) {
+    return "desktop:" + id;
+}
+
+function pinIds(value) {
+    if (!Array.isArray(value)) return [];
+    return [...new Set(value.filter(id => typeof id === "string" && /^[A-Za-z0-9_.+-]+$/.test(id)))];
+}
+
+function changePin(pins, id, operation) {
+    const next = pinIds(pins);
+    const index = next.indexOf(id);
+    if (operation === "add") return pinIds(next.concat(id));
+    if (index < 0) return next;
+    if (operation === "remove") next.splice(index, 1);
+    const destination = index + (operation === "left" ? -1 : operation === "right" ? 1 : 0);
+    if (destination !== index && destination >= 0 && destination < next.length) {
+        next.splice(index, 1);
+        next.splice(destination, 0, id);
+    }
+    return next;
+}
+
+function indexOf(model, key) {
+    for (let i = 0; i < model.count; i++)
+        if (model.get(i).appKey === key) return i;
+    return -1;
+}
+
+function reconcile(model, applications) {
+    const keys = new Set(applications.map(app => app.key));
+    for (let i = model.count - 1; i >= 0; i--)
+        if (!keys.has(model.get(i).appKey)) model.remove(i);
+    for (let i = 0; i < applications.length; i++) {
+        const app = applications[i];
+        const roles = { appKey: app.key, label: app.label, iconName: app.icon,
+            desktopId: app.desktopId, windowJson: JSON.stringify(app.windows), pinned: app.pinned === true };
+        const current = indexOf(model, app.key);
+        if (current < 0) {
+            model.insert(i, roles);
+            continue;
+        }
+        if (current !== i) model.move(current, i, 1);
+        const row = model.get(i);
+        for (const role of Object.keys(roles))
+            if (row[role] !== roles[role]) model.setProperty(i, role, roles[role]);
+    }
+}
+
+function movePin(pins, id, destination) {
+    const next = pinIds(pins);
+    const index = next.indexOf(id);
+    if (index < 0 || destination < 0 || destination >= next.length) return next;
+    next.splice(index, 1);
+    next.splice(destination, 0, id);
+    return next;
+}

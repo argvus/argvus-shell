@@ -39,9 +39,7 @@ Le réglage est partagé avec **Centre de Contrôle → Bureau & Entrée → Hyp
 
 Le mode flottant ajoute une barre de titre ARGVUS avec **Réduire**, **Agrandir / Restaurer** et **Fermer** aux fenêtres d'application normales. Un double-clic sur la barre de titre bascule la maximisation. La décoration supplémentaire est masquée en mode Tuile et plein écran. Les applications qui dessinent leurs propres contrôles peuvent afficher les deux barres ; des contrôles ARGVUS uniformes sont intentionnels.
 
-Une deuxième Quickshell apparaît sur chaque moniteur, du côté opposé à la barre des tâches principale. Elle liste uniquement les fenêtres de l’espace de travail actuel de ce moniteur, y compris ses fenêtres minimisées. Les onglets de groupe cachés ne créent pas d’entrées supplémentaires. Les entrées minimisées conservent leur association originale avec le moniteur/l’espace de travail. Cliquez sur une fenêtre inactive pour l’activer, sur une fenêtre active pour la minimiser, ou sur une fenêtre minimisée pour la restaurer ; son menu contextuel offre restaurer, minimiser, maximiser/restaurer et fermer. Les icônes d’applications inconnues sont remplacées par un symbole de fenêtre. Activer ou restaurer une entrée préserve la position du pointeur. La barre secondaire utilise le CSS principal effectif (couleurs, polices, bordure et arrondis), avec sa hauteur et des marges miroir sur le bord opposé.
-
-`SUPER + Alt + Up` place la barre principale en haut et la barre de fenêtre en bas. `SUPER + Alt + Down` fait l'inverse. Répéter une direction laisse les positions inchangées. Le carrelage n'a que la barre principale. Revenir au carrelage restaure toutes les fenêtres minimisées avant de supprimer la barre de fenêtre, puis préserve la politique de carrelage/flottante originale.
+En mode flottant, le Dock ARGVUS groupe les applications et affiche les éléments épinglés dans le Shell partagé. Réglez sa position et sa visibilité dans le Centre de contrôle.
 
 L’icône du mode de fenêtres est masquée par défaut ; activez-la dans Control Center → Appearance → Taskbar → Icons → Optional modules.
 
@@ -52,3 +50,5 @@ La session possède `argvus-windows.service` et `argvus-window-bar.service`. Ce 
 En **Espacé + Flottant**, les fenêtres respectent les marges extérieures et les zones réservées par les deux barres. Les limites incluent la bordure et le titre, qui se situe à l'intérieur de la même bordure de fenêtre. La maximisation via les contrôles ARGVUS remplit cette zone avec des marges ; la restauration récupère la géométrie précédente, y compris après le redémarrage d'un service. Le mode plein écran utilise toujours la sortie complète. Les fenêtres flottantes peuvent se chevaucher ; les marges internes du tiling ne les séparent pas.
 
 La section des processus est actualisée chaque seconde et affiche les cinq processus dont la somme des pourcentages de CPU récent et de mémoire résidente est la plus élevée.
+
+**ARGVUS Dock** · **Super+Alt+D** · Afficher le Dock et lui donner le focus
