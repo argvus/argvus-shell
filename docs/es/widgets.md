@@ -81,3 +81,9 @@ argvus config dock-reset
   "borderWidth": 1
 }
 ```
+
+#### Animación de lanzamiento
+
+- Animación de rebote · `true`
+- Altura del rebote · `12` px (4–32)
+- Duración del rebote · `450` ms (150–800)

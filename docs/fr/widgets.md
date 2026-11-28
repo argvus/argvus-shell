@@ -80,3 +80,9 @@ argvus config dock-reset
   "borderWidth": 1
 }
 ```
+
+#### Animation de lancement
+
+- Animation de rebond · `true`
+- Hauteur du rebond · `12` px (4–32)
+- Durée du rebond · `450` ms (150–800)

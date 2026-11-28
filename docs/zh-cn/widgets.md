@@ -81,3 +81,9 @@ argvus config dock-reset
   "borderWidth": 1
 }
 ```
+
+#### 启动动画
+
+- 弹跳动画 · `true`
+- 弹跳高度 · `12` px (4–32)
+- 弹跳时长 · `450` ms (150–800)

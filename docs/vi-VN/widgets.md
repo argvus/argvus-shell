@@ -94,3 +94,9 @@ argvus config dock-reset
   "borderWidth": 1
 }
 ```
+
+#### Hiệu ứng khởi chạy
+
+- Hiệu ứng nảy · `true`
+- Độ cao nảy · `12` px (4–32)
+- Thời lượng nảy · `450` ms (150–800)

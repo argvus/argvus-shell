@@ -92,3 +92,11 @@ argvus config dock-reset
   "borderWidth": 1
 }
 ```
+
+#### Animação de abertura
+
+- Animação de salto · `true`
+- Altura do salto · `12` px (4–32)
+- Duração do salto · `450` ms (150–800)
+
+O raio da ampliação é medido em passos entre centros de ícones vizinhos. O salto aponta para o interior do ecrã e preserva a reserva de espaço.

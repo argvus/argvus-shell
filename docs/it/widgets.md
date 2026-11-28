@@ -81,3 +81,9 @@ argvus config dock-reset
   "borderWidth": 1
 }
 ```
+
+#### Animazione di avvio
+
+- Animazione di rimbalzo · `true`
+- Altezza del rimbalzo · `12` px (4–32)
+- Durata del rimbalzo · `450` ms (150–800)

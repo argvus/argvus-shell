@@ -96,3 +96,9 @@ argvus config dock-reset
   "borderWidth": 1
 }
 ```
+
+#### Başlatma animasyonu
+
+- Sıçrama animasyonu · `true`
+- Sıçrama yüksekliği · `12` px (4–32)
+- Sıçrama süresi · `450` ms (150–800)

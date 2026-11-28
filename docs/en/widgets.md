@@ -94,3 +94,11 @@ argvus config dock-reset
   "borderWidth": 1
 }
 ```
+
+#### Launch animation
+
+- Bounce animation · `true`
+- Bounce height · `12` px (4–32)
+- Bounce duration · `450` ms (150–800)
+
+The magnification radius counts the distance between neighboring icon centers. The jump moves toward the center of the screen and leaves the reserved space unchanged.

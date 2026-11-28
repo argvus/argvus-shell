@@ -98,3 +98,9 @@ argvus config dock-reset
   "borderWidth": 1
 }
 ```
+
+#### Animasi peluncuran
+
+- Animasi pantulan · `true`
+- Tinggi pantulan · `12` px (4–32)
+- Durasi pantulan · `450` ms (150–800)

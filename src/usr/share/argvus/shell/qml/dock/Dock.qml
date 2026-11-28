@@ -7,6 +7,7 @@ import Quickshell.Io
 import Quickshell.Wayland
 import Quickshell.Hyprland
 import "../control-panel" as Panel
+import "DockMotion.js" as Motion
 import "ApplicationModel.js" as ApplicationModel
 
 Scope {
@@ -143,16 +144,17 @@ Scope {
         settingsLoader.active = true;
     }
 
-    function launch(id: string): void {
+    function launch(id: string): bool {
         if (id.startsWith("docklet:")) {
             root.toggleDocklet(id.slice(8));
             keyboardActive = false;
-            return;
+            return false;
         }
         const entry = id ? DesktopEntries.byId(id) : null;
-        if (!entry) return;
+        if (!entry) return false;
         keyboardActive = false;
         entry.execute();
+        return true;
     }
 
     onPinsChanged: rebuild()
@@ -364,13 +366,17 @@ Scope {
                 padding: panel.padding
                 margin: panel.edgeMargin
                 reserve: !panel.autoHide && !panel.intelligentHide && !panel.dodge && !panel.fullscreen
+                bounceHeight: root.preferences.bounce_animation === false ? 0 : (root.preferences.bounce_height ?? 12)
                 strength: root.preferences.magnification === false ? 1 : (root.preferences.magnification_strength ?? 1.5)
             }
             readonly property int normalDepth: geometry.normalDepth
             exclusiveZone: geometry.reservation
+            property Item bouncingIcon: null
+            property DockBounce activeBounce: null
             mask: Region {
                 item: panel.revealed ? dock : (panel.fullscreen ? null : revealEdge)
-                Region { item: panel.revealed ? content : null }
+                Region { intersection: Intersection.Combine; item: panel.revealed ? content : null }
+                Region { intersection: Intersection.Combine; item: panel.revealed ? panel.bouncingIcon : null }
             }
             WlrLayershell.keyboardFocus: !suppressFullscreen && root.keyboardActive && root.keyboardOutput === panel.modelData.name
                 ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
@@ -412,6 +418,7 @@ Scope {
             WlrLayershell.namespace: "argvus-dock"
             Item {
                 anchors.fill: parent
+                z: 1
                 HoverHandler {
                     id: dockHover
                     enabled: panel.revealed
@@ -426,6 +433,7 @@ Scope {
                 readonly property real offset: alignment === "start" ? panel.edgeMargin : alignment === "end" ? panel.availableLength - length - panel.edgeMargin : (panel.availableLength - length) / 2
                 x: panel.vertical ? (panel.atLeft ? panel.edgeMargin : parent.width - width - panel.edgeMargin) : offset
                 y: panel.vertical ? offset : (panel.atTop ? panel.edgeMargin : parent.height - height - panel.edgeMargin)
+                readonly property real pointerPosition: panel.vertical ? dockHover.point.position.y : dockHover.point.position.x
                 readonly property real pitch: panel.baseIconSize + panel.spacing + 8
                 readonly property real normalSpan: Math.max(0, panel.rows.count * pitch - panel.spacing)
                 readonly property real maxScroll: Math.max(0, normalSpan + 2 * panel.padding - length)
@@ -506,7 +514,22 @@ Scope {
                     horizontalItemAlignment: panel.atLeft ? Grid.AlignLeft : Grid.AlignRight
                     verticalItemAlignment: panel.atTop ? Grid.AlignTop : Grid.AlignBottom
                     readonly property real axisLength: panel.vertical ? height : width
-                    readonly property real axisOrigin: dock.maxScroll > 0 ? panel.padding - dock.scrollOffset : Math.max(-dock.offset, Math.min(panel.availableLength - dock.offset - axisLength, (dock.length - axisLength) / 2))
+                    // Keep the visual row anchored near the pointer while delegates grow.
+                    // The cosine weights still use only the unscaled centers.
+                    readonly property real axisOrigin: {
+                        const base = dock.normalStart - dock.scrollOffset;
+                        if (dock.maxScroll > 0 || panel.rows.count === 0) return base;
+                        const firstCenter = (panel.baseIconSize + 8) / 2;
+                        const index = Math.max(0, Math.min(panel.rows.count - 1,
+                            (dock.pointerPosition - dock.offset - base - firstCenter) / dock.pitch));
+                        const left = appRepeater.itemAt(Math.floor(index));
+                        const right = appRepeater.itemAt(Math.ceil(index));
+                        if (!left || !right) return base;
+                        const center = item => panel.vertical ? item.y + item.height / 2 : item.x + item.width / 2;
+                        const visualCenter = center(left) + (center(right) - center(left)) * (index - Math.floor(index));
+                        const desired = base + firstCenter + index * dock.pitch - visualCenter;
+                        return Math.max(-dock.offset, Math.min(panel.availableLength - dock.offset - axisLength, desired));
+                    }
                     x: panel.vertical ? (panel.atLeft ? panel.padding : parent.width - width - panel.padding) : axisOrigin
                     y: panel.vertical ? axisOrigin : (panel.atTop ? panel.padding : parent.height - height - panel.padding)
                 Repeater {
@@ -515,6 +538,17 @@ Scope {
                     delegate: Item {
                         id: item
                         function openMenu(): void { if (appKey.startsWith("docklet:")) dockMenu.popup(); else context.popup(); }
+                        function launchApp(): void {
+                            if (root.launch(desktopId)) playBounce();
+                        }
+                        function playBounce(): void {
+                            if (!bounce.enabled) return;
+                            if (panel.activeBounce && panel.activeBounce !== bounce)
+                                panel.activeBounce.cancel();
+                            panel.activeBounce = bounce;
+                            panel.bouncingIcon = icon;
+                            bounce.play();
+                        }
                         function showWindows(): void { selector.open(); }
                         required property string appKey
                         required property string desktopId
@@ -533,27 +567,37 @@ Scope {
                         readonly property bool launchable: !!entry
                         property real iconSize: panel.baseIconSize
                         readonly property real scaleFactor: {
-                            if (dock.draggingPin || !dockHover.hovered || root.preferences.magnification === false)
+                            if (dock.draggingPin || dock.openPopups > 0 || !dockHover.hovered || root.preferences.magnification === false)
                                 return 1;
                             const center = dock.offset + dock.normalStart + (index + 0.5) * dock.pitch - panel.spacing / 2 - dock.scrollOffset;
-                            const proximity = Math.max(0, 1 - Math.abs(center - (panel.vertical ? dockHover.point.position.y : dockHover.point.position.x)) / ((root.preferences.magnification_radius ?? 2) * (iconSize + panel.spacing + 8)));
-                            return 1 + (Math.max(1, Math.min(1.8, root.preferences.magnification_strength ?? 1.5)) - 1) * (1 - Math.cos(Math.PI * proximity)) / 2;
+                            return Motion.scale(dock.pointerPosition, center, dock.pitch, root.preferences.magnification_radius ?? 2,
+                                Math.max(1, Math.min(1.8, root.preferences.magnification_strength ?? 1.5)));
                         }
                         width: icon.width + (panel.vertical ? 0 : 8)
                         height: icon.height + (panel.vertical ? 8 : 0)
                         Image {
                             id: icon
                             opacity: tap.pressed ? 0.68 : pinDrag.active ? 0.78 : 1
-                            anchors.horizontalCenter: parent.horizontalCenter
-                            anchors.top: panel.atTop ? parent.top : undefined
-                            anchors.bottom: panel.atTop ? undefined : parent.bottom
+                            x: bounce.x + (parent.width - width) / 2
+                            y: bounce.y + (parent.height - height) / 2
+                            property DockBounce bounceMotion: DockBounce {
+                                id: bounce
+                                preferences: root.preferences
+                                edge: panel.position
+                                onDistanceChanged: {
+                                    if (distance === 0 && panel.activeBounce === bounce) {
+                                        panel.bouncingIcon = null;
+                                        panel.activeBounce = null;
+                                    }
+                                }
+                            }
                             visible: item.appKey !== "docklet:separator" && status !== Image.Error
                             source: item.appKey === "docklet:separator" ? "" : item.iconName.startsWith("/") ? item.iconName : Quickshell.iconPath(item.iconName, "application-x-executable")
                             width: item.iconSize * item.scaleFactor
                             height: width
                             fillMode: Image.PreserveAspectFit
                             Behavior on width { NumberAnimation { duration: root.preferences.animation_duration ?? 150; easing.type: Easing.OutCubic } }
-                            Behavior on height { NumberAnimation { duration: root.preferences.animation_duration ?? 150; easing.type: Easing.OutCubic } }
+
                         }
                         Rectangle {
                             anchors.centerIn: parent
@@ -570,7 +614,7 @@ Scope {
                             style: root.preferences.running_indicators === false ? "none" : (root.preferences.indicator_style ?? "line")
                             tint: root.palette.indicator ?? Panel.Theme.fgText
                             x: panel.vertical ? (panel.atLeft ? -width - 2 : parent.width + 2) : (parent.width - width) / 2
-                            y: panel.vertical ? axisOrigin : (panel.atTop ? -height - 2 : parent.height + 2)
+                            y: panel.vertical ? (parent.height - height) / 2 : (panel.atTop ? -height - 2 : parent.height + 2)
                         }
                         Rectangle {
                             visible: item.index > 0 && !item.pinned && panel.rows.get(item.index - 1)?.pinned === true
@@ -600,6 +644,7 @@ Scope {
                         }
                         HoverHandler {
                             id: hover
+                            blocking: false
                             onHoveredChanged: {
                                 if (hovered && root.preferences.picker_hover && item.windows.length > 1) pickerDelay.restart()
                                 else pickerDelay.stop()
@@ -646,6 +691,7 @@ Scope {
                         }
                         TapHandler {
                             id: tap
+                            parent: icon.visible ? icon : item
                             acceptedButtons: Qt.LeftButton | Qt.RightButton
                             onTapped: function(point, button) {
                                 if (button === Qt.RightButton) { if (item.appKey.startsWith("docklet:")) dockMenu.popup(); else context.popup(); return; }
@@ -653,7 +699,7 @@ Scope {
                                 const list = item.windows;
                                 if (list.length > 1) selector.open();
                                 else if (list.length) root.action(list[0].minimized ? "restore" : "toggle", list[0].address);
-                                else root.launch(item.desktopId);
+                                else item.launchApp();
                             }
                         }
                         Menu { id: context; popupType: Popup.Window
@@ -664,7 +710,7 @@ Scope {
                             onOpened: dock.openPopups++
                             onClosed: { dock.openPopups--; hideDelay.restart(); }
                             MenuItem { text: root.label("dock_settings", "ARGVUS Dock Settings"); onTriggered: root.openSettings() }
-                            MenuItem { text: root.label("open", "Open"); visible: item.launchable; onTriggered: root.launch(item.desktopId) }
+                            MenuItem { text: root.label("open", "Open"); visible: item.launchable; onTriggered: item.launchApp() }
                             MenuItem {
                                 text: item.pinned ? root.label("unpin", "Unpin from Dock") : root.label("pin", "Pin to Dock")
                                 visible: !root.preferences.lock_items && (item.pinned || item.launchable)
@@ -690,7 +736,10 @@ Scope {
                                     required property var modelData
                                     text: modelData.name
                                     visible: modelData.command.length > 0
-                                    onTriggered: modelData.execute()
+                                    onTriggered: {
+                                        modelData.execute();
+                                        if (modelData.id.toLowerCase() === "new-window") item.playBounce();
+                                    }
                                 }
                                 onObjectAdded: (index, object) => context.addItem(object)
                                 onObjectRemoved: (index, object) => context.removeItem(object)
@@ -749,7 +798,7 @@ Scope {
                 Keys.onReturnPressed: if (panel.current >= 0 && panel.current < panel.rows.count) {
                     const app = panel.rows.get(panel.current);
                     const windows = JSON.parse(app.windowJson);
-                    if (!windows.length) root.launch(app.desktopId);
+                    if (!windows.length) appRepeater.itemAt(panel.current)?.launchApp();
                     if (windows.length > 1) appRepeater.itemAt(panel.current)?.showWindows();
                     else {
                         root.keyboardActive = false;

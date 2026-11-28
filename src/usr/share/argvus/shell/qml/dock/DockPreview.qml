@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import "DockMotion.js" as Motion
 import Quickshell
 import "../control-panel" as Panel
 
@@ -10,7 +11,12 @@ Item {
     required property var theme
     readonly property string edge: preferences.position ?? "bottom"
     readonly property bool vertical: edge === "left" || edge === "right"
-    readonly property real scaleFactor: vertical ? 0.45 : 0.8
+    clip: true
+    readonly property real baseIconSize: preferences.icon_size ?? 48
+    readonly property real scaleFactor: vertical
+        ? Math.min(0.45, height / (5.4 * baseIconSize + 96))
+        : Math.min(0.8, height / (1.8 * baseIconSize + 64),
+            width / (5.4 * baseIconSize + 96))
     readonly property real iconSize: (preferences.icon_size ?? 48) * scaleFactor
     readonly property real inset: (preferences.padding ?? theme.padding ?? 10) * scaleFactor
     readonly property string alignment: preferences.alignment ?? "center"
@@ -26,51 +32,70 @@ Item {
         theme: root.theme
         preferences: root.preferences
         vertical: root.vertical
-        width: root.vertical ? root.iconSize + 2 * root.inset : root.alignment === "fill" ? root.width : items.width + 2 * root.inset
-        height: root.vertical ? (root.alignment === "fill" ? root.height : items.height + 2 * root.inset) : root.iconSize + 2 * root.inset
+        id: backdrop
+        width: root.vertical ? root.iconSize + 2 * root.inset : root.alignment === "fill" ? root.width : 3 * root.iconSize + 2 * items.spacing + 2 * root.inset
+        height: root.vertical ? (root.alignment === "fill" ? root.height : 3 * root.iconSize + 2 * items.spacing + 2 * root.inset) : root.iconSize + 2 * root.inset
         x: root.vertical ? (root.edge === "left" ? 0 : root.width - width) : root.offset(root.width, width)
         y: root.vertical ? root.offset(root.height, height) : (root.edge === "top" ? 0 : root.height - height)
-        Grid {
-            id: items
-            anchors.centerIn: parent
-            columns: root.vertical ? 1 : 3
-            spacing: (root.preferences.spacing ?? root.theme.spacing ?? 8) * root.scaleFactor
-            Repeater {
-                model: ["system-file-manager", "utilities-terminal", "web-browser"]
-                Item {
-                    id: sample
-                    required property string modelData
-                    required property int index
-                    width: root.iconSize
+    }
+
+    HoverHandler { id: pointer; blocking: false }
+    Grid {
+        id: items
+        x: backdrop.x + (root.vertical ? (root.edge === "left" ? root.inset : backdrop.width - width - root.inset)
+            : (backdrop.width - width) / 2)
+        y: backdrop.y + (root.vertical ? (backdrop.height - height) / 2
+            : root.edge === "top" ? root.inset : backdrop.height - height - root.inset)
+        horizontalItemAlignment: root.edge === "left" ? Grid.AlignLeft : Grid.AlignRight
+        verticalItemAlignment: root.edge === "top" ? Grid.AlignTop : Grid.AlignBottom
+        columns: root.vertical ? 1 : 3
+        spacing: (root.preferences.spacing ?? root.theme.spacing ?? 8) * root.scaleFactor
+        Repeater {
+            model: ["system-file-manager", "utilities-terminal", "web-browser"]
+            Item {
+                id: sample
+                required property string modelData
+                required property int index
+                width: picture.width
+                height: width
+                readonly property real pitch: root.iconSize + items.spacing
+                readonly property real pointerAxis: root.vertical ? pointer.point.position.y - backdrop.y - (backdrop.height - (3 * root.iconSize + 2 * items.spacing)) / 2 : pointer.point.position.x - backdrop.x - (backdrop.width - (3 * root.iconSize + 2 * items.spacing)) / 2
+                readonly property real magnification: pointer.hovered && root.preferences.magnification !== false
+                    ? Motion.scale(pointerAxis, sample.index * pitch + root.iconSize / 2, pitch,
+                        root.preferences.magnification_radius ?? 2, root.preferences.magnification_strength ?? 1.5) : 1
+                TapHandler { onTapped: bounce.play() }
+                Image {
+                    id: picture
+                    visible: status === Image.Ready
+                    anchors.centerIn: parent
+                    width: root.iconSize * sample.magnification
+                    transform: DockBounce {
+                        id: bounce
+                        preferences: root.preferences
+                        edge: root.edge
+                        pixelScale: root.scaleFactor
+                    }
                     height: width
-                    HoverHandler { id: hover }
-                    Image {
-                        id: picture
-                        visible: status === Image.Ready
-                        anchors.centerIn: parent
-                        width: sample.width * (hover.hovered && root.preferences.magnification !== false ? (root.preferences.magnification_strength ?? 1.5) : 1)
-                        height: width
-                        source: Quickshell.iconPath(sample.modelData, true)
-                        Behavior on width { NumberAnimation { duration: 120; easing.type: Easing.OutCubic } }
-                    }
-                    Text {
-                        anchors.centerIn: parent
-                        visible: !picture.visible
-                        text: ["▤", "›_", "◉"][sample.index]
-                        color: Panel.Theme.fgText
-                        font.family: Panel.Theme.monoFontFamily
-                        font.pixelSize: sample.width * 0.58
-                    }
-                    DockIndicator {
-                        style: root.preferences.running_indicators === false ? "none" : root.preferences.indicator_style ?? "line"
-                        count: sample.index
-                        active: sample.index === 1
-                        minimized: false
-                        vertical: root.vertical
-                        tint: root.theme.indicator ?? root.presentation.foreground ?? "white"
-                        x: root.vertical ? (root.edge === "left" ? -width - 2 : sample.width + 2) : (sample.width - width) / 2
-                        y: root.vertical ? (sample.height - height) / 2 : (root.edge === "top" ? -height - 2 : sample.height + 2)
-                    }
+                    source: Quickshell.iconPath(sample.modelData, true)
+                    Behavior on width { NumberAnimation { duration: root.preferences.animation_duration ?? 150; easing.type: Easing.OutCubic } }
+                }
+                Text {
+                    anchors.centerIn: parent
+                    visible: !picture.visible
+                    text: ["▤", "›_", "◉"][sample.index]
+                    color: Panel.Theme.fgText
+                    font.family: Panel.Theme.monoFontFamily
+                    font.pixelSize: sample.width * 0.58
+                }
+                DockIndicator {
+                    style: root.preferences.running_indicators === false ? "none" : root.preferences.indicator_style ?? "line"
+                    count: sample.index
+                    active: sample.index === 1
+                    minimized: false
+                    vertical: root.vertical
+                    tint: root.theme.indicator ?? root.presentation.foreground ?? "white"
+                    x: root.vertical ? (root.edge === "left" ? -width - 2 : sample.width + 2) : (sample.width - width) / 2
+                    y: root.vertical ? (sample.height - height) / 2 : (root.edge === "top" ? -height - 2 : sample.height + 2)
                 }
             }
         }

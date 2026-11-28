@@ -81,3 +81,9 @@ argvus config dock-reset
   "borderWidth": 1
 }
 ```
+
+#### Startanimation
+
+- Sprunganimation · `true`
+- Sprunghöhe · `12` px (4–32)
+- Sprungdauer · `450` ms (150–800)

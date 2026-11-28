@@ -45,9 +45,23 @@ class SharedShellTest(unittest.TestCase):
         settings.mkdir(parents=True)
         preferences = settings / "dock.json"
 
+        data = root / "data"
+        applications = data / "applications"
+        applications.mkdir(parents=True)
+        svg = data / "dock-motion.svg"
+        svg.write_text('<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" fill="#ff00a3"/></svg>')
+        launched = root / "dock-launched"
+        for name in ("First", "Second"):
+            (applications / f"org.example.{name}.desktop").write_text(
+                f"[Desktop Entry]\nType=Application\nName={name}\nIcon={svg}\nExec=/usr/bin/touch {launched}\n"
+            )
+        env = dict(env, XDG_DATA_HOME=str(data))
+
         def position(edge, policy="always_visible"):
             pending = settings / ".dock.json"
-            pending.write_text(json.dumps({"position": edge, "visibility": policy, "icon_size": 48, "pins": ["org.example.Pinned"]}))
+            pending.write_text(json.dumps({"position": edge, "visibility": policy, "icon_size": 48, "pins": ["org.example.First", "org.example.Second"],
+                                           "magnification_strength": 1.5, "magnification_radius": 5,
+                                           "animation_duration": 80, "activation_size": 16}))
             pending.replace(preferences)
 
         def layer_y():
@@ -68,7 +82,65 @@ class SharedShellTest(unittest.TestCase):
                     return json.loads(raw)[0]["reserved"]
 
                 self.wait_for(lambda: reserved() == [0, 68, 0, 0])
+                def pixels():
+                    ppm = subprocess.check_output(["grim", "-s", "1", "-t", "ppm", "-"], env=env, timeout=3)
+                    return ppm.split(b"\n", 3)[-1].count(b"\xff\x00\xa3")
+
+                def move(x, y):
+                    subprocess.run(["hyprctl", "dispatch", f"hl.dsp.cursor.move({{x={x},y={y}}})"],
+                                   env=env, check=True, capture_output=True, timeout=2)
+
+                output = json.loads(subprocess.check_output(["hyprctl", "-j", "monitors"], env=env))[0]
+                width = round(output["width"] / output["scale"])
+                height = round(output["height"] / output["scale"])
+                paths = [
+                    ("top", (width // 2, 150), (width // 2, 50), [0, 68, 0, 0]),
+                    ("bottom", (width // 2, height - 150), (width // 2, height - 50), [0, 0, 0, 68]),
+                    ("left", (150, height // 2), (50, height // 2), [68, 0, 0, 0]),
+                    ("right", (width - 150, height // 2), (width - 50, height // 2), [0, 0, 68, 0]),
+                ]
+                for edge, outside, midpoint, expected in paths:
+                    move(*outside)
+                    position(edge)
+                    self.wait_for(lambda: reserved() == expected)
+                    self.wait_for(lambda: 4000 <= pixels() <= 4800)
+                    normal = pixels()
+                    move(*midpoint)
+                    self.wait_for(lambda: pixels() > normal * 1.6)
+                    time.sleep(0.12)  # Allow the configured 80 ms transition to finish.
+                    stable = pixels()
+                    evidence = os.environ.get("ARGVUS_DOCK_MOTION_CAPTURE")
+                    if evidence:
+                        subprocess.run(["grim", str(Path(evidence) / f"dock-{edge}.png")], check=True, env=env)
+                    time.sleep(0.12)
+                    self.assertAlmostEqual(pixels(), stable, delta=stable * 0.03)
+                    self.assertEqual(reserved(), expected)
+                    # Move into the enlarged content beyond the normal 68 px depth.
+                    inner_x = midpoint[0] + (24 if edge == "left" else -24 if edge == "right" else 0)
+                    inner_y = midpoint[1] + (24 if edge == "top" else -24 if edge == "bottom" else 0)
+                    move(inner_x, inner_y)
+                    time.sleep(0.12)
+                    self.assertAlmostEqual(pixels(), stable, delta=stable * 0.03)
+                    move(*outside)
+                    self.wait_for(lambda: abs(pixels() - normal) <= normal * 0.05)
                 subprocess.run(config + ["ipc", "call", "dock", "focus"], check=True, env=env, timeout=2)
+                if shutil.which("wtype"):
+                    def leftmost_icon_pixel():
+                        ppm = subprocess.check_output(["grim", "-s", "1", "-t", "ppm", "-"], env=env, timeout=3)
+                        image = ppm.split(b"\n", 3)[-1]
+                        return min(
+                            (x for x in range(width - 104, width)
+                             if any(image[(y * width + x) * 3:(y * width + x + 1) * 3] == b"\xff\x00\xa3"
+                                    for y in range(height // 2 - 70, height // 2 + 70))),
+                            default=width,
+                        )
+
+                    resting_edge = leftmost_icon_pixel()
+                    subprocess.run(["wtype", "-k", "Return"], check=True, env=env, timeout=3)
+                    self.wait_for(lambda: leftmost_icon_pixel() < resting_edge - 3)
+                    self.wait_for(launched.exists)
+                    self.wait_for(lambda: leftmost_icon_pixel() == resting_edge)
+                    self.assertEqual(reserved(), [0, 0, 68, 0])
                 subprocess.run(config + ["ipc", "call", "dock", "settings"], check=True, env=env, timeout=2)
                 def settings_open():
                     raw = subprocess.check_output(["hyprctl", "-j", "clients"], env=env, text=True, timeout=2)
@@ -77,6 +149,8 @@ class SharedShellTest(unittest.TestCase):
                 capture = os.environ.get("ARGVUS_DOCK_CAPTURE")
                 if capture:
                     subprocess.run(["grim", capture], check=True, env=env)
+                position("top")
+                self.wait_for(lambda: layer_y() == 0)
                 position("bottom")
                 self.wait_for(lambda: (y := layer_y()) is not None and y > 0)
                 for edge, expected in [("bottom", [0, 0, 0, 68]), ("left", [68, 0, 0, 0]), ("right", [0, 0, 68, 0])]:
@@ -143,8 +217,9 @@ class SharedShellTest(unittest.TestCase):
         runtime = root / "argvus/bars"
         runtime.mkdir(parents=True)
         config = root / "hyprland.lua"
+        scale = float(os.environ.get("ARGVUS_TEST_OUTPUT_SCALE", "1"))
         config.write_text(
-            'hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })\n'
+            f'hl.monitor({{ output = "", mode = "preferred", position = "auto", scale = {scale} }})\n'
             'hl.config({ animations = { enabled = false } })\n'
         )
         stub = root / "argvus-cli"

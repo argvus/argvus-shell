@@ -33,16 +33,45 @@ FloatingWindow {
          field("alignment","dock_alignment",["start","center","end","fill"],"center"),field("icon_size","dock_icon_size",[24,32,40,48,56,64,80,96],48),
          field("spacing","spacing",[0,2,4,6,8,10,12,16,20,24],8),field("padding","padding",[6,8,10,12,16,20,24],10),
          field("external_margin","external_margin",[-1,0,2,4,6,8,12,16,24,32],-1),field("background_opacity","opacity",[-1,0,0.25,0.5,0.75,0.9,1],-1),field("border_width","border_width",[-1,0,1,2,3,4],-1)],
-        [field("reveal_delay","reveal_delay",[0,100,250,500,1000,3000],0),field("keyboard_reveal","keyboard_reveal",[false,true],true),field("drag_visible","drag_visible",[false,true],true),field("menu_visible","menu_visible",[false,true],true),field("fullscreen_hide","fullscreen_hide",[false,true],true),field("visibility","dock_visibility",["always_visible","auto_hide","intelligent_hide","dodge_active","dodge_any","dodge_maximized"],"always_visible"),
-         field("hide_delay","dock_hide_delay",[0,150,250,500,1000,2000,3000],250),field("magnification","dock_magnification",[false,true],true),
-         field("magnification_strength","dock_strength",[1,1.2,1.5,1.8],1.5),
-         field("magnification_radius","magnification_radius",[1,2,3,4,5],2),field("animation_duration","animation_duration",[0,80,150,250,500,1000],150),
-         field("activation_size","activation_size",[1,2,3,4,8,16],2),field("picker_hover","picker_hover",[false,true],false),field("picker_delay","picker_delay",[0,200,450,750,1000,2000],450)],
+        behaviorFields(),
         [field("current_monitor","dock_monitor",[false,true],false),field("all_workspaces","all_workspaces",[false,true],false),field("group_windows","group_windows",[false,true],true),field("window_count","window_count",[false,true],false),field("show_running","running",[false,true],true),field("show_pinned","dock_pinned",[false,true],true),field("lock_items","lock",[false,true],false)],
         [field("running_indicators","dock_indicators",[false,true],true),field("indicator_style","style",["none","dot","multiple_dots","line","rounded_line","glow"],"line")],
         [field("launcher","launcher",[false,true],false),field("docklets_position","position",["start","end"],"end")],
         [field("monitor_policy","dock_monitor",["primary","active","all","specific"],"all"),field("monitor_name","dock_monitor",Quickshell.screens.map(s => s.name),"")]
     ]
+    readonly property var behaviorGroups: [
+        { heading: "dock_visibility", fields: [
+            field("visibility","dock_visibility",["always_visible","auto_hide","intelligent_hide","dodge_active","dodge_any","dodge_maximized"],"always_visible"),
+            field("reveal_delay","reveal_delay",[0,100,250,500,1000,3000],0),
+            field("hide_delay","dock_hide_delay",[0,150,250,500,1000,2000,3000],250),
+            field("activation_size","activation_size",[1,2,3,4,8,16],2),
+            field("fullscreen_hide","fullscreen_hide",[false,true],true), field("keyboard_reveal","keyboard_reveal",[false,true],true),
+            field("drag_visible","drag_visible",[false,true],true), field("menu_visible","menu_visible",[false,true],true)] },
+        { heading: "dock_magnification", fields: [
+            field("magnification","dock_magnification",[false,true],true), field("magnification_strength","dock_strength",[1,1.2,1.5,1.8],1.5),
+            field("magnification_radius","magnification_radius",[1,2,3,4,5],2), field("animation_duration","animation_duration",[0,80,150,250,500,1000],150)] },
+        { heading: "launch_animation", fields: [
+            field("bounce_animation","bounce_animation",[false,true],true),
+            field("bounce_height","bounce_height",range(4, 32),12),
+            field("bounce_duration","bounce_duration",range(150, 800),450)] },
+        { heading: "window_picker", fields: [
+            field("picker_hover","picker_hover",[false,true],false),field("picker_delay","picker_delay",[0,200,450,750,1000,2000],450)] }
+    ]
+    function behaviorFields(): var {
+        const result = []
+        for (const group of behaviorGroups) {
+            result.push({heading: group.heading, key: "", titleKey: "", values: [], fallback: null})
+            for (const setting of group.fields)
+                result.push(setting)
+        }
+        return result
+    }
+    function range(first: int, last: int): var {
+        const values = []
+        for (let value = first; value <= last; value++)
+            values.push(value)
+        return values
+    }
     function patch(values: var): void {
         if (writer.running) return
         writer.command = ["argvus","config","patch",JSON.stringify(values)]
@@ -51,11 +80,14 @@ FloatingWindow {
     function reset(groups: var): void {
         const patch = {}
         for (const group of groups)
-            for (const setting of group) patch["/dock/" + setting.key] = setting.fallback
+            for (const setting of group) if (setting.key) patch["/dock/" + setting.key] = setting.fallback
         if (groups.some(group => group.some(setting => setting.key === "docklets_position"))) patch["/dock/docklets"] = []
         root.patch(patch)
     }
     function choice(setting: var, value: var): string {
+        if (["bounce_duration","animation_duration","reveal_delay","hide_delay","picker_delay"].includes(setting.key)) return value + " ms"
+        if (["bounce_height","activation_size"].includes(setting.key)) return value + " px"
+        if (setting.key === "magnification_strength") return Math.round(100 * value) + "%"
         if (value === -1) return label("automatic")
         if (setting.key === "docklets_position") return label("dock_align_" + value)
         if (setting.key === "theme") return themes[value]?.name ?? String(value)
@@ -162,7 +194,16 @@ FloatingWindow {
                         id: row
                         required property var modelData
                         Layout.fillWidth: true
-                        Label { text: root.label(row.modelData.titleKey); Layout.fillWidth: true; wrapMode: Text.Wrap; color: Panel.Theme.fgText; font.family: Panel.Theme.monoFontFamily; font.pixelSize: Panel.Theme.monoFontSize }
+                        Layout.columnSpan: modelData.heading ? (scroll.availableWidth >= 620 ? 2 : 1) : 1
+                        enabled: !["bounce_height", "bounce_duration"].includes(modelData.key) || root.preferences.bounce_animation !== false
+                        Label {
+                            visible: !!row.modelData.heading
+                            text: root.label(row.modelData.heading ?? "")
+                            font.bold: true
+                            color: Panel.Theme.accent
+                            Layout.topMargin: 8
+                        }
+                        Label { visible: !row.modelData.heading; text: root.label(row.modelData.titleKey); Layout.fillWidth: true; wrapMode: Text.Wrap; color: Panel.Theme.fgText; font.family: Panel.Theme.monoFontFamily; font.pixelSize: Panel.Theme.monoFontSize }
                         Basic.Switch {
                             id: toggle
                             visible: typeof row.modelData.fallback === "boolean"
@@ -183,7 +224,7 @@ FloatingWindow {
                             }
                         }
                         RowLayout {
-                            visible: ["icon_size", "spacing", "padding", "background_opacity", "magnification_strength"].includes(row.modelData.key)
+                            visible: ["bounce_height", "bounce_duration", "icon_size", "spacing", "padding", "background_opacity", "magnification_strength"].includes(row.modelData.key)
                             id: numberControl
                             Basic.Slider {
                                 id: slider
@@ -223,7 +264,7 @@ FloatingWindow {
                         }
                         Basic.ComboBox {
                             id: combo
-                            visible: !toggle.visible && !numberControl.visible
+                            visible: !row.modelData.heading && !toggle.visible && !numberControl.visible
                             font.family: Panel.Theme.monoFontFamily; font.pixelSize: Panel.Theme.monoFontSize
                             palette.buttonText: Panel.Theme.fgText
                             palette.text: Panel.Theme.fgText
