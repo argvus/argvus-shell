@@ -88,4 +88,4 @@ argvus config dock-reset
 - Altezza del rimbalzo · `12` px (4–32)
 - Durata del rimbalzo · `450` ms (150–800)
 
-Scegli **ARGVUS Dark** o **ARGVUS Light** in Impostazioni Dock → Aspetto. La base continua resta dietro le icone, che rimangono interamente visibili in primo piano. Gli indicatori si trovano sopra la base.
+Scegli **ARGVUS Dark** o **ARGVUS Light** in Impostazioni Dock → Aspetto. La base continua resta dietro le icone e si allarga seguendo la fila durante l’ingrandimento, così le icone laterali restano sulla base. Le icone rimangono interamente visibili in primo piano. Gli indicatori si trovano sopra la base.

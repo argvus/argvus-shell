@@ -92,6 +92,18 @@ class SharedShellTest(unittest.TestCase):
                     offset = (y * width + x) * 3
                     return tuple(image[offset:offset + 3])
 
+                def magenta_bounds():
+                    ppm = subprocess.check_output(["grim", "-s", "1", "-t", "ppm", "-"], env=env, timeout=3)
+                    image = ppm.split(b"\n", 3)[-1]
+                    xs = []
+                    for y in range(height):
+                        row = image[y * width * 3:(y + 1) * width * 3]
+                        offset = row.find(b"\xff\x00\xa3")
+                        while offset >= 0:
+                            xs.append(offset // 3)
+                            offset = row.find(b"\xff\x00\xa3", offset + 3)
+                    return min(xs), max(xs)
+
                 def move(x, y):
                     subprocess.run(["hyprctl", "dispatch", f"hl.dsp.cursor.move({{x={x},y={y}}})"],
                                    env=env, check=True, capture_output=True, timeout=2)
@@ -171,9 +183,15 @@ class SharedShellTest(unittest.TestCase):
                     self.wait_for(lambda: 4000 <= pixels() <= 4800)
                     self.wait_for(lambda: max(abs(a - b) for a, b in zip(color_at(width // 2, height - 10), expected_shelf)) < 24)
                     self.assertEqual(reserved(), [0, 0, 0, 68])
+                    move(width // 2, height - 40)
+                    self.wait_for(lambda: pixels() > 4800)
+                    self.wait_for(lambda: all(max(abs(a - b) for a, b in zip(color_at(x, height - 10), expected_shelf)) < 24
+                                              for x in magenta_bounds()))
                     shelf_capture = os.environ.get("ARGVUS_DOCK_SHELF_CAPTURE")
                     if shelf_capture:
                         subprocess.run(["grim", str(Path(shelf_capture) / f"{theme}.png")], env=env, check=True)
+                    move(width // 2, height // 2)
+                    self.wait_for(lambda: 4000 <= pixels() <= 4800)
                     position("bottom")
                     self.wait_for(lambda: 4000 <= pixels() <= 4800)
                 (runtime / "presentation.json").write_text(json.dumps({
@@ -185,8 +203,14 @@ class SharedShellTest(unittest.TestCase):
                     self.wait_for(lambda: 4000 <= pixels() <= 4800)
                     self.wait_for(lambda: max(abs(a - b) for a, b in zip(color_at(width // 2, height - 10), expected_shelf)) < 24)
                     self.assertEqual(reserved(), [0, 0, 0, 76])
+                    move(width // 2, height - 40)
+                    self.wait_for(lambda: pixels() > 4800)
+                    self.wait_for(lambda: all(max(abs(a - b) for a, b in zip(color_at(x, height - 10), expected_shelf)) < 24
+                                              for x in magenta_bounds()))
                     if shelf_capture:
                         subprocess.run(["grim", str(Path(shelf_capture) / f"{theme}-spaced.png")], env=env, check=True)
+                    move(width // 2, height // 2)
+                    self.wait_for(lambda: 4000 <= pixels() <= 4800)
                     position("bottom")
                     self.wait_for(lambda: 4000 <= pixels() <= 4800)
                 for policy in ["auto_hide", "intelligent_hide"]:

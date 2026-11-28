@@ -377,6 +377,7 @@ Scope {
             mask: Region {
                 item: panel.revealed ? dock : (panel.fullscreen ? null : revealEdge)
                 Region { intersection: Intersection.Combine; item: panel.revealed ? content : null }
+                Region { intersection: Intersection.Combine; item: panel.revealed ? shelf : null }
                 Region { intersection: Intersection.Combine; item: panel.revealed ? panel.bouncingIcon : null }
             }
             WlrLayershell.keyboardFocus: !suppressFullscreen && root.keyboardActive && root.keyboardOutput === panel.modelData.name
@@ -472,6 +473,11 @@ Scope {
                     theme: root.palette
                     preferences: root.preferences
                     vertical: panel.vertical
+                    onContextRequested: dockMenu.popup()
+                    visualStart: panel.vertical ? content.y : content.x
+                    visualEnd: visualStart + (panel.vertical ? content.height : content.width)
+                    axisMinimum: -(panel.vertical ? dock.y : dock.x)
+                    axisMaximum: panel.availableLength - (panel.vertical ? dock.y : dock.x)
                 }
                 TapHandler {
                     acceptedButtons: Qt.RightButton

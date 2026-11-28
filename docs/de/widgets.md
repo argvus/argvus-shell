@@ -88,4 +88,4 @@ argvus config dock-reset
 - Sprunghöhe · `12` px (4–32)
 - Sprungdauer · `450` ms (150–800)
 
-Wählen Sie **ARGVUS Dark** oder **ARGVUS Light** unter Dock-Einstellungen → Erscheinungsbild. Die durchgehende Leiste liegt unter den Symbolen. Die Symbole werden im Vordergrund vollständig angezeigt; die Anzeigen liegen auf der Leiste.
+Wählen Sie **ARGVUS Dark** oder **ARGVUS Light** unter Dock-Einstellungen → Erscheinungsbild. Die durchgehende Leiste liegt unter den Symbolen und wächst bei der Vergrößerung mit der Symbolreihe. Die Symbole bleiben im Vordergrund vollständig sichtbar; die Anzeigen liegen auf der Leiste.

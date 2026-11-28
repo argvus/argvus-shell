@@ -43,6 +43,10 @@ Item {
             edge: root.edge
             padding: root.inset
             iconSize: root.iconSize
+            visualStart: (root.vertical ? items.y - backdrop.y : items.x - backdrop.x)
+            visualEnd: visualStart + (root.vertical ? items.height : items.width)
+            axisMinimum: -(root.vertical ? backdrop.y : backdrop.x)
+            axisMaximum: (root.vertical ? root.height - backdrop.y : root.width - backdrop.x)
         }
     }
 

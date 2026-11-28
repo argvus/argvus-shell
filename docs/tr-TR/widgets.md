@@ -103,4 +103,4 @@ argvus config dock-reset
 - Sıçrama yüksekliği · `12` px (4–32)
 - Sıçrama süresi · `450` ms (150–800)
 
-Dock Ayarları → Görünüm bölümünde **ARGVUS Dark** veya **ARGVUS Light** seçin. Kesintisiz taban simgelerin arkasında kalır ve simgeler önde tamamen görünür. Göstergeler tabanın üzerindedir.
+Dock Ayarları → Görünüm bölümünde **ARGVUS Dark** veya **ARGVUS Light** seçin. Kesintisiz taban simgelerin arkasında kalır ve büyütme sırasında simge sırasıyla genişleyerek yan simgeleri de tabanın üzerinde tutar. Simgeler önde tamamen görünür. Göstergeler tabanın üzerindedir.

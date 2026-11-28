@@ -101,4 +101,4 @@ argvus config dock-reset
 
 O raio da ampliação é medido em passos entre centros de ícones vizinhos. O salto aponta para dentro da tela e preserva a reserva de espaço.
 
-Selecione **ARGVUS Dark** ou **ARGVUS Light** em Configurações da Dock → Aparência. A base contínua fica atrás dos ícones, que permanecem totalmente visíveis em primeiro plano. Os indicadores ficam sobre a base. Sticky usa cantos retos e Spaced usa cantos arredondados.
+Selecione **ARGVUS Dark** ou **ARGVUS Light** em Configurações da Dock → Aparência. A base contínua fica atrás dos ícones e acompanha a largura da fileira durante a magnificação, mantendo os ícones laterais sobre ela. Os ícones permanecem totalmente visíveis em primeiro plano. Os indicadores ficam sobre a base. Sticky usa cantos retos e Spaced usa cantos arredondados.
