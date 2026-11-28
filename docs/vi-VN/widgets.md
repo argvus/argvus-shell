@@ -66,3 +66,31 @@ Trong **Spaced + Floating**, các cửa sổ tuân theo khoảng trống bên ng
 Danh sách cập nhật mỗi giây và hiển thị năm tiến trình có tổng tỷ lệ sử dụng CPU gần đây và tỷ lệ bộ nhớ thường trú cao nhất.
 
 **ARGVUS Dock** · **Super+Alt+D** · Hiện và chuyển tiêu điểm đến Dock
+
+### ARGVUS Dock Settings
+
+Nhấp chuột phải vào nền Dock để mở cài đặt. Chọn cạnh màn hình, căn chỉnh và giao diện. Chế độ luôn hiện dành chỗ cho kích thước biểu tượng thông thường, khoảng đệm và lề ngoài. Hiệu ứng phóng đại dùng vùng bổ sung. Chế độ tự ẩn và ẩn khi chồng lấp không dành chỗ. Đặt lại tùy chọn vẫn giữ các ứng dụng đã ghim và thứ tự.
+
+```sh
+argvus config dock-theme import harbor.json
+argvus config set /dock/theme user-harbor
+argvus config dock-theme list
+argvus config dock-theme remove user-harbor
+argvus config dock-reset
+```
+
+`harbor.json`
+
+```json
+{
+  "version": 1,
+  "id": "user-harbor",
+  "name": "Harbor",
+  "top": "#486579",
+  "bottom": "#172933",
+  "border": "#829ca8",
+  "indicator": "#e3d094",
+  "opacity": 0.92,
+  "borderWidth": 1
+}
+```

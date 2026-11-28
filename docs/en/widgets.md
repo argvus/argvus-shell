@@ -66,3 +66,31 @@ In **Spaced + Floating**, windows respect outer gaps and the areas reserved by b
 Processes refreshes every second and shows the five processes with the highest sum of recent CPU and resident memory percentages.
 
 In Floating Windows, the shared host presents the ARGVUS Dock. **Super+Alt+D** reveals it and transfers keyboard focus. The legacy service name remains the activation contract.
+
+### ARGVUS Dock Settings
+
+Right-click the Dock background to open Dock Settings. Choose an edge, alignment and theme. Always Visible reserves the normal icon depth with padding and outer margin. Magnification expands into a separate surface area. Auto Hide and overlap policies reserve zero. Resetting preferences keeps the pins in their original order.
+
+```sh
+argvus config dock-theme import harbor.json
+argvus config set /dock/theme user-harbor
+argvus config dock-theme list
+argvus config dock-theme remove user-harbor
+argvus config dock-reset
+```
+
+`harbor.json`
+
+```json
+{
+  "version": 1,
+  "id": "user-harbor",
+  "name": "Harbor",
+  "top": "#486579",
+  "bottom": "#172933",
+  "border": "#829ca8",
+  "indicator": "#e3d094",
+  "opacity": 0.92,
+  "borderWidth": 1
+}
+```

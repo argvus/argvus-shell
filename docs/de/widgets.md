@@ -53,3 +53,31 @@ In **Spaced + Floating** respektieren Fenster äußere Abstände und die von bei
 Die Prozessliste wird jede Sekunde aktualisiert und zeigt die fünf Prozesse mit der höchsten Summe aus aktueller CPU-Auslastung und residentem Speicheranteil.
 
 **ARGVUS Dock** · **Super+Alt+D** · Dock anzeigen und fokussieren
+
+### ARGVUS Dock Settings
+
+Ein Rechtsklick auf den Dock-Hintergrund öffnet die Einstellungen. Wählen Sie Bildschirmkante, Ausrichtung und Thema. Immer sichtbar reserviert die normale Symbolgröße einschließlich Innen- und Außenabstand. Die Vergrößerung nutzt einen zusätzlichen Bereich. Automatisches Ausblenden und Überlappungsregeln reservieren keinen Platz. Beim Zurücksetzen bleiben angeheftete Anwendungen und ihre Reihenfolge erhalten.
+
+```sh
+argvus config dock-theme import harbor.json
+argvus config set /dock/theme user-harbor
+argvus config dock-theme list
+argvus config dock-theme remove user-harbor
+argvus config dock-reset
+```
+
+`harbor.json`
+
+```json
+{
+  "version": 1,
+  "id": "user-harbor",
+  "name": "Harbor",
+  "top": "#486579",
+  "bottom": "#172933",
+  "border": "#829ca8",
+  "indicator": "#e3d094",
+  "opacity": 0.92,
+  "borderWidth": 1
+}
+```

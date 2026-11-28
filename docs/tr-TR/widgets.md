@@ -68,3 +68,31 @@ Commands: `argvus windows list --json`, `watch --json`, `position top|bottom`, `
 Süreç listesi her saniye güncellenir ve yakın zamandaki CPU kullanımı ile yerleşik bellek yüzdelerinin toplamı en yüksek beş süreci gösterir.
 
 **ARGVUS Dock** · **Super+Alt+D** · Dock’u göster ve odakla
+
+### ARGVUS Dock Settings
+
+Ayarları açmak için Dock arka planına sağ tıklayın. Kenarı, hizalamayı ve temayı seçin. Her zaman görünür modu normal simge boyutuyla birlikte iç ve dış boşluğu ayırır. Büyütme ek bir alan kullanır. Otomatik gizleme ve çakışma ilkeleri yer ayırmaz. Ayarları sıfırlamak sabitlenen uygulamaları ve sıralarını korur.
+
+```sh
+argvus config dock-theme import harbor.json
+argvus config set /dock/theme user-harbor
+argvus config dock-theme list
+argvus config dock-theme remove user-harbor
+argvus config dock-reset
+```
+
+`harbor.json`
+
+```json
+{
+  "version": 1,
+  "id": "user-harbor",
+  "name": "Harbor",
+  "top": "#486579",
+  "bottom": "#172933",
+  "border": "#829ca8",
+  "indicator": "#e3d094",
+  "opacity": 0.92,
+  "borderWidth": 1
+}
+```

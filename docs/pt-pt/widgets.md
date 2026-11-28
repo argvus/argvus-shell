@@ -64,3 +64,31 @@ No modo **Spaced + Floating**, as janelas respeitam os espaços externos e as á
 A secção de processos é atualizada a cada segundo e apresenta os cinco processos com a maior soma das percentagens de CPU recente e memória residente.
 
 **ARGVUS Dock** · **Super+Alt+D** · Mostrar e focar a Dock
+
+### ARGVUS Dock Settings
+
+Clique com o botão direito no fundo da Dock para abrir as definições. Escolha a extremidade, o alinhamento e o tema. Sempre visível reserva a dimensão normal dos ícones, o espaço interior e a margem exterior. A ampliação utiliza uma área adicional da superfície. A ocultação automática e as políticas de sobreposição reservam zero. Repor as preferências mantém as aplicações afixadas e a sua ordem.
+
+```sh
+argvus config dock-theme import harbor.json
+argvus config set /dock/theme user-harbor
+argvus config dock-theme list
+argvus config dock-theme remove user-harbor
+argvus config dock-reset
+```
+
+`harbor.json`
+
+```json
+{
+  "version": 1,
+  "id": "user-harbor",
+  "name": "Harbor",
+  "top": "#486579",
+  "bottom": "#172933",
+  "border": "#829ca8",
+  "indicator": "#e3d094",
+  "opacity": 0.92,
+  "borderWidth": 1
+}
+```

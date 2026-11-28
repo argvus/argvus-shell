@@ -52,3 +52,31 @@ En **Espacé + Flottant**, les fenêtres respectent les marges extérieures et l
 La section des processus est actualisée chaque seconde et affiche les cinq processus dont la somme des pourcentages de CPU récent et de mémoire résidente est la plus élevée.
 
 **ARGVUS Dock** · **Super+Alt+D** · Afficher le Dock et lui donner le focus
+
+### ARGVUS Dock Settings
+
+Un clic droit sur le fond du Dock ouvre ses paramètres. Choisissez le bord, l’alignement et le thème. Toujours visible réserve la taille normale des icônes avec les marges intérieures et extérieures. Le zoom utilise une zone supplémentaire. Le masquage automatique et les règles de chevauchement ne réservent aucun espace. La réinitialisation conserve les applications épinglées et leur ordre.
+
+```sh
+argvus config dock-theme import harbor.json
+argvus config set /dock/theme user-harbor
+argvus config dock-theme list
+argvus config dock-theme remove user-harbor
+argvus config dock-reset
+```
+
+`harbor.json`
+
+```json
+{
+  "version": 1,
+  "id": "user-harbor",
+  "name": "Harbor",
+  "top": "#486579",
+  "bottom": "#172933",
+  "border": "#829ca8",
+  "indicator": "#e3d094",
+  "opacity": 0.92,
+  "borderWidth": 1
+}
+```

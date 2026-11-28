@@ -44,6 +44,7 @@ snapshot=$(jq -en \
   ($calendar_palette | palette) as $calendar_colors |
   {
     taskbar: {
+      layoutVariant: ($layout.variant // "sticky"),
       position: ($bar.position // "top"),
       marginTop: ($bar.margin_top // 0),
       marginRight: ($bar.margin_right // 0),

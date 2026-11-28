@@ -1,10 +1,12 @@
 pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
+import Qt.labs.folderlistmodel
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
 import Quickshell.Hyprland
+import "../control-panel" as Panel
 import "ApplicationModel.js" as ApplicationModel
 
 Scope {
@@ -20,9 +22,18 @@ Scope {
     property string selectedKey: ""
     property bool keyboardActive: false
     signal requestKeyboard()
+    signal toggleDocklet(string id)
+    Panel.LocaleProvider { id: locale; domain: "control-center" }
+    function reloadLocale(): void { locale.reload() }
+    function uiLabel(key: string): string {
+        return locale.lookup("control_center.dock_" + key) || locale.lookup("control_center." + key)
+    }
+    signal itemsChanged(var items)
+    property var lastItems: []
 
     IpcHandler {
         target: "dock"
+        function settings(): void { root.openSettings() }
         function focus(): void {
             if (root.snapshot.floating !== true || !apps.count) return;
             root.select(Math.max(0, root.selectedIndex));
@@ -50,6 +61,50 @@ Scope {
         }
     }
 
+    FileView {
+        id: themeCatalog
+        path: Qt.resolvedUrl("themes.json")
+        onTextChanged: {
+            try { root.themes = JSON.parse(text()).themes ?? {} }
+            catch (error) { root.themes = {}; console.warn("Invalid Dock themes:", error) }
+        }
+    }
+    property var themes: ({})
+    property var customThemes: ({})
+    readonly property var availableThemes: Object.assign({}, themes, customThemes)
+    readonly property var palette: availableThemes[preferences.theme ?? "native"] ?? {}
+    FolderListModel {
+        id: userThemes
+        folder: "file://" + (Quickshell.env("XDG_DATA_HOME") || (Quickshell.env("HOME") + "/.local/share")) + "/argvus/dock/themes"
+        nameFilters: ["*.json"]
+        showDirs: false
+        onCountChanged: listThemes.running = true
+        onDataChanged: listThemes.running = true
+    }
+    Process {
+        id: listThemes
+        command: ["argvus", "config", "dock-theme", "list"]
+        running: true
+        stdout: StdioCollector {
+            onStreamFinished: {
+                try { root.customThemes = JSON.parse(text); }
+                catch (error) { root.customThemes = {}; }
+            }
+        }
+    }
+    LazyLoader {
+        id: settingsLoader
+        active: false
+        DockSettings {
+            preferences: root.preferences
+            themes: root.availableThemes
+            translate: key => root.uiLabel(key) || root.snapshot.labels?.[key] || ""
+            presentation: root.presentation
+            dockletIds: Object.keys(root.docklets).filter(id => id !== "launcher")
+            onDismiss: settingsLoader.active = false
+            onRefreshThemes: listThemes.running = true
+        }
+    }
     Process {
         id: savePins
         onExited: function(code) {
@@ -60,19 +115,19 @@ Scope {
     }
 
     function changePin(id: string, operation: string): void {
-        if (savePins.running) return;
+        if (savePins.running || preferences.lock_items === true) return;
         savePinOrder(ApplicationModel.changePin(pins, id, operation));
     }
 
     function savePinOrder(next: var): void {
-        if (savePins.running) return;
+        if (savePins.running || preferences.lock_items === true) return;
         if (JSON.stringify(next) === JSON.stringify(pins)) return;
         savePins.command = ["argvus", "config", "set", "/dock/pins", JSON.stringify(next)];
         savePins.running = true;
     }
 
     function label(key: string, fallback: string): string {
-        return snapshot.labels?.[key] ?? fallback;
+        return snapshot.labels?.[key] || uiLabel(key) || fallback;
     }
 
     function moveSelectedPin(direction: string): void {
@@ -80,7 +135,20 @@ Scope {
         if (row?.pinned) changePin(row.desktopId, direction);
     }
 
+    function setOption(key: string, value: var): void {
+        Quickshell.execDetached(["argvus","config","patch",JSON.stringify({["/dock/" + key]: value})]);
+    }
+    function openSettings(): void {
+        keyboardActive = false;
+        settingsLoader.active = true;
+    }
+
     function launch(id: string): void {
+        if (id.startsWith("docklet:")) {
+            root.toggleDocklet(id.slice(8));
+            keyboardActive = false;
+            return;
+        }
         const entry = id ? DesktopEntries.byId(id) : null;
         if (!entry) return;
         keyboardActive = false;
@@ -88,6 +156,7 @@ Scope {
     }
 
     onPinsChanged: rebuild()
+    onPreferencesChanged: rebuild()
     Connections {
         target: DesktopEntries
         function onApplicationsChanged(): void { root.desktopRevision++; root.rebuild(); }
@@ -104,7 +173,8 @@ Scope {
         if (snapshot.floating !== true || screens.length === 0) return [];
         if (monitorPolicy === "active")
             return [screens.find(screen => screen.name === Hyprland.focusedMonitor?.name) ?? screens[0]];
-        return monitorPolicy === "primary" ? [screens[0]] : screens;
+        if (monitorPolicy === "specific") return screens.filter(screen => screen.name === preferences.monitor_name);
+        return monitorPolicy === "primary" ? [screens.find(screen => screen.name === snapshot.primary_monitor) ?? screens[0]] : screens;
     }
     readonly property string keyboardOutput: dockScreens.find(screen =>
         screen.name === Hyprland.focusedMonitor?.name)?.name ?? dockScreens[0]?.name ?? ""
@@ -125,15 +195,59 @@ Scope {
         return matches.length === 1 && matches[0].id === candidate.id ? candidate : null;
     }
 
+    readonly property var docklets: ({
+        launcher: { icon: "view-app-grid-symbolic", command: ["argvus", "launcher"] },
+        projects: { icon: "folder-development", command: ["argvus", "projects"] },
+        clipboard: { icon: "edit-paste", command: ["argvus", "clipboard"] },
+        devices: { icon: "drive-removable-media", command: ["argvus", "removable-devices", "devices"] },
+        separator: { icon: "" }
+    })
+    Connections {
+        target: root
+        function onToggleDocklet(id: string): void {
+            if (id === "launcher") Quickshell.execDetached(root.docklets.launcher.command);
+        }
+    }
+
+    // Each window-owning docklet has one process controller shared by all screens.
+    Instantiator {
+        model: ["projects", "clipboard", "devices"]
+        delegate: Scope {
+            id: docklet
+            required property string modelData
+            Process {
+                id: dockletProcess
+                command: root.docklets[docklet.modelData].command
+            }
+            Connections {
+                target: root
+                function onToggleDocklet(id: string): void {
+                    if (id === docklet.modelData)
+                        dockletProcess.running = !dockletProcess.running;
+                }
+            }
+        }
+    }
+
     function rebuild(): void {
-        const grouped = ApplicationModel.groups(snapshot.windows ?? [], function(window) {
+        const grouped = ApplicationModel.groups((preferences.all_workspaces && snapshot.all_windows) || snapshot.windows || [], function(window) {
             return root.desktopEntry(window.initial_class || "") || root.desktopEntry(window.app_id || "");
         });
+        if (preferences.group_windows === false) {
+            const separate = [];
+            for (const app of grouped) {
+                const windows = app.windows;
+                app.windows = windows.slice(0,1);
+                for (const window of windows.slice(1))
+                    separate.push(Object.assign({}, app, {key: "window:" + window.address, windows: [window]}));
+            }
+            grouped.push(...separate);
+        }
         const byKey = new Map(grouped.map(app => [app.key, app]));
         const stable = runningOrder.filter(key => byKey.has(key));
         const existing = new Set(stable);
         runningOrder = stable.concat(grouped.map(app => app.key).filter(key => !existing.has(key)));
-        const pinned = pins.map(id => {
+        const pinned = (preferences.show_pinned === false ? [] : pins).map(id => {
             const entry = DesktopEntries.byId(id);
             const key = ApplicationModel.desktopKey(id);
             const app = byKey.get(key);
@@ -142,7 +256,19 @@ Scope {
         });
         const pinnedKeys = new Set(pinned.map(app => app.key));
         const running = runningOrder.filter(key => !pinnedKeys.has(key)).map(key => byKey.get(key));
-        ApplicationModel.reconcile(apps, pinned.concat(running));
+        const items = pinned.concat(preferences.show_running === false ? [] : running);
+        const extras = [];
+        const ids = preferences.docklets ?? [];
+        for (const id of new Set((preferences.launcher ? ["launcher"] : []).concat(ids))) {
+            const def = docklets[id];
+            if (!Object.prototype.hasOwnProperty.call(docklets, id)) continue;
+            extras.push({key: "docklet:" + id, desktopId: "docklet:" + id, label: label(id, id), icon: def.icon, windows: [], pinned: false});
+        }
+        if (preferences.docklets_position === "start") items.unshift(...extras);
+        else items.push(...extras);
+        ApplicationModel.reconcile(apps, items);
+        lastItems = items;
+        itemsChanged(items);
         selectedIndex = ApplicationModel.indexOf(apps, selectedKey);
     }
 
@@ -183,81 +309,212 @@ Scope {
         delegate: PanelWindow {
             id: panel
             required property ShellScreen modelData
+            ListModel { id: localApps }
+            readonly property var rows: root.preferences.current_monitor ? localApps : apps
+            function filterItems(items: var): void {
+                if (!root.preferences.current_monitor) return;
+                const local = [];
+                for (const app of items) {
+                    const windows = app.windows.filter(w => w.output === modelData.name);
+                    if (windows.length || app.pinned || app.key.startsWith("docklet:"))
+                        local.push(Object.assign({}, app, {windows}));
+                }
+                ApplicationModel.reconcile(localApps, local);
+            }
+            function select(index: int): void {
+                root.select(index < 0 || index >= rows.count ? -1 : ApplicationModel.indexOf(apps, rows.get(index).appKey));
+            }
+            readonly property int current: ApplicationModel.indexOf(rows, root.selectedKey)
+            Component.onCompleted: filterItems(root.lastItems)
             screen: modelData
-            readonly property bool atTop: root.preferences.position === "top"
-            anchors { left: true; right: true; top: panel.atTop; bottom: !panel.atTop }
+            readonly property string position: root.preferences.position ?? "bottom"
+            readonly property bool atTop: position === "top"
+            readonly property bool atLeft: position === "left"
+            readonly property bool vertical: atLeft || position === "right"
+            readonly property real availableLength: vertical ? modelData.height : modelData.width
+            anchors { left: !panel.vertical || panel.atLeft; right: !panel.vertical || !panel.atLeft; top: panel.vertical || panel.atTop; bottom: panel.vertical || !panel.atTop }
             readonly property bool intelligentHide: root.preferences.visibility === "intelligent_hide"
-            readonly property bool overlaps: intelligentHide && (root.snapshot.windows ?? []).some(window => {
+            readonly property string visibilityPolicy: root.preferences.visibility ?? "always_visible"
+            readonly property bool dodge: ["dodge_active", "dodge_any", "dodge_maximized"].includes(visibilityPolicy)
+            readonly property bool overlaps: (intelligentHide || dodge) && (root.snapshot.windows ?? []).some(window => {
                 if (window.output !== modelData.name || window.minimized || !window.at || !window.size)
                     return false;
-                const left = modelData.x + (modelData.width - dock.width) / 2;
-                const depth = Math.ceil(panel.baseIconSize + 20);
-                const top = modelData.y + (panel.atTop ? 0 : modelData.height - depth);
+                if (visibilityPolicy === "dodge_active" && !window.active) return false;
+                if (visibilityPolicy === "dodge_maximized" && !window.maximized) return false;
+                if (intelligentHide && !window.active && !window.maximized) return false;
+                const left = modelData.x + (panel.vertical ? (panel.atLeft ? panel.edgeMargin : modelData.width - dock.width - panel.edgeMargin) : dock.x);
+                const depth = panel.normalDepth + panel.edgeMargin;
+                const top = modelData.y + (panel.vertical ? dock.y : (panel.atTop ? panel.edgeMargin : modelData.height - depth));
                 return window.at[0] < left + dock.width && window.at[0] + window.size[0] > left
-                    && window.at[1] < top + depth && window.at[1] + window.size[1] > top;
+                    && window.at[1] < top + dock.height && window.at[1] + window.size[1] > top;
             })
             readonly property bool autoHide: root.preferences.visibility === "auto_hide"
             readonly property bool fullscreen: (root.snapshot.windows ?? []).some(window =>
                 window.output === modelData.name && !window.minimized && window.fullscreen === true)
                 || Hyprland.focusedMonitor?.name === modelData.name
                 && Hyprland.activeToplevel?.wayland?.fullscreen === true
-            readonly property bool revealed: !fullscreen && ((!autoHide && !overlaps) || root.keyboardActive || hideDelay.running
-                || revealHover.hovered || dockHover.hovered || dock.openPopups > 0)
-            onFullscreenChanged: if (fullscreen && root.keyboardOutput === modelData.name) root.keyboardActive = false
-            exclusiveZone: autoHide || intelligentHide || fullscreen ? 0 : Math.ceil((root.preferences.icon_size ?? 48) + 20)
+            readonly property bool suppressFullscreen: fullscreen && root.preferences.fullscreen_hide !== false
+            readonly property bool revealed: !suppressFullscreen && ((!autoHide && !overlaps) || (root.keyboardActive && root.preferences.keyboard_reveal !== false) || hideDelay.running
+                || revealTimer.triggeredReveal || dockHover.hovered || (dock.openPopups > 0 && root.preferences.menu_visible !== false) || (dock.draggingPin && root.preferences.drag_visible !== false))
+            onSuppressFullscreenChanged: if (suppressFullscreen && root.keyboardOutput === modelData.name) root.keyboardActive = false
+            readonly property real edgeMargin: root.presentation.layoutVariant === "sticky" ? 0 : root.preferences.external_margin >= 0 ? root.preferences.external_margin : Math.max(0, (vertical ? (atLeft ? root.presentation.marginLeft : root.presentation.marginRight) : (atTop ? root.presentation.marginTop : root.presentation.marginBottom)) ?? 0)
+            DockGeometry {
+                id: geometry
+                iconSize: panel.baseIconSize
+                padding: panel.padding
+                margin: panel.edgeMargin
+                reserve: !panel.autoHide && !panel.intelligentHide && !panel.dodge && !panel.fullscreen
+                strength: root.preferences.magnification === false ? 1 : (root.preferences.magnification_strength ?? 1.5)
+            }
+            readonly property int normalDepth: geometry.normalDepth
+            exclusiveZone: geometry.reservation
             mask: Region {
                 item: panel.revealed ? dock : (panel.fullscreen ? null : revealEdge)
                 Region { item: panel.revealed ? content : null }
             }
-            WlrLayershell.keyboardFocus: !fullscreen && root.keyboardActive && root.keyboardOutput === panel.modelData.name
+            WlrLayershell.keyboardFocus: !suppressFullscreen && root.keyboardActive && root.keyboardOutput === panel.modelData.name
                 ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
             Connections {
                 target: root
+                function onItemsChanged(items: var): void { panel.filterItems(items) }
                 function onRequestKeyboard(): void {
-                    if (root.keyboardOutput === panel.modelData.name) dock.forceActiveFocus();
+                    if (root.keyboardOutput === panel.modelData.name) { if (panel.current < 0) panel.select(0); dock.forceActiveFocus(); }
                 }
             }
-            Timer { id: hideDelay; interval: 250 }
+            Timer { id: hideDelay; interval: Math.max(0, Math.min(3000, root.preferences.hide_delay ?? 250)) }
             Item {
                 id: revealEdge
-                width: dock.width
-                height: 2
-                anchors.horizontalCenter: parent.horizontalCenter
-                anchors.top: panel.atTop ? parent.top : undefined
-                anchors.bottom: panel.atTop ? undefined : parent.bottom
-                HoverHandler { id: revealHover; onHoveredChanged: if (!hovered) hideDelay.restart() }
+                width: panel.vertical ? (root.preferences.activation_size ?? 2) : dock.width
+                height: panel.vertical ? dock.height : (root.preferences.activation_size ?? 2)
+                x: panel.vertical ? (panel.atLeft ? 0 : parent.width - width) : dock.x
+                y: panel.vertical ? dock.y : (panel.atTop ? 0 : parent.height - height)
+                HoverHandler {
+                    id: revealHover
+                    onHoveredChanged: {
+                        if (hovered) revealTimer.restart()
+                        else { revealTimer.stop(); if (revealTimer.triggeredReveal) hideDelay.restart(); revealTimer.triggeredReveal = false }
+                    }
+                }
+                Timer {
+                    id: revealTimer
+                    property bool triggeredReveal: false
+                    interval: root.preferences.reveal_delay ?? 0
+                    onTriggered: triggeredReveal = revealHover.hovered
+                }
             }
+            readonly property real padding: root.preferences.padding ?? root.palette.padding ?? 10
+            readonly property real spacing: root.preferences.spacing ?? root.palette.spacing ?? 8
             readonly property real baseIconSize: Math.min(root.preferences.icon_size ?? 48,
-                Math.max(16, (width - 36) / Math.max(1, apps.count) - 16))
-            implicitHeight: (root.preferences.icon_size ?? 48) * 1.8 + 12
+                Math.max(16, (availableLength - 16 - 2 * padding) / Math.max(1, panel.rows.count) - spacing - 8))
+            implicitHeight: vertical ? availableLength : geometry.surfaceDepth
+            implicitWidth: vertical ? geometry.surfaceDepth : availableLength
             color: "transparent"
             WlrLayershell.namespace: "argvus-dock"
             Item {
+                anchors.fill: parent
+                HoverHandler {
+                    id: dockHover
+                    enabled: panel.revealed
+                    blocking: false
+                    onHoveredChanged: if (!hovered) hideDelay.restart()
+                }
+            }
+            Item {
                 id: dock
-                anchors.horizontalCenter: parent.horizontalCenter
-                anchors.top: panel.atTop ? parent.top : undefined
-                anchors.bottom: panel.atTop ? undefined : parent.bottom
-                anchors.topMargin: root.presentation.marginTop ?? 0
-                anchors.bottomMargin: root.presentation.marginBottom ?? 0
+                readonly property string alignment: root.preferences.alignment ?? "center"
+                readonly property real length: alignment === "fill" ? panel.availableLength : Math.min(panel.availableLength - 16, Math.max(0, (panel.baseIconSize + panel.spacing + 8) * panel.rows.count - panel.spacing) + 2 * panel.padding)
+                readonly property real offset: alignment === "start" ? panel.edgeMargin : alignment === "end" ? panel.availableLength - length - panel.edgeMargin : (panel.availableLength - length) / 2
+                x: panel.vertical ? (panel.atLeft ? panel.edgeMargin : parent.width - width - panel.edgeMargin) : offset
+                y: panel.vertical ? offset : (panel.atTop ? panel.edgeMargin : parent.height - height - panel.edgeMargin)
+                readonly property real pitch: panel.baseIconSize + panel.spacing + 8
+                readonly property real normalSpan: Math.max(0, panel.rows.count * pitch - panel.spacing)
+                readonly property real maxScroll: Math.max(0, normalSpan + 2 * panel.padding - length)
+                readonly property real normalStart: maxScroll > 0 ? panel.padding : (length - normalSpan) / 2
+                property real scrollOffset: 0
+                onMaxScrollChanged: scrollOffset = Math.min(maxScroll, scrollOffset)
+                WheelHandler {
+                    enabled: dock.maxScroll > 0
+                    onWheel: event => {
+                        const delta = event.pixelDelta.y || event.pixelDelta.x || event.angleDelta.y / 120 * dock.pitch || event.angleDelta.x / 120 * dock.pitch;
+                        dock.scrollOffset = Math.max(0, Math.min(dock.maxScroll, dock.scrollOffset - delta))
+                    }
+                }
+                Connections {
+                    target: panel
+                    function onCurrentChanged(): void {
+                        if (!root.keyboardActive || !dock.maxScroll || panel.current < 0) return
+                        const start = panel.current * dock.pitch
+                        dock.scrollOffset = Math.max(0, Math.min(dock.maxScroll, Math.max(start + dock.pitch - dock.length + 2 * panel.padding, Math.min(start, dock.scrollOffset))))
+                    }
+                }
                 property int openPopups: 0
                 property bool draggingPin: false
                 visible: panel.revealed
-                HoverHandler { id: dockHover; onHoveredChanged: if (!hovered) hideDelay.restart() }
-                width: Math.min(parent.width - 16, (panel.baseIconSize + 16) * apps.count + 20)
-                height: content.implicitHeight + 20
-                Rectangle {
-                    anchors.fill: parent; z: -1; radius: root.presentation.radius ?? 0
-                    color: root.presentation.background ?? "#252830"
-                    opacity: root.presentation.opacity ?? 0.85
-                    border.color: root.presentation.border ?? "#55ffffff"; border.width: 1
+
+                width: panel.vertical ? panel.normalDepth : length
+                height: panel.vertical ? length : panel.normalDepth
+                DockBackground {
+                    anchors.fill: parent
+                    z: -1
+                    presentation: root.presentation
+                    theme: root.palette
+                    preferences: root.preferences
+                    vertical: panel.vertical
                 }
-                Row { id: content; anchors.centerIn: parent; spacing: 8
+                TapHandler {
+                    acceptedButtons: Qt.RightButton
+                    gesturePolicy: TapHandler.WithinBounds
+                    onTapped: dockMenu.popup()
+                }
+                Menu {
+                    id: dockMenu
+                    palette.window: root.palette.popup ?? Panel.Theme.bg
+                    palette.windowText: root.palette.foreground ?? Panel.Theme.fgText
+                    popupType: Popup.Window
+                            font.family: Panel.Theme.monoFontFamily
+                            font.pixelSize: Panel.Theme.monoFontSize
+                    onOpened: dock.openPopups++
+                    onClosed: { dock.openPopups--; hideDelay.restart() }
+                    MenuItem { text: root.label("dock_settings", "ARGVUS Dock Settings"); onTriggered: root.openSettings() }
+                    Instantiator {
+                        model: ["theme","position","alignment","visibility"]
+                        onObjectAdded: (index, object) => dockMenu.insertMenu(index + 1, object)
+                        onObjectRemoved: (index, object) => dockMenu.removeMenu(object)
+                        delegate: Menu {
+                            id: choices
+                            required property string modelData
+                            title: root.label(({theme:"theme",position:"position",alignment:"dock_alignment",visibility:"dock_visibility"})[modelData], modelData)
+                            Instantiator {
+                                model: ({theme:Object.keys(root.availableThemes),position:["bottom","top","left","right"],alignment:["start","center","end","fill"],visibility:["always_visible","auto_hide","intelligent_hide","dodge_active","dodge_any","dodge_maximized"]})[choices.modelData]
+                                delegate: MenuItem {
+                                    required property string modelData
+                                    text: choices.modelData === "theme" ? root.availableThemes[modelData].name : root.label(choices.modelData === "alignment" ? "dock_align_" + modelData : modelData, modelData)
+                                    onTriggered: root.setOption(choices.modelData, modelData)
+                                }
+                                onObjectAdded: (index, object) => choices.addItem(object)
+                                onObjectRemoved: (index, object) => choices.removeItem(object)
+                            }
+                        }
+                    }
+                    MenuItem { text: root.label("lock", "Lock"); checkable: true; checked: root.preferences.lock_items ?? false; onTriggered: root.setOption("lock_items", !root.preferences.lock_items) }
+                    MenuItem { text: root.label("reset_defaults", "Reset Defaults"); onTriggered: Quickshell.execDetached(["argvus","config","dock-reset"]) }
+                }
+                Grid {
+                    id: content
+                    columns: panel.vertical ? 1 : Math.max(1, panel.rows.count)
+                    spacing: panel.spacing
+                    horizontalItemAlignment: panel.atLeft ? Grid.AlignLeft : Grid.AlignRight
+                    verticalItemAlignment: panel.atTop ? Grid.AlignTop : Grid.AlignBottom
+                    readonly property real axisLength: panel.vertical ? height : width
+                    readonly property real axisOrigin: dock.maxScroll > 0 ? panel.padding - dock.scrollOffset : Math.max(-dock.offset, Math.min(panel.availableLength - dock.offset - axisLength, (dock.length - axisLength) / 2))
+                    x: panel.vertical ? (panel.atLeft ? panel.padding : parent.width - width - panel.padding) : axisOrigin
+                    y: panel.vertical ? axisOrigin : (panel.atTop ? panel.padding : parent.height - height - panel.padding)
                 Repeater {
                     id: appRepeater
-                    model: apps
+                    model: panel.rows
                     delegate: Item {
                         id: item
-                        function openMenu(): void { context.popup(); }
+                        function openMenu(): void { if (appKey.startsWith("docklet:")) dockMenu.popup(); else context.popup(); }
                         function showWindows(): void { selector.open(); }
                         required property string appKey
                         required property string desktopId
@@ -269,47 +526,59 @@ Scope {
                         Accessible.name: item.label
                         Accessible.role: Accessible.Button
                         readonly property var windows: JSON.parse(windowJson)
-                        readonly property bool launchable: {
+                        readonly property var entry: {
                             const revision = root.desktopRevision;
-                            return revision >= 0 && !!desktopId && !!DesktopEntries.byId(desktopId);
+                            return revision >= 0 && desktopId ? DesktopEntries.byId(desktopId) : null;
                         }
+                        readonly property bool launchable: !!entry
                         property real iconSize: panel.baseIconSize
                         readonly property real scaleFactor: {
                             if (dock.draggingPin || !dockHover.hovered || root.preferences.magnification === false)
                                 return 1;
-                            const center = panel.width / 2 + (index - (apps.count - 1) / 2) * (iconSize + 16);
-                            const proximity = Math.max(0, 1 - Math.abs(center - (dock.x + dockHover.point.position.x)) / (2 * (iconSize + 16)));
-                            return 1 + (Math.max(1, Math.min(1.8, root.preferences.magnification_strength ?? 1.5)) - 1) * proximity;
+                            const center = dock.offset + dock.normalStart + (index + 0.5) * dock.pitch - panel.spacing / 2 - dock.scrollOffset;
+                            const proximity = Math.max(0, 1 - Math.abs(center - (panel.vertical ? dockHover.point.position.y : dockHover.point.position.x)) / ((root.preferences.magnification_radius ?? 2) * (iconSize + panel.spacing + 8)));
+                            return 1 + (Math.max(1, Math.min(1.8, root.preferences.magnification_strength ?? 1.5)) - 1) * (1 - Math.cos(Math.PI * proximity)) / 2;
                         }
-                        width: icon.width + 8; height: Math.ceil(panel.implicitHeight - 32)
+                        width: icon.width + (panel.vertical ? 0 : 8)
+                        height: icon.height + (panel.vertical ? 8 : 0)
                         Image {
                             id: icon
+                            opacity: tap.pressed ? 0.68 : pinDrag.active ? 0.78 : 1
                             anchors.horizontalCenter: parent.horizontalCenter
                             anchors.top: panel.atTop ? parent.top : undefined
                             anchors.bottom: panel.atTop ? undefined : parent.bottom
-                            source: item.iconName.startsWith("/") ? item.iconName : Quickshell.iconPath(item.iconName, "application-x-executable")
+                            visible: item.appKey !== "docklet:separator" && status !== Image.Error
+                            source: item.appKey === "docklet:separator" ? "" : item.iconName.startsWith("/") ? item.iconName : Quickshell.iconPath(item.iconName, "application-x-executable")
                             width: item.iconSize * item.scaleFactor
                             height: width
                             fillMode: Image.PreserveAspectFit
-                            Behavior on width { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
-                            Behavior on height { NumberAnimation { duration: 150; easing.type: Easing.OutCubic } }
+                            Behavior on width { NumberAnimation { duration: root.preferences.animation_duration ?? 150; easing.type: Easing.OutCubic } }
+                            Behavior on height { NumberAnimation { duration: root.preferences.animation_duration ?? 150; easing.type: Easing.OutCubic } }
                         }
                         Rectangle {
-                            visible: (root.preferences.running_indicators ?? true) && item.windows.length > 0
-                            width: item.windows.some(window => window.active) ? 12 : 5
-                            height: 5
-                            radius: 3
-                            color: root.presentation.foreground ?? "white"
-                            opacity: item.windows.every(window => window.minimized) ? 0.5 : 1
-                            anchors.horizontalCenter: parent.horizontalCenter; anchors.bottom: parent.bottom
+                            anchors.centerIn: parent
+                            visible: item.appKey === "docklet:separator"
+                            width: panel.vertical ? item.iconSize * 0.65 : 1
+                            height: panel.vertical ? 1 : item.iconSize * 0.65
+                            color: root.palette.border ?? Panel.Theme.fgText
+                        }
+                        DockIndicator {
+                            vertical: panel.vertical
+                            active: item.windows.some(window => window.active)
+                            minimized: item.windows.every(window => window.minimized)
+                            count: item.windows.length
+                            style: root.preferences.running_indicators === false ? "none" : (root.preferences.indicator_style ?? "line")
+                            tint: root.palette.indicator ?? Panel.Theme.fgText
+                            x: panel.vertical ? (panel.atLeft ? -width - 2 : parent.width + 2) : (parent.width - width) / 2
+                            y: panel.vertical ? axisOrigin : (panel.atTop ? -height - 2 : parent.height + 2)
                         }
                         Rectangle {
-                            visible: item.index === root.pins.length && root.pins.length > 0
+                            visible: item.index > 0 && !item.pinned && panel.rows.get(item.index - 1)?.pinned === true
                             anchors.left: parent.left
                             anchors.verticalCenter: parent.verticalCenter
                             width: 1
                             height: item.iconSize / 2
-                            color: root.presentation.border ?? "#55ffffff"
+                            color: root.palette.separator ?? root.presentation.border ?? "#55ffffff"
                         }
                         Rectangle {
                             anchors.fill: icon
@@ -317,40 +586,70 @@ Scope {
                             visible: root.keyboardActive && root.keyboardOutput === panel.modelData.name
                                 && root.selectedKey === item.appKey
                             color: "transparent"
-                            border.color: root.presentation.accent ?? "white"
+                            border.color: root.palette.focus ?? root.presentation.accent ?? "white"
                             border.width: 2
                             radius: root.presentation.elementRadius ?? 4
                         }
-                        HoverHandler { id: hover }
+                        Text {
+                            visible: root.preferences.window_count === true && item.windows.length > 1
+                            anchors.right: parent.right
+                            text: String(item.windows.length)
+                            color: Panel.Theme.fgText
+                            style: Text.Outline
+                            styleColor: Panel.Theme.bg
+                        }
+                        HoverHandler {
+                            id: hover
+                            onHoveredChanged: {
+                                if (hovered && root.preferences.picker_hover && item.windows.length > 1) pickerDelay.restart()
+                                else pickerDelay.stop()
+                            }
+                        }
+                        Timer {
+                            id: pickerDelay
+                            interval: root.preferences.picker_delay ?? 450
+                            onTriggered: if (hover.hovered && !dock.draggingPin && !dock.openPopups) item.showWindows()
+                        }
                         DragHandler {
                             id: pinDrag
                             target: null
-                            enabled: item.pinned && !savePins.running
-                            xAxis.enabled: true
-                            yAxis.enabled: false
+                            enabled: item.pinned && !savePins.running && !root.preferences.lock_items
+                            xAxis.enabled: !panel.vertical
+                            yAxis.enabled: panel.vertical
                             onActiveChanged: if (active) dock.draggingPin = true
                             onGrabChanged: function(transition, point) {
                                 if (transition !== PointerDevice.UngrabExclusive &&
                                     transition !== PointerDevice.CancelGrabExclusive) return;
                                 dock.draggingPin = false;
                                 if (transition !== PointerDevice.UngrabExclusive) return;
-                                const drop = item.mapToItem(content, point.position.x, point.position.y).x;
+                                const drop = item.mapToItem(content, point.position.x, point.position.y);
                                 let destination = 0;
                                 while (destination + 1 < root.pins.length) {
-                                    const neighbor = appRepeater.itemAt(destination);
-                                    if (!neighbor || drop < neighbor.x + neighbor.width / 2) break;
+                                    const neighbor = appRepeater.itemAt(ApplicationModel.indexOf(panel.rows, ApplicationModel.desktopKey(root.pins[destination])));
+                                    if (!neighbor || (panel.vertical ? drop.y < neighbor.y + neighbor.height / 2 : drop.x < neighbor.x + neighbor.width / 2)) break;
                                     destination++;
                                 }
                                 root.savePinOrder(ApplicationModel.movePin(root.pins, item.desktopId, destination));
                             }
                         }
-                        ToolTip.visible: hover.hovered
-                        ToolTip.text: item.label + (item.windows.length > 1 ? " (" + item.windows.length + ")" : "")
+                        ToolTip {
+                            id: itemTooltip
+                            visible: hover.hovered && dock.openPopups === 0 && !dock.draggingPin
+                            text: item.label + (item.windows.length > 1 ? " (" + item.windows.length + ")" : "")
+                            popupType: Popup.Window
+                            font.family: Panel.Theme.monoFontFamily
+                            font.pixelSize: Panel.Theme.monoFontSize
+                            x: panel.vertical ? (panel.atLeft ? item.width + 4 : -width - 4) : (item.width - width) / 2
+                            y: panel.vertical ? (item.height - height) / 2 : (panel.atTop ? item.height + 4 : -height - 4)
+                            palette.toolTipBase: root.palette.popup ?? Panel.Theme.bg
+                            palette.toolTipText: root.palette.foreground ?? Panel.Theme.fgText
+                        }
                         TapHandler {
+                            id: tap
                             acceptedButtons: Qt.LeftButton | Qt.RightButton
                             onTapped: function(point, button) {
-                                if (button === Qt.RightButton) { context.popup(); return; }
-                                root.select(item.index);
+                                if (button === Qt.RightButton) { if (item.appKey.startsWith("docklet:")) dockMenu.popup(); else context.popup(); return; }
+                                panel.select(item.index);
                                 const list = item.windows;
                                 if (list.length > 1) selector.open();
                                 else if (list.length) root.action(list[0].minimized ? "restore" : "toggle", list[0].address);
@@ -358,35 +657,66 @@ Scope {
                             }
                         }
                         Menu { id: context; popupType: Popup.Window
+                            font.family: Panel.Theme.monoFontFamily
+                            font.pixelSize: Panel.Theme.monoFontSize
+                            palette.window: root.palette.popup ?? Panel.Theme.bg
+                            palette.windowText: root.palette.foreground ?? Panel.Theme.fgText
                             onOpened: dock.openPopups++
                             onClosed: { dock.openPopups--; hideDelay.restart(); }
+                            MenuItem { text: root.label("dock_settings", "ARGVUS Dock Settings"); onTriggered: root.openSettings() }
                             MenuItem { text: root.label("open", "Open"); visible: item.launchable; onTriggered: root.launch(item.desktopId) }
                             MenuItem {
                                 text: item.pinned ? root.label("unpin", "Unpin from Dock") : root.label("pin", "Pin to Dock")
-                                visible: item.pinned || item.launchable
+                                visible: !root.preferences.lock_items && (item.pinned || item.launchable)
                                 enabled: !savePins.running
                                 onTriggered: root.changePin(item.desktopId, item.pinned ? "remove" : "add")
                             }
-                            MenuItem { text: root.label("move_left", "Move left"); visible: item.pinned; enabled: item.index > 0 && !savePins.running; onTriggered: root.changePin(item.desktopId, "left") }
-                            MenuItem { text: root.label("move_right", "Move right"); visible: item.pinned; enabled: item.index + 1 < root.pins.length && !savePins.running; onTriggered: root.changePin(item.desktopId, "right") }
-                            MenuItem { text: root.label("show_windows", "Show Windows"); enabled: item.windows.length > 1; onTriggered: selector.open() }
-                            MenuItem { text: root.label("minimize", "Minimize"); enabled: item.windows.length > 0; onTriggered: root.action("minimize", item.windows[0].address) }
-                            MenuItem { text: root.label("restore", "Restore"); enabled: item.windows.some(window => window.minimized); onTriggered: root.action("restore", item.windows.find(window => window.minimized).address) }
-                            MenuItem { text: root.label("maximize", "Maximize"); enabled: item.windows.length === 1 && !item.windows[0].minimized; onTriggered: root.action("maximize", item.windows[0].address) }
-                            MenuItem { text: root.label("close", "Close Window"); enabled: item.windows.length > 0; onTriggered: root.action("close", item.windows[0].address) }
+                            MenuItem { text: root.label("move_left", "Move left"); visible: item.pinned && !root.preferences.lock_items; enabled: root.pins.indexOf(item.desktopId) > 0 && !savePins.running; onTriggered: root.changePin(item.desktopId, "left") }
+                            MenuItem { text: root.label("move_right", "Move right"); visible: item.pinned && !root.preferences.lock_items; enabled: root.pins.indexOf(item.desktopId) + 1 < root.pins.length && !savePins.running; onTriggered: root.changePin(item.desktopId, "right") }
+                            MenuItem { text: root.label("show_windows", "Show Windows"); visible: item.windows.length > 1; onTriggered: selector.open() }
+                            MenuItem { text: root.label("minimize", "Minimize"); visible: item.windows.some(w => !w.minimized); onTriggered: root.action("minimize", item.windows.find(w => !w.minimized).address) }
+                            MenuItem { text: root.label("restore", "Restore"); visible: item.windows.some(window => window.minimized); onTriggered: root.action("restore", item.windows.find(window => window.minimized).address) }
+                            MenuItem { text: root.label("maximize", "Maximize"); visible: item.windows.length === 1 && !item.windows[0].minimized; onTriggered: root.action("maximize", item.windows[0].address) }
+                            MenuItem { text: root.label("close", "Close Window"); visible: item.windows.length === 1; onTriggered: root.action("close", item.windows[0].address) }
+                            MenuItem { text: root.label("focus", "Focus"); visible: item.windows.length === 1 && !item.windows[0].active && !item.windows[0].minimized; onTriggered: root.action("activate", item.windows[0].address) }
+                            MenuItem {
+                                text: root.label("close_all", "Close all windows")
+                                visible: item.windows.length > 1
+                                onTriggered: { for (const window of item.windows) root.action("close", window.address) }
+                            }
+                            Instantiator {
+                                model: item.entry?.actions ?? []
+                                delegate: MenuItem {
+                                    required property var modelData
+                                    text: modelData.name
+                                    visible: modelData.command.length > 0
+                                    onTriggered: modelData.execute()
+                                }
+                                onObjectAdded: (index, object) => context.addItem(object)
+                                onObjectRemoved: (index, object) => context.removeItem(object)
+                            }
                         }
                         Popup { id: selector; popupType: Popup.Window
+                            font.family: Panel.Theme.monoFontFamily
+                            font.pixelSize: Panel.Theme.monoFontSize
+                            padding: 8
+                            background: Rectangle { color: root.palette.popup ?? Panel.Theme.bg; radius: root.presentation.radius ?? 0; border.color: root.palette.border ?? Panel.Theme.borderStrong }
                             onOpened: { dock.openPopups++; selectorList.forceActiveFocus(); }
                             onClosed: { dock.openPopups--; hideDelay.restart(); }
-                            width: 260; height: Math.min(320, selectorList.contentHeight + 16); x: 0; y: panel.atTop ? item.height : -height
+                            width: Math.min(300, panel.modelData.width)
+                            height: Math.min(320, panel.modelData.height, selectorList.contentHeight + 16)
+                            x: panel.vertical ? (panel.atLeft ? item.width : -width) : 0
+                            y: panel.vertical ? 0 : (panel.atTop ? item.height : -height)
                             focus: true
                             contentItem: ListView {
                                 id: selectorList
                                 model: item.windows
+                                header: Label { text: item.label; color: Panel.Theme.fgText; font.bold: true }
+                                Keys.onDeletePressed: if (currentIndex >= 0) root.action("close", item.windows[currentIndex].address)
                                 currentIndex: count > 0 ? 0 : -1
                                 Keys.onReturnPressed: if (currentItem) currentItem.clicked()
                                 Keys.onEnterPressed: if (currentItem) currentItem.clicked()
-                                delegate: ItemDelegate { required property var modelData; width: selectorList.width; text: modelData.title || item.label
+                                delegate: ItemDelegate { required property var modelData; width: selectorList.width; text: (modelData.active ? "● " : modelData.minimized ? "− " : "") + (modelData.title || item.label) + " · " + root.label("workspace", "Workspace") + " " + modelData.workspace
                                     onClicked: { root.action(modelData.minimized ? "restore" : "activate", modelData.address); selector.close() }
                                 }
                             }
@@ -394,29 +724,33 @@ Scope {
                     }
                 }
                 }
-                Keys.onLeftPressed: function(event) {
+                function previous(event: var): void {
                     if (event.modifiers & Qt.ControlModifier) root.moveSelectedPin("left");
-                    else root.select(Math.max(0, root.selectedIndex - 1));
+                    else panel.select(Math.max(0, panel.current - 1));
                 }
-                Keys.onRightPressed: function(event) {
+                function next(event: var): void {
                     if (event.modifiers & Qt.ControlModifier) root.moveSelectedPin("right");
-                    else root.select(Math.min(apps.count - 1, root.selectedIndex + 1));
+                    else panel.select(Math.min(panel.rows.count - 1, panel.current + 1));
                 }
+                Keys.onLeftPressed: event => { if (!panel.vertical) previous(event); else event.accepted = false }
+                Keys.onRightPressed: event => { if (!panel.vertical) next(event); else event.accepted = false }
+                Keys.onUpPressed: event => { if (panel.vertical) previous(event); else event.accepted = false }
+                Keys.onDownPressed: event => { if (panel.vertical) next(event); else event.accepted = false }
                 Keys.onPressed: function(event) {
                     if (event.key === Qt.Key_Menu || (event.key === Qt.Key_F10 && event.modifiers & Qt.ShiftModifier)) {
-                        appRepeater.itemAt(root.selectedIndex)?.openMenu();
+                        appRepeater.itemAt(panel.current)?.openMenu();
                         event.accepted = true;
-                    } else if (event.key === Qt.Key_Home) { root.select(0); event.accepted = true; }
-                    else if (event.key === Qt.Key_End) { root.select(apps.count - 1); event.accepted = true; }
+                    } else if (event.key === Qt.Key_Home) { panel.select(0); event.accepted = true; }
+                    else if (event.key === Qt.Key_End) { panel.select(panel.rows.count - 1); event.accepted = true; }
                 }
-                Keys.onTabPressed: if (apps.count > 0) root.select((root.selectedIndex + 1) % apps.count)
-                Keys.onBacktabPressed: if (apps.count > 0) root.select((root.selectedIndex - 1 + apps.count) % apps.count)
-                Keys.onEscapePressed: { root.keyboardActive = false; root.select(-1); }
-                Keys.onReturnPressed: if (root.selectedIndex >= 0 && root.selectedIndex < apps.count) {
-                    const app = apps.get(root.selectedIndex);
+                Keys.onTabPressed: if (panel.rows.count > 0) panel.select((panel.current + 1) % panel.rows.count)
+                Keys.onBacktabPressed: if (panel.rows.count > 0) panel.select((panel.current - 1 + panel.rows.count) % panel.rows.count)
+                Keys.onEscapePressed: { root.keyboardActive = false; panel.select(-1); }
+                Keys.onReturnPressed: if (panel.current >= 0 && panel.current < panel.rows.count) {
+                    const app = panel.rows.get(panel.current);
                     const windows = JSON.parse(app.windowJson);
                     if (!windows.length) root.launch(app.desktopId);
-                    if (windows.length > 1) appRepeater.itemAt(root.selectedIndex)?.showWindows();
+                    if (windows.length > 1) appRepeater.itemAt(panel.current)?.showWindows();
                     else {
                         root.keyboardActive = false;
                         if (windows.length) root.action(windows[0].minimized ? "restore" : "activate", windows[0].address);

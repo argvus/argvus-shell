@@ -70,3 +70,31 @@ In **Spaced + Floating**، ۔ﮯﮨ ﺎﺘﮭﭩﯿﺑ ﺭﺪﻧﺍ ﮯﮐ ﺭ�
 عملیات کی فہرست ہر سیکنڈ تازہ ہوتی ہے اور حالیہ CPU استعمال اور مقیم میموری کی شرحوں کے سب سے زیادہ مجموعے والے پانچ عمل دکھاتی ہے۔
 
 **ARGVUS Dock** · **Super+Alt+D** · ڈاک دکھائیں اور فوکس کریں
+
+### ARGVUS Dock Settings
+
+ترتیبات کھولنے کے لیے ڈاک کے پس منظر پر دایاں کلک کریں۔ کنارہ، سیدھ اور تھیم منتخب کریں۔ ہمیشہ ظاہر رہنے کی حالت میں آئیکن کے معمول کے حجم اور اندرونی و بیرونی فاصلے کے لیے جگہ مختص ہوتی ہے۔ بڑا کرنے کے لیے اضافی حصہ استعمال ہوتا ہے۔ خودکار اخفا اور دریچوں کے متجاوز ہونے کی صورت میں جگہ مختص نہیں ہوتی۔ ترجیحات بحال کرنے سے پن کی گئی ایپس اور ان کی ترتیب برقرار رہتی ہے۔
+
+```sh
+argvus config dock-theme import harbor.json
+argvus config set /dock/theme user-harbor
+argvus config dock-theme list
+argvus config dock-theme remove user-harbor
+argvus config dock-reset
+```
+
+`harbor.json`
+
+```json
+{
+  "version": 1,
+  "id": "user-harbor",
+  "name": "Harbor",
+  "top": "#486579",
+  "bottom": "#172933",
+  "border": "#829ca8",
+  "indicator": "#e3d094",
+  "opacity": 0.92,
+  "borderWidth": 1
+}
+```

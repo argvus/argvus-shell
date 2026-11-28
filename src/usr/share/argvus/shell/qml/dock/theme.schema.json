@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "id",
+    "name",
+    "top",
+    "bottom",
+    "border",
+    "indicator",
+    "opacity",
+    "borderWidth"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^user-[a-z0-9-]{1,59}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 240
+    },
+    "top": {
+      "type": "string",
+      "pattern": "^#[a-fA-F0-9]{6}$"
+    },
+    "bottom": {
+      "type": "string",
+      "pattern": "^#[a-fA-F0-9]{6}$"
+    },
+    "border": {
+      "type": "string",
+      "pattern": "^#[a-fA-F0-9]{6}$"
+    },
+    "indicator": {
+      "type": "string",
+      "pattern": "^#[a-fA-F0-9]{6}$"
+    },
+    "focus": {
+      "type": "string",
+      "pattern": "^#[a-fA-F0-9]{6}$"
+    },
+    "separator": {
+      "type": "string",
+      "pattern": "^#[a-fA-F0-9]{6}$"
+    },
+    "popup": {
+      "type": "string",
+      "pattern": "^#[a-fA-F0-9]{6}$"
+    },
+    "foreground": {
+      "type": "string",
+      "pattern": "^#[a-fA-F0-9]{6}$"
+    },
+    "borderWidth": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4
+    },
+    "radius": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 32
+    },
+    "padding": {
+      "type": "integer",
+      "minimum": 6,
+      "maximum": 24
+    },
+    "spacing": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 24
+    },
+    "opacity": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "reflection": {
+      "type": "boolean"
+    },
+    "shadow": {
+      "type": "boolean"
+    }
+  }
+}

@@ -66,3 +66,31 @@ Commands: `argvus windows list --json`, `watch --json`, `position top|bottom`, `
 প্রক্রিয়ার তালিকা প্রতি সেকেন্ডে হালনাগাদ হয় এবং সাম্প্রতিক CPU ব্যবহার ও রেসিডেন্ট মেমরির শতাংশের যোগফল অনুযায়ী শীর্ষ পাঁচটি প্রক্রিয়া দেখায়।
 
 **ARGVUS Dock** · **Super+Alt+D** · ডক দেখান ও ফোকাস করুন
+
+### ARGVUS Dock Settings
+
+সেটিংস খুলতে ডকের পটভূমিতে ডান ক্লিক করুন। প্রান্ত, সারিবদ্ধকরণ ও থিম বেছে নিন। সর্বদা দৃশ্যমান অবস্থায় আইকনের স্বাভাবিক আকার এবং ভেতর ও বাইরের ফাঁকের জন্য স্থান সংরক্ষিত থাকে। বিবর্ধন অতিরিক্ত অঞ্চল ব্যবহার করে। স্বয়ংক্রিয় লুকানো ও ওভারল্যাপ নীতিতে স্থান সংরক্ষিত হয় না। সেটিংস পুনরুদ্ধার করলে পিন করা অ্যাপ ও তাদের ক্রম অক্ষুণ্ণ থাকে।
+
+```sh
+argvus config dock-theme import harbor.json
+argvus config set /dock/theme user-harbor
+argvus config dock-theme list
+argvus config dock-theme remove user-harbor
+argvus config dock-reset
+```
+
+`harbor.json`
+
+```json
+{
+  "version": 1,
+  "id": "user-harbor",
+  "name": "Harbor",
+  "top": "#486579",
+  "bottom": "#172933",
+  "border": "#829ca8",
+  "indicator": "#e3d094",
+  "opacity": 0.92,
+  "borderWidth": 1
+}
+```

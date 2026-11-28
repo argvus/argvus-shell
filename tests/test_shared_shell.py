@@ -45,9 +45,9 @@ class SharedShellTest(unittest.TestCase):
         settings.mkdir(parents=True)
         preferences = settings / "dock.json"
 
-        def position(edge):
+        def position(edge, policy="always_visible"):
             pending = settings / ".dock.json"
-            pending.write_text(json.dumps({"position": edge, "pins": ["org.example.Pinned"]}))
+            pending.write_text(json.dumps({"position": edge, "visibility": policy, "icon_size": 48, "pins": ["org.example.Pinned"]}))
             pending.replace(preferences)
 
         def layer_y():
@@ -63,12 +63,79 @@ class SharedShellTest(unittest.TestCase):
             shell = subprocess.Popen(config, env=env, stdout=log, stderr=log)
             try:
                 self.wait_for(lambda: layer_y() == 0)
+                def reserved():
+                    raw = subprocess.check_output(["hyprctl", "-j", "monitors"], env=env, text=True, timeout=2)
+                    return json.loads(raw)[0]["reserved"]
+
+                self.wait_for(lambda: reserved() == [0, 68, 0, 0])
                 subprocess.run(config + ["ipc", "call", "dock", "focus"], check=True, env=env, timeout=2)
+                subprocess.run(config + ["ipc", "call", "dock", "settings"], check=True, env=env, timeout=2)
+                def settings_open():
+                    raw = subprocess.check_output(["hyprctl", "-j", "clients"], env=env, text=True, timeout=2)
+                    return any(client["title"] == "ARGVUS Dock Settings" for client in json.loads(raw))
+                self.wait_for(settings_open)
+                capture = os.environ.get("ARGVUS_DOCK_CAPTURE")
+                if capture:
+                    subprocess.run(["grim", capture], check=True, env=env)
                 position("bottom")
                 self.wait_for(lambda: (y := layer_y()) is not None and y > 0)
+                for edge, expected in [("bottom", [0, 0, 0, 68]), ("left", [68, 0, 0, 0]), ("right", [0, 0, 68, 0])]:
+                    position(edge)
+                    self.wait_for(lambda: reserved() == expected)
+                for policy in ["auto_hide", "intelligent_hide"]:
+                    position("right", policy)
+                    self.wait_for(lambda: reserved() == [0, 0, 0, 0])
             except (AssertionError, subprocess.SubprocessError) as error:
                 self.fail(f"{error}\n{(root / 'shell.log').read_text()}")
             finally:
+                self.stop(shell)
+
+    @unittest.skipUnless(shutil.which("foot") and shutil.which("firefox"), "requires Foot and Firefox")
+    def test_real_clients_respect_shared_edge(self):
+        with tempfile.TemporaryDirectory(dir="/tmp/argvus") as directory:
+            self.check_shell(Path(directory), self.check_real_clients)
+
+    def check_real_clients(self, root, runtime, env):
+        def query(kind):
+            return json.loads(subprocess.check_output(["hyprctl", "-j", kind], env=env, timeout=3))
+
+        settings = root / "config/argvus/config"
+        settings.mkdir(parents=True)
+        (settings / "dock.json").write_text(json.dumps({"position": "top", "icon_size": 48, "pins": ["org.example.Pinned"]}))
+        (runtime / "taskbar.active").write_text("enabled\n")
+        profile = root / "firefox-profile"
+        profile.mkdir()
+        isolated = dict(env, HOME=str(root), XDG_DATA_HOME=str(root / "data"), MOZ_ENABLE_WAYLAND="1")
+        with (root / "client-check.log").open("w") as log:
+            shell = subprocess.Popen(["qs", "-p", str(SHELL)], env=isolated, stdout=log, stderr=log)
+            processes = []
+            try:
+                self.wait_for(lambda: query("monitors")[0]["reserved"][1] > 0)
+                taskbar = query("monitors")[0]["reserved"][1]
+                (runtime / "window-bar.active").write_text("enabled\n")
+                self.wait_for(lambda: query("monitors")[0]["reserved"][1] == taskbar + 68)
+                for cmd, identity in [(["foot", "--app-id=argvus-dock-test"], "argvus-dock-test"),
+                                      (["firefox", "--no-remote", "--profile", str(profile), "about:blank"], "firefox")]:
+                    process = subprocess.Popen(cmd, env=isolated, stdout=log, stderr=log)
+                    processes.append(process)
+                    def client():
+                        return next((w for w in query("clients") if identity in w["class"].lower() and w["mapped"]), None)
+                    self.wait_for(client)
+                    self.assertGreaterEqual(client()["at"][1], taskbar + 68)
+                    target = client()["address"]
+                    for mode in ["maximized", "fullscreen"]:
+                        expression = "hl.dispatch(hl.dsp.window.fullscreen({mode='%s',action='set',window='address:%s'}))" % (mode, target)
+                        subprocess.run(["hyprctl", "eval", expression], check=True, env=isolated, stdout=log)
+                        self.wait_for(lambda: client()["fullscreen"] == (1 if mode == "maximized" else 2))
+                        if mode == "maximized":
+                            self.assertGreaterEqual(client()["at"][1], taskbar + 68)
+                        else:
+                            self.assertEqual(client()["at"][1], 0)
+                    self.stop(process)
+            finally:
+                for process in processes:
+                    if process.poll() is None:
+                        self.stop(process)
                 self.stop(shell)
 
     def check_shell(self, root, check=None):

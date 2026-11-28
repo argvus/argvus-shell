@@ -292,6 +292,7 @@ ShellRoot {
         }
 
         function reloadLocale(): void {
+            (floating.item as Dock)?.reloadLocale();
             const bar = taskbar.item as Taskbar;
             if (bar)
                 bar.reloadSidebarLocale();
@@ -305,6 +306,8 @@ ShellRoot {
         target: "theme"
 
         function reload(): void {
+            ControlPanel.Theme.reloadTheme();
+            debounce.restart();
             const bar = taskbar.item as Taskbar;
             if (bar) {
                 bar.reloadSidebarTheme();

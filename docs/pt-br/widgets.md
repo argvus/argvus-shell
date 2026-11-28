@@ -64,3 +64,31 @@ No modo **Spaced + Floating**, as janelas respeitam os espaços externos e as á
 A seção de processos atualiza a cada segundo e mostra os cinco processos com a maior soma dos percentuais de CPU recente e memória residente.
 
 No modo Floating Windows, o host compartilhado apresenta a ARGVUS Dock. **Super+Alt+D** revela a Dock e transfere o foco do teclado. O nome legado do serviço continua sendo o contrato de ativação.
+
+### ARGVUS Dock Settings
+
+Clique com o botão direito no fundo da Dock para abrir as configurações. Escolha a borda, o alinhamento e o tema. Sempre visível reserva a dimensão normal dos ícones, o preenchimento e a margem externa. A ampliação usa uma área adicional da superfície. A ocultação automática e as políticas de sobreposição reservam zero. Restaurar as preferências preserva os aplicativos fixados e sua ordem.
+
+```sh
+argvus config dock-theme import harbor.json
+argvus config set /dock/theme user-harbor
+argvus config dock-theme list
+argvus config dock-theme remove user-harbor
+argvus config dock-reset
+```
+
+`harbor.json`
+
+```json
+{
+  "version": 1,
+  "id": "user-harbor",
+  "name": "Harbor",
+  "top": "#486579",
+  "bottom": "#172933",
+  "border": "#829ca8",
+  "indicator": "#e3d094",
+  "opacity": 0.92,
+  "borderWidth": 1
+}
+```

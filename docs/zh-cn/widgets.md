@@ -53,3 +53,31 @@ AI 启动器使用 nf-md-robot (U+F06A9) 与 Symbols Nerd Font Mono。外观投�
 进程列表每秒刷新一次，显示近期 CPU 使用率与常驻内存占比之和最高的五个进程。
 
 **ARGVUS Dock** · **Super+Alt+D** · 显示并聚焦 Dock
+
+### ARGVUS Dock Settings
+
+右键点击程序坞背景即可打开设置，选择屏幕边缘、对齐方式和主题。始终显示模式为图标正常尺寸和内外边距预留空间。放大动画使用额外的表面区域。自动隐藏和重叠隐藏模式不预留空间。重置偏好设置会保留固定应用及其顺序。
+
+```sh
+argvus config dock-theme import harbor.json
+argvus config set /dock/theme user-harbor
+argvus config dock-theme list
+argvus config dock-theme remove user-harbor
+argvus config dock-reset
+```
+
+`harbor.json`
+
+```json
+{
+  "version": 1,
+  "id": "user-harbor",
+  "name": "Harbor",
+  "top": "#486579",
+  "bottom": "#172933",
+  "border": "#829ca8",
+  "indicator": "#e3d094",
+  "opacity": 0.92,
+  "borderWidth": 1
+}
+```

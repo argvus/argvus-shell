@@ -53,3 +53,31 @@ AI 런처는 Symbols Nerd Font Mono와 함께 nf-md-robot(U+F06A9)을 사용합�
 프로세스 목록은 매초 갱신되며 최근 CPU 사용률과 상주 메모리 비율의 합계가 가장 높은 프로세스 5개를 표시합니다.
 
 **ARGVUS Dock** · **Super+Alt+D** · Dock 표시 및 포커스
+
+### ARGVUS Dock Settings
+
+독 배경을 마우스 오른쪽 버튼으로 클릭하여 설정을 열고 화면 가장자리, 정렬, 테마를 선택하세요. 항상 표시 모드는 기본 아이콘 크기와 안팎 여백만큼 공간을 예약합니다. 확대에는 별도 영역을 사용합니다. 자동 숨김과 창 겹침 정책은 공간을 예약하지 않습니다. 설정을 초기화해도 고정한 앱과 순서는 유지됩니다.
+
+```sh
+argvus config dock-theme import harbor.json
+argvus config set /dock/theme user-harbor
+argvus config dock-theme list
+argvus config dock-theme remove user-harbor
+argvus config dock-reset
+```
+
+`harbor.json`
+
+```json
+{
+  "version": 1,
+  "id": "user-harbor",
+  "name": "Harbor",
+  "top": "#486579",
+  "bottom": "#172933",
+  "border": "#829ca8",
+  "indicator": "#e3d094",
+  "opacity": 0.92,
+  "borderWidth": 1
+}
+```

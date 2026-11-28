@@ -53,3 +53,31 @@ AI ランチャーは Symbols Nerd Font Mono の nf-md-robot (U+F06A9) を使用
 プロセス一覧は毎秒更新され、直近の CPU 使用率と常駐メモリの使用率の合計が最も高い 5 件を表示します。
 
 **ARGVUS Dock** · **Super+Alt+D** · Dock を表示してフォーカスする
+
+### ARGVUS Dock Settings
+
+Dock の背景を右クリックして設定を開き、画面の辺、配置、テーマを選びます。常時表示では通常のアイコン寸法と内外の余白を予約します。拡大表示には追加領域を使います。自動非表示やウィンドウの重なりによる非表示では領域を予約しません。設定をリセットしても固定アプリとその順序は保持されます。
+
+```sh
+argvus config dock-theme import harbor.json
+argvus config set /dock/theme user-harbor
+argvus config dock-theme list
+argvus config dock-theme remove user-harbor
+argvus config dock-reset
+```
+
+`harbor.json`
+
+```json
+{
+  "version": 1,
+  "id": "user-harbor",
+  "name": "Harbor",
+  "top": "#486579",
+  "bottom": "#172933",
+  "border": "#829ca8",
+  "indicator": "#e3d094",
+  "opacity": 0.92,
+  "borderWidth": 1
+}
+```

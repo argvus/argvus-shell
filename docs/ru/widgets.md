@@ -53,3 +53,31 @@ AI-запуск использует nf-md-robot (U+F06A9) с шрифтом Sym
 Список обновляется каждую секунду и показывает пять процессов с наибольшей суммой процентов недавнего использования ЦП и резидентной памяти.
 
 **ARGVUS Dock** · **Super+Alt+D** · Показать док и перевести на него фокус
+
+### ARGVUS Dock Settings
+
+Щёлкните правой кнопкой по фону дока, чтобы открыть настройки. Выберите край экрана, выравнивание и тему. В режиме постоянного показа резервируются обычный размер значков и отступы. Увеличение использует дополнительную область. При автоматическом скрытии и скрытии при перекрытии место не резервируется. Сброс сохраняет закреплённые приложения и их порядок.
+
+```sh
+argvus config dock-theme import harbor.json
+argvus config set /dock/theme user-harbor
+argvus config dock-theme list
+argvus config dock-theme remove user-harbor
+argvus config dock-reset
+```
+
+`harbor.json`
+
+```json
+{
+  "version": 1,
+  "id": "user-harbor",
+  "name": "Harbor",
+  "top": "#486579",
+  "bottom": "#172933",
+  "border": "#829ca8",
+  "indicator": "#e3d094",
+  "opacity": 0.92,
+  "borderWidth": 1
+}
+```

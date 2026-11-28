@@ -16,6 +16,7 @@ def test_dock_desktop_entries(tmp_path):
     if qs is None:
         pytest.skip("Quickshell is unavailable")
     shutil.copytree(DOCK, tmp_path / "dock")
+    shutil.copytree(DOCK.parent / "control-panel", tmp_path / "control-panel")
     # Offscreen Qt has no PanelWindow backend. Keep the actual Dock controller.
     controller = tmp_path / "dock/Dock.qml"
     controller.write_text(controller.read_text().split("\n    Variants {", 1)[0] + "\n}\n")

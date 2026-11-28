@@ -64,3 +64,31 @@ Commands:  argvus-hyprland argvus-window-bar.service argvus-windows.service $XDG
 تُحدَّث قائمة العمليات كل ثانية وتعرض العمليات الخمس ذات أعلى مجموع لنسب استخدام المعالج مؤخرًا والذاكرة المقيمة.
 
 **ARGVUS Dock** · **Super+Alt+D** · إظهار شريط التطبيقات وتركيزه
+
+### ARGVUS Dock Settings
+
+انقر بزر الفأرة الأيمن على خلفية الشريط لفتح الإعدادات. اختر الحافة والمحاذاة والسمة. يحجز وضع الظهور الدائم مساحة للأيقونات بحجمها العادي مع الحشو والهامش الخارجي. يستخدم التكبير مساحة إضافية. لا يحجز الإخفاء التلقائي أو الإخفاء عند التداخل أي مساحة. تبقى التطبيقات المثبتة وترتيبها عند إعادة ضبط التفضيلات.
+
+```sh
+argvus config dock-theme import harbor.json
+argvus config set /dock/theme user-harbor
+argvus config dock-theme list
+argvus config dock-theme remove user-harbor
+argvus config dock-reset
+```
+
+`harbor.json`
+
+```json
+{
+  "version": 1,
+  "id": "user-harbor",
+  "name": "Harbor",
+  "top": "#486579",
+  "bottom": "#172933",
+  "border": "#829ca8",
+  "indicator": "#e3d094",
+  "opacity": 0.92,
+  "borderWidth": 1
+}
+```

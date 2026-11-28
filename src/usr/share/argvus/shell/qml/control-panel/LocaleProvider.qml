@@ -7,7 +7,12 @@ Item {
     id: root
     visible: false
     property string selectedLocale: "en-US"
-    readonly property string catalogRoot: "/usr/share/argvus/i18n"
+    property string domain: "control-panel"
+    readonly property string catalogRoot: Quickshell.env("ARGVUS_I18N_DIR") || "/usr/share/argvus/i18n"
+    function lookup(key: string): string {
+        return I18n.catalogs[selectedLocale + "/" + domain]?.[key]
+            ?? I18n.catalogs["en-US/" + domain]?.[key] ?? ""
+    }
 
     function reload(): void {
         localeProcess.running = false
@@ -19,7 +24,7 @@ Item {
             return
         try {
             const next = Object.assign({}, I18n.catalogs)
-            next[localeName + "/control-panel"] = JSON.parse(contents)
+            next[localeName + "/" + domain] = JSON.parse(contents)
             I18n.catalogs = next
             I18n.locale = selectedLocale
         } catch (error) {
@@ -43,13 +48,13 @@ Item {
 
     FileView {
         id: selectedCatalog
-        path: root.catalogRoot + "/" + root.selectedLocale + "/control-panel.json"
+        path: root.catalogRoot + "/" + root.selectedLocale + "/" + root.domain + ".json"
         onTextChanged: root.loadCatalog(root.selectedLocale, text())
     }
 
     FileView {
         id: fallbackCatalog
-        path: root.catalogRoot + "/en-US/control-panel.json"
+        path: root.catalogRoot + "/en-US/" + root.domain + ".json"
         onTextChanged: root.loadCatalog("en-US", text())
     }
 }
