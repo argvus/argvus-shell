@@ -87,3 +87,5 @@ argvus config dock-reset
 - 弹跳动画 · `true`
 - 弹跳高度 · `12` px (4–32)
 - 弹跳时长 · `450` ms (150–800)
+
+在程序坞设置的外观中选择 **ARGVUS Dark** 或 **ARGVUS Light**。连续底座位于图标后方，图标完整显示在前景中，指示器显示在底座上。

@@ -100,3 +100,5 @@ argvus config dock-reset
 - Hiệu ứng nảy · `true`
 - Độ cao nảy · `12` px (4–32)
 - Thời lượng nảy · `450` ms (150–800)
+
+Chọn **ARGVUS Dark** hoặc **ARGVUS Light** trong Cài đặt Dock → Giao diện. Đế liền nằm phía sau các biểu tượng, giúp biểu tượng luôn hiện đầy đủ ở lớp trước. Chỉ báo nằm trên đế.

@@ -1,5 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
+import QtQuick.Effects
 import QtQuick.Controls
 import Qt.labs.folderlistmodel
 import Quickshell
@@ -409,9 +410,10 @@ Scope {
                 }
             }
             readonly property real padding: root.preferences.padding ?? root.palette.padding ?? 10
+            readonly property real axisPadding: root.palette.axisPadding ?? padding
             readonly property real spacing: root.preferences.spacing ?? root.palette.spacing ?? 8
-            readonly property real baseIconSize: Math.min(root.preferences.icon_size ?? 48,
-                Math.max(16, (availableLength - 16 - 2 * padding) / Math.max(1, panel.rows.count) - spacing - 8))
+            readonly property real baseIconSize: Math.min(root.preferences.icon_size ?? root.palette.iconSize ?? 48,
+                Math.max(16, (availableLength - 16 - 2 * axisPadding) / Math.max(1, panel.rows.count) - spacing - 8))
             implicitHeight: vertical ? availableLength : geometry.surfaceDepth
             implicitWidth: vertical ? geometry.surfaceDepth : availableLength
             color: "transparent"
@@ -429,15 +431,15 @@ Scope {
             Item {
                 id: dock
                 readonly property string alignment: root.preferences.alignment ?? "center"
-                readonly property real length: alignment === "fill" ? panel.availableLength : Math.min(panel.availableLength - 16, Math.max(0, (panel.baseIconSize + panel.spacing + 8) * panel.rows.count - panel.spacing) + 2 * panel.padding)
+                readonly property real length: alignment === "fill" ? panel.availableLength : Math.min(panel.availableLength - 16, Math.max(0, (panel.baseIconSize + panel.spacing + 8) * panel.rows.count - panel.spacing) + 2 * panel.axisPadding)
                 readonly property real offset: alignment === "start" ? panel.edgeMargin : alignment === "end" ? panel.availableLength - length - panel.edgeMargin : (panel.availableLength - length) / 2
                 x: panel.vertical ? (panel.atLeft ? panel.edgeMargin : parent.width - width - panel.edgeMargin) : offset
                 y: panel.vertical ? offset : (panel.atTop ? panel.edgeMargin : parent.height - height - panel.edgeMargin)
                 readonly property real pointerPosition: panel.vertical ? dockHover.point.position.y : dockHover.point.position.x
                 readonly property real pitch: panel.baseIconSize + panel.spacing + 8
                 readonly property real normalSpan: Math.max(0, panel.rows.count * pitch - panel.spacing)
-                readonly property real maxScroll: Math.max(0, normalSpan + 2 * panel.padding - length)
-                readonly property real normalStart: maxScroll > 0 ? panel.padding : (length - normalSpan) / 2
+                readonly property real maxScroll: Math.max(0, normalSpan + 2 * panel.axisPadding - length)
+                readonly property real normalStart: maxScroll > 0 ? panel.axisPadding : (length - normalSpan) / 2
                 property real scrollOffset: 0
                 onMaxScrollChanged: scrollOffset = Math.min(maxScroll, scrollOffset)
                 WheelHandler {
@@ -452,7 +454,7 @@ Scope {
                     function onCurrentChanged(): void {
                         if (!root.keyboardActive || !dock.maxScroll || panel.current < 0) return
                         const start = panel.current * dock.pitch
-                        dock.scrollOffset = Math.max(0, Math.min(dock.maxScroll, Math.max(start + dock.pitch - dock.length + 2 * panel.padding, Math.min(start, dock.scrollOffset))))
+                        dock.scrollOffset = Math.max(0, Math.min(dock.maxScroll, Math.max(start + dock.pitch - dock.length + 2 * panel.axisPadding, Math.min(start, dock.scrollOffset))))
                     }
                 }
                 property int openPopups: 0
@@ -462,8 +464,10 @@ Scope {
                 width: panel.vertical ? panel.normalDepth : length
                 height: panel.vertical ? length : panel.normalDepth
                 DockBackground {
-                    anchors.fill: parent
-                    z: -1
+                    id: shelf
+                    edge: panel.position
+                    padding: panel.padding
+                    iconSize: panel.baseIconSize
                     presentation: root.presentation
                     theme: root.palette
                     preferences: root.preferences
@@ -596,6 +600,13 @@ Scope {
                             width: item.iconSize * item.scaleFactor
                             height: width
                             fillMode: Image.PreserveAspectFit
+                            layer.enabled: GraphicsInfo.api !== GraphicsInfo.Software && root.palette.iconShadow === true && visible
+                            layer.effect: MultiEffect {
+                                shadowEnabled: true
+                                shadowOpacity: 0.16
+                                shadowBlur: 0.25
+                                shadowVerticalOffset: 1
+                            }
                             Behavior on width { NumberAnimation { duration: root.preferences.animation_duration ?? 150; easing.type: Easing.OutCubic } }
 
                         }
@@ -607,14 +618,18 @@ Scope {
                             color: root.palette.border ?? Panel.Theme.fgText
                         }
                         DockIndicator {
+                            parent: shelf.shelf ? dock : item
+                            z: shelf.shelf ? 2 : 0
+                            readonly property real edgeOffset: root.palette.indicatorOffset ?? 4
                             vertical: panel.vertical
                             active: item.windows.some(window => window.active)
                             minimized: item.windows.every(window => window.minimized)
                             count: item.windows.length
-                            style: root.preferences.running_indicators === false ? "none" : (root.preferences.indicator_style ?? "line")
+                            style: root.preferences.running_indicators === false ? "none" : (root.preferences.indicator_style ?? root.palette.indicatorStyle ?? "line")
+                            thickness: root.palette.indicatorThickness ?? 4
                             tint: root.palette.indicator ?? Panel.Theme.fgText
-                            x: panel.vertical ? (panel.atLeft ? -width - 2 : parent.width + 2) : (parent.width - width) / 2
-                            y: panel.vertical ? (parent.height - height) / 2 : (panel.atTop ? -height - 2 : parent.height + 2)
+                            x: shelf.shelf ? (panel.vertical ? (panel.atLeft ? edgeOffset : dock.width - width - edgeOffset) : content.x + item.x + (item.width - width) / 2) : panel.vertical ? (panel.atLeft ? -width - 2 : parent.width + 2) : (parent.width - width) / 2
+                            y: shelf.shelf ? (panel.vertical ? content.y + item.y + (item.height - height) / 2 : (panel.atTop ? edgeOffset : dock.height - height - edgeOffset)) : panel.vertical ? (parent.height - height) / 2 : (panel.atTop ? -height - 2 : parent.height + 2)
                         }
                         Rectangle {
                             visible: item.index > 0 && !item.pinned && panel.rows.get(item.index - 1)?.pinned === true

@@ -1,3 +1,4 @@
+pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Effects
 
@@ -7,12 +8,24 @@ Rectangle {
     required property var theme
     property var preferences: ({})
     property bool vertical: false
+    property string edge: "bottom"
+    property real iconSize: 0
+    property real padding: 0
+    readonly property bool shelf: (theme.shelfOverlap ?? 0) > 0
+    readonly property real shelfDepth: padding + iconSize * (theme.shelfOverlap ?? 0)
+    width: shelf && vertical ? shelfDepth : parent.width
+    height: shelf && !vertical ? shelfDepth : parent.height
+    x: shelf && edge === "right" ? parent.width - width : 0
+    y: shelf && edge === "bottom" ? parent.height - height : 0
+    // Keep the shelf behind delegates. Its lower edge sits under the icons,
+    // while the icons remain fully visible in the foreground.
+    z: -1
     radius: root.presentation.layoutVariant === "sticky" || !root.presentation.radius ? 0 : (root.theme.radius ?? root.presentation.radius)
-    layer.enabled: (root.preferences.shadow ?? root.theme.shadow ?? false) && opacity > 0
+    layer.enabled: GraphicsInfo.api !== GraphicsInfo.Software && (root.preferences.shadow ?? root.theme.shadow ?? false) && opacity > 0
     layer.effect: MultiEffect {
         shadowEnabled: true
-        shadowOpacity: 0.28
-        shadowBlur: 0.3
+        shadowOpacity: root.theme.shadowOpacity ?? 0.28
+        shadowBlur: root.theme.shadowBlur ?? 0.3
         shadowVerticalOffset: 2
     }
     Rectangle {

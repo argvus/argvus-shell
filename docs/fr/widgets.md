@@ -86,3 +86,5 @@ argvus config dock-reset
 - Animation de rebond · `true`
 - Hauteur du rebond · `12` px (4–32)
 - Durée du rebond · `450` ms (150–800)
+
+Choisissez **ARGVUS Dark** ou **ARGVUS Light** dans Paramètres du Dock → Apparence. La base continue se trouve derrière les icônes, qui restent entièrement visibles au premier plan. Les indicateurs sont affichés sur la base.

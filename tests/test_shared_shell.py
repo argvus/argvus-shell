@@ -57,9 +57,9 @@ class SharedShellTest(unittest.TestCase):
             )
         env = dict(env, XDG_DATA_HOME=str(data))
 
-        def position(edge, policy="always_visible"):
+        def position(edge, policy="always_visible", theme="native"):
             pending = settings / ".dock.json"
-            pending.write_text(json.dumps({"position": edge, "visibility": policy, "icon_size": 48, "pins": ["org.example.First", "org.example.Second"],
+            pending.write_text(json.dumps({"position": edge, "visibility": policy, "theme": theme, "icon_size": 48, "pins": ["org.example.First", "org.example.Second"],
                                            "magnification_strength": 1.5, "magnification_radius": 5,
                                            "animation_duration": 80, "activation_size": 16}))
             pending.replace(preferences)
@@ -85,6 +85,12 @@ class SharedShellTest(unittest.TestCase):
                 def pixels():
                     ppm = subprocess.check_output(["grim", "-s", "1", "-t", "ppm", "-"], env=env, timeout=3)
                     return ppm.split(b"\n", 3)[-1].count(b"\xff\x00\xa3")
+
+                def color_at(x, y):
+                    ppm = subprocess.check_output(["grim", "-s", "1", "-t", "ppm", "-"], env=env, timeout=3)
+                    image = ppm.split(b"\n", 3)[-1]
+                    offset = (y * width + x) * 3
+                    return tuple(image[offset:offset + 3])
 
                 def move(x, y):
                     subprocess.run(["hyprctl", "dispatch", f"hl.dsp.cursor.move({{x={x},y={y}}})"],
@@ -156,6 +162,33 @@ class SharedShellTest(unittest.TestCase):
                 for edge, expected in [("bottom", [0, 0, 0, 68]), ("left", [68, 0, 0, 0]), ("right", [0, 0, 68, 0])]:
                     position(edge)
                     self.wait_for(lambda: reserved() == expected)
+                position("bottom")
+                self.wait_for(lambda: reserved() == [0, 0, 0, 68])
+                move(width // 2, height // 2)
+                self.wait_for(lambda: 4000 <= pixels() <= 4800)
+                for theme, expected_shelf in (("argvus-dark", (35, 39, 45)), ("argvus-light", (220, 225, 231))):
+                    position("bottom", theme=theme)
+                    self.wait_for(lambda: 4000 <= pixels() <= 4800)
+                    self.wait_for(lambda: max(abs(a - b) for a, b in zip(color_at(width // 2, height - 10), expected_shelf)) < 24)
+                    self.assertEqual(reserved(), [0, 0, 0, 68])
+                    shelf_capture = os.environ.get("ARGVUS_DOCK_SHELF_CAPTURE")
+                    if shelf_capture:
+                        subprocess.run(["grim", str(Path(shelf_capture) / f"{theme}.png")], env=env, check=True)
+                    position("bottom")
+                    self.wait_for(lambda: 4000 <= pixels() <= 4800)
+                (runtime / "presentation.json").write_text(json.dumps({
+                    "dock": {"layoutVariant": "spaced", "radius": 8, "marginBottom": 8}
+                }))
+                self.wait_for(lambda: reserved() == [0, 0, 0, 76])
+                for theme, expected_shelf in (("argvus-dark", (35, 39, 45)), ("argvus-light", (220, 225, 231))):
+                    position("bottom", theme=theme)
+                    self.wait_for(lambda: 4000 <= pixels() <= 4800)
+                    self.wait_for(lambda: max(abs(a - b) for a, b in zip(color_at(width // 2, height - 10), expected_shelf)) < 24)
+                    self.assertEqual(reserved(), [0, 0, 0, 76])
+                    if shelf_capture:
+                        subprocess.run(["grim", str(Path(shelf_capture) / f"{theme}-spaced.png")], env=env, check=True)
+                    position("bottom")
+                    self.wait_for(lambda: 4000 <= pixels() <= 4800)
                 for policy in ["auto_hide", "intelligent_hide"]:
                     position("right", policy)
                     self.wait_for(lambda: reserved() == [0, 0, 0, 0])

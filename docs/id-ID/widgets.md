@@ -104,3 +104,5 @@ argvus config dock-reset
 - Animasi pantulan · `true`
 - Tinggi pantulan · `12` px (4–32)
 - Durasi pantulan · `450` ms (150–800)
+
+Pilih **ARGVUS Dark** atau **ARGVUS Light** di Pengaturan Dock → Tampilan. Alas berada di belakang ikon, sehingga ikon tetap terlihat utuh di latar depan. Indikator berada di atas alas.

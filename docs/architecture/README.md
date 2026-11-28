@@ -53,3 +53,9 @@ IPC targets, and XDG data paths unless a separately documented migration moves
 them. Add tests for activation, focus, teardown, fallback behavior, and package
 payload paths. Do not add an ARGVUS Dock module until its implementation is
 approved as a separate feature.
+
+### Dock shelf presets
+
+The Shell ships `argvus-dark` and `argvus-light` in `qml/dock/themes.json`. The selected preset is stored in the canonical `/dock/theme` preference. The catalog specifies gradient colors, opacity, radius, border, shadow, icon size and spacing, axis and cross-axis padding, overlap ratio, and indicator styling. Explicit Dock preferences retain precedence for icon size, spacing, opacity, border width, and indicator style.
+
+`DockBackground` uses the outer-edge padding plus `shelfOverlap × iconSize` to set the shelf depth. The shelf renders behind the icon delegates, which remain fully visible in the foreground. Running indicators render above the shelf. The preview shares this composition. The visual layer leaves the existing compositor reservation calculation intact.

@@ -87,3 +87,5 @@ argvus config dock-reset
 - Animación de rebote · `true`
 - Altura del rebote · `12` px (4–32)
 - Duración del rebote · `450` ms (150–800)
+
+Elige **ARGVUS Dark** o **ARGVUS Light** en Ajustes del Dock → Apariencia. La base continua queda detrás de los iconos, que permanecen completamente visibles en primer plano. Los indicadores quedan sobre la base.

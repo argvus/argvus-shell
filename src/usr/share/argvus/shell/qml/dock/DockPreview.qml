@@ -12,12 +12,12 @@ Item {
     readonly property string edge: preferences.position ?? "bottom"
     readonly property bool vertical: edge === "left" || edge === "right"
     clip: true
-    readonly property real baseIconSize: preferences.icon_size ?? 48
+    readonly property real baseIconSize: preferences.icon_size ?? theme.iconSize ?? 48
     readonly property real scaleFactor: vertical
         ? Math.min(0.45, height / (5.4 * baseIconSize + 96))
         : Math.min(0.8, height / (1.8 * baseIconSize + 64),
             width / (5.4 * baseIconSize + 96))
-    readonly property real iconSize: (preferences.icon_size ?? 48) * scaleFactor
+    readonly property real iconSize: baseIconSize * scaleFactor
     readonly property real inset: (preferences.padding ?? theme.padding ?? 10) * scaleFactor
     readonly property string alignment: preferences.alignment ?? "center"
 
@@ -27,16 +27,23 @@ Item {
         return (length - extent) / 2
     }
 
-    DockBackground {
-        presentation: root.presentation
-        theme: root.theme
-        preferences: root.preferences
-        vertical: root.vertical
+    Item {
         id: backdrop
         width: root.vertical ? root.iconSize + 2 * root.inset : root.alignment === "fill" ? root.width : 3 * root.iconSize + 2 * items.spacing + 2 * root.inset
         height: root.vertical ? (root.alignment === "fill" ? root.height : 3 * root.iconSize + 2 * items.spacing + 2 * root.inset) : root.iconSize + 2 * root.inset
         x: root.vertical ? (root.edge === "left" ? 0 : root.width - width) : root.offset(root.width, width)
         y: root.vertical ? root.offset(root.height, height) : (root.edge === "top" ? 0 : root.height - height)
+        z: -1
+        DockBackground {
+            id: shelf
+            presentation: root.presentation
+            theme: root.theme
+            preferences: root.preferences
+            vertical: root.vertical
+            edge: root.edge
+            padding: root.inset
+            iconSize: root.iconSize
+        }
     }
 
     HoverHandler { id: pointer; blocking: false }
@@ -88,14 +95,17 @@ Item {
                     font.pixelSize: sample.width * 0.58
                 }
                 DockIndicator {
-                    style: root.preferences.running_indicators === false ? "none" : root.preferences.indicator_style ?? "line"
+                    parent: shelf.shelf ? root : sample
+                    z: shelf.shelf ? 2 : 0
+                    style: root.preferences.running_indicators === false ? "none" : root.preferences.indicator_style ?? root.theme.indicatorStyle ?? "line"
                     count: sample.index
                     active: sample.index === 1
                     minimized: false
                     vertical: root.vertical
+                    thickness: root.theme.indicatorThickness ?? 4
                     tint: root.theme.indicator ?? root.presentation.foreground ?? "white"
-                    x: root.vertical ? (root.edge === "left" ? -width - 2 : sample.width + 2) : (sample.width - width) / 2
-                    y: root.vertical ? (sample.height - height) / 2 : (root.edge === "top" ? -height - 2 : sample.height + 2)
+                    x: shelf.shelf ? (root.vertical ? (root.edge === "left" ? 2 : root.width - width - 2) : items.x + sample.x + (sample.width - width) / 2) : root.vertical ? (root.edge === "left" ? -width - 2 : sample.width + 2) : (sample.width - width) / 2
+                    y: shelf.shelf ? (root.vertical ? items.y + sample.y + (sample.height - height) / 2 : (root.edge === "top" ? 2 : root.height - height - 2)) : root.vertical ? (sample.height - height) / 2 : (root.edge === "top" ? -height - 2 : sample.height + 2)
                 }
             }
         }

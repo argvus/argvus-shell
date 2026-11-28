@@ -9,23 +9,24 @@ Item {
     required property bool active
     required property bool minimized
     required property color tint
+    property real thickness: 4
     readonly property bool dots: style === "dot" || style === "multiple_dots"
     readonly property int marks: style === "multiple_dots" ? Math.min(4, count) : 1
-    readonly property int extent: dots ? 4 : active ? 17 : 10
+    readonly property int extent: dots ? thickness : active ? 17 : 10
     readonly property int span: marks * extent + (marks - 1) * 2
     visible: count > 0 && style !== "none"
     opacity: minimized ? 0.45 : active ? 1 : 0.8
-    width: vertical ? 4 : span
-    height: vertical ? span : 4
+    width: vertical ? thickness : span
+    height: vertical ? span : thickness
     Repeater {
         model: root.marks
         Rectangle {
             required property int index
             x: root.vertical ? 0 : index * (root.extent + 2)
             y: root.vertical ? index * (root.extent + 2) : 0
-            width: root.vertical ? 4 : root.extent
-            height: root.vertical ? root.extent : 4
-            radius: root.style === "line" ? 0 : 2
+            width: root.vertical ? root.thickness : root.extent
+            height: root.vertical ? root.extent : root.thickness
+            radius: root.style === "line" ? 0 : root.thickness / 2
             color: root.minimized ? "transparent" : root.tint
             border.color: root.tint
             border.width: root.minimized ? 1 : 0
