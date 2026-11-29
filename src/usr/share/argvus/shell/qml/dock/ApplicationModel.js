@@ -108,3 +108,32 @@ function activation(windows, output, policy, supportsNewWindow) {
     return {kind: "existing", windows: local.length ? local : windows,
         move: !local.length && policy === "move", toggle: local.length > 0};
 }
+
+function contextMenuItems(state) {
+    const items = [{id: "settings"}];
+    if (state.launchable) items.push({id: "open"});
+    if (!state.locked && (state.pinned || state.launchable))
+        items.push({id: state.pinned ? "unpin" : "pin"});
+    if (state.pinned && !state.locked) {
+        items.push({id: "move_left"});
+        items.push({id: "move_right"});
+    }
+    if (state.remoteWindows.length) {
+        items.push({id: "switch_workspace"});
+        items.push({id: "move_workspace"});
+    }
+    if (state.knownWindows.length) items.push({id: "show_windows"});
+    if (state.windows.some(window => !window.minimized)) items.push({id: "minimize"});
+    if (state.windows.some(window => window.minimized)) items.push({id: "restore"});
+    if (state.windows.length === 1 && !state.windows[0].minimized) items.push({id: "maximize"});
+    if (state.windows.length === 1) items.push({id: "close"});
+    if (state.windows.length === 1 && !state.windows[0].active && !state.windows[0].minimized)
+        items.push({id: "focus"});
+    if (state.windows.length > 1) items.push({id: "close_all"});
+    if (state.newWindowAction) items.push({id: "new_window", action: state.newWindowAction});
+    for (const action of state.desktopActions) {
+        if (action !== state.newWindowAction && action.command.length)
+            items.push({id: "desktop_action", action});
+    }
+    return items;
+}

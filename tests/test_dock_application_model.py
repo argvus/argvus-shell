@@ -36,3 +36,20 @@ def test_resolved_desktop_identity_groups_windows():
     assert apps[0]["desktopId"] == "org.example.App"
     assert apps[0]["icon"] == "example-icon"
     assert len(apps[0]["windows"]) == 2
+
+
+def test_context_menu_model_omits_inapplicable_rows():
+    node = shutil.which("node")
+    if not node:
+        return
+    source = MODEL.read_text().replace(".pragma library", "")
+    script = source + "\nconst newWindow = {id:'new-window',name:'New Window',command:'app --new-window'};"
+    script += "const actions = contextMenuItems({launchable:true,pinned:true,locked:false,windows:[],"
+    script += "knownWindows:[{address:'a'}],remoteWindows:[{address:'a'}],newWindowAction:newWindow,"
+    script += "desktopActions:[newWindow,{id:'incognito',name:'New Incognito Window',command:'app --incognito'}]});"
+    script += "console.log(JSON.stringify(actions.map(action => action.id)));"
+    result = subprocess.run([node, "-e", script], check=True, capture_output=True, text=True)
+    assert json.loads(result.stdout) == [
+        "settings", "open", "unpin", "move_left", "move_right", "switch_workspace",
+        "move_workspace", "show_windows", "new_window", "desktop_action",
+    ]

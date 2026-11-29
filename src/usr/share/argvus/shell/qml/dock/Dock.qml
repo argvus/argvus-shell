@@ -599,6 +599,58 @@ Scope {
                             ?? (appKey.startsWith("window:") ? (root.snapshot.global_windows ?? []).filter(w => "window:" + w.address === appKey) : [])
                         readonly property var remoteWindows: knownWindows.filter(window =>
                             window.output !== panel.modelData.name || window.current_workspace !== true)
+                        readonly property var contextMenuItems: ApplicationModel.contextMenuItems({
+                            launchable: item.launchable,
+                            pinned: item.pinned,
+                            locked: root.preferences.lock_items === true,
+                            windows: item.windows,
+                            knownWindows: item.knownWindows,
+                            remoteWindows: item.remoteWindows,
+                            newWindowAction: item.newWindowAction,
+                            desktopActions: item.entry?.actions ?? []
+                        })
+                        function contextItemText(action: var): string {
+                            if (action.id === "desktop_action") return action.action.name;
+                            if (action.id === "new_window") return action.action.name;
+                            if (action.id === "pin" || action.id === "unpin")
+                                return root.label(action.id, action.id === "pin" ? "Pin to Dock" : "Unpin from Dock");
+                            if (action.id === "switch_workspace") return root.label("workspace_activation_switch", "Switch to application's workspace");
+                            if (action.id === "move_workspace") return root.label("workspace_activation_move", "Move window to current workspace");
+                            if (action.id === "settings") return root.label("dock_settings", "ARGVUS Dock Settings");
+                            const fallbacks = {
+                                open: "Open", move_left: "Move left",
+                                move_right: "Move right", show_windows: "Show Windows", minimize: "Minimize",
+                                restore: "Restore", maximize: "Maximize", close: "Close Window",
+                                focus: "Focus", close_all: "Close all windows"
+                            };
+                            return root.label(action.id, fallbacks[action.id] ?? action.id);
+                        }
+                        function triggerContextItem(action: var): void {
+                            switch (action.id) {
+                            case "settings": root.openSettings(); break;
+                            case "open": item.activate(); break;
+                            case "pin": root.changePin(item.desktopId, "add"); break;
+                            case "unpin": root.changePin(item.desktopId, "remove"); break;
+                            case "move_left": root.changePin(item.desktopId, "left"); break;
+                            case "move_right": root.changePin(item.desktopId, "right"); break;
+                            case "switch_workspace": item.chooseRemote(false); break;
+                            case "move_workspace": item.chooseRemote(true); break;
+                            case "show_windows": item.showWindows(); break;
+                            case "minimize": root.action("minimize", item.windows.find(window => !window.minimized).address); break;
+                            case "restore": root.action("restore", item.windows.find(window => window.minimized).address); break;
+                            case "maximize": root.action("maximize", item.windows[0].address); break;
+                            case "close": root.action("close", item.windows[0].address); break;
+                            case "focus": root.action("activate", item.windows[0].address); break;
+                            case "close_all":
+                                for (const window of item.windows) root.action("close", window.address);
+                                break;
+                            case "new_window": item.requestNewWindow(); break;
+                            case "desktop_action":
+                                action.action.execute();
+                                if (action.action.id.toLowerCase() === "new-window") item.playBounce();
+                                break;
+                            }
+                        }
                         function chooseRemote(moveHere: bool): void {
                             if (remoteWindows.length === 1) {
                                 selectWindow(remoteWindows[0], moveHere, false);
@@ -793,52 +845,15 @@ Scope {
                             palette.windowText: root.palette.foreground ?? Panel.Theme.fgText
                             onOpened: dock.openPopups++
                             onClosed: { dock.openPopups--; hideDelay.restart(); }
-                            MenuItem { text: root.label("dock_settings", "ARGVUS Dock Settings"); onTriggered: root.openSettings() }
-                            MenuItem { text: root.label("open", "Open"); visible: item.launchable; onTriggered: item.activate() }
-                            MenuItem {
-                                text: item.pinned ? root.label("unpin", "Unpin from Dock") : root.label("pin", "Pin to Dock")
-                                visible: !root.preferences.lock_items && (item.pinned || item.launchable)
-                                enabled: !savePins.running
-                                onTriggered: root.changePin(item.desktopId, item.pinned ? "remove" : "add")
-                            }
-                            MenuItem { text: root.label("move_left", "Move left"); visible: item.pinned && !root.preferences.lock_items; enabled: root.pins.indexOf(item.desktopId) > 0 && !savePins.running; onTriggered: root.changePin(item.desktopId, "left") }
-                            MenuItem { text: root.label("move_right", "Move right"); visible: item.pinned && !root.preferences.lock_items; enabled: root.pins.indexOf(item.desktopId) + 1 < root.pins.length && !savePins.running; onTriggered: root.changePin(item.desktopId, "right") }
-                            MenuItem {
-                                text: root.label("workspace_activation_switch", "Switch to application's workspace")
-                                visible: item.remoteWindows.length > 0
-                                onTriggered: item.chooseRemote(false)
-                            }
-                            MenuItem {
-                                text: root.label("workspace_activation_move", "Move window to current workspace")
-                                visible: item.remoteWindows.length > 0
-                                onTriggered: item.chooseRemote(true)
-                            }
-                            MenuItem { text: root.label("show_windows", "Show Windows"); visible: item.knownWindows.length > 0; onTriggered: item.showWindows() }
-                            MenuItem { text: root.label("minimize", "Minimize"); visible: item.windows.some(w => !w.minimized); onTriggered: root.action("minimize", item.windows.find(w => !w.minimized).address) }
-                            MenuItem { text: root.label("restore", "Restore"); visible: item.windows.some(window => window.minimized); onTriggered: root.action("restore", item.windows.find(window => window.minimized).address) }
-                            MenuItem { text: root.label("maximize", "Maximize"); visible: item.windows.length === 1 && !item.windows[0].minimized; onTriggered: root.action("maximize", item.windows[0].address) }
-                            MenuItem { text: root.label("close", "Close Window"); visible: item.windows.length === 1; onTriggered: root.action("close", item.windows[0].address) }
-                            MenuItem { text: root.label("focus", "Focus"); visible: item.windows.length === 1 && !item.windows[0].active && !item.windows[0].minimized; onTriggered: root.action("activate", item.windows[0].address) }
-                            MenuItem {
-                                text: root.label("close_all", "Close all windows")
-                                visible: item.windows.length > 1
-                                onTriggered: { for (const window of item.windows) root.action("close", window.address) }
-                            }
-                            MenuItem {
-                                text: item.newWindowAction?.name ?? ""
-                                visible: !!item.newWindowAction
-                                onTriggered: item.requestNewWindow()
-                            }
                             Instantiator {
-                                model: (item.entry?.actions ?? []).filter(action => action !== item.newWindowAction)
+                                model: item.contextMenuItems
                                 delegate: MenuItem {
                                     required property var modelData
-                                    text: modelData.name
-                                    visible: modelData.command.length > 0
-                                    onTriggered: {
-                                        modelData.execute();
-                                        if (modelData.id.toLowerCase() === "new-window") item.playBounce();
-                                    }
+                                    text: item.contextItemText(modelData)
+                                    enabled: modelData.id === "move_left" ? root.pins.indexOf(item.desktopId) > 0 && !savePins.running
+                                        : modelData.id === "move_right" ? root.pins.indexOf(item.desktopId) + 1 < root.pins.length && !savePins.running
+                                        : modelData.id === "pin" || modelData.id === "unpin" ? !savePins.running : true
+                                    onTriggered: item.triggerContextItem(modelData)
                                 }
                                 onObjectAdded: (index, object) => context.addItem(object)
                                 onObjectRemoved: (index, object) => context.removeItem(object)
