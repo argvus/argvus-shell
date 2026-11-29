@@ -111,3 +111,5 @@ cards-config.sh move <card> <index>
 स्थान बटन या कीबोर्ड शॉर्टकट से चुना गया शहर मौसम कार्ड में दिखता है।
 
 The taskbar Control Panel button, the shortcut, and the IPC command open the interactive Morphing panel inside the taskbar process; Esc or clicking outside closes it.
+
+**Control Panel → Appearance → Wallpapers** → **ARGVUS Wallpapers** (`argvus wallpapers`).

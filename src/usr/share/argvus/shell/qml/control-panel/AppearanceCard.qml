@@ -268,7 +268,7 @@ BaseCard {
 
     Process {
         id: wallpaperProc
-        command: ["bash", "-c", "sh ${ARGVUS_SYSTEM_CONFIG:-/usr/share/argvus}/appearance/sh/hypr-wallpaper-pick.sh"]
+        command: detachedCommand(["argvus", "wallpapers"])
     }
 
     Process {

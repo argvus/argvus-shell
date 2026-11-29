@@ -99,3 +99,5 @@ La acción de borrar cada grupo es un icono con ayuda emergente; el botón gener
 La tarjeta del tiempo se actualiza con la ciudad que selecciones mediante el botón de ubicación o el atajo de teclado.
 
 El botón Control Panel de la barra, el atajo y el comando IPC abren el panel Morphing interactivo en el proceso de la barra; Esc o hacer clic fuera lo cierra.
+
+**Control Panel → Appearance → Wallpapers** → **ARGVUS Wallpapers** (`argvus wallpapers`).

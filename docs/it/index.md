@@ -99,3 +99,5 @@ La cancellazione del gruppo usa un’icona con suggerimento; il pulsante globale
 La scheda Meteo mostra la città scelta tramite il pulsante della posizione o la scorciatoia da tastiera.
 
 Il pulsante Control Panel della barra, la scorciatoia e il comando IPC aprono il pannello Morphing interattivo nel processo della barra; Esc o un clic esterno lo chiude.
+
+**Control Panel → Appearance → Wallpapers** → **ARGVUS Wallpapers** (`argvus wallpapers`).

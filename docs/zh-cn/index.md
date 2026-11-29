@@ -99,3 +99,5 @@ cards-config.sh move <card> <index>
 天气卡片会显示通过位置按钮或键盘快捷键选中的城市。
 
 The taskbar Control Panel button, the shortcut, and the IPC command open the interactive Morphing panel inside the taskbar process; Esc or clicking outside closes it.
+
+**Control Panel → Appearance → Wallpapers** → **ARGVUS Wallpapers** (`argvus wallpapers`).

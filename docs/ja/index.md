@@ -99,3 +99,5 @@ cards-config.sh move <card> <index>
 場所ボタンまたはキーボードショートカットで選択した都市が天気カードに表示されます。
 
 The taskbar Control Panel button, the shortcut, and the IPC command open the interactive Morphing panel inside the taskbar process; Esc or clicking outside closes it.
+
+**Control Panel → Appearance → Wallpapers** → **ARGVUS Wallpapers** (`argvus wallpapers`).

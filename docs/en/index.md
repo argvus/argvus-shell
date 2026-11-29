@@ -111,3 +111,5 @@ The Weather card updates to the city you select through the Location button or t
 The telemetry switch follows the active Widget Telemetry surface in the shared bars shell. Opening or closing the sidebar changes the taskbar indicator without changing its process.
 
 The taskbar Control Panel button, the shortcut, and the IPC command open the interactive Morphing panel inside the taskbar process; Esc or clicking outside closes it.
+
+**Control Panel → Appearance → Wallpapers** → **ARGVUS Wallpapers** (`argvus wallpapers`).
