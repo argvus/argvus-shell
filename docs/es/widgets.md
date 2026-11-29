@@ -89,3 +89,5 @@ argvus config dock-reset
 - Duración del rebote · `450` ms (150–800)
 
 Elige **ARGVUS Dark** o **ARGVUS Light** en Ajustes del Dock → Apariencia. La base continua queda detrás de los iconos y se amplía con la fila al magnificarla, para que los iconos laterales sigan sobre ella. Los iconos permanecen completamente visibles en primer plano; los indicadores quedan sobre la base.
+
+The Dock uses the ARGVUS Clipboard and ARGVUS Removable Devices icons for the **Clipboard** and **Devices** docklets, selecting the light or dark variant from the active appearance.

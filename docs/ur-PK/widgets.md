@@ -106,3 +106,5 @@ argvus config dock-reset
 - اچھال کا دورانیہ · `450` ms (150–800)
 
 ڈاک کی ترتیبات میں ظاہری شکل سے **ARGVUS Dark** یا **ARGVUS Light** منتخب کریں۔ مسلسل پٹی آئیکونوں کے پیچھے رہتی ہے اور بڑا ہونے پر آئیکونوں کی قطار کے ساتھ پھیلتی ہے، تاکہ اطراف کے آئیکن بھی پٹی پر رہیں۔ آئیکن پیش منظر میں مکمل دکھائی دیتے ہیں۔ اشاریے پٹی کے اوپر دکھتے ہیں۔
+
+The Dock uses the ARGVUS Clipboard and ARGVUS Removable Devices icons for the **Clipboard** and **Devices** docklets, selecting the light or dark variant from the active appearance.

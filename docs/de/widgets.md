@@ -89,3 +89,5 @@ argvus config dock-reset
 - Sprungdauer · `450` ms (150–800)
 
 Wählen Sie **ARGVUS Dark** oder **ARGVUS Light** unter Dock-Einstellungen → Erscheinungsbild. Die durchgehende Leiste liegt unter den Symbolen und wächst bei der Vergrößerung mit der Symbolreihe. Die Symbole bleiben im Vordergrund vollständig sichtbar; die Anzeigen liegen auf der Leiste.
+
+The Dock uses the ARGVUS Clipboard and ARGVUS Removable Devices icons for the **Clipboard** and **Devices** docklets, selecting the light or dark variant from the active appearance.

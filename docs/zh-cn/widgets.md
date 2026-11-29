@@ -89,3 +89,5 @@ argvus config dock-reset
 - 弹跳时长 · `450` ms (150–800)
 
 在程序坞设置的外观中选择 **ARGVUS Dark** 或 **ARGVUS Light**。连续底座位于图标后方，并在放大时随图标行扩展，让两侧图标仍位于底座上。图标完整显示在前景中，指示器显示在底座上。
+
+The Dock uses the ARGVUS Clipboard and ARGVUS Removable Devices icons for the **Clipboard** and **Devices** docklets, selecting the light or dark variant from the active appearance.

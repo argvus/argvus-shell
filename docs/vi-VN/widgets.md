@@ -102,3 +102,5 @@ argvus config dock-reset
 - Thời lượng nảy · `450` ms (150–800)
 
 Chọn **ARGVUS Dark** hoặc **ARGVUS Light** trong Cài đặt Dock → Giao diện. Đế liền nằm phía sau và mở rộng theo hàng biểu tượng khi phóng to, giữ các biểu tượng hai bên trên đế. Biểu tượng luôn hiện đầy đủ ở lớp trước. Chỉ báo nằm trên đế.
+
+The Dock uses the ARGVUS Clipboard and ARGVUS Removable Devices icons for the **Clipboard** and **Devices** docklets, selecting the light or dark variant from the active appearance.

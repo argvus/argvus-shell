@@ -106,3 +106,5 @@ argvus config dock-reset
 - Durasi pantulan · `450` ms (150–800)
 
 Pilih **ARGVUS Dark** atau **ARGVUS Light** di Pengaturan Dock → Tampilan. Alas berada di belakang ikon dan melebar mengikuti baris saat diperbesar agar ikon di sisi tetap berada di atas alas. Ikon tetap terlihat utuh di latar depan. Indikator berada di atas alas.
+
+The Dock uses the ARGVUS Clipboard and ARGVUS Removable Devices icons for the **Clipboard** and **Devices** docklets, selecting the light or dark variant from the active appearance.

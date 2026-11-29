@@ -89,3 +89,5 @@ argvus config dock-reset
 - バウンスの時間 · `450` ms (150–800)
 
 Dock 設定の外観で **ARGVUS Dark** または **ARGVUS Light** を選びます。連続した台座はアイコンの背面に配置され、拡大時にはアイコン列に合わせて広がるため、端のアイコンも台座の上に収まります。アイコン全体が前面に表示され、インジケーターは台座の上に表示されます。
+
+The Dock uses the ARGVUS Clipboard and ARGVUS Removable Devices icons for the **Clipboard** and **Devices** docklets, selecting the light or dark variant from the active appearance.

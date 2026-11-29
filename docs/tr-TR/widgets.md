@@ -104,3 +104,5 @@ argvus config dock-reset
 - Sıçrama süresi · `450` ms (150–800)
 
 Dock Ayarları → Görünüm bölümünde **ARGVUS Dark** veya **ARGVUS Light** seçin. Kesintisiz taban simgelerin arkasında kalır ve büyütme sırasında simge sırasıyla genişleyerek yan simgeleri de tabanın üzerinde tutar. Simgeler önde tamamen görünür. Göstergeler tabanın üzerindedir.
+
+The Dock uses the ARGVUS Clipboard and ARGVUS Removable Devices icons for the **Clipboard** and **Devices** docklets, selecting the light or dark variant from the active appearance.

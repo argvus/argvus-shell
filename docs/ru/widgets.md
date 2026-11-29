@@ -89,3 +89,5 @@ argvus config dock-reset
 - Длительность прыжка · `450` ms (150–800)
 
 Выберите **ARGVUS Dark** или **ARGVUS Light** в настройках дока, в разделе оформления. Сплошная панель находится за значками и расширяется вместе с их рядом при увеличении, чтобы боковые значки оставались на панели. Значки полностью видны на переднем плане. Индикаторы расположены поверх панели.
+
+The Dock uses the ARGVUS Clipboard and ARGVUS Removable Devices icons for the **Clipboard** and **Devices** docklets, selecting the light or dark variant from the active appearance.

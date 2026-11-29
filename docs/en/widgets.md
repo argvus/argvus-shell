@@ -104,3 +104,5 @@ argvus config dock-reset
 The magnification radius counts the distance between neighboring icon centers. The jump moves toward the center of the screen and leaves the reserved space unchanged.
 
 Choose **ARGVUS Dark** or **ARGVUS Light** under Dock Settings → Appearance. Both use a continuous shelf behind the icons. The shelf grows with the icon row during magnification so side icons stay on it. Icons remain fully visible in the foreground, and indicators sit on top of the shelf. Sticky uses square corners; Spaced uses rounded corners.
+
+The Dock uses the ARGVUS Clipboard and ARGVUS Removable Devices icons for the **Clipboard** and **Devices** docklets, selecting the light or dark variant from the active appearance.

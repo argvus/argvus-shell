@@ -102,3 +102,5 @@ argvus config dock-reset
 - লাফের সময় · `450` ms (150–800)
 
 ডক সেটিংসের চেহারা বিভাগে **ARGVUS Dark** অথবা **ARGVUS Light** বেছে নিন। একটানা ভিত্তিটি আইকনের নিচে থাকে এবং বড় হলে আইকনের সারির প্রস্থ অনুসরণ করে। আইকনগুলো সামনে সম্পূর্ণ দৃশ্যমান থাকে। নির্দেশক ভিত্তির উপরে থাকে।
+
+The Dock uses the ARGVUS Clipboard and ARGVUS Removable Devices icons for the **Clipboard** and **Devices** docklets, selecting the light or dark variant from the active appearance.

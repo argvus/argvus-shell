@@ -227,8 +227,8 @@ Scope {
     readonly property var docklets: ({
         launcher: { icon: "view-app-grid-symbolic", command: ["argvus", "launcher"] },
         projects: { icon: "folder-development", command: ["argvus", "projects"] },
-        clipboard: { icon: "edit-paste", command: ["argvus", "clipboard"] },
-        devices: { icon: "drive-removable-media", command: ["argvus", "removable-devices", "devices"] },
+        clipboard: { icon: "argvus-clipboard", command: ["argvus", "clipboard"] },
+        devices: { icon: "argvus-removable-devices", command: ["argvus", "removable-devices", "devices"] },
         separator: { icon: "" }
     })
     Connections {

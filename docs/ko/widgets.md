@@ -89,3 +89,5 @@ argvus config dock-reset
 - 튀어 오르는 시간 · `450` ms (150–800)
 
 독 설정의 모양에서 **ARGVUS Dark** 또는 **ARGVUS Light**를 선택하세요. 이어진 받침대는 아이콘 뒤에 배치되며 확대할 때 아이콘 줄의 너비에 맞춰 넓어져 양쪽 아이콘도 받침대 위에 유지됩니다. 아이콘 전체가 앞쪽에 표시되고 표시기는 받침대 위에 표시됩니다.
+
+The Dock uses the ARGVUS Clipboard and ARGVUS Removable Devices icons for the **Clipboard** and **Devices** docklets, selecting the light or dark variant from the active appearance.
