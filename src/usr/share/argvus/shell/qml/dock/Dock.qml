@@ -36,6 +36,13 @@ Scope {
     IpcHandler {
         target: "dock"
         function settings(): void { root.openSettings() }
+        function pin(id: string): bool {
+            if (root.snapshot.floating !== true || root.preferences.lock_items === true
+                    || savePins.running || !DesktopEntries.byId(id))
+                return false;
+            root.changePin(id, "add");
+            return true;
+        }
         function focus(): void {
             if (root.snapshot.floating !== true || !apps.count) return;
             root.select(Math.max(0, root.selectedIndex));
@@ -107,6 +114,20 @@ Scope {
             onRefreshThemes: listThemes.running = true
         }
     }
+    FileView {
+        id: iconMode
+        path: (Quickshell.env("ARGVUS_DATA_HOME") || root.configPath.replace(/\/config\/dock\.json$/, "/data")) + "/.gtk-mode"
+        watchChanges: true
+        printErrors: false
+        onFileChanged: reload()
+    }
+    function iconSource(name: string): string {
+        if (name.startsWith("/"))
+            return name;
+        const light = iconMode.text().trim() === "light" ? Quickshell.iconPath(name + "-light", true) : "";
+        return light || Quickshell.iconPath(name, "application-x-executable");
+    }
+
     Process {
         id: savePins
         onExited: function(code) {
@@ -720,7 +741,7 @@ Scope {
                                 }
                             }
                             visible: item.appKey !== "docklet:separator" && status !== Image.Error
-                            source: item.appKey === "docklet:separator" ? "" : item.iconName.startsWith("/") ? item.iconName : Quickshell.iconPath(item.iconName, "application-x-executable")
+                            source: item.appKey === "docklet:separator" ? "" : root.iconSource(item.iconName)
                             width: item.iconSize * item.scaleFactor
                             height: width
                             fillMode: Image.PreserveAspectFit
