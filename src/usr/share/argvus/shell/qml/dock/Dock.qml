@@ -145,6 +145,8 @@ Scope {
         settingsLoader.active = true;
     }
 
+    property var lastLaunchById: new Map()
+
     function launch(id: string): bool {
         if (id.startsWith("docklet:")) {
             root.toggleDocklet(id.slice(8));
@@ -153,6 +155,9 @@ Scope {
         }
         const entry = id ? DesktopEntries.byId(id) : null;
         if (!entry) return false;
+        const now = Date.now();
+        if (now - (lastLaunchById.get(id) ?? 0) < 1500) return false;
+        lastLaunchById.set(id, now);
         keyboardActive = false;
         entry.execute();
         return true;
@@ -232,10 +237,13 @@ Scope {
         }
     }
 
+    property var globalApps: new Map()
+
     function rebuild(): void {
-        const grouped = ApplicationModel.groups((preferences.all_workspaces && snapshot.all_windows) || snapshot.windows || [], function(window) {
+        const grouped = ApplicationModel.groups(snapshot.global_windows ?? snapshot.all_windows ?? snapshot.windows ?? [], function(window) {
             return root.desktopEntry(window.initial_class || "") || root.desktopEntry(window.app_id || "");
         });
+        globalApps = new Map(grouped.map(app => [app.key, app.windows]));
         if (preferences.group_windows === false) {
             const separate = [];
             for (const app of grouped) {
@@ -313,12 +321,14 @@ Scope {
             id: panel
             required property ShellScreen modelData
             ListModel { id: localApps }
-            readonly property var rows: root.preferences.current_monitor ? localApps : apps
+            readonly property var rows: localApps
             function filterItems(items: var): void {
-                if (!root.preferences.current_monitor) return;
                 const local = [];
                 for (const app of items) {
-                    const windows = app.windows.filter(w => w.output === modelData.name);
+                    const windows = app.windows.filter(w =>
+                        (!root.preferences.current_monitor || w.output === modelData.name) &&
+                        (root.preferences.all_workspaces !== false ||
+                            (w.output === modelData.name && (w.current_workspace ?? true))));
                     if (windows.length || app.pinned || app.key.startsWith("docklet:"))
                         local.push(Object.assign({}, app, {windows}));
                 }
@@ -559,7 +569,63 @@ Scope {
                             panel.bouncingIcon = icon;
                             bounce.play();
                         }
-                        function showWindows(): void { selector.open(); }
+                        property var pickerWindows: windows
+                        property bool pickerMoves: false
+                        property bool pickerNewWindowUnavailable: false
+                        readonly property var newWindowAction: (entry?.actions ?? []).find(action =>
+                            action.id.toLowerCase() === "new-window" && action.command.length > 0)
+                        function requestNewWindow(): void {
+                            if (!newWindowAction) return;
+                            root.keyboardActive = false;
+                            newWindowAction.execute();
+                            playBounce();
+                        }
+                        function selectWindow(window: var, moveHere: bool, toggle: bool): void {
+                            if (moveHere) {
+                                root.keyboardActive = false;
+                                Quickshell.execDetached(["argvus", "windows", "move-here", window.address, panel.modelData.name]);
+                            } else {
+                                root.action(window.minimized ? "restore" : toggle ? "toggle" : "activate", window.address);
+                            }
+                        }
+                        function showWindows(): void {
+                            pickerMoves = false;
+                            pickerNewWindowUnavailable = false;
+                            pickerWindows = windows.length ? windows : knownWindows;
+                            selector.open();
+                        }
+                        readonly property var knownWindows: (root.preferences.group_windows === false && !pinned && !appKey.startsWith("window:")
+                            ? root.globalApps.get(appKey)?.slice(0, 1) : root.globalApps.get(appKey))
+                            ?? (appKey.startsWith("window:") ? (root.snapshot.global_windows ?? []).filter(w => "window:" + w.address === appKey) : [])
+                        readonly property var remoteWindows: knownWindows.filter(window =>
+                            window.output !== panel.modelData.name || window.current_workspace !== true)
+                        function chooseRemote(moveHere: bool): void {
+                            if (remoteWindows.length === 1) {
+                                selectWindow(remoteWindows[0], moveHere, false);
+                            } else if (remoteWindows.length > 1) {
+                                pickerMoves = moveHere;
+                                pickerNewWindowUnavailable = false;
+                                pickerWindows = remoteWindows;
+                                selector.open();
+                            }
+                        }
+                        function activate(): void {
+                            const plan = ApplicationModel.activation(knownWindows, panel.modelData.name,
+                                root.preferences.cross_workspace_activation, !!newWindowAction);
+                            if (plan.kind === "launch") {
+                                if (appKey.startsWith("docklet:") || Array.isArray(root.snapshot.global_windows))
+                                    launchApp();
+                            } else if (plan.kind === "new") {
+                                requestNewWindow();
+                            } else if (plan.kind === "unavailable" || plan.windows.length > 1) {
+                                pickerMoves = plan.move === true;
+                                pickerNewWindowUnavailable = plan.kind === "unavailable";
+                                pickerWindows = plan.windows;
+                                selector.open();
+                            } else {
+                                selectWindow(plan.windows[0], plan.move, plan.toggle);
+                            }
+                        }
                         required property string appKey
                         required property string desktopId
                         required property string label
@@ -717,10 +783,7 @@ Scope {
                             onTapped: function(point, button) {
                                 if (button === Qt.RightButton) { if (item.appKey.startsWith("docklet:")) dockMenu.popup(); else context.popup(); return; }
                                 panel.select(item.index);
-                                const list = item.windows;
-                                if (list.length > 1) selector.open();
-                                else if (list.length) root.action(list[0].minimized ? "restore" : "toggle", list[0].address);
-                                else item.launchApp();
+                                item.activate();
                             }
                         }
                         Menu { id: context; popupType: Popup.Window
@@ -731,7 +794,7 @@ Scope {
                             onOpened: dock.openPopups++
                             onClosed: { dock.openPopups--; hideDelay.restart(); }
                             MenuItem { text: root.label("dock_settings", "ARGVUS Dock Settings"); onTriggered: root.openSettings() }
-                            MenuItem { text: root.label("open", "Open"); visible: item.launchable; onTriggered: item.launchApp() }
+                            MenuItem { text: root.label("open", "Open"); visible: item.launchable; onTriggered: item.activate() }
                             MenuItem {
                                 text: item.pinned ? root.label("unpin", "Unpin from Dock") : root.label("pin", "Pin to Dock")
                                 visible: !root.preferences.lock_items && (item.pinned || item.launchable)
@@ -740,7 +803,17 @@ Scope {
                             }
                             MenuItem { text: root.label("move_left", "Move left"); visible: item.pinned && !root.preferences.lock_items; enabled: root.pins.indexOf(item.desktopId) > 0 && !savePins.running; onTriggered: root.changePin(item.desktopId, "left") }
                             MenuItem { text: root.label("move_right", "Move right"); visible: item.pinned && !root.preferences.lock_items; enabled: root.pins.indexOf(item.desktopId) + 1 < root.pins.length && !savePins.running; onTriggered: root.changePin(item.desktopId, "right") }
-                            MenuItem { text: root.label("show_windows", "Show Windows"); visible: item.windows.length > 1; onTriggered: selector.open() }
+                            MenuItem {
+                                text: root.label("workspace_activation_switch", "Switch to application's workspace")
+                                visible: item.remoteWindows.length > 0
+                                onTriggered: item.chooseRemote(false)
+                            }
+                            MenuItem {
+                                text: root.label("workspace_activation_move", "Move window to current workspace")
+                                visible: item.remoteWindows.length > 0
+                                onTriggered: item.chooseRemote(true)
+                            }
+                            MenuItem { text: root.label("show_windows", "Show Windows"); visible: item.knownWindows.length > 0; onTriggered: item.showWindows() }
                             MenuItem { text: root.label("minimize", "Minimize"); visible: item.windows.some(w => !w.minimized); onTriggered: root.action("minimize", item.windows.find(w => !w.minimized).address) }
                             MenuItem { text: root.label("restore", "Restore"); visible: item.windows.some(window => window.minimized); onTriggered: root.action("restore", item.windows.find(window => window.minimized).address) }
                             MenuItem { text: root.label("maximize", "Maximize"); visible: item.windows.length === 1 && !item.windows[0].minimized; onTriggered: root.action("maximize", item.windows[0].address) }
@@ -751,8 +824,13 @@ Scope {
                                 visible: item.windows.length > 1
                                 onTriggered: { for (const window of item.windows) root.action("close", window.address) }
                             }
+                            MenuItem {
+                                text: item.newWindowAction?.name ?? ""
+                                visible: !!item.newWindowAction
+                                onTriggered: item.requestNewWindow()
+                            }
                             Instantiator {
-                                model: item.entry?.actions ?? []
+                                model: (item.entry?.actions ?? []).filter(action => action !== item.newWindowAction)
                                 delegate: MenuItem {
                                     required property var modelData
                                     text: modelData.name
@@ -780,14 +858,14 @@ Scope {
                             focus: true
                             contentItem: ListView {
                                 id: selectorList
-                                model: item.windows
-                                header: Label { text: item.label; color: Panel.Theme.fgText; font.bold: true }
-                                Keys.onDeletePressed: if (currentIndex >= 0) root.action("close", item.windows[currentIndex].address)
+                                model: item.pickerWindows
+                                header: Label { width: selectorList.width; wrapMode: Text.Wrap; text: item.pickerNewWindowUnavailable ? root.label("new_window_unavailable", "No New Window action. Choose an existing window.") : item.label; color: Panel.Theme.fgText; font.bold: true }
+                                Keys.onDeletePressed: if (currentIndex >= 0) root.action("close", item.pickerWindows[currentIndex].address)
                                 currentIndex: count > 0 ? 0 : -1
                                 Keys.onReturnPressed: if (currentItem) currentItem.clicked()
                                 Keys.onEnterPressed: if (currentItem) currentItem.clicked()
-                                delegate: ItemDelegate { required property var modelData; width: selectorList.width; text: (modelData.active ? "● " : modelData.minimized ? "− " : "") + (modelData.title || item.label) + " · " + root.label("workspace", "Workspace") + " " + modelData.workspace
-                                    onClicked: { root.action(modelData.minimized ? "restore" : "activate", modelData.address); selector.close() }
+                                delegate: ItemDelegate { required property var modelData; width: selectorList.width; text: (modelData.active ? "● " : modelData.minimized ? "− " : "") + (modelData.title || item.label) + " · " + root.label("workspace", "Workspace") + " " + modelData.workspace + " · " + modelData.output
+                                    onClicked: { item.selectWindow(modelData, item.pickerMoves, false); selector.close() }
                                 }
                             }
                         }
@@ -817,14 +895,7 @@ Scope {
                 Keys.onBacktabPressed: if (panel.rows.count > 0) panel.select((panel.current - 1 + panel.rows.count) % panel.rows.count)
                 Keys.onEscapePressed: { root.keyboardActive = false; panel.select(-1); }
                 Keys.onReturnPressed: if (panel.current >= 0 && panel.current < panel.rows.count) {
-                    const app = panel.rows.get(panel.current);
-                    const windows = JSON.parse(app.windowJson);
-                    if (!windows.length) appRepeater.itemAt(panel.current)?.launchApp();
-                    if (windows.length > 1) appRepeater.itemAt(panel.current)?.showWindows();
-                    else {
-                        root.keyboardActive = false;
-                        if (windows.length) root.action(windows[0].minimized ? "restore" : "activate", windows[0].address);
-                    }
+                    appRepeater.itemAt(panel.current)?.activate();
                 }
             }
         }

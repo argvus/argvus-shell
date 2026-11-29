@@ -107,3 +107,5 @@ The taskbar Control Panel button, the shortcut, and the IPC command open the int
 Focus ve Clock varsayılan olarak görev çubuğuna yerleşiktir. Clock’u açmak için işaretçiyi saatin üzerine getirin. Yerleşik Calendar’ı denemek için görev çubuğunun Quickshell sürecini `ARGVUS_MORPHING_PREVIEW=1` ile başlatın. Paneller görev çubuğu temasını ve uygulama tercihlerini kullanır. Koordinat verilmeyen komutlar etkin monitörü kullanır. Bağlantı başarısız olursa GTK penceresi açılır. Önizleme modunda tarihin üzerine gelmek Calendar Morphing panelini açar; tarihe tıklamak paneli açıp kapatır. İşaretçi hem düğmeden hem panelden ayrıldıktan beş saniye sonra panel kapanır. Sticky modunda, Control Center genel köşe yuvarlama ayarı etkin değilse öğelerin köşeleri diktir.
 
 Yerleşik takvimde kompakt bir aylık ızgara, geniş ekranlarda yan tarafta gündem ve takvim işlemleri için simgeli kısayollar bulunur. Ayarlar, geçişten sonra üç saniye boyunca ve dil listesi açık kaldığı sürece açık kalır.
+
+Floating Windows modunda bir pencere küçültüldüğünde, kaynak çalışma alanı pencerenin bulunduğu monitördeki görev çubuğunda düğme olarak kullanılabilir kalır.

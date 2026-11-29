@@ -59,3 +59,9 @@ approved as a separate feature.
 The Shell ships `argvus-dark` and `argvus-light` in `qml/dock/themes.json`. The selected preset is stored in the canonical `/dock/theme` preference. The catalog specifies gradient colors, opacity, radius, border, shadow, icon size and spacing, axis and cross-axis padding, overlap ratio, and indicator styling. Explicit Dock preferences retain precedence for icon size, spacing, opacity, border width, and indicator style.
 
 `DockBackground` uses the outer-edge padding plus `shelfOverlap × iconSize` to set the shelf depth. Along the dock axis, it follows the animated content bounds and clamps its expansion to the output. This keeps magnified side icons over the shelf without changing the compositor reservation. The shelf renders behind fully visible icon delegates, and running indicators render above it. The preview shares this composition.
+
+### Dock workspace scope
+
+The window service publishes `global_windows` independently of Dock preferences. Each entry identifies the window's output and workspace of origin, including for minimized windows. The `windows` and `all_windows` fields remain available to legacy consumers.
+
+Workspace Scope controls presentation. All Workspaces is the default. Current Workspace Only filters each Dock to the workspace on its own output and retains pins. The monitor filter applies in addition to the workspace filter. Cross-workspace Activation chooses whether to switch, move the selected window to the Dock's workspace, or request the application's declared New Window action. If no such action is declared, the picker offers existing windows.

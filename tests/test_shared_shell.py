@@ -221,6 +221,66 @@ class SharedShellTest(unittest.TestCase):
             finally:
                 self.stop(shell)
 
+    @unittest.skipUnless(shutil.which("wtype"), "requires wtype")
+    def test_remote_app_activation_uses_existing_window_or_declared_action(self):
+        Path("/tmp/argvus").mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(dir="/tmp/argvus") as directory:
+            self.check_shell(Path(directory), self.check_remote_app_activation)
+
+    def check_remote_app_activation(self, root, runtime, env):
+        settings = root / "config/argvus/config"
+        settings.mkdir(parents=True)
+        preferences = settings / "dock.json"
+        document = {"pins": ["org.example.Editor"], "all_workspaces": False}
+        preferences.write_text(json.dumps(document))
+        (runtime / "window-bar.active").write_text("enabled\n")
+        applications = root / "data/applications"
+        applications.mkdir(parents=True)
+        launched = root / "dock-launched"
+        new_window = root / "dock-new-window"
+        (applications / "org.example.Editor.desktop").write_text(
+            f"[Desktop Entry]\nType=Application\nName=Editor\nExec=/usr/bin/touch {launched}\n"
+            f"Actions=new-window;\n\n[Desktop Action new-window]\nName=New Window\nExec=/usr/bin/touch {new_window}\n"
+        )
+        env = dict(env, XDG_DATA_HOME=str(applications.parent))
+        config = ["qs", "-p", str(SHELL)]
+        addressed = root / "dock-activation"
+        incoming = root / "dock-snapshot"
+        with (root / "shell.log").open("w+") as log:
+            shell = subprocess.Popen(config, env=env, stdout=log, stderr=log)
+            def enter():
+                subprocess.run(config + ["ipc", "call", "dock", "focus"], check=True, env=env, timeout=5)
+                subprocess.run(["wtype", "-s", "200", "-k", "Return"], check=True, env=env, timeout=5)
+
+            try:
+                self.wait_for(lambda: b"argvus-dock" in subprocess.check_output(
+                    ["hyprctl", "-j", "layers"], env=env, timeout=3))
+                for minimized, expected in [(False, "activate"), (True, "restore")]:
+                    addressed.unlink(missing_ok=True)
+                    snapshot = {"floating": True, "windows": [], "global_windows": [{
+                        "address": "0x123", "initial_class": "org.example.Editor",
+                        "app_id": "org.example.Editor", "workspace": "2",
+                        "output": "fixture-output", "current_workspace": False,
+                        "minimized": minimized,
+                    }]}
+                    pending = incoming.with_suffix(".pending")
+                    pending.write_text(json.dumps(snapshot) + "\n")
+                    pending.replace(incoming)
+                    self.wait_for(lambda: not incoming.exists())
+                    enter()
+                    self.wait_for(lambda: addressed.exists() and addressed.read_text().strip() == expected)
+                    self.assertFalse(launched.exists(), "Remote window must bypass DesktopEntry.execute()")
+                document["cross_workspace_activation"] = "new_window"
+                preferences.write_text(json.dumps(document))
+                enter()
+                self.wait_for(new_window.exists)
+                self.assertFalse(launched.exists(), "New Window must run the declared desktop action")
+            except (AssertionError, subprocess.SubprocessError) as error:
+                log.seek(0)
+                self.fail(f"{error}\n{log.read()}")
+            finally:
+                self.stop(shell)
+
     @unittest.skipUnless(shutil.which("foot") and shutil.which("firefox"), "requires Foot and Firefox")
     def test_real_clients_respect_shared_edge(self):
         with tempfile.TemporaryDirectory(dir="/tmp/argvus") as directory:
@@ -284,8 +344,17 @@ class SharedShellTest(unittest.TestCase):
             r"""#!/bin/sh
 case "$1 $2 $3 $4" in
 "windows watch --json ")
-    echo '{"floating":true,"position":"top","windows":[]}'
-    exec sleep 60
+    echo '{"floating":true,"position":"top","windows":[],"global_windows":[]}'
+    while :; do
+        if [ -f "$XDG_RUNTIME_DIR/dock-snapshot" ]; then
+            cat "$XDG_RUNTIME_DIR/dock-snapshot"
+            rm "$XDG_RUNTIME_DIR/dock-snapshot"
+        fi
+        sleep 0.1
+    done
+    ;;
+"windows activate "*|"windows restore "*)
+    printf '%s\n' "$2" > "$XDG_RUNTIME_DIR/dock-activation"
     ;;
 "windows ready  ") touch "$XDG_RUNTIME_DIR/floating-ready" ;;
 "widget-telemetry toggle visible ") echo system ;;

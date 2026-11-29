@@ -111,3 +111,5 @@ Focus dan Clock terintegrasi ke bilah tugas secara bawaan. Arahkan penunjuk ke w
 Kalender terintegrasi memiliki kisi bulanan ringkas, agenda di samping pada layar lebar, dan pintasan ikon untuk tindakan kalender. Pengaturan tetap terbuka selama tiga detik setelah dibuka dan selama daftar bahasa masih terbuka.
 
 Arahkan penunjuk ke indikator Focus untuk membuka panel Focus Morphing yang tertanam. Panel tertutup lima detik setelah penunjuk meninggalkan indikator dan panel; klik indikator tetap dapat menampilkan atau menyembunyikannya.
+
+Saat jendela diminimalkan dalam mode Floating Windows, ruang kerja asalnya tetap tersedia sebagai tombol di taskbar monitor asal.

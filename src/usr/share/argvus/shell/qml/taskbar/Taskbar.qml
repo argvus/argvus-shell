@@ -717,10 +717,16 @@ Scope {
                                     Quickshell.iconPath(window?.wayland?.appId ?? "", "application-x-executable"))
                                 : []
                             selected: modelData?.live?.active ?? false
+                            // Minimized-only workspaces may no longer exist in Hyprland's
+                            // live model; activate them on the monitor that owns this bar.
+                            readonly property var minimizedWorkspaceCommand: modelData?.hasMinimized
+                                ? Workspaces.activationCommand(modelData.name, bar.monitor?.name ?? "") : []
                             foreground: modelData?.live?.urgent ? (root.presentation.danger ?? "#e06c75")
                                 : (root.presentation.foreground ?? "white")
                             onClicked: (_, _, button) => { if (button === Qt.LeftButton) {
-                                if (modelData.live)
+                                if (minimizedWorkspaceCommand.length)
+                                    root.invoke(minimizedWorkspaceCommand, 0, 0);
+                                else if (modelData.live)
                                     modelData.live.activate();
                                 else
                                     Quickshell.execDetached(["hyprctl", "dispatch", "workspace", /^\d+$/.test(modelData.name) ? modelData.name : "name:" + modelData.name]);

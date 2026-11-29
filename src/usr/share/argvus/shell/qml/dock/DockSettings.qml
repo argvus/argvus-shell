@@ -34,7 +34,18 @@ FloatingWindow {
          field("spacing","spacing",[0,2,4,6,8,10,12,16,20,24],8),field("padding","padding",[6,8,10,12,16,20,24],10),
          field("external_margin","external_margin",[-1,0,2,4,6,8,12,16,24,32],-1),field("background_opacity","opacity",[-1,0,0.25,0.5,0.75,0.9,1],-1),field("border_width","border_width",[-1,0,1,2,3,4],-1)],
         behaviorFields(),
-        [field("current_monitor","dock_monitor",[false,true],false),field("all_workspaces","all_workspaces",[false,true],false),field("group_windows","group_windows",[false,true],true),field("window_count","window_count",[false,true],false),field("show_running","running",[false,true],true),field("show_pinned","dock_pinned",[false,true],true),field("lock_items","lock",[false,true],false)],
+        [
+            {heading: "dock_visibility", key: "", titleKey: "", values: [], fallback: null},
+            field("show_running","running",[false,true],true),
+            field("show_pinned","dock_pinned",[false,true],true),
+            field("all_workspaces","workspace_scope",[true,false],true),
+            field("current_monitor","dock_monitor",[false,true],false),
+            {heading: "cross_workspace_activation", key: "", titleKey: "", values: [], fallback: null},
+            field("cross_workspace_activation","cross_workspace_activation",["switch","move","new_window"],"switch"),
+            field("group_windows","group_windows",[false,true],true),
+            field("window_count","window_count",[false,true],false),
+            field("lock_items","lock",[false,true],false)
+        ],
         [field("running_indicators","dock_indicators",[false,true],true),field("indicator_style","style",["none","dot","multiple_dots","line","rounded_line","glow"],"line")],
         [field("launcher","launcher",[false,true],false),field("docklets_position","position",["start","end"],"end")],
         [field("monitor_policy","dock_monitor",["primary","active","all","specific"],"all"),field("monitor_name","dock_monitor",Quickshell.screens.map(s => s.name),"")]
@@ -92,6 +103,8 @@ FloatingWindow {
         if (setting.key === "docklets_position") return label("dock_align_" + value)
         if (setting.key === "theme") return themes[value]?.name ?? String(value)
         if (setting.key === "alignment") return label("dock_align_" + value)
+        if (setting.key === "all_workspaces") return label(value ? "all_workspaces" : "current_workspace_only")
+        if (setting.key === "cross_workspace_activation") return label("workspace_activation_" + value)
         if (typeof value === "boolean") return label(value ? "enabled" : "disabled")
         if (typeof value === "number" || setting.key === "monitor_name") return String(value)
         return label(value === "primary" ? "primary_monitor" : String(value))
@@ -206,7 +219,7 @@ FloatingWindow {
                         Label { visible: !row.modelData.heading; text: root.label(row.modelData.titleKey); Layout.fillWidth: true; wrapMode: Text.Wrap; color: Panel.Theme.fgText; font.family: Panel.Theme.monoFontFamily; font.pixelSize: Panel.Theme.monoFontSize }
                         Basic.Switch {
                             id: toggle
-                            visible: typeof row.modelData.fallback === "boolean"
+                            visible: typeof row.modelData.fallback === "boolean" && row.modelData.key !== "all_workspaces"
                             checked: root.preferences[row.modelData.key] ?? row.modelData.fallback
                             onClicked: root.patch({["/dock/" + row.modelData.key]: checked})
                             Accessible.name: root.label(row.modelData.titleKey)

@@ -107,3 +107,5 @@ The taskbar Control Panel button, the shortcut, and the IPC command open the int
 Focus và Clock được tích hợp sẵn vào thanh tác vụ. Di chuột qua giờ để mở Clock. Để thử Calendar tích hợp, hãy khởi chạy Quickshell của thanh tác vụ với `ARGVUS_MORPHING_PREVIEW=1`. Các bảng dùng chủ đề của thanh tác vụ và tùy chọn ứng dụng. Lệnh không có tọa độ dùng màn hình đang hoạt động. Nếu kết nối thất bại, cửa sổ GTK sẽ mở. Trong chế độ xem trước, di con trỏ lên ngày sẽ mở bảng Calendar Morphing; nhấp vào ngày sẽ bật hoặc tắt bảng. Bảng đóng sau năm giây kể từ khi con trỏ rời cả nút lẫn bảng. Ở chế độ Sticky, các phần tử có góc vuông, trừ khi thiết lập bo góc toàn cục của Control Center bật góc tròn.
 
 Lịch tích hợp có lưới tháng gọn, chương trình bên cạnh trên màn hình rộng và lối tắt có biểu tượng cho các thao tác lịch. Phần cài đặt vẫn mở trong ba giây sau khi chuyển trang và trong suốt thời gian danh sách ngôn ngữ đang mở.
+
+Khi thu nhỏ cửa sổ ở chế độ Floating Windows, không gian làm việc ban đầu vẫn có thể được mở bằng nút trên thanh tác vụ của màn hình chứa cửa sổ đó.

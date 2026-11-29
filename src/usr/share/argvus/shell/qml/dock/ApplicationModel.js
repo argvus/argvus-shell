@@ -98,3 +98,13 @@ function movePin(pins, id, destination) {
     next.splice(destination, 0, id);
     return next;
 }
+
+// Presentation filters must never be passed as the known window list.
+function activation(windows, output, policy, supportsNewWindow) {
+    const local = windows.filter(window => window.output === output && window.current_workspace === true);
+    if (!windows.length) return {kind: "launch"};
+    if (!local.length && policy === "new_window")
+        return supportsNewWindow ? {kind: "new"} : {kind: "unavailable", windows};
+    return {kind: "existing", windows: local.length ? local : windows,
+        move: !local.length && policy === "move", toggle: local.length > 0};
+}

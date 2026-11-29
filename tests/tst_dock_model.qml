@@ -14,6 +14,27 @@ TestCase {
         }
     }
 
+    function test_workspaceActivation() {
+        const remote = {address: "1", output: "A", workspace: "2", current_workspace: false};
+        const local = {address: "2", output: "A", workspace: "1", current_workspace: true};
+        compare(Apps.activation([], "A", "switch", false).kind, "launch");
+        for (const minimized of [false, true]) {
+            remote.minimized = minimized;
+            const plan = Apps.activation([remote], "A", "switch", false);
+            compare(plan.kind, "existing");
+            compare(plan.windows[0].minimized, minimized);
+            compare(plan.windows[0].workspace, "2");
+            compare(plan.toggle, false);
+        }
+        compare(Apps.activation([remote], "A", "move", false).move, true);
+        compare(Apps.activation([remote], "A", "new_window", true).kind, "new");
+        compare(Apps.activation([remote], "A", "new_window", false).kind, "unavailable");
+        const plan = Apps.activation([remote, local], "A", "new_window", true);
+        compare(plan.windows, [local]);
+        compare(plan.toggle, true);
+        compare(Apps.activation([remote, local], "B", "switch", false).windows.length, 2);
+    }
+
     function test_reconcilePreservesDelegate() {
         const app = {key: "desktop:editor", label: "Editor", icon: "editor", desktopId: "editor",
             windows: [{address: "1", title: "Before", active: false}], pinned: false};
