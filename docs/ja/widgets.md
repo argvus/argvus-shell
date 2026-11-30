@@ -52,6 +52,8 @@ AI ランチャーは Symbols Nerd Font Mono の nf-md-robot (U+F06A9) を使用
 
 プロセス一覧は毎秒更新され、直近の CPU 使用率と常駐メモリの使用率の合計が最も高い 5 件を表示します。
 
+`Super + Backspace` はフェード付きでタスクバーの表示を切り替え、Floating Windows モードでは ARGVUS Dock も切り替えます。
+
 **ARGVUS Dock** · **Super+Alt+D** · Dock を表示してフォーカスする
 
 アプリのアイコンにポインターを合わせると名前が表示されます。クリックしてアプリを起動または表示すると、アイコンが跳ねます。

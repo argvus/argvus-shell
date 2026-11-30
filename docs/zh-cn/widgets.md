@@ -52,6 +52,8 @@ AI 启动器使用 nf-md-robot (U+F06A9) 与 Symbols Nerd Font Mono。外观投�
 
 进程列表每秒刷新一次，显示近期 CPU 使用率与常驻内存占比之和最高的五个进程。
 
+`Super + Backspace` 以淡出淡入效果隐藏并显示任务栏，在浮动窗口模式下还会隐藏并显示 ARGVUS Dock。
+
 **ARGVUS Dock** · **Super+Alt+D** · 显示并聚焦 Dock
 
 将指针悬停在应用图标上即可查看名称。点击图标以打开或显示应用时，图标会跳动。

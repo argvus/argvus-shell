@@ -65,6 +65,8 @@ In **Spaced + Floating**, windows respect outer gaps and the areas reserved by b
 
 Processes refreshes every second and shows the five processes with the highest sum of recent CPU and resident memory percentages.
 
+`Super + Backspace` hides and shows the taskbar with a fade and, in Floating Windows, the ARGVUS Dock.
+
 In Floating Windows, the shared host presents the ARGVUS Dock. **Super+Alt+D** reveals it and transfers keyboard focus. The legacy service name remains the activation contract.
 
 Hover over an application icon to see its name. Clicking an icon to open or show an application makes the icon bounce.

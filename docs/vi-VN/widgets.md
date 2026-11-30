@@ -65,6 +65,8 @@ Trong **Spaced + Floating**, các cửa sổ tuân theo khoảng trống bên ng
 
 Danh sách cập nhật mỗi giây và hiển thị năm tiến trình có tổng tỷ lệ sử dụng CPU gần đây và tỷ lệ bộ nhớ thường trú cao nhất.
 
+`Super + Backspace` ẩn và hiện thanh tác vụ với hiệu ứng mờ dần và, trong chế độ Floating Windows, ARGVUS Dock.
+
 **ARGVUS Dock** · **Super+Alt+D** · Hiện và chuyển tiêu điểm đến Dock
 
 Di chuột lên biểu tượng ứng dụng để xem tên. Khi nhấp để mở hoặc hiển thị ứng dụng, biểu tượng sẽ nảy lên.

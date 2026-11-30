@@ -52,6 +52,8 @@ In **Spaced + Floating**, le finestre rispettano i margini esterni e le aree ris
 
 La sezione dei processi si aggiorna ogni secondo e mostra i cinque processi con la somma più alta delle percentuali di CPU recente e memoria residente.
 
+`Super + Backspace` nasconde e mostra la barra delle applicazioni con una dissolvenza e, in Floating Windows, il Dock ARGVUS.
+
 **ARGVUS Dock** · **Super+Alt+D** · Mostra il Dock e sposta il focus
 
 Passa il puntatore su un’icona per vedere il nome dell’applicazione. Quando fai clic per aprire o mostrare un’applicazione, l’icona rimbalza.

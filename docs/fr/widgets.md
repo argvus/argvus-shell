@@ -51,6 +51,8 @@ En **Espacé + Flottant**, les fenêtres respectent les marges extérieures et l
 
 La section des processus est actualisée chaque seconde et affiche les cinq processus dont la somme des pourcentages de CPU récent et de mémoire résidente est la plus élevée.
 
+`Super + Backspace` masque et affiche la barre des tâches avec un fondu et, en Floating Windows, le Dock ARGVUS.
+
 **ARGVUS Dock** · **Super+Alt+D** · Afficher le Dock et lui donner le focus
 
 Survolez une icône d’application pour afficher son nom. Un clic pour ouvrir ou afficher l’application fait rebondir l’icône.

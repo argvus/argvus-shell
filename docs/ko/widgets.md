@@ -52,6 +52,8 @@ AI 런처는 Symbols Nerd Font Mono와 함께 nf-md-robot(U+F06A9)을 사용합�
 
 프로세스 목록은 매초 갱신되며 최근 CPU 사용률과 상주 메모리 비율의 합계가 가장 높은 프로세스 5개를 표시합니다.
 
+`Super + Backspace`는 작업 표시줄을 페이드 효과와 함께 숨기거나 표시하며, Floating Windows 모드에서는 ARGVUS Dock도 함께 숨기거나 표시합니다.
+
 **ARGVUS Dock** · **Super+Alt+D** · Dock 표시 및 포커스
 
 앱 아이콘에 포인터를 올리면 이름이 표시됩니다. 클릭해 앱을 열거나 표시하면 아이콘이 튀어 오릅니다.

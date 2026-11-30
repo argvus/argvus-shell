@@ -52,6 +52,8 @@ In **Spaced + Floating** respektieren Fenster äußere Abstände und die von bei
 
 Die Prozessliste wird jede Sekunde aktualisiert und zeigt die fünf Prozesse mit der höchsten Summe aus aktueller CPU-Auslastung und residentem Speicheranteil.
 
+`Super + Backspace` blendet die Taskleiste mit einem Fade und im Floating-Modus auch das ARGVUS Dock ein oder aus.
+
 **ARGVUS Dock** · **Super+Alt+D** · Dock anzeigen und fokussieren
 
 Bewegen Sie den Mauszeiger über ein Anwendungssymbol, um den Namen zu sehen. Beim Klicken zum Öffnen oder Anzeigen der Anwendung springt das Symbol.

@@ -67,6 +67,8 @@ Commands: `argvus windows list --json`, `watch --json`, `position top|bottom`, `
 
 Süreç listesi her saniye güncellenir ve yakın zamandaki CPU kullanımı ile yerleşik bellek yüzdelerinin toplamı en yüksek beş süreci gösterir.
 
+`Super + Backspace` görev çubuğunu bir solma efektiyle gizler veya gösterir; Floating Windows modunda ARGVUS Dock'u da gizler veya gösterir.
+
 **ARGVUS Dock** · **Super+Alt+D** · Dock’u göster ve odakla
 
 Uygulama adını görmek için simgenin üzerine gelin. Uygulamayı açmak veya göstermek için simgeye tıkladığınızda simge zıplar.

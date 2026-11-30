@@ -16,6 +16,7 @@ Scope {
     required property var presentation
     property var snapshot: ({})
     readonly property bool shown: snapshot.floating === true || snapshot.recovering === true
+    property bool displayed: true
     required property string configPath
     property var runningOrder: []
     property var pins: []
@@ -27,6 +28,11 @@ Scope {
     signal toggleDocklet(string id)
     Panel.LocaleProvider { id: locale; domain: "control-center" }
     function reloadLocale(): void { locale.reload() }
+    function toggleVisibility(): void {
+        if (snapshot.floating !== true) return;
+        displayed = !displayed;
+        if (!displayed) keyboardActive = false;
+    }
     function uiLabel(key: string): string {
         return locale.lookup("control_center.dock_" + key) || locale.lookup("control_center." + key)
     }
@@ -36,6 +42,7 @@ Scope {
     IpcHandler {
         target: "dock"
         function settings(): void { root.openSettings() }
+        function toggle(): void { root.toggleVisibility() }
         function pin(id: string): bool {
             if (root.snapshot.floating !== true || root.preferences.lock_items === true
                     || savePins.running || !DesktopEntries.byId(id))
@@ -45,6 +52,7 @@ Scope {
         }
         function focus(): void {
             if (root.snapshot.floating !== true || !apps.count) return;
+            root.displayed = true;
             root.select(Math.max(0, root.selectedIndex));
             root.keyboardActive = true;
             root.requestKeyboard();
@@ -327,7 +335,10 @@ Scope {
         onExited: { root.snapshot = {}; reconnect.restart(); }
     }
     onSnapshotChanged: {
-        if (snapshot.floating !== true) keyboardActive = false;
+        if (snapshot.floating !== true) {
+            keyboardActive = false;
+            displayed = true;
+        }
         rebuild();
     }
     function action(name: string, address: string): void {
@@ -388,7 +399,7 @@ Scope {
                 || Hyprland.focusedMonitor?.name === modelData.name
                 && Hyprland.activeToplevel?.wayland?.fullscreen === true
             readonly property bool suppressFullscreen: fullscreen && root.preferences.fullscreen_hide !== false
-            readonly property bool revealed: !suppressFullscreen && ((!autoHide && !overlaps) || (root.keyboardActive && root.preferences.keyboard_reveal !== false) || hideDelay.running
+            readonly property bool revealed: root.displayed && !suppressFullscreen && ((!autoHide && !overlaps) || (root.keyboardActive && root.preferences.keyboard_reveal !== false) || hideDelay.running
                 || revealTimer.triggeredReveal || dockHover.hovered || (dock.openPopups > 0 && root.preferences.menu_visible !== false) || (dock.draggingPin && root.preferences.drag_visible !== false))
             onSuppressFullscreenChanged: if (suppressFullscreen && root.keyboardOutput === modelData.name) root.keyboardActive = false
             readonly property real edgeMargin: root.presentation.layoutVariant === "sticky" ? 0 : root.preferences.external_margin >= 0 ? root.preferences.external_margin : Math.max(0, (vertical ? (atLeft ? root.presentation.marginLeft : root.presentation.marginRight) : (atTop ? root.presentation.marginTop : root.presentation.marginBottom)) ?? 0)
@@ -402,20 +413,24 @@ Scope {
                 strength: root.preferences.magnification === false ? 1 : (root.preferences.magnification_strength ?? 1.5)
             }
             readonly property int normalDepth: geometry.normalDepth
-            exclusiveZone: geometry.reservation
+            exclusiveZone: root.displayed ? geometry.reservation : 0
             property Item bouncingIcon: null
             property DockBounce activeBounce: null
             mask: Region {
-                item: panel.revealed ? dock : (panel.fullscreen ? null : revealEdge)
+                item: panel.revealed ? dock : (root.displayed && !panel.fullscreen ? revealEdge : null)
                 Region { intersection: Intersection.Combine; item: panel.revealed ? content : null }
                 Region { intersection: Intersection.Combine; item: panel.revealed ? shelf : null }
                 Region { intersection: Intersection.Combine; item: panel.revealed ? panel.bouncingIcon : null }
             }
-            WlrLayershell.keyboardFocus: !suppressFullscreen && root.keyboardActive && root.keyboardOutput === panel.modelData.name
+            WlrLayershell.keyboardFocus: root.displayed && !suppressFullscreen && root.keyboardActive && root.keyboardOutput === panel.modelData.name
                 ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
             Connections {
                 target: root
                 function onItemsChanged(items: var): void { panel.filterItems(items) }
+                function onDisplayedChanged(): void {
+                    if (!root.displayed)
+                        dockMenu.close();
+                }
                 function onRequestKeyboard(): void {
                     if (root.keyboardOutput === panel.modelData.name) { if (panel.current < 0) panel.select(0); dock.forceActiveFocus(); }
                 }

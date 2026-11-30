@@ -63,6 +63,8 @@ No modo **Spaced + Floating**, as janelas respeitam os espaços externos e as á
 
 A seção de processos atualiza a cada segundo e mostra os cinco processos com a maior soma dos percentuais de CPU recente e memória residente.
 
+`Super + Backspace` oculta e mostra a taskbar com um fade e, no modo Floating Windows, a ARGVUS Dock.
+
 No modo Floating Windows, o host compartilhado apresenta a ARGVUS Dock. **Super+Alt+D** revela a Dock e transfere o foco do teclado. O nome legado do serviço continua sendo o contrato de ativação.
 
 Passe o mouse sobre um ícone de aplicativo para ver seu nome. Ao clicar para abrir ou mostrar o aplicativo, o ícone salta.

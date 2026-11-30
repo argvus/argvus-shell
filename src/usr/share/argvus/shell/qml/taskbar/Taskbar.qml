@@ -67,6 +67,53 @@ Scope {
 
     required property var presentation
     property bool displayed: true
+    // The layer surfaces stay mapped while the shelf fades out, so hiding by
+    // the shortcut animates instead of unmapping the taskbar in one frame.
+    property bool mapped: true
+    property real shelfOpacity: 1
+    readonly property int fadeDuration: presentation.animations === false ? 0 : 150
+    onDisplayedChanged: {
+        if (displayed) {
+            stopHideFade();
+            if (!mapped) {
+                // Map the surfaces transparent and raise the opacity on the
+                // next frame, so a remapped surface fades in instead of
+                // appearing already complete. Never wait for the delegate's
+                // Component.onCompleted: it does not run again for a surface
+                // that was only unmapped, which would leave it invisible.
+                shelfOpacity = fadeDuration > 0 ? 0 : 1;
+                mapped = true;
+            }
+            if (fadeDuration > 0)
+                startShowFade();
+            else
+                shelfOpacity = 1;
+        } else {
+            stopShowFade();
+            shelfOpacity = 0;
+            startHideFade();
+        }
+    }
+    Timer {
+        id: showFade
+        // One frame, so the remapped surface is visible before it reaches full
+        // opacity.
+        interval: 16
+        onTriggered: root.shelfOpacity = 1
+    }
+    Timer {
+        id: hideFade
+        // Wait for the opacity animation to finish before unmapping, otherwise
+        // the compositor can show the last partially visible frame.
+        interval: root.fadeDuration + (root.fadeDuration > 0 ? 20 : 0)
+        onTriggered: root.mapped = false
+    }
+    // Functions keep the timers reachable from the PanelWindow delegates, where
+    // an object id is not a property of the root.
+    function startShowFade(): void { showFade.restart() }
+    function stopShowFade(): void { showFade.stop() }
+    function startHideFade(): void { hideFade.restart() }
+    function stopHideFade(): void { hideFade.stop() }
     property var layerOrigins: ({})
     property string activePanelScreen: ""
     signal sidebarCommand(string action, string targetScreen)
@@ -433,7 +480,7 @@ Scope {
     }
 
     Variants {
-        model: root.displayed ? Quickshell.screens : []
+        model: root.mapped ? Quickshell.screens : []
         delegate: PanelWindow {
             id: bar
             required property ShellScreen modelData
@@ -532,11 +579,11 @@ Scope {
             }
             WlrLayershell.namespace: "argvus-taskbar-visual"
             exclusionMode: ExclusionMode.Ignore
-            WlrLayershell.keyboardFocus: !morph.panelOpen || morph.externalKeyboard ? WlrKeyboardFocus.None
+            WlrLayershell.keyboardFocus: !root.displayed || !morph.panelOpen || morph.externalKeyboard ? WlrKeyboardFocus.None
                 : morph.activatingKeyboard ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.OnDemand
             mask: Region {
-                item: barContent
-                Region { item: morph.panelInput; intersection: Intersection.Combine }
+                item: root.displayed ? barContent : null
+                Region { item: root.displayed ? morph.panelInput : null; intersection: Intersection.Combine }
             }
 
             PanelWindow {
@@ -587,11 +634,19 @@ Scope {
                 height: bar.barHeight
                 y: bar.bottomBar ? morph.capacity : 0
                 z: 1
+                opacity: root.shelfOpacity
+                Behavior on opacity {
+                    enabled: root.fadeDuration > 0
+                    NumberAnimation { duration: root.fadeDuration; easing.type: Easing.OutCubic }
+                }
             }
 
             MorphingTooltipHost {
                 id: morph
                 anchors.fill: parent
+                // The shelf background and the morphing tooltips share the
+                // taskbar fade.
+                opacity: barContent.opacity
                 barHeight: bar.barHeight
                 screenHeight: (bar.modelData?.height ?? 0) - (bar.bottomBar ? (root.presentation.marginBottom ?? 0) : (root.presentation.marginTop ?? 0))
                 oppositeGap: bar.bottomBar ? (root.presentation.windowGapTop ?? 0) : (root.presentation.windowGapBottom ?? 0)

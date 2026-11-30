@@ -69,6 +69,8 @@ Dalam **Spaced + Floating**, jendela menghormati celah luar dan area yang dicada
 
 Daftar diperbarui setiap detik dan menampilkan lima proses dengan jumlah persentase penggunaan CPU terkini dan memori residen tertinggi.
 
+`Super + Backspace` menyembunyikan dan menampilkan bilah tugas dengan efek fade dan, dalam Floating Windows, ARGVUS Dock.
+
 **ARGVUS Dock** · **Super+Alt+D** · Tampilkan dan fokuskan Dock
 
 Arahkan kursor ke ikon aplikasi untuk melihat namanya. Saat ikon diklik untuk membuka atau menampilkan aplikasi, ikon akan memantul.
