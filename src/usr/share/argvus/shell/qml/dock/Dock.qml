@@ -450,15 +450,11 @@ Scope {
             implicitWidth: vertical ? geometry.surfaceDepth : availableLength
             color: "transparent"
             WlrLayershell.namespace: "argvus-dock"
-            Item {
-                anchors.fill: parent
-                z: 1
-                HoverHandler {
-                    id: dockHover
-                    enabled: panel.revealed
-                    blocking: false
-                    onHoveredChanged: if (!hovered) hideDelay.restart()
-                }
+            HoverHandler {
+                id: dockHover
+                enabled: panel.revealed
+                blocking: false
+                onHoveredChanged: if (!hovered) hideDelay.restart()
             }
             Item {
                 id: dock
@@ -814,27 +810,23 @@ Scope {
                             }
                         }
                         z: hover.hovered ? 100 : 0
-                        Rectangle {
+                        DockNamePopup {
                             id: itemNamePopup
+                            anchorItem: item
+                            appName: item.label
+                            windowCount: item.windows.length
+                            edge: panel.position
+                            atLeft: panel.atLeft
+                            atTop: panel.atTop
+                            screenWidth: panel.modelData.width
+                            popupColor: root.palette.popup ?? Panel.Theme.bg
+                            foregroundColor: root.palette.foreground ?? Panel.Theme.fgText
+                            borderColor: root.palette.border ?? Panel.Theme.borderStrong
+                            cornerRadius: root.presentation.elementRadius ?? 4
+                            fontFamily: Panel.Theme.monoFontFamily
+                            fontSize: Panel.Theme.monoFontSize
                             visible: hover.hovered && dock.openPopups === 0 && !dock.draggingPin
-                            width: Math.min(nameLabel.implicitWidth + 16, panel.modelData.width - 16)
-                            height: nameLabel.implicitHeight + 10
-                            x: panel.vertical ? (panel.atLeft ? item.width + 6 : -width - 6) : (item.width - width) / 2
-                            y: panel.vertical ? (item.height - height) / 2 : (panel.atTop ? item.height + 6 : -height - 6)
-                            z: 1000
-                            radius: root.presentation.elementRadius ?? 4
-                            color: root.palette.popup ?? Panel.Theme.bg
-                            border.color: root.palette.border ?? Panel.Theme.borderStrong
-                            Text {
-                                id: nameLabel
-                                anchors.centerIn: parent
-                                width: Math.min(implicitWidth, panel.modelData.width - 32)
-                                text: item.label + (item.windows.length > 1 ? " (" + item.windows.length + ")" : "")
-                                color: root.palette.foreground ?? Panel.Theme.fgText
-                                font.family: Panel.Theme.monoFontFamily
-                                font.pixelSize: Panel.Theme.monoFontSize
-                                elide: Text.ElideRight
-                            }
+                                && item.appKey !== "docklet:separator" && item.label !== ""
                         }
                         Timer {
                             id: pickerDelay

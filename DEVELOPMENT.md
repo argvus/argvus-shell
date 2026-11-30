@@ -103,4 +103,7 @@ observed on the next service snapshot.
 
 Run `make test` for the Shell tests and
 `QT_QPA_PLATFORM=offscreen /usr/lib/qt6/bin/qmltestrunner -input tests/tst_dock_model.qml`
-for the delegate and pin order tests.
+for the delegate and pin order tests. The Dock name popup is covered by
+`tests/test_dock_name_popup.py`, which checks that the label is an anchored
+Quickshell `PopupWindow` instead of a clipped in-surface rectangle, and by
+`tests/tst_dock_name_popup.qml`, which checks its placement for every Dock edge.
