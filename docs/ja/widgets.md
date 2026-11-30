@@ -68,6 +68,21 @@ argvus config dock-theme remove user-harbor
 argvus config dock-reset
 ```
 
+新しいインストールでは、これらのアプリケーションが既定でドックにピン留めされます：
+
+- ARGVUS System Monitor
+- ARGVUS Launcher
+- ARGVUS Control Center
+- ARGVUS Calculator
+- ARGVUS Wallpapers
+- ARGVUS Clock
+- ARGVUS Focus
+- ARGVUS Disk Usage Analyzer
+- ARGVUS Theme Selector
+- ARGVUS Layout Mode
+
+Clipboard と Devices のドックレットは既定で有効です。
+
 `harbor.json`
 
 ```json

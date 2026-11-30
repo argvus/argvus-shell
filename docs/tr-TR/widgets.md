@@ -83,6 +83,21 @@ argvus config dock-theme remove user-harbor
 argvus config dock-reset
 ```
 
+Yeni kurulumlarda bu uygulamalar Dock'a varsayılan olarak sabitlenir:
+
+- ARGVUS System Monitor
+- ARGVUS Launcher
+- ARGVUS Control Center
+- ARGVUS Calculator
+- ARGVUS Wallpapers
+- ARGVUS Clock
+- ARGVUS Focus
+- ARGVUS Disk Usage Analyzer
+- ARGVUS Theme Selector
+- ARGVUS Layout Mode
+
+Clipboard ve Devices docklet'leri varsayılan olarak etkindir.
+
 `harbor.json`
 
 ```json

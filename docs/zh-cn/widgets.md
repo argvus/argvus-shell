@@ -68,6 +68,21 @@ argvus config dock-theme remove user-harbor
 argvus config dock-reset
 ```
 
+全新安装时，这些应用程序默认固定在程序坞中：
+
+- ARGVUS System Monitor
+- ARGVUS Launcher
+- ARGVUS Control Center
+- ARGVUS Calculator
+- ARGVUS Wallpapers
+- ARGVUS Clock
+- ARGVUS Focus
+- ARGVUS Disk Usage Analyzer
+- ARGVUS Theme Selector
+- ARGVUS Layout Mode
+
+Clipboard 和 Devices 挂件默认启用。
+
 `harbor.json`
 
 ```json

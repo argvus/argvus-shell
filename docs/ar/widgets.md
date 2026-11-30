@@ -79,6 +79,21 @@ argvus config dock-theme remove user-harbor
 argvus config dock-reset
 ```
 
+في التثبيت الجديد، يتم تثبيت هذه التطبيقات في الشريط افتراضيًا:
+
+- ARGVUS System Monitor
+- ARGVUS Launcher
+- ARGVUS Control Center
+- ARGVUS Calculator
+- ARGVUS Wallpapers
+- ARGVUS Clock
+- ARGVUS Focus
+- ARGVUS Disk Usage Analyzer
+- ARGVUS Theme Selector
+- ARGVUS Layout Mode
+
+يتم تمكين docklet الخاص بـ Clipboard و docklet الخاص بـ Devices افتراضيًا.
+
 `harbor.json`
 
 ```json

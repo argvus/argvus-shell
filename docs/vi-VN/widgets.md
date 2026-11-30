@@ -81,6 +81,21 @@ argvus config dock-theme remove user-harbor
 argvus config dock-reset
 ```
 
+Trong cài đặt mới, các ứng dụng này được ghim vào Dock theo mặc định:
+
+- ARGVUS System Monitor
+- ARGVUS Launcher
+- ARGVUS Control Center
+- ARGVUS Calculator
+- ARGVUS Wallpapers
+- ARGVUS Clock
+- ARGVUS Focus
+- ARGVUS Disk Usage Analyzer
+- ARGVUS Theme Selector
+- ARGVUS Layout Mode
+
+Các docklet Clipboard và Devices được bật theo mặc định.
+
 `harbor.json`
 
 ```json

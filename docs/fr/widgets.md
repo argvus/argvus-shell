@@ -67,6 +67,21 @@ argvus config dock-theme remove user-harbor
 argvus config dock-reset
 ```
 
+Lors d'une nouvelle installation, ces applications sont épinglées au Dock par défaut :
+
+- ARGVUS System Monitor
+- ARGVUS Launcher
+- ARGVUS Control Center
+- ARGVUS Calculator
+- ARGVUS Wallpapers
+- ARGVUS Clock
+- ARGVUS Focus
+- ARGVUS Disk Usage Analyzer
+- ARGVUS Theme Selector
+- ARGVUS Layout Mode
+
+Les docklets Clipboard et Devices sont activés par défaut.
+
 `harbor.json`
 
 ```json

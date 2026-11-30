@@ -85,6 +85,21 @@ argvus config dock-theme remove user-harbor
 argvus config dock-reset
 ```
 
+Pada instalasi baru, aplikasi ini sudah disematkan di Dock secara default:
+
+- ARGVUS System Monitor
+- ARGVUS Launcher
+- ARGVUS Control Center
+- ARGVUS Calculator
+- ARGVUS Wallpapers
+- ARGVUS Clock
+- ARGVUS Focus
+- ARGVUS Disk Usage Analyzer
+- ARGVUS Theme Selector
+- ARGVUS Layout Mode
+
+Docklet Clipboard dan Devices diaktifkan secara default.
+
 `harbor.json`
 
 ```json

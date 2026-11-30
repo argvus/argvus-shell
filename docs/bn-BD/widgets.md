@@ -81,6 +81,21 @@ argvus config dock-theme remove user-harbor
 argvus config dock-reset
 ```
 
+নতুন ইনস্টলে এই অ্যাপগুলো ডকে ডিফল্ট হিসেবে পিন করা থাকে:
+
+- ARGVUS System Monitor
+- ARGVUS Launcher
+- ARGVUS Control Center
+- ARGVUS Calculator
+- ARGVUS Wallpapers
+- ARGVUS Clock
+- ARGVUS Focus
+- ARGVUS Disk Usage Analyzer
+- ARGVUS Theme Selector
+- ARGVUS Layout Mode
+
+Clipboard ও Devices ডকলেটগুলো ডিফল্টভাবে সক্রিয় থাকে।
+
 `harbor.json`
 
 ```json

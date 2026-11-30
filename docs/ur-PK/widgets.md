@@ -85,6 +85,21 @@ argvus config dock-theme remove user-harbor
 argvus config dock-reset
 ```
 
+نئی تنصیب میں یہ ایپلیکیشنز ڈاک میں بطورِ طبعی پن کی جاتی ہیں:
+
+- ARGVUS System Monitor
+- ARGVUS Launcher
+- ARGVUS Control Center
+- ARGVUS Calculator
+- ARGVUS Wallpapers
+- ARGVUS Clock
+- ARGVUS Focus
+- ARGVUS Disk Usage Analyzer
+- ARGVUS Theme Selector
+- ARGVUS Layout Mode
+
+Clipboard اور Devices ڈاکلیٹ بطورِ طبعی فعال ہوتے ہیں۔
+
 `harbor.json`
 
 ```json
