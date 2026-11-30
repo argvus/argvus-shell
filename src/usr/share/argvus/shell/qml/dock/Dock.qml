@@ -605,8 +605,11 @@ Scope {
                             if (moveHere) {
                                 root.keyboardActive = false;
                                 Quickshell.execDetached(["argvus", "windows", "move-here", window.address, panel.modelData.name]);
+                                playBounce();
                             } else {
                                 root.action(window.minimized ? "restore" : toggle ? "toggle" : "activate", window.address);
+                                if (!toggle || window.minimized || !window.active)
+                                    playBounce();
                             }
                         }
                         function showWindows(): void {
@@ -810,6 +813,29 @@ Scope {
                                 else pickerDelay.stop()
                             }
                         }
+                        z: hover.hovered ? 100 : 0
+                        Rectangle {
+                            id: itemNamePopup
+                            visible: hover.hovered && dock.openPopups === 0 && !dock.draggingPin
+                            width: Math.min(nameLabel.implicitWidth + 16, panel.modelData.width - 16)
+                            height: nameLabel.implicitHeight + 10
+                            x: panel.vertical ? (panel.atLeft ? item.width + 6 : -width - 6) : (item.width - width) / 2
+                            y: panel.vertical ? (item.height - height) / 2 : (panel.atTop ? item.height + 6 : -height - 6)
+                            z: 1000
+                            radius: root.presentation.elementRadius ?? 4
+                            color: root.palette.popup ?? Panel.Theme.bg
+                            border.color: root.palette.border ?? Panel.Theme.borderStrong
+                            Text {
+                                id: nameLabel
+                                anchors.centerIn: parent
+                                width: Math.min(implicitWidth, panel.modelData.width - 32)
+                                text: item.label + (item.windows.length > 1 ? " (" + item.windows.length + ")" : "")
+                                color: root.palette.foreground ?? Panel.Theme.fgText
+                                font.family: Panel.Theme.monoFontFamily
+                                font.pixelSize: Panel.Theme.monoFontSize
+                                elide: Text.ElideRight
+                            }
+                        }
                         Timer {
                             id: pickerDelay
                             interval: root.preferences.picker_delay ?? 450
@@ -836,18 +862,6 @@ Scope {
                                 }
                                 root.savePinOrder(ApplicationModel.movePin(root.pins, item.desktopId, destination));
                             }
-                        }
-                        ToolTip {
-                            id: itemTooltip
-                            visible: hover.hovered && dock.openPopups === 0 && !dock.draggingPin
-                            text: item.label + (item.windows.length > 1 ? " (" + item.windows.length + ")" : "")
-                            popupType: Popup.Window
-                            font.family: Panel.Theme.monoFontFamily
-                            font.pixelSize: Panel.Theme.monoFontSize
-                            x: panel.vertical ? (panel.atLeft ? item.width + 4 : -width - 4) : (item.width - width) / 2
-                            y: panel.vertical ? (item.height - height) / 2 : (panel.atTop ? item.height + 4 : -height - 4)
-                            palette.toolTipBase: root.palette.popup ?? Panel.Theme.bg
-                            palette.toolTipText: root.palette.foreground ?? Panel.Theme.fgText
                         }
                         TapHandler {
                             id: tap

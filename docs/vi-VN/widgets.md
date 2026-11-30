@@ -67,6 +67,8 @@ Danh sách cập nhật mỗi giây và hiển thị năm tiến trình có tổ
 
 **ARGVUS Dock** · **Super+Alt+D** · Hiện và chuyển tiêu điểm đến Dock
 
+Di chuột lên biểu tượng ứng dụng để xem tên. Khi nhấp để mở hoặc hiển thị ứng dụng, biểu tượng sẽ nảy lên.
+
 ### ARGVUS Dock Settings
 
 Nhấp chuột phải vào nền Dock để mở cài đặt. Chọn cạnh màn hình, căn chỉnh và giao diện. Chế độ luôn hiện dành chỗ cho kích thước biểu tượng thông thường, khoảng đệm và lề ngoài. Hiệu ứng phóng đại dùng vùng bổ sung. Chế độ tự ẩn và ẩn khi chồng lấp không dành chỗ. Đặt lại tùy chọn vẫn giữ các ứng dụng đã ghim và thứ tự.

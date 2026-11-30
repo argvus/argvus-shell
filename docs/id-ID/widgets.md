@@ -71,6 +71,8 @@ Daftar diperbarui setiap detik dan menampilkan lima proses dengan jumlah persent
 
 **ARGVUS Dock** · **Super+Alt+D** · Tampilkan dan fokuskan Dock
 
+Arahkan kursor ke ikon aplikasi untuk melihat namanya. Saat ikon diklik untuk membuka atau menampilkan aplikasi, ikon akan memantul.
+
 ### ARGVUS Dock Settings
 
 Klik kanan latar Dock untuk membuka pengaturan. Pilih tepi layar, perataan, dan tema. Mode selalu terlihat menyediakan ruang untuk ukuran ikon normal beserta bantalan dan margin luar. Pembesaran memakai area tambahan. Sembunyi otomatis dan kebijakan tumpang tindih tidak mencadangkan ruang. Mengatur ulang preferensi mempertahankan aplikasi tersemat dan urutannya.

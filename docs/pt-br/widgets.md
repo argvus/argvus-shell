@@ -65,6 +65,8 @@ A seção de processos atualiza a cada segundo e mostra os cinco processos com a
 
 No modo Floating Windows, o host compartilhado apresenta a ARGVUS Dock. **Super+Alt+D** revela a Dock e transfere o foco do teclado. O nome legado do serviço continua sendo o contrato de ativação.
 
+Passe o mouse sobre um ícone de aplicativo para ver seu nome. Ao clicar para abrir ou mostrar o aplicativo, o ícone salta.
+
 ### ARGVUS Dock Settings
 
 Clique com o botão direito no fundo da Dock para abrir as configurações. Escolha a borda, o alinhamento e o tema. Sempre visível reserva a dimensão normal dos ícones, o preenchimento e a margem externa. A ampliação usa uma área adicional da superfície. A ocultação automática e as políticas de sobreposição reservam zero. Restaurar as preferências preserva os aplicativos fixados e sua ordem.

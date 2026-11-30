@@ -65,6 +65,8 @@ A secção de processos é atualizada a cada segundo e apresenta os cinco proces
 
 **ARGVUS Dock** · **Super+Alt+D** · Mostrar e focar a Dock
 
+Passe o cursor sobre um ícone de aplicação para ver o nome. Ao clicar para abrir ou mostrar a aplicação, o ícone salta.
+
 ### ARGVUS Dock Settings
 
 Clique com o botão direito no fundo da Dock para abrir as definições. Escolha a extremidade, o alinhamento e o tema. Sempre visível reserva a dimensão normal dos ícones, o espaço interior e a margem exterior. A ampliação utiliza uma área adicional da superfície. A ocultação automática e as políticas de sobreposição reservam zero. Repor as preferências mantém as aplicações afixadas e a sua ordem.

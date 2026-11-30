@@ -54,6 +54,8 @@ La sezione dei processi si aggiorna ogni secondo e mostra i cinque processi con 
 
 **ARGVUS Dock** · **Super+Alt+D** · Mostra il Dock e sposta il focus
 
+Passa il puntatore su un’icona per vedere il nome dell’applicazione. Quando fai clic per aprire o mostrare un’applicazione, l’icona rimbalza.
+
 ### ARGVUS Dock Settings
 
 Fare clic destro sullo sfondo del Dock per aprire le impostazioni. Scegliere bordo, allineamento e tema. Sempre visibile riserva la dimensione normale delle icone con spaziatura interna e margine esterno. Lo zoom usa un’area aggiuntiva. Le modalità di scomparsa automatica e sovrapposizione non riservano spazio. Il ripristino conserva le applicazioni fissate e il loro ordine.

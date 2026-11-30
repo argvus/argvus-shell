@@ -67,6 +67,8 @@ Processes refreshes every second and shows the five processes with the highest s
 
 In Floating Windows, the shared host presents the ARGVUS Dock. **Super+Alt+D** reveals it and transfers keyboard focus. The legacy service name remains the activation contract.
 
+Hover over an application icon to see its name. Clicking an icon to open or show an application makes the icon bounce.
+
 ### ARGVUS Dock Settings
 
 Right-click the Dock background to open Dock Settings. Choose an edge, alignment and theme. Always Visible reserves the normal icon depth with padding and outer margin. Magnification expands into a separate surface area. Auto Hide and overlap policies reserve zero. Resetting preferences keeps the pins in their original order.

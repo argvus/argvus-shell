@@ -54,6 +54,8 @@ Die Prozessliste wird jede Sekunde aktualisiert und zeigt die fünf Prozesse mit
 
 **ARGVUS Dock** · **Super+Alt+D** · Dock anzeigen und fokussieren
 
+Bewegen Sie den Mauszeiger über ein Anwendungssymbol, um den Namen zu sehen. Beim Klicken zum Öffnen oder Anzeigen der Anwendung springt das Symbol.
+
 ### ARGVUS Dock Settings
 
 Ein Rechtsklick auf den Dock-Hintergrund öffnet die Einstellungen. Wählen Sie Bildschirmkante, Ausrichtung und Thema. Immer sichtbar reserviert die normale Symbolgröße einschließlich Innen- und Außenabstand. Die Vergrößerung nutzt einen zusätzlichen Bereich. Automatisches Ausblenden und Überlappungsregeln reservieren keinen Platz. Beim Zurücksetzen bleiben angeheftete Anwendungen und ihre Reihenfolge erhalten.
