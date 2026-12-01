@@ -98,3 +98,9 @@ Focus y Clock se integran en la barra de tareas de forma predeterminada. Pasa el
 El calendario integrado tiene una cuadrícula mensual compacta, una agenda lateral en pantallas anchas y accesos directos con iconos. Los ajustes permanecen abiertos durante tres segundos al entrar y mientras esté abierta la lista de idiomas.
 
 Al minimizar una ventana en el modo Floating Windows, su espacio de trabajo original sigue disponible como botón en la barra de tareas del monitor de origen.
+
+## Generador de contraseñas
+
+Utilidades · Agentes de IA · `argvus password-generator` · `Super + Shift + P`
+
+Control Center → Apariencia → Barra de tareas → Iconos → Módulos opcionales → Generador de contraseñas · `/taskbar/icons/password_generator_enabled` = `true`

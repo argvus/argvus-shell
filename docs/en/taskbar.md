@@ -103,3 +103,9 @@ Focus, Clock, and Calendar open as Morphing panels from the Taskbar. Hover over 
 The embedded calendar uses a compact month grid, an agenda beside it on wider displays, and icon shortcuts for calendar actions. Settings stays open for three seconds during the transition and while the language list is open.
 
 When a window is minimized in Floating Windows mode, its original workspace remains available as a taskbar button on the monitor where the window came from.
+
+## Password Generator
+
+Utilities · AI Agents · `argvus password-generator` · `Super + Shift + P`
+
+Control Center → Appearance → Taskbar → Icons → Optional modules → Password Generator · `/taskbar/icons/password_generator_enabled` = `true`

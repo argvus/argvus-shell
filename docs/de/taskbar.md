@@ -100,3 +100,9 @@ Focus und Clock sind standardmäßig in die Taskbar integriert. Bewege den Mausz
 Der integrierte Kalender bietet ein kompaktes Monatsraster, eine seitliche Agenda auf breiten Bildschirmen und Symbole für Kalenderaktionen. Die Einstellungen bleiben beim Wechsel drei Sekunden lang und bei geöffneter Sprachauswahl geöffnet.
 
 Wenn ein Fenster im Modus „Floating Windows“ minimiert wird, bleibt sein ursprünglicher Arbeitsbereich als Schaltfläche in der Taskleiste des ursprünglichen Monitors verfügbar.
+
+## Passwortgenerator
+
+Dienstprogramme · KI-Agenten · `argvus password-generator` · `Super + Shift + P`
+
+Control Center → Erscheinungsbild → Taskleiste → Symbole → Optionale Module → Passwortgenerator · `/taskbar/icons/password_generator_enabled` = `true`

@@ -100,3 +100,9 @@ Focus e Clock sono integrati nella barra delle applicazioni per impostazione pre
 Il calendario integrato presenta una griglia mensile compatta, un’agenda laterale sugli schermi più ampi e scorciatoie con icone. Le impostazioni restano aperte per tre secondi quando si accede alla pagina e finché è visibile l’elenco delle lingue.
 
 Quando una finestra viene minimizzata in modalità Floating Windows, il suo workspace originale rimane disponibile come pulsante nella taskbar del monitor di origine.
+
+## Generatore di password
+
+Utilità · Agenti dell'intelligenza artificiale · `argvus password-generator` · `Super + Shift + P`
+
+Control Center → Aspetto → Barra delle applicazioni → Icone → Moduli opzionali → Generatore di password · `/taskbar/icons/password_generator_enabled` = `true`

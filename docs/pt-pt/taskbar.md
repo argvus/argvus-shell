@@ -103,3 +103,9 @@ Focus e Clock estão integrados na Taskbar por predefinição. Passe o ponteiro 
 O calendário integrado tem uma grelha mensal compacta, agenda lateral em ecrãs mais largos e ícones de atalho para as ações do calendário. As definições ficam abertas por três segundos durante a transição e enquanto a lista de idiomas estiver aberta.
 
 Ao minimizar uma janela no modo Floating Windows, o workspace de origem continua disponível como botão na taskbar do monitor onde a janela estava.
+
+## Gerador de Palavras-passe
+
+Utilitários · Agentes AI · `argvus password-generator` · `Super + Shift + P`
+
+Control Center → Aparência → Barra de tarefas → Ícones → Módulos opcionais → Gerador de Palavras-passe · `/taskbar/icons/password_generator_enabled` = `true`

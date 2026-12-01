@@ -98,3 +98,9 @@ Focus와 Clock은 기본적으로 작업 표시줄에 내장됩니다. 시간 �
 내장 캘린더에는 간결한 월간 그리드와 아이콘 바로 가기가 있으며, 넓은 화면에서는 일정이 옆에 표시됩니다. 설정 화면은 전환 후 3초 동안과 언어 목록이 열려 있는 동안 유지됩니다.
 
 Floating Windows 모드에서 창을 최소화해도 원래 작업 공간은 해당 창이 있던 모니터의 작업 표시줄 버튼으로 계속 표시됩니다.
+
+## 비밀번호 생성기
+
+유용 · AI 에이전트 · `argvus password-generator` · `Super + Shift + P`
+
+Control Center → 모양 → 작업 표시줄 → 아이콘 → 선택적 모듈 → 비밀번호 생성기 · `/taskbar/icons/password_generator_enabled` = `true`

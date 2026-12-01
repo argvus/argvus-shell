@@ -30,6 +30,7 @@ Scope {
 		expander: { sizeOffset: 0, left: 0, right: 0, top: 0, bottom: 0 },
 		mode: { sizeOffset: -4, left: 4, right: 4, top: 0, bottom: 0 },
 		ai_agents: { sizeOffset: -3, left: 2, right: 2, top: 0, bottom: 0 },
+		password_generator: { sizeOffset: -3, left: 2, right: 2, top: 0, bottom: 0 },
 		projects: { sizeOffset: -3, left: 2, right: 2, top: 0, bottom: 0 },
 		notifications: { sizeOffset: -2, left: 2, right: 2, top: 0, bottom: 0 },
 		removable_devices: { sizeOffset: -2, left: 1, right: 1, top: 0, bottom: 0 },
@@ -224,6 +225,7 @@ Scope {
             + "if [ \"$agent\" != /usr/bin/argvus-ai ]; then argvus-ai status --check || exit 1; fi; "
             + "exec argvus-ai status"], interval: 5, json: true,
           toggleCommand: ["env", "ARGVUS_AI_MANAGED_MENU=1", "argvus-ai", "menu"] },
+        { id: "password_generator", label: "󰌉", left: ["argvus", "password-generator"] },
         { id: "notifications", command: ["argvus", "notifications", "taskbar", "--follow"],
           stream: true, json: true, fallbackCommand: [script("notifications")],
           left: ["argvus", "notifications", "dnd", "toggle"] },
@@ -1071,6 +1073,7 @@ Scope {
 
                     UtilityButton { providerId: "mode" }
                     UtilityButton { providerId: "ai_agents" }
+                    UtilityButton { providerId: "password_generator" }
 
                     StyledButton {
                         id: projectsButton

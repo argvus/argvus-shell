@@ -109,3 +109,9 @@ The taskbar Control Panel button, the shortcut, and the IPC command open the int
 مرّر المؤشر فوق مؤشر Focus لفتح لوحة Focus Morphing المدمجة. تُغلق بعد خمس ثوانٍ من مغادرة المؤشر لكل من المؤشر واللوحة، ويظل النقر على المؤشر يبدّل حالة اللوحة.
 
 عند تصغير نافذة في وضع النوافذ العائمة، يبقى زر مساحة العمل الأصلية متاحًا في شريط المهام على الشاشة التي كانت النافذة عليها.
+
+## مولّد كلمات المرور
+
+المنافع · AIالعميلات · `argvus password-generator` · `Super + Shift + P`
+
+Control Center → الإفادات → Taskbar → Icons → الوحدات الاختيارية → مولّد كلمات المرور · `/taskbar/icons/password_generator_enabled` = `true`

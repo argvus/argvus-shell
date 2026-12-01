@@ -113,3 +113,9 @@ Kalender terintegrasi memiliki kisi bulanan ringkas, agenda di samping pada laya
 Arahkan penunjuk ke indikator Focus untuk membuka panel Focus Morphing yang tertanam. Panel tertutup lima detik setelah penunjuk meninggalkan indikator dan panel; klik indikator tetap dapat menampilkan atau menyembunyikannya.
 
 Saat jendela diminimalkan dalam mode Floating Windows, ruang kerja asalnya tetap tersedia sebagai tombol di taskbar monitor asal.
+
+## Pembuat Kata Sandi
+
+Utilitas · Agen · `argvus password-generator` · `Super + Shift + P`
+
+Control Center → Penampilan → Taskbar → Ikon → Modul opsional → Pembuat Kata Sandi · `/taskbar/icons/password_generator_enabled` = `true`

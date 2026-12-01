@@ -109,3 +109,9 @@ Focus và Clock được tích hợp sẵn vào thanh tác vụ. Di chuột qua 
 Lịch tích hợp có lưới tháng gọn, chương trình bên cạnh trên màn hình rộng và lối tắt có biểu tượng cho các thao tác lịch. Phần cài đặt vẫn mở trong ba giây sau khi chuyển trang và trong suốt thời gian danh sách ngôn ngữ đang mở.
 
 Khi thu nhỏ cửa sổ ở chế độ Floating Windows, không gian làm việc ban đầu vẫn có thể được mở bằng nút trên thanh tác vụ của màn hình chứa cửa sổ đó.
+
+## Trình tạo mật khẩu
+
+Tiện ích · Đặc vụ · `argvus password-generator` · `Super + Shift + P`
+
+Control Center → Diện mạo → Thanh tác vụ → Biểu tượng → Mô- đun tùy chọn → Trình tạo mật khẩu · `/taskbar/icons/password_generator_enabled` = `true`

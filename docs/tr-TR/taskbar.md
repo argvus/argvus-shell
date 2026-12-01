@@ -109,3 +109,9 @@ Focus ve Clock varsayılan olarak görev çubuğuna yerleşiktir. Clock’u açm
 Yerleşik takvimde kompakt bir aylık ızgara, geniş ekranlarda yan tarafta gündem ve takvim işlemleri için simgeli kısayollar bulunur. Ayarlar, geçişten sonra üç saniye boyunca ve dil listesi açık kaldığı sürece açık kalır.
 
 Floating Windows modunda bir pencere küçültüldüğünde, kaynak çalışma alanı pencerenin bulunduğu monitördeki görev çubuğunda düğme olarak kullanılabilir kalır.
+
+## Parola Üretici
+
+Utilities · AI Agents · `argvus password-generator` · `Super + Shift + P`
+
+Control Center → Görünüm görünümü → Taskbar → Icons → Seçmeli modüller → Parola Üretici · `/taskbar/icons/password_generator_enabled` = `true`

@@ -100,3 +100,9 @@ Focus et Clock sont intégrés à la barre des tâches par défaut. Survolez l�
 Le calendrier intégré propose une grille mensuelle compacte, un agenda latéral sur les écrans larges et des raccourcis avec icônes. Les paramètres restent ouverts pendant trois secondes à leur ouverture et tant que la liste des langues est affichée.
 
 Lorsqu’une fenêtre est réduite en mode Floating Windows, son espace de travail d’origine reste accessible depuis un bouton de la barre des tâches sur son moniteur d’origine.
+
+## Générateur de mots de passe
+
+Utilitaires · Agents IA · `argvus password-generator` · `Super + Shift + P`
+
+Control Center → Apparence → Barre des tâches → Icônes → Modules optionnels → Générateur de mots de passe · `/taskbar/icons/password_generator_enabled` = `true`

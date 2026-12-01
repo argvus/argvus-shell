@@ -18,7 +18,8 @@ Scope {
         update_status: "updates", mode: "window_mode", bluetooth: "bluetooth",
         notifications: "notifications", removable_devices: "taskbar_removable_devices",
         recording: "taskbar_recording", focus: "taskbar_focus_icon", keep_awake: "keep_awake",
-        network: "network", clipboard: "taskbar_clipboard", ai_agents: "taskbar_ai_agents"
+        network: "network", clipboard: "taskbar_clipboard", ai_agents: "taskbar_ai_agents",
+        password_generator: "taskbar_password_generator"
     })
 
     readonly property var values: {

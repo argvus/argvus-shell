@@ -97,3 +97,9 @@ Focus 和 Clock 默认内嵌在任务栏中。将指针悬停在时间上即可�
 内嵌日历使用紧凑的月视图，在宽屏上将日程显示在侧边，并为日历操作提供图标快捷按钮。 进入设置后的三秒内，以及语言列表打开期间，设置面板会保持开启。
 
 在 Floating Windows 模式下最小化窗口后，其原工作区仍会作为按钮显示在窗口原先所在显示器的任务栏上。
+
+## 密码生成器
+
+公用事业 · AI 代理 · `argvus password-generator` · `Super + Shift + P`
+
+Control Center → 外观 → 任务栏 → 图标 → 可选模块 → 密码生成器 · `/taskbar/icons/password_generator_enabled` = `true`

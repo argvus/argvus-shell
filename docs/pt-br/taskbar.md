@@ -103,3 +103,9 @@ Focus, Clock e Calendar são abertos como painéis Morphing pela Taskbar. Passe 
 O calendário integrado tem uma grade mensal compacta, agenda lateral em telas mais largas e ícones de atalho para as ações do calendário. As configurações ficam abertas por três segundos durante a transição e enquanto a lista de idiomas estiver aberta.
 
 Ao minimizar uma janela no modo Floating Windows, o workspace de origem continua disponível como botão na taskbar do monitor onde a janela estava.
+
+## Gerador de Senhas
+
+Utilitários · Agentes de IA · `argvus password-generator` · `Super + Shift + P`
+
+Control Center → Aparência → Barra de tarefas → Ícones → Módulos opcionais → Gerador de Senhas · `/taskbar/icons/password_generator_enabled` = `true`
