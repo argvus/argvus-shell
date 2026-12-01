@@ -235,10 +235,13 @@ Item {
         if (button.hovered && button.visible) {
             closeDelay.stop();
             candidate = button;
-            if (opening && button.styleKey !== "projects")
+            if (opening && !["clock", "projects"].includes(button.styleKey))
                 target = button;
-            else
+            else {
+                if (button.styleKey === "clock")
+                    opening = false;
                 openDelay.restart();
+            }
         } else {
             if (candidate === button) {
                 openDelay.stop();
@@ -270,7 +273,7 @@ Item {
 
     Timer {
         id: openDelay
-        interval: 120
+        interval: root.candidate?.styleKey === "clock" ? 60 : 120
         onTriggered: {
             if (root.candidate?.hovered && root.candidate.visible) {
                 if (root.candidate.styleKey === "sidebar") {

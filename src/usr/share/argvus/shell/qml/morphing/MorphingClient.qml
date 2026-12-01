@@ -109,8 +109,8 @@ Item {
 
     Component.onCompleted: {
         Quickshell.execDetached(["argvus", command, "--morphing-session"])
-        retry.start()
         startupTimeout.start()
+        socket.connected = true
     }
 
     Socket {
@@ -138,7 +138,7 @@ Item {
     }
     Timer {
         id: retry
-        interval: 150
+        interval: root.command === "clock" ? 50 : 150
         repeat: true
         onTriggered: if (!socket.connected) socket.connected = true
     }

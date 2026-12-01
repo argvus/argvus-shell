@@ -542,7 +542,9 @@ Scope {
                     && Date.now() - morph.lastCalendarDismissal < 400)
                     return true;
                 if (morph.panelOpen && morph.panelKind === kind) {
-                    if (kind === "clock" && takeFocus && !morph.takePanelFocus) {
+                    if (kind === "clock" && !takeFocus)
+                        return true;
+                    if (kind === "clock" && !morph.takePanelFocus) {
                         morph.activatePanelKeyboard();
                         morph.requestPage(page);
                         return true;

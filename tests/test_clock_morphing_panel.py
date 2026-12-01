@@ -17,6 +17,19 @@ class ClockMorphingPanelTests(unittest.TestCase):
     def setUpClass(cls):
         cls.source = PANEL.read_text()
 
+    def test_clock_hover_uses_short_delay_even_after_another_tooltip(self):
+        host = PANEL.with_name("MorphingTooltipHost.qml").read_text()
+        self.assertIn('interval: root.candidate?.styleKey === "clock" ? 60 : 120', host)
+        self.assertIn('if (opening && !["clock", "projects"].includes(button.styleKey))', host)
+
+    def test_clock_client_attempts_connection_before_waiting_for_retry(self):
+        client = PANEL.with_name("MorphingClient.qml").read_text()
+        startup = client.split("Component.onCompleted: {", 1)[1].split("}", 1)[0]
+        self.assertIn("socket.connected = true", startup)
+        self.assertNotIn("retry.start()", startup)
+        self.assertIn("onError:", client)
+        self.assertIn("retry.start()", client)
+
     def test_summary_cards_keep_content_without_navigation_buttons(self):
         overview_start = self.source.index(
             'GridLayout {\n                visible: root.page === "clock"'
