@@ -69,8 +69,11 @@ power_menu() {
 term_exec() {
   _class="$1"
   _profile="$2"
-  shift 2
-  exec argvus tui-terminal --class "$_class" --term kitty --profile "$_profile" -- "$@"
+  _title="$3"
+  _tab_title="$4"
+  shift 4
+  exec argvus tui-terminal --class "$_class" --term kitty --profile "$_profile" \
+    --title "$_title" --tab-title "$_tab_title" -- "$@"
 }
 
 sidebar_toggle() {
@@ -83,20 +86,20 @@ case $1 in
     argvus --calendar
     ;;
   --mem)
-    term_exec argvus-taskbar-mem taskbar-monitor --title "$(argvus_tr taskbar monitor.memory.title)" argvus --system-monitor --panel --mem
+    term_exec argvus-taskbar-mem taskbar-monitor "$(argvus_tr taskbar monitor.memory.window_title)" "$(argvus_tr taskbar monitor.memory.title)" argvus --system-monitor --panel --mem
     ;;
   --cpu)
-    term_exec argvus-taskbar-cpu taskbar-monitor --title "$(argvus_tr taskbar monitor.cpu.title)" argvus --system-monitor --panel --cpu
+    term_exec argvus-taskbar-cpu taskbar-monitor "$(argvus_tr taskbar monitor.cpu.window_title)" "$(argvus_tr taskbar monitor.cpu.title)" argvus --system-monitor --panel --cpu
     ;;
   --cpu-temp)
     if argvus widget-telemetry block cpu-temp --available; then
-      term_exec cpu-temp-popup taskbar-monitor --title "$(argvus_tr taskbar prompt.press_q_to_close)" argvus sensors
+      term_exec cpu-temp-popup taskbar-monitor "$(argvus_tr taskbar monitor.temperature.window_title)" "$(argvus_tr taskbar prompt.press_q_to_close)" argvus sensors
     fi
     go_workspace "$CURRENT_WS"
     ;;
   --gpu-temp)
     if argvus widget-telemetry block gpu --available; then
-      term_exec gpu-temp-popup taskbar-monitor --title "$(argvus_tr taskbar prompt.press_q_to_close)" argvus --system-monitor --panel --gpu
+      term_exec gpu-temp-popup taskbar-monitor "$(argvus_tr taskbar monitor.gpu.window_title)" "$(argvus_tr taskbar prompt.press_q_to_close)" argvus --system-monitor --panel --gpu
     fi
     go_workspace "$CURRENT_WS"
     ;;

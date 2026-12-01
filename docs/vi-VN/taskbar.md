@@ -17,6 +17,13 @@ Clicking **Memory** or **CPU** opens
 
 bên trong bảng điều khiển màn hình ARGVUS theo chủ đề, với tiêu đề `btop` và chân trang `ARGVUS`. Tab Kitty phía dưới hiển thị gợi ý `Esc Close` đã bản địa hóa. Nhấn `Press q to close` hoặc `q` để đóng. Mô-đun nhiệt độ CPU mở ra phần tổng quan `Esc` trực tiếp, được nhóm theo chip. Mô-đun nhiệt độ GPU xuất hiện khi có sẵn GPU được hỗ trợ và `argvus sensors`; nó hiển thị nhiệt độ GPU cao nhất có thể quy cho hoặc `btop` `N/A` và việc nhấp vào nó sẽ mở các bảng btop chỉ dành cho GPU trong cùng một khung theo chủ đề. btop hỗ trợ tối đa sáu hộp GPU. Số liệu NVIDIA cần hỗ trợ GPU và số liệu NVML, AMD cần ROCm SMI và số liệu Intel cần giao diện sysfs có thể đọc được. Nhiệt độ GPU chỉ được hiển thị khi hệ thống hiển thị kết quả đọc được liên kết với thiết bị đó; Intel nhiệt độ không có sẵn từ btop 1.4.7. Khi btop không thể hiển thị hộp GPU do thiếu hỗ trợ hoặc nhà cung cấp, bảng ARGVUS sẽ báo cáo rằng không có số liệu. ARGVUS không thay đổi quyền của hệ thống.
 
+**Tiêu đề cửa sổ giám sát**
+
+- `ARGVUS Memory Monitor`
+- `ARGVUS Processor Monitor`
+- `ARGVUS GPU Monitor`
+- `ARGVUS Temperature Monitor`
+
 ## Vị trí và khoảng cách
 
 Vị trí mặc định là cạnh trên trong chế độ dock. Trung tâm điều khiển hiển thị vị trí thanh tác vụ và lề thanh tác vụ/vỏ dưới **Appearance → Taskbar → Position** và **Spaces**, và nhóm tiện ích dưới **Appearance → Taskbar → Icons**. Trạng thái bố cục lưu giữ các lề độc lập ở trên, trái, phải và dưới. Chế độ dính mặc định lề dưới là `2` và giữ thanh gần cạnh; Chế độ giãn cách sử dụng lề vỏ `18` đơn vị mặc định.

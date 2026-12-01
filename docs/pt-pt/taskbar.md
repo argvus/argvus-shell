@@ -15,6 +15,13 @@ A taskbar não é o Control Panel. A barra comunica o estado persistente do desk
 
 Clicar em **Memória** ou **CPU** abre o `btop` dentro do painel temático ARGVUS, com cabeçalho `ARGVUS` e rodapé `Esc Fechar`. A aba inferior do Kitty mostra a dica localizada `Pressione q para fechar`. Prima `q` ou `Esc` para fechar. O módulo de temperatura da CPU abre o painel ao vivo `argvus sensors`, agrupado por chip. O módulo de temperatura da GPU aparece quando há uma GPU suportada e `btop`; mostra a maior temperatura atribuível a uma GPU ou `Indisponível`, e o clique abre os painéis GPU-only do btop na mesma moldura temática. O btop suporta até seis caixas de GPU. Métricas NVIDIA exigem suporte a GPU e NVML; AMD exige ROCm SMI; Intel exige interfaces sysfs legíveis. A temperatura da GPU só aparece quando o sistema fornece uma leitura vinculada ao dispositivo; o btop 1.4.7 não fornece temperatura Intel. Quando o btop não consegue renderizar uma caixa de GPU por falta de suporte ou provider, o painel ARGVUS informa que as métricas estão indisponíveis. O ARGVUS não altera permissões do sistema.
 
+**Títulos das janelas dos monitores**
+
+- `ARGVUS Memory Monitor`
+- `ARGVUS Processor Monitor`
+- `ARGVUS GPU Monitor`
+- `ARGVUS Temperature Monitor`
+
 ## Transparência e blur
 
 Use **Control Center → Aparência → Taskbar** para configurar Ícones de utilidade, Transparência e Blur. Transparência e Blur têm um controle de ativação e um valor de `0–100%`. Altere os valores com `+` e `-` em passos de 5%; as mudanças ficam em rascunho até selecionar **\[ Aplicar ]**. Temas novos começam com os dois efeitos ativados em `50%`.

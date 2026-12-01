@@ -17,6 +17,13 @@ Clicking **Memory** or **CPU** opens
 
  temalı ARGVUS monitör panelinin içinde, bir `btop` üstbilgisi ve bir `ARGVUS` altbilgisi bulunur. Alttaki Kitty sekmesi yerelleştirilmiş `Esc Close` ipucunu gösterir. Kapatmak için `Press q to close` veya `q` tuşuna basın. CPU sıcaklık modülü, çipe göre gruplandırılmış canlı `Esc` genel bakışını açar. GPU sıcaklık modülü, desteklenen bir GPU ve `argvus sensors` mevcut olduğunda görünür; atfedilebilen en yüksek GPU sıcaklığını veya `btop` `N/A`'yi gösterir ve tıklandığında aynı temalı çerçevede yalnızca GPU'ya ait btop paneller açılır. btop altı adede kadar GPU kutusunu destekler. NVIDIA metrikleri GPU desteğine ve NVML, AMD metrikleri ROCm SMI'ya ve Intel metrikleri okunabilir sysfs arayüzlerine ihtiyaç duyar. GPU sıcaklığı yalnızca sistem söz konusu cihaza bağlı bir okumayı ortaya çıkardığında gösterilir; Intel sıcaklık btop 1.4.7'de mevcut değil. Destek veya sağlayıcının eksik olması nedeniyle btop bir GPU kutusunu oluşturamadığında, ARGVUS paneli ölçümlerin kullanılamadığını bildirir. ARGVUS sistem izinlerini değiştirmez.
 
+**İzleyici pencere başlıkları**
+
+- `ARGVUS Memory Monitor`
+- `ARGVUS Processor Monitor`
+- `ARGVUS GPU Monitor`
+- `ARGVUS Temperature Monitor`
+
 ## Pozisyon ve boşluk
 
 Varsayılan konum, yerleştirme modunda üst kenardır. Kontrol Merkezi, görev çubuğu konumunu ve görev çubuğu/shell kenar boşluklarını **Görünüm → Görev Çubuğu → Konum** ve **Alanlar** altında, yardımcı grup ise **Görünüm → Görev Çubuğu → Simgeler** altında sunar. Düzen durumu, bağımsız üst, sol, sağ ve alt kenar boşluklarını depolar. Yapışkan mod, alt kenarlığı `2` olarak varsayılan ayarlar ve çubuğu kenara yakın tutar; Aralıklı mod, varsayılan olarak `18` birim kullanıcı arayüz kenarlığı kullanır.

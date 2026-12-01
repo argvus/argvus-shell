@@ -15,6 +15,13 @@ description: ARGVUS 웨이바 태스크바를 사용하세요.
 
 **Memory** 또는 **CPU**를 클릭하면 테마 ARGVUS 모니터 패널 안에 `btop`가 열리며, `ARGVUS` 헤더와 `Esc Close` 푸터가 표시됩니다. 하단 Kitty 탭에는 현지화된 `Press q to close` 힌트가 나타납니다. `q` 또는 `Esc`를 눌러 닫을 수 있습니다. CPU 온도 모듈은 칩별로 그룹화된 실시간 `argvus sensors` 개요를 엽니다. 지원되는 GPU와 `btop`가 있을 때 GPU 온도 모듈이 표시되며, 최고 GPU 온도 또는 `N/A`를 보여주고, 클릭하면 같은 테마 프레임 안에서 GPU 전용 btop 패널이 열립니다. btop은 최대 여섯 개의 GPU 박스를 지원합니다. NVIDIA 지표는 GPU 지원과 NVML이 필요하며, AMD 지표는 ROCm SMI가 필요하고, Intel 지표는 읽을 수 있는 sysfs 인터페이스가 필요합니다. GPU 온도는 시스템이 해당 장치와 연결된 값을 노출할 때만 표시되며, Intel 온도는 btop 1.4.7에서 제공되지 않습니다. btop이 지원이나 제공자가 없기 때문에 GPU 박스를 렌더링할 수 없을 때 누락된 경우, ARGVUS 패널은 메트릭을 사용할 수 없다고 보고합니다. ARGVUS는 시스템 권한을 변경하지 않습니다.
 
+**모니터 창 제목**
+
+- `ARGVUS Memory Monitor`
+- `ARGVUS Processor Monitor`
+- `ARGVUS GPU Monitor`
+- `ARGVUS Temperature Monitor`
+
 ## 위치 및 간격
 
 기본 위치는 도크 모드에서 상단 가장자리입니다. 제어 센터는 **Appearance → Taskbar → Position** 및 **Spaces**에서 작업 표시줄 위치 및 작업 표시줄/쉘 여백을 노출하며, **Appearance → Taskbar → Icons**에서 유틸리티 그룹을 노출합니다. 레이아웃 상태는 독립적인 상, 좌, 우, 하 여백을 저장합니다. 스티키 모드는 하단 여백을 `2`로 기본 설정하고 바를 가장자리 근처에 유지합니다; Spaced 모드는 기본 `18` 단위 쉘 여백을 사용합니다.

@@ -15,6 +15,13 @@ La barra de tareas no es el Panel de Control. La barra comunica el estado y la i
 
 Hacer clic en **Memoria** o **CPU** abre `btop` dentro del panel del monitor temático ARGVUS, con un encabezado `ARGVUS` y un pie de página `Esc Close`. La pestaña inferior Kitty muestra la pista localizada `Press q to close`. Presione `q` o `Esc` para cerrar. El módulo de temperatura de la CPU abre la vista general en vivo `argvus sensors`, agrupada por chip. El módulo de temperatura de la GPU aparece cuando hay una GPU compatible y `btop` disponible; muestra la temperatura máxima atribuible a la GPU o `N/A`, y al hacer clic en él se abren paneles de btop solo de GPU en el mismo marco temático. btop admite hasta seis cajas de GPU. Las métricas de NVIDIA necesitan su soporte de GPU y NVML, las métricas de AMD necesitan ROCm SMI, y las métricas de Intel necesitan interfaces sysfs legibles. La temperatura de la GPU solo se muestra cuando el sistema expone una lectura vinculada a ese dispositivo; la temperatura de Intel no está disponible en btop 1.4.7. Cuando btop no puede mostrar una caja de GPU debido a que no hay soporte o un proveedor disponible faltante, el panel ARGVUS informa que las métricas no están disponibles. ARGVUS no cambia los permisos del sistema.
 
+**Títulos de las ventanas de los monitores**
+
+- `ARGVUS Memory Monitor`
+- `ARGVUS Processor Monitor`
+- `ARGVUS GPU Monitor`
+- `ARGVUS Temperature Monitor`
+
 ## Posición y espacio
 
 La posición predeterminada es el borde superior en modo dock. El Centro de Control expone la posición de la barra de tareas y los márgenes de la barra de tareas/shell en **Apariencia → Barra de tareas → Posición** y **Espacios**, y el grupo de utilidades en **Apariencia → Barra de tareas → Iconos**. El estado del diseño almacena márgenes independientes superior, izquierdo, derecho e inferior. El modo pegajoso establece por defecto el margen inferior en `2` y mantiene la barra cerca del borde; el modo espaciado usa un margen de shell predeterminado de `18` unidades.

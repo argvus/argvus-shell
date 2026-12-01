@@ -15,6 +15,13 @@ Die Taskleiste ist nicht die Systemsteuerung. Die Leiste kommuniziert den persis
 
 Wenn man auf **Speicher** oder **CPU** klickt, öffnet sich `btop` im thematischen ARGVUS-Monitor-Panel, mit einem `ARGVUS`-Kopfzeilenbereich und einem `Esc Close`-Fußbereich. Der untere Kitty-Tab zeigt den lokalisierten `Press q to close`-Hinweis. Drücken Sie `q` oder `Esc`, um zu schließen. Das CPU-Temperaturmodul öffnet die Live-`argvus sensors`-Übersicht, gruppiert nach Chip. Das GPU-Temperaturmodul erscheint, wenn eine unterstützte GPU und `btop` verfügbar sind; es zeigt die höchste zuordenbare GPU-Temperatur oder `N/A` an, und ein Klick darauf öffnet GPU-only-Btop-Panels im selben thematischen Rahmen. Btop unterstützt bis zu sechs GPU-Felder. NVIDIA-Metriken benötigen deren GPU-Unterstützung und NVML, AMD-Metriken benötigen ROCm SMI, und Intel-Metriken benötigen lesbare sysfs-Schnittstellen. Die GPU-Temperatur wird nur angezeigt, wenn das System eine ablesbare Messung zu diesem Gerät bereitstellt; die Intel-Temperatur ist von btop 1.4.7 nicht verfügbar. Wenn btop ein GPU-Feld nicht darstellen kann, weil Unterstützung oder ein Anbieter fehlt, meldet das ARGVUS-Panel, dass Metriken nicht verfügbar sind. nicht verfügbar. ARGVUS ändert keine Systemberechtigungen.
 
+**Fenstertitel der Monitore**
+
+- `ARGVUS Memory Monitor`
+- `ARGVUS Processor Monitor`
+- `ARGVUS GPU Monitor`
+- `ARGVUS Temperature Monitor`
+
 ## Position und Abstand
 
 Die Standardposition ist die obere Kante im Dock-Modus. Das Kontrollzentrum zeigt die Taskleistenposition und Taskleisten-/Shell-Ränder unter **Erscheinungsbild → Taskleiste → Position** und **Abstände** sowie die Dienstprogrammgruppe unter **Erscheinungsbild → Taskleiste → Symbole** an. Der Layoutzustand speichert unabhängige obere, linke, rechte und untere Ränder. Im Sticky-Modus wird der untere Rand standardmäßig auf `2` gesetzt und die Leiste nahe an der Kante gehalten; der Spaced-Modus verwendet einen Standard-Shell-Rand von `18`-Einheiten.

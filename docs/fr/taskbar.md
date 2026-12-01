@@ -15,6 +15,13 @@ La barre des tâches n'est pas le Panneau de configuration. La barre communique 
 
 Cliquer sur **Mémoire** ou **CPU** ouvre `btop` à l'intérieur du panneau de surveillance ARGVUS thématique, avec un en-tête `ARGVUS` et un pied de page `Esc Close`. L'onglet Kitty en bas affiche l'indice localisé `Press q to close`. Appuyez sur `q` ou `Esc` pour fermer. Le module de température CPU ouvre la vue d'ensemble en direct `argvus sensors`, regroupée par puce. Le module de température GPU apparaît lorsqu'un GPU pris en charge et `btop` sont disponibles ; il montre la température GPU attribuable la plus élevée ou `N/A`, et cliquer dessus ouvre des panneaux btop uniquement GPU dans le même cadre thématique. btop prend en charge jusqu'à six boîtes GPU. Les métriques NVIDIA nécessitent son support GPU et NVML, les métriques AMD nécessitent ROCm SMI, et les métriques Intel nécessitent des interfaces sysfs lisibles. La température GPU n'est affichée que lorsque le système expose une lecture liée à cet appareil ; la température Intel n'est pas disponible depuis btop 1.4.7. Lorsque btop ne peut pas afficher une boîte GPU parce que le support ou un fournisseur manque, le panneau ARGVUS indique que les métriques sont indisponible. ARGVUS ne modifie pas les autorisations du système.
 
+**Titres des fenêtres des moniteurs**
+
+- `ARGVUS Memory Monitor`
+- `ARGVUS Processor Monitor`
+- `ARGVUS GPU Monitor`
+- `ARGVUS Temperature Monitor`
+
 ## Position et espacement
 
 La position par défaut est le bord supérieur en mode dock. Le Centre de contrôle expose la position de la barre des tâches et les marges de la barre des tâches/du shell sous **Apparence → Barre des tâches → Position** et **Espaces**, ainsi que le groupe d'utilitaires sous **Apparence → Barre des tâches → Icônes**. L'état de la disposition enregistre des marges indépendantes en haut, à gauche, à droite et en bas. Le mode collant définit par défaut la marge inférieure à `2` et maintient la barre proche du bord ; le mode Espacé utilise une marge de shell par défaut de `18` unités.

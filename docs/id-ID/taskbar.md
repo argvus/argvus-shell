@@ -17,6 +17,13 @@ Clicking **Memory** or **CPU** opens
 
  di dalam panel monitor bertema ARGVUS, dengan header `btop` dan footer `ARGVUS`. Tab Kitty bagian bawah menampilkan petunjuk `Esc Close` yang dilokalkan. Tekan `Press q to close` atau `q` untuk menutup. Modul suhu CPU membuka ikhtisar langsung `Esc`, yang dikelompokkan berdasarkan chip. Modul suhu GPU muncul ketika GPU yang didukung dan `argvus sensors` tersedia; ini menunjukkan suhu GPU tertinggi yang dapat diatribusikan atau `btop` `N/A` , dan mengekliknya akan membuka panel btop khusus GPU dalam bingkai bertema yang sama. btop mendukung hingga enam kotak GPU. Metrik NVIDIA memerlukan dukungan GPU dan metrik NVML, AMD memerlukan ROCm SMI, dan metrik Intel memerlukan antarmuka sysfs yang dapat dibaca. Suhu GPU hanya ditampilkan ketika sistem menampilkan pembacaan yang terkait dengan perangkat tersebut; Intel suhu tidak tersedia dari btop 1.4.7. Ketika btop tidak dapat merender kotak GPU karena dukungan atau penyedia tidak ada, panel ARGVUS melaporkan bahwa metrik tidak tersedia. ARGVUS tidak mengubah izin sistem.
 
+**Judul jendela monitor**
+
+- `ARGVUS Memory Monitor`
+- `ARGVUS Processor Monitor`
+- `ARGVUS GPU Monitor`
+- `ARGVUS Temperature Monitor`
+
 ## Posisi dan spasi
 
 Posisi default adalah tepi atas dalam mode dock. Pusat Kontrol menampilkan posisi bilah tugas dan margin bilah tugas/desktop di bawah **Penampilan → Bilah Tugas → Posisi** dan **Ruang**, serta grup utilitas di bawah **Penampilan → Bilah Tugas → Ikon**. Status tata letak menyimpan margin atas, kiri, kanan, dan bawah secara independen. Mode lengket secara default mengatur margin bawah ke `2` dan menjaga bilah tetap dekat dengan tepi; mode Spaced menggunakan margin shell `18`-unit secara default.

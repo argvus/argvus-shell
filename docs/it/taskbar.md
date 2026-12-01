@@ -15,6 +15,13 @@ La barra delle applicazioni non è il Pannello di Controllo. La barra comunica l
 
 Cliccando su **Memoria** o **CPU** si apre `btop` all'interno del pannello monitor a tema ARGVUS, con un'intestazione `ARGVUS` e un piè di pagina `Esc Close`. La scheda Kitty in basso mostra il suggerimento localizzato `Press q to close`. Premere `q` o `Esc` per chiudere. Il modulo della temperatura CPU apre la panoramica live `argvus sensors`, raggruppata per chip. Il modulo della temperatura GPU appare quando è disponibile una GPU supportata e `btop`; mostra la temperatura GPU più alta attribuibile o `N/A`, e cliccandoci si aprono pannelli btop specifici per GPU nello stesso frame a tema. btop supporta fino a sei box GPU. Le metriche NVIDIA richiedono il supporto GPU e NVML, le metriche AMD richiedono ROCm SMI, e le metriche Intel richiedono interfacce sysfs leggibili. La temperatura GPU è mostrata solo quando il sistema fornisce una lettura collegata a quel dispositivo; la temperatura Intel non è disponibile in btop 1.4.7. Quando btop non può rendere un box GPU perché manca il supporto o un fornitore, il pannello ARGVUS segnala che le metriche sono non disponibile. ARGVUS non modifica i permessi di sistema.
 
+**Titoli delle finestre dei monitor**
+
+- `ARGVUS Memory Monitor`
+- `ARGVUS Processor Monitor`
+- `ARGVUS GPU Monitor`
+- `ARGVUS Temperature Monitor`
+
 ## Posizione e spaziatura
 
 La posizione predefinita è il bordo superiore in modalità dock. Il Centro di Controllo espone la posizione della barra delle applicazioni e i margini della barra delle applicazioni/shell sotto **Aspetto → Barra delle applicazioni → Posizione** e **Spazi**, e il gruppo di utilità sotto **Aspetto → Barra delle applicazioni → Icone**. Lo stato del layout memorizza margini indipendenti superiori, sinistri, destri e inferiori. La modalità Sticky imposta per default il margine inferiore su `2` e mantiene la barra vicino al bordo; la modalità Spaced utilizza un margine di shell predefinito di `18` unità.

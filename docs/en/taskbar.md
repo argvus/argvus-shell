@@ -15,6 +15,13 @@ The taskbar is not the Control Panel. The bar communicates persistent desktop st
 
 Clicking **Memory** or **CPU** opens `btop` inside the themed ARGVUS monitor panel, with an `ARGVUS` header and an `Esc Close` footer. The bottom Kitty tab shows the localized `Press q to close` hint. Press `q` or `Esc` to close. The CPU temperature module opens the live `argvus sensors` overview, grouped by chip. The GPU temperature module appears when a supported GPU and `btop` are available; it shows the highest attributable GPU temperature or `N/A`, and clicking it opens GPU-only btop panels in the same themed frame. btop supports up to six GPU boxes. NVIDIA metrics need its GPU support and NVML, AMD metrics need ROCm SMI, and Intel metrics need readable sysfs interfaces. GPU temperature is shown only when the system exposes a reading linked to that device; Intel temperature is not available from btop 1.4.7. When btop cannot render a GPU box because support or a provider is missing, the ARGVUS panel reports that metrics are unavailable. ARGVUS does not change system permissions.
 
+**Monitor window titles**
+
+- `ARGVUS Memory Monitor`
+- `ARGVUS Processor Monitor`
+- `ARGVUS GPU Monitor`
+- `ARGVUS Temperature Monitor`
+
 ## Position and spacing
 
 The default position is the top edge in dock mode. Control Center exposes taskbar position and taskbar/shell margins under **Appearance → Taskbar → Position** and **Spaces**, and the utility group under **Appearance → Taskbar → Icons**. The layout state stores independent top, left, right and bottom margins. Sticky mode defaults the bottom margin to `2` and keeps the bar close to the edge; Spaced mode uses a default `18`-unit shell margin.

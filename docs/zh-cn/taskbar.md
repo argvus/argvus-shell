@@ -15,6 +15,13 @@ description: 使用 ARGVUS Quickshell 任务栏。
 
 点击 **内存** 或 **CPU** 会在主题 ARGVUS 显示器面板中打开 `btop`，其中包含 `ARGVUS` 页眉和 `Esc Close` 页脚。底部的 Kitty 选项卡显示本地化的 `Press q to close` 提示。按下 `q` 或 `Esc` 来关闭。CPU 温度模块会打开按芯片分组的实时 `argvus sensors` 概览。当支持的 GPU 和 `btop` 可用时，会显示 GPU 温度模块；它显示可归属的最高 GPU 温度或 `N/A`，点击它会在相同主题框架中打开仅 GPU 的 btop 面板。btop 支持最多六个 GPU 框。NVIDIA 指标需要其 GPU 支持和 NVML，AMD 指标需要 ROCm SMI，Intel 指标需要可读取的 sysfs 接口。只有当系统暴露与该设备相关的读数时，才显示 GPU 温度；btop 1.4.7 不提供 Intel 温度。当 btop 因支持或提供者问题无法渲染 GPU 框时 缺失时，ARGVUS 面板报告指标不可用。ARGVUS 不会更改系统权限。
 
+**监视器窗口标题**
+
+- `ARGVUS Memory Monitor`
+- `ARGVUS Processor Monitor`
+- `ARGVUS GPU Monitor`
+- `ARGVUS Temperature Monitor`
+
 ## 位置和间距
 
 默认位置是在停靠模式下的顶部边缘。控制中心在 **外观 → 任务栏 → 位置** 和 **间距** 下显示任务栏位置和任务栏/外壳边距，在 **外观 → 任务栏 → 图标** 下显示实用程序组。布局状态存储独立的顶部、左侧、右侧和底部边距。粘性模式将底部边距默认设置为 `2` 并保持任务栏靠近边缘；间距模式使用默认的 `18` 单位外壳边距。
