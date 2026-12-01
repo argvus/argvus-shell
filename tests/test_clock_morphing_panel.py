@@ -30,6 +30,23 @@ class ClockMorphingPanelTests(unittest.TestCase):
         self.assertIn("onError:", client)
         self.assertIn("retry.start()", client)
 
+    def test_clock_handshake_recovers_when_connection_closes_before_first_state(self):
+        client = PANEL.with_name("MorphingClient.qml").read_text()
+        self.assertIn('root.command === "clock" && root.waiting', client)
+        retry = client.split("function retryClockHandshake(): void {", 1)[1].split("}", 1)[0]
+        for operation in ("responseTimeout.stop()", "waiting = false", "retry.start()",
+                          "socket.connected = false", "Quickshell.execDetached"):
+            self.assertIn(operation, retry)
+        self.assertIn('reply.error === "unavailable"', client)
+
+    def test_hover_does_not_launch_gtk_when_clock_fails(self):
+        taskbar = PANEL.parent.parent / "taskbar/Taskbar.qml"
+        source = taskbar.read_text()
+        for signal in ("onLoadFailed", "onBackendFailed"):
+            handler = source.split(signal + ":", 1)[1].split("}", 1)[0]
+            self.assertIn('kind !== "clock" || takePanelFocus', handler)
+            self.assertIn("bar.fallback()", handler)
+
     def test_summary_cards_keep_content_without_navigation_buttons(self):
         overview_start = self.source.index(
             'GridLayout {\n                visible: root.page === "clock"'

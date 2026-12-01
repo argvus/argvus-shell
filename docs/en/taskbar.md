@@ -105,7 +105,7 @@ The taskbar Control Panel button, the shortcut, and the IPC command open the int
 
 ## Taskbar preview
 
-Focus, Clock, and Calendar open as Morphing panels from the Taskbar. Hover over the time or date to open Clock or Calendar; click the date to toggle Calendar. Embedded panels use the Taskbar theme and app preferences. Commands without coordinates use the focused monitor. GTK remains available when an embedded panel cannot connect. The panel closes five seconds after the pointer leaves both the button and panel. Its elements have square corners in Sticky mode unless the Control Center global corner setting enables rounding.
+Focus, Clock, and Calendar open as Morphing panels from the Taskbar. Hover over the time or date to open Clock or Calendar; click the date to toggle Calendar. Embedded panels use the Taskbar theme and app preferences. Commands without coordinates use the focused monitor. GTK remains available when an embedded panel cannot connect. The panel closes five seconds after the pointer leaves both the button and panel. Its elements have square corners in Sticky mode unless the Control Center global corner setting enables rounding. For Clock, GTK fallback requires a click or an explicit open command.
 
 The embedded calendar uses a compact month grid, an agenda beside it on wider displays, and icon shortcuts for calendar actions. Settings stays open for three seconds during the transition and while the language list is open.
 

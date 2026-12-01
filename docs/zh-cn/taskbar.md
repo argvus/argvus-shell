@@ -99,7 +99,7 @@ The taskbar Control Panel button, the shortcut, and the IPC command open the int
 
 ## 任务栏预览
 
-Focus 和 Clock 默认内嵌在任务栏中。将指针悬停在时间上即可打开 Clock。若要试用内嵌 Calendar，请使用 `ARGVUS_MORPHING_PREVIEW=1` 启动任务栏的 Quickshell。面板沿用任务栏主题和应用设置。未指定坐标的命令使用当前活动显示器。连接失败时会打开 GTK 窗口。 在预览模式下，将指针悬停在日期上会打开 Calendar Morphing 面板；点击日期可切换其显示状态。指针离开按钮和面板五秒后，面板会关闭。在 Sticky 模式下，元素使用直角，除非 Control Center 的全局圆角设置启用了圆角。
+Focus 和 Clock 默认内嵌在任务栏中。将指针悬停在时间上即可打开 Clock。若要试用内嵌 Calendar，请使用 `ARGVUS_MORPHING_PREVIEW=1` 启动任务栏的 Quickshell。面板沿用任务栏主题和应用设置。未指定坐标的命令使用当前活动显示器。连接失败时会打开 GTK 窗口。 在预览模式下，将指针悬停在日期上会打开 Calendar Morphing 面板；点击日期可切换其显示状态。指针离开按钮和面板五秒后，面板会关闭。在 Sticky 模式下，元素使用直角，除非 Control Center 的全局圆角设置启用了圆角。 时钟仅在点击或执行打开命令时才会回退到 GTK 窗口。
 
 内嵌日历使用紧凑的月视图，在宽屏上将日程显示在侧边，并为日历操作提供图标快捷按钮。 进入设置后的三秒内，以及语言列表打开期间，设置面板会保持开启。
 

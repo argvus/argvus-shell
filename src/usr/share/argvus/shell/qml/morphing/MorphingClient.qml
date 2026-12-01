@@ -49,6 +49,17 @@ Item {
         failed()
     }
 
+    function retryClockHandshake(): void {
+        // A rapid reopen can reach the previous Clock process while it exits.
+        responseTimeout.stop()
+        waiting = false
+        session = ""
+        revision = "0"
+        retry.start()
+        socket.connected = false
+        Quickshell.execDetached(["argvus", command, "--morphing-session"])
+    }
+
     function receive(line: string): void {
         if (finished)
             return
@@ -65,6 +76,10 @@ Item {
             || nextRevision.length < revision.length
             || (nextRevision.length === revision.length && nextRevision <= revision)) {
             fail()
+            return
+        }
+        if (command === "clock" && !ready && !reply.ok && reply.error === "unavailable") {
+            retryClockHandshake()
             return
         }
         session = reply.session
@@ -97,6 +112,7 @@ Item {
                 }
                 if (changed)
                     snapshot = update
+                startupTimeout.stop()
                 ready = true
             }
             result(action, reply.state.result ?? reply.state)
@@ -125,6 +141,8 @@ Item {
                 root.send("hello")
             } else if (root.ready) {
                 root.fail()
+            } else if (!root.finished && root.command === "clock" && root.waiting) {
+                root.retryClockHandshake()
             } else if (!root.finished && !root.waiting) {
                 retry.start()
             }

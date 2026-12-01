@@ -700,8 +700,14 @@ Scope {
                     }
                     morph.closePanel();
                 }
-                onLoadFailed: kind => { if (kind !== "sidebar") bar.fallback() }
-                onBackendFailed: (_, wasReady) => { if (!wasReady) bar.fallback() }
+                onLoadFailed: kind => {
+                    if (kind !== "sidebar" && (kind !== "clock" || takePanelFocus))
+                        bar.fallback();
+                }
+                onBackendFailed: (kind, wasReady) => {
+                    if (!wasReady && (kind !== "clock" || takePanelFocus))
+                        bar.fallback();
+                }
                 onPanelOpenChanged: {
                     if (panelOpen) {
                         root.activePanelScreen = bar.registeredScreen;

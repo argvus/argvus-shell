@@ -59,7 +59,7 @@ Item {
     readonly property int tooltipCapacity: Math.ceil(fontSize * 9 + 24)
     readonly property int capacity: Math.max(tooltipCapacity, screenHeight - barHeight - oppositeGap + 4)
     property bool panelOpen: false
-    property real panelDepth: panelOpen && !externalKeyboard ? Math.min(Math.max(0, capacity - 4),
+    property real panelDepth: panelOpen && !externalKeyboard && (panelKind !== "clock" || ready) ? Math.min(Math.max(0, capacity - 4),
         panelContent?.preferredHeight ?? capacity - 4) : 0
     property string panelKind: ""
     property string initialPage: ""

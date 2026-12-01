@@ -105,7 +105,7 @@ O botão Control Panel da barra, o atalho e o comando IPC abrem o painel Morphin
 
 ## Prévia na Taskbar
 
-Focus, Clock e Calendar são abertos como painéis Morphing pela Taskbar. Passe o mouse sobre a hora ou a data para abrir o Clock ou o Calendar; clique na data para alternar o Calendar. Os painéis seguem o tema da barra e as preferências do aplicativo. Comandos sem coordenadas usam o monitor em foco. Se a conexão falhar, a janela GTK é usada. O painel fecha cinco segundos depois que o ponteiro sai do botão e do painel. No modo Sticky, os elementos têm cantos retos, a menos que a configuração global de arredondamento do Control Center habilite cantos arredondados.
+Focus, Clock e Calendar são abertos como painéis Morphing pela Taskbar. Passe o mouse sobre a hora ou a data para abrir o Clock ou o Calendar; clique na data para alternar o Calendar. Os painéis seguem o tema da barra e as preferências do aplicativo. Comandos sem coordenadas usam o monitor em foco. Se a conexão falhar, a janela GTK é usada. O painel fecha cinco segundos depois que o ponteiro sai do botão e do painel. No modo Sticky, os elementos têm cantos retos, a menos que a configuração global de arredondamento do Control Center habilite cantos arredondados. No Clock, a janela GTK alternativa só abre após um clique ou um comando de abertura.
 
 O calendário integrado tem uma grade mensal compacta, agenda lateral em telas mais largas e ícones de atalho para as ações do calendário. As configurações ficam abertas por três segundos durante a transição e enquanto a lista de idiomas estiver aberta.
 
