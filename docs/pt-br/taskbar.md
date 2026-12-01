@@ -60,7 +60,7 @@ No modo hover, Utilities fica recolhido no expansor e revela os controles habili
 
 ## Workspaces de projetos
 
-Projetos abertos aparecem como botões de workspace comuns, com rótulo `Projeto: nome`; clicar em um deles o foca. O tooltip mostra o caminho completo e o atalho `SUPER + ALT + N`. Apenas workspaces abertos no monitor da barra aparecem; o seletor (`SUPER + O`) continua sendo o catálogo completo. Workspaces especiais mantêm a política de visibilidade existente.
+Workspaces de projetos abertos aparecem na fileira de workspaces. O projeto ativo mostra seu rótulo amigável, caminho e atalho no tooltip. Workspaces de projetos inativos ficam ocultos; o ícone de maleta continua listando os projetos abertos em todos os monitores.
 
 `$XDG_RUNTIME_DIR/argvus/project-workspaces.json` · `argvus projects`
 

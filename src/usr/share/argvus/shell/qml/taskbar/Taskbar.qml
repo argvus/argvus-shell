@@ -30,6 +30,7 @@ Scope {
 		expander: { sizeOffset: 0, left: 0, right: 0, top: 0, bottom: 0 },
 		mode: { sizeOffset: -4, left: 4, right: 4, top: 0, bottom: 0 },
 		ai_agents: { sizeOffset: -3, left: 2, right: 2, top: 0, bottom: 0 },
+		projects: { sizeOffset: -3, left: 2, right: 2, top: 0, bottom: 0 },
 		notifications: { sizeOffset: -2, left: 2, right: 2, top: 0, bottom: 0 },
 		removable_devices: { sizeOffset: -2, left: 1, right: 1, top: 0, bottom: 0 },
 		recording: { sizeOffset: 0, left: 2, right: 2, top: 0, bottom: 0 },
@@ -443,11 +444,15 @@ Scope {
 
     readonly property var projectNames: {
         try {
-            return JSON.parse(projects.text());
+            const metadata = JSON.parse(projects.text());
+            return metadata && typeof metadata === "object" && !Array.isArray(metadata) ? metadata : {};
         } catch (_) {
             return {};
         }
     }
+
+    readonly property var openProjects: Workspaces.projectEntries(
+        Hyprland.workspaces.values, minimizedWorkspaces, projectNames)
 
     Instantiator {
         model: root.utilitySpecs.concat(root.rightSpecs)
@@ -681,6 +686,9 @@ Scope {
 
             Connections {
                 target: root
+                function onDisplayedChanged(): void {
+                }
+
                 function onSidebarCommand(action: string, targetScreen: string): void {
                     if (action === "open" && bar.registeredScreen === targetScreen)
                         morph.openPanel(sidebarButton, true);
@@ -746,48 +754,49 @@ Scope {
                     rightPadding: 4
 
                     Repeater {
-                        model: Workspaces.entries(Hyprland.workspaces.values, root.minimizedWorkspaces, bar.monitor?.name ?? "", root.projectNames)
+                        model: Workspaces.entries(Hyprland.workspaces.values, root.minimizedWorkspaces, bar.monitor?.name ?? "")
                         delegate: StyledButton {
-                            styleKey: "workspace"
-                            required property var modelData
+                                styleKey: "workspace"
+                                required property var modelData
 
-                            height: Math.max(0, workspaceRow.height - 8)
-                            y: 4
-                            workspace: true
-                            bold: true
-                            leftPadding: 9
-                            workspaceText: bar.backgroundColor
-                            readonly property string workspaceLabel: root.projectNames[modelData?.name]?.label ?? modelData?.name ?? ""
-                            glyph: root.leadingIcon(workspaceLabel)
-                            label: glyph ? workspaceLabel.slice(glyph.length).trim() : workspaceLabel
-                            tooltip: {
-                                const project = root.projectNames[modelData?.name];
-                                const title = [tooltipLabels.values?.workspace, modelData?.live?.id ?? modelData?.name].filter(Boolean).join(" ");
-                                const windows = root.floatingWindows ? [] : (modelData?.live?.toplevels.values ?? [])
-                                    .map(window => window?.title).filter(Boolean);
-                                return [title, project?.tooltip || project?.label, ...windows].filter(Boolean).join("\n");
+                                height: Math.max(0, workspaceRow.height - 8)
+                                y: 4
+                                workspace: true
+                                bold: true
+                                leftPadding: 9
+                                workspaceText: bar.backgroundColor
+                                readonly property var project: root.projectNames[modelData?.name] ?? null
+                                readonly property bool activeProject: !!project && modelData?.live?.active === true
+                                readonly property string workspaceLabel: Workspaces.workspaceLabel(modelData?.name ?? "", activeProject, root.projectNames)
+                                glyph: root.leadingIcon(workspaceLabel)
+                                label: glyph ? workspaceLabel.slice(glyph.length).trim() : workspaceLabel
+                                tooltip: {
+                                    const title = [tooltipLabels.values?.workspace, modelData?.live?.id ?? modelData?.name].filter(Boolean).join(" ");
+                                    const windows = root.floatingWindows ? [] : (modelData?.live?.toplevels.values ?? [])
+                                        .map(window => window?.title).filter(Boolean);
+                                    return [title, project?.tooltip || "", ...windows].filter(Boolean).join("\n");
+                                }
+                                appIcons: !root.floatingWindows && root.presentation.workspacePresentation === "app-icons"
+                                    ? (modelData?.live?.toplevels.values ?? []).map(window =>
+                                        Quickshell.iconPath(window?.wayland?.appId ?? "", "application-x-executable"))
+                                    : []
+                                selected: modelData?.live?.active ?? false
+                                // Minimized-only workspaces may no longer exist in Hyprland's
+                                // live model; activate them on the monitor that owns this bar.
+                                readonly property var minimizedWorkspaceCommand: modelData?.hasMinimized
+                                    ? Workspaces.activationCommand(modelData.name, bar.monitor?.name ?? "") : []
+                                foreground: modelData?.live?.urgent ? (root.presentation.danger ?? "#e06c75")
+                                    : (root.presentation.foreground ?? "white")
+                                onClicked: (_, _, button) => { if (button === Qt.LeftButton) {
+                                    if (minimizedWorkspaceCommand.length)
+                                        root.invoke(minimizedWorkspaceCommand, 0, 0);
+                                    else if (modelData.live)
+                                        modelData.live.activate();
+                                    else
+                                        Quickshell.execDetached(["hyprctl", "dispatch", "workspace", /^\d+$/.test(modelData.name) ? modelData.name : "name:" + modelData.name]);
+                                } }
+                                onScrolled: direction => root.invoke(["argvus", "config", "workspace-cycle", direction > 0 ? "next" : "previous", "--monitor", "cursor"], 0, 0)
                             }
-                            appIcons: !root.floatingWindows && root.presentation.workspacePresentation === "app-icons"
-                                ? (modelData?.live?.toplevels.values ?? []).map(window =>
-                                    Quickshell.iconPath(window?.wayland?.appId ?? "", "application-x-executable"))
-                                : []
-                            selected: modelData?.live?.active ?? false
-                            // Minimized-only workspaces may no longer exist in Hyprland's
-                            // live model; activate them on the monitor that owns this bar.
-                            readonly property var minimizedWorkspaceCommand: modelData?.hasMinimized
-                                ? Workspaces.activationCommand(modelData.name, bar.monitor?.name ?? "") : []
-                            foreground: modelData?.live?.urgent ? (root.presentation.danger ?? "#e06c75")
-                                : (root.presentation.foreground ?? "white")
-                            onClicked: (_, _, button) => { if (button === Qt.LeftButton) {
-                                if (minimizedWorkspaceCommand.length)
-                                    root.invoke(minimizedWorkspaceCommand, 0, 0);
-                                else if (modelData.live)
-                                    modelData.live.activate();
-                                else
-                                    Quickshell.execDetached(["hyprctl", "dispatch", "workspace", /^\d+$/.test(modelData.name) ? modelData.name : "name:" + modelData.name]);
-                            } }
-                            onScrolled: direction => root.invoke(["argvus", "config", "workspace-cycle", direction > 0 ? "next" : "previous", "--monitor", "cursor"], 0, 0)
-                        }
                     }
                 }
 
@@ -1015,6 +1024,7 @@ Scope {
                     animated: root.presentation.animations !== false && root.presentation.utilityExpanded !== true
 
                     HoverHandler {
+                        id: utilityHover
                         onHoveredChanged: {
                             if (!hovered) {
                                 revealDelay.stop();
@@ -1034,17 +1044,33 @@ Scope {
                         }
                     }
 
-                    Repeater {
-                        model: ["mode", "ai_agents", "notifications", "removable_devices", "recording",
-                                "bluetooth", "clipboard", "audio_input", "audio_output", "keep_awake"]
-                        delegate: IndicatorButton {
-                            required property string modelData
+                    UtilityButton { providerId: "mode" }
+                    UtilityButton { providerId: "ai_agents" }
 
+                    StyledButton {
+                        id: projectsButton
+                        styleKey: "projects"
+                        height: utilityGroup.buttonHeight
+                        leftPadding: Math.floor(root.iconSpacing / 2)
+                        rightPadding: Math.ceil(root.iconSpacing / 2)
+                        glyph: root.openProjects.length ? "\uf0f2" : ""
+                        label: ""
+                        tooltip: root.openProjects.map(project => project.details).join("\n\n")
+                    }
+
+                    component UtilityButton: IndicatorButton {
+                        leftPadding: Math.floor(root.iconSpacing / 2)
+                        rightPadding: Math.ceil(root.iconSpacing / 2)
+                        revealed: bar.expanded
+                        height: utilityGroup.buttonHeight
+                    }
+
+                    Repeater {
+                        model: ["notifications", "removable_devices", "recording",
+                                "bluetooth", "clipboard", "audio_input", "audio_output", "keep_awake"]
+                        delegate: UtilityButton {
+                            required property string modelData
                             providerId: modelData
-                            leftPadding: Math.floor(root.iconSpacing / 2)
-                            rightPadding: Math.ceil(root.iconSpacing / 2)
-                            revealed: bar.expanded
-                            height: utilityGroup.buttonHeight
                         }
                     }
                 }

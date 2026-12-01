@@ -53,7 +53,7 @@ argvus sessionctl restart taskbar
 
 ## ﺰﺴﯿﭙﺳﺍ ﮎﺭﻭ ﭧﮑﯿﺟﻭﺮﭘ
 
-
+Open project workspaces appear in the workspace row. The active project shows its friendly label, path and shortcut in the tooltip. Inactive project workspaces stay hidden; the suitcase icon continues to list open projects across monitors.
 
 `$XDG_RUNTIME_DIR/argvus/project-workspaces.json` · `argvus projects`
 

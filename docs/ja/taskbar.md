@@ -57,7 +57,7 @@ argvus sessionctl restart taskbar
 
 ## プロジェクトワークスペース
 
-開いているプロジェクトは、`Project: name` とラベル付けされた通常のワークスペースボタンとして表示されます。クリックするとそのワークスペースにフォーカスが移ります。ホバーすると、プロジェクトのフルパスと `SUPER + ALT + N` ショートカットが表示されます。バーのモニター上で開かれているワークスペースのみが表示されます；ピッカー（`SUPER + O`）は引き続きフルプロジェクトカタログを保持します。特別なワークスペースは既存の可視性ポリシーを維持します。
+Open project workspaces appear in the workspace row. The active project shows its friendly label, path and shortcut in the tooltip. Inactive project workspaces stay hidden; the suitcase icon continues to list open projects across monitors.
 
 `$XDG_RUNTIME_DIR/argvus/project-workspaces.json` · `argvus projects`
 

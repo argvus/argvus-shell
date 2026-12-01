@@ -64,7 +64,7 @@ Utilitas runtuh menjadi pengembang dalam mode hover dan menampilkan kontrol yang
 
 ## Ruang kerja proyek
 
-Proyek yang dibuka muncul sebagai tombol ruang kerja biasa, diberi label `Project: name`; mengklik salah satunya akan memfokusinya. Mengarahkan kursor menunjukkan jalur proyek lengkap dan pintasan `SUPER + ALT + N`. Hanya ruang kerja yang dibuka di monitor bilah yang ditampilkan; pemilih (`SUPER + O`) tetap menjadi katalog proyek lengkap. Ruang kerja khusus mempertahankan kebijakan visibilitas mereka yang ada.
+Open project workspaces appear in the workspace row. The active project shows its friendly label, path and shortcut in the tooltip. Inactive project workspaces stay hidden; the suitcase icon continues to list open projects across monitors.
 
 `$XDG_RUNTIME_DIR/argvus/project-workspaces.json` · `argvus projects`
 

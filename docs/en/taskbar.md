@@ -60,7 +60,7 @@ Utilities collapse to an expander in hover mode and reveal enabled controls on p
 
 ## Project workspaces
 
-Open projects appear as ordinary workspace buttons, labelled `Project: name`; clicking one focuses it. Hover shows the full project path and `SUPER + ALT + N` shortcut. Only open workspaces on the bar's monitor are displayed; the picker (`SUPER + O`) remains the full project catalog. Special workspaces keep their existing visibility policy.
+Open project workspaces appear in the workspace row. The active project shows its friendly label, path and shortcut in the tooltip. Inactive project workspaces stay hidden; the suitcase icon continues to list open projects across monitors.
 
 `$XDG_RUNTIME_DIR/argvus/project-workspaces.json` · `argvus projects`
 

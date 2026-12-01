@@ -57,7 +57,7 @@ argvus sessionctl restart taskbar
 
 ## Рабочие области проекта
 
-Открытые проекты отображаются как обычные кнопки рабочего пространства, с надписью `Project: name`; щелчок по одной из них переводит на нее фокус. При наведении отображается полный путь проекта и ярлык `SUPER + ALT + N`. На панели отображаются только открытые рабочие пространства на мониторе панели; выбор (`SUPER + O`) остается полным каталогом проектов. Специальные рабочие пространства сохраняют существующую политику видимости.
+Open project workspaces appear in the workspace row. The active project shows its friendly label, path and shortcut in the tooltip. Inactive project workspaces stay hidden; the suitcase icon continues to list open projects across monitors.
 
 `$XDG_RUNTIME_DIR/argvus/project-workspaces.json` · `argvus projects`
 

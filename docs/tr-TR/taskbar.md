@@ -62,7 +62,7 @@ Yardımcı programlar, fareyle üzerine gelindiğinde bir genişleticiye çöker
 
 ## Proje çalışma alanları
 
-Açık projeler sıradan çalışma alanı düğmeleri olarak görünür, `Project: name` ile etiketlenmiştir; birine tıklamak onu odaklar. Üzerine gelmek, tam proje yolunu ve `SUPER + ALT + N` kısayolunu gösterir. Yalnızca çubuğun monitöründeki açık çalışma alanları görüntülenir; seçici (`SUPER + O`) tam proje kataloğu olarak kalır. Özel çalışma alanları mevcut görünürlük politikasını korur.
+Open project workspaces appear in the workspace row. The active project shows its friendly label, path and shortcut in the tooltip. Inactive project workspaces stay hidden; the suitcase icon continues to list open projects across monitors.
 
 `$XDG_RUNTIME_DIR/argvus/project-workspaces.json` · `argvus projects`
 

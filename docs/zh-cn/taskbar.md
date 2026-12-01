@@ -56,7 +56,7 @@ argvus sessionctl restart taskbar
 
 ## 项目工作区
 
-打开的项目显示为普通的工作区按钮，标记为 `Project: name`；点击其中一个即可聚焦。悬停显示完整的项目路径和 `SUPER + ALT + N` 快捷方式。仅显示栏所在显示器上打开的工作区；选择器（`SUPER + O`）仍然显示完整的项目目录。特殊工作区保持其现有的可见性策略。
+Open project workspaces appear in the workspace row. The active project shows its friendly label, path and shortcut in the tooltip. Inactive project workspaces stay hidden; the suitcase icon continues to list open projects across monitors.
 
 `$XDG_RUNTIME_DIR/argvus/project-workspaces.json` · `argvus projects`
 

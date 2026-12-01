@@ -62,7 +62,7 @@ argvus sessionctl restart taskbar
 
 ## প্রজেক্ট ওয়ার্কস্পেস
 
-খোলা প্রকল্পগুলি সাধারণ কর্মক্ষেত্র বোতামের মতো প্রদর্শিত হয়, যেগুলিতে `Project: name` লেবেলযুক্ত থাকে; একটি বোতামে ক্লিক করলে তা ফোকাস হয়। হোভার করলে পুরো প্রকল্পের পথ এবং `SUPER + ALT + N` শর্টকাট দেখা যায়। বার-এর মনিটরের শুধু খোলা কর্মক্ষেত্রগুলি প্রদর্শিত হয়; পিকার (`SUPER + O`) সম্পূর্ণ প্রকল্প ক্যাটালগ হিসেবে থাকে। বিশেষ কর্মক্ষেত্রগুলি তাদের বিদ্যমান দৃশ্যমানতা নীতি বজায় রাখে।
+Open project workspaces appear in the workspace row. The active project shows its friendly label, path and shortcut in the tooltip. Inactive project workspaces stay hidden; the suitcase icon continues to list open projects across monitors.
 
 `$XDG_RUNTIME_DIR/argvus/project-workspaces.json` · `argvus projects`
 

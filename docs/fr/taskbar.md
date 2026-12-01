@@ -59,7 +59,7 @@ Les utilitaires se replient en un expanseur en mode survol et révèlent les com
 
 ## Espaces de travail du projet
 
-Les projets ouverts apparaissent comme des boutons ordinaires de l'espace de travail, étiquetés `Project: name` ; cliquer dessus le sélectionne. Le survol affiche le chemin complet du projet et le raccourci `SUPER + ALT + N`. Seuls les espaces de travail ouverts sur le moniteur de la barre sont affichés ; le sélecteur (`SUPER + O`) reste le catalogue complet des projets. Les espaces de travail spéciaux conservent leur politique de visibilité existante.
+Open project workspaces appear in the workspace row. The active project shows its friendly label, path and shortcut in the tooltip. Inactive project workspaces stay hidden; the suitcase icon continues to list open projects across monitors.
 
 `$XDG_RUNTIME_DIR/argvus/project-workspaces.json` · `argvus projects`
 

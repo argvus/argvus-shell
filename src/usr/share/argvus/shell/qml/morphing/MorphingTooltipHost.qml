@@ -232,7 +232,7 @@ Item {
         if (button.hovered && button.visible) {
             closeDelay.stop();
             candidate = button;
-            if (opening)
+            if (opening && button.styleKey !== "projects")
                 target = button;
             else
                 openDelay.restart();

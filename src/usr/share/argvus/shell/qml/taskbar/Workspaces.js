@@ -1,15 +1,15 @@
 // Merge live workspaces with origins retained by the window service.
-function entries(workspaces, minimized, output, projects) {
+function entries(workspaces, minimized, output) {
     const result = [];
     const indexes = new Map();
     for (const workspace of workspaces) {
-        if (!workspace || !workspace.name || workspace.name.startsWith("special:") || workspace.monitor?.name !== output)
+        if (!workspace || !workspace.name || workspace.name.startsWith("special:") || (output && workspace.monitor?.name !== output))
             continue;
         indexes.set(workspace.name, result.length);
-        result.push({ name: workspace.name, live: workspace, hasMinimized: false });
+        result.push({ name: workspace.name, live: workspace, output: workspace.monitor?.name, hasMinimized: false });
     }
     for (const origin of minimized) {
-        if (origin.output !== output || !origin.name || origin.name.startsWith("special:"))
+        if ((output && origin.output !== output) || !origin.name || origin.name.startsWith("special:"))
             continue;
         const index = indexes.get(origin.name);
         if (index !== undefined) {
@@ -17,15 +17,29 @@ function entries(workspaces, minimized, output, projects) {
             continue;
         }
         indexes.set(origin.name, result.length);
-        result.push({ name: origin.name, live: null, hasMinimized: true });
+        result.push({ name: origin.name, live: null, output: origin.output, hasMinimized: true });
     }
-    return result.sort((a, b) => {
-        const aProject = Object.prototype.hasOwnProperty.call(projects, a.name);
-        const bProject = Object.prototype.hasOwnProperty.call(projects, b.name);
-        if (aProject !== bProject)
-            return aProject ? -1 : 1;
-        return a.name.localeCompare(b.name, undefined, { numeric: true });
-    });
+    return result.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+}
+
+function isProject(projects, name) {
+    return Object.prototype.hasOwnProperty.call(projects, name)
+        && typeof projects[name]?.label === "string" && projects[name].label !== "";
+}
+
+function workspaceLabel(name, active, projects) {
+    return active && isProject(projects, name) ? projects[name].label : name;
+}
+
+function projectEntries(workspaces, minimized, projects) {
+    return entries(workspaces, minimized, "").filter(entry => isProject(projects, entry.name))
+        .map(entry => {
+            const { label, tooltip } = projects[entry.name];
+            const details = typeof tooltip === "string" && tooltip.startsWith(label + "\n")
+                ? tooltip.slice(label.length + 1) : "";
+            return Object.assign({}, entry, { label, details });
+        }).sort((a, b) => a.label.localeCompare(b.label) || a.details.localeCompare(b.details)
+            || a.name.localeCompare(b.name));
 }
 
 // A minimized-only workspace can be absent from Hyprland's live workspace

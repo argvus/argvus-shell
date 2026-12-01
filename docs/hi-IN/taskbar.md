@@ -62,7 +62,7 @@ argvus sessionctl restart taskbar
 
 ## प्रोजेक्ट कार्यक्षेत्र
 
-खुले हुए प्रोजेक्ट सामान्य कार्यक्षेत्र बटनों के रूप में दिखाई देते हैं, जिन पर `Project: name` लेबल होता है; किसी पर क्लिक करने से वह सक्रिय हो जाता है। होवर करने से पूरा प्रोजेक्ट पथ और `SUPER + ALT + N` शॉर्टकट दिखाई देता है। केवल बार के मॉनिटर पर खुले कार्यक्षेत्र दिखाए जाते हैं; पिकर (`SUPER + O`) पूरा प्रोजेक्ट कैटलॉग ही रहता है। विशेष कार्यक्षेत्र अपनी मौजूदा दृश्यता नीति बनाए रखते हैं।
+Open project workspaces appear in the workspace row. The active project shows its friendly label, path and shortcut in the tooltip. Inactive project workspaces stay hidden; the suitcase icon continues to list open projects across monitors.
 
 `$XDG_RUNTIME_DIR/argvus/project-workspaces.json` · `argvus projects`
 

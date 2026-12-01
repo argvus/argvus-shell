@@ -62,7 +62,7 @@ Các tiện ích sụp xuống thành một bộ mở rộng ở chế độ di 
 
 ##
 
-Các dự án đang mở xuất hiện dưới dạng các nút không gian làm việc thông thường, được gắn nhãn `Project: name`; nhấp vào một nút sẽ tập trung vào nó. Di chuột sẽ hiển thị đầy đủ đường dẫn dự án và phím tắt `SUPER + ALT + N`. Chỉ các không gian làm việc đang mở trên màn hình của thanh công cụ mới được hiển thị; bộ chọn (`SUPER + O`) vẫn giữ nguyên toàn bộ danh mục dự án. Các không gian làm việc đặc biệt giữ nguyên chính sách hiển thị hiện tại của chúng.
+Open project workspaces appear in the workspace row. The active project shows its friendly label, path and shortcut in the tooltip. Inactive project workspaces stay hidden; the suitcase icon continues to list open projects across monitors.
 
 `$XDG_RUNTIME_DIR/argvus/project-workspaces.json` · `argvus projects`
 

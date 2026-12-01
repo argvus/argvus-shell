@@ -57,7 +57,7 @@ Las utilidades se colapsan a un expansor en modo hover y revelan los controles h
 
 ## Espacios de trabajo del proyecto
 
-Los proyectos abiertos aparecen como botones ordinarios del espacio de trabajo, etiquetados `Project: name`; al hacer clic en uno se enfoca. Pasar el ratón muestra la ruta completa del proyecto y el atajo `SUPER + ALT + N`. Solo se muestran los espacios de trabajo abiertos en el monitor de la barra; el selector (`SUPER + O`) sigue siendo el catálogo completo de proyectos. Los espacios de trabajo especiales mantienen su política de visibilidad existente.
+Open project workspaces appear in the workspace row. The active project shows its friendly label, path and shortcut in the tooltip. Inactive project workspaces stay hidden; the suitcase icon continues to list open projects across monitors.
 
 `$XDG_RUNTIME_DIR/argvus/project-workspaces.json` · `argvus projects`
 

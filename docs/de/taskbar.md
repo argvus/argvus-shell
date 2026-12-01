@@ -59,7 +59,7 @@ Dienstprogramme reduzieren sich im Hover-Modus zu einem Expander und zeigen akti
 
 ## Projektarbeitsbereiche
 
-Geöffnete Projekte erscheinen als gewöhnliche Arbeitsbereichs-Schaltflächen, beschriftet mit `Project: name`; ein Klick darauf fokussiert es. Beim Schweben wird der vollständige Projektpfad und die `SUPER + ALT + N`-Verknüpfung angezeigt. Es werden nur geöffnete Arbeitsbereiche auf dem Monitor der Leiste angezeigt; der Auswähler (`SUPER + O`) bleibt der vollständige Projektkatalog. Spezielle Arbeitsbereiche behalten ihre bestehende Sichtbarkeitspolitik bei.
+Open project workspaces appear in the workspace row. The active project shows its friendly label, path and shortcut in the tooltip. Inactive project workspaces stay hidden; the suitcase icon continues to list open projects across monitors.
 
 `$XDG_RUNTIME_DIR/argvus/project-workspaces.json` · `argvus projects`
 
