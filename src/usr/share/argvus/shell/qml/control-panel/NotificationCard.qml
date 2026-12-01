@@ -1,3 +1,4 @@
+import Quickshell
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
@@ -331,6 +332,7 @@ BaseCard {
                     Layout.fillWidth: true
                     spacing: 2
                     Button {
+                        id: notificationSummary
                         Layout.fillWidth: true
                         Layout.minimumWidth: 0
                         text: entry.modelData.summary || entry.modelData.app
@@ -351,6 +353,13 @@ BaseCard {
                         background: Rectangle {
                             color: parent.visualFocus || parent.hovered ? Theme.accentDim : "transparent"
                             radius: Theme.radius
+                        }
+                        TapHandler {
+                            acceptedButtons: Qt.RightButton
+                            onTapped: Quickshell.clipboardText = [
+                                entry.modelData.summary || entry.modelData.app,
+                                bodyDocument.getText(0, bodyDocument.length)
+                            ].filter(function(text) { return text !== "" }).join("\n")
                         }
                     }
                     TextEdit {

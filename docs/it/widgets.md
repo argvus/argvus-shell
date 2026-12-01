@@ -110,3 +110,5 @@ I docklet Clipboard e Devices sono abilitati per impostazione predefinita.
 Scegli **ARGVUS Dark** o **ARGVUS Light** in Impostazioni Dock → Aspetto. La base continua resta dietro le icone e si allarga seguendo la fila durante l’ingrandimento, così le icone laterali restano sulla base. Le icone rimangono interamente visibili in primo piano. Gli indicatori si trovano sopra la base.
 
 The Dock uses the ARGVUS Clipboard and ARGVUS Removable Devices icons for the **Clipboard** and **Devices** docklets, selecting the light or dark variant from the active appearance.
+
+Nel Control Panel, fai clic con il tasto destro sul riepilogo di una notifica per copiare riepilogo e corpo negli appunti su righe separate. Se il corpo è assente, viene copiato solo il riepilogo. Il clic sinistro continua a espandere o comprimere la notifica.

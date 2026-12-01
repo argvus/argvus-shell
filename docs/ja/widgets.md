@@ -110,3 +110,5 @@ Clipboard と Devices のドックレットは既定で有効です。
 Dock 設定の外観で **ARGVUS Dark** または **ARGVUS Light** を選びます。連続した台座はアイコンの背面に配置され、拡大時にはアイコン列に合わせて広がるため、端のアイコンも台座の上に収まります。アイコン全体が前面に表示され、インジケーターは台座の上に表示されます。
 
 The Dock uses the ARGVUS Clipboard and ARGVUS Removable Devices icons for the **Clipboard** and **Devices** docklets, selecting the light or dark variant from the active appearance.
+
+Control Panel で通知の概要を右クリックすると、概要と本文が別々の行としてクリップボードにコピーされます。本文がない場合は概要のみをコピーします。左クリックでは引き続き通知を展開または折りたたみます。

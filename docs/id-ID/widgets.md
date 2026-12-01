@@ -127,3 +127,5 @@ Docklet Clipboard dan Devices diaktifkan secara default.
 Pilih **ARGVUS Dark** atau **ARGVUS Light** di Pengaturan Dock → Tampilan. Alas berada di belakang ikon dan melebar mengikuti baris saat diperbesar agar ikon di sisi tetap berada di atas alas. Ikon tetap terlihat utuh di latar depan. Indikator berada di atas alas.
 
 The Dock uses the ARGVUS Clipboard and ARGVUS Removable Devices icons for the **Clipboard** and **Devices** docklets, selecting the light or dark variant from the active appearance.
+
+Di Control Panel, klik kanan ringkasan notifikasi untuk menyalin ringkasan dan isi ke papan klip pada baris terpisah. Jika tidak ada isi, hanya ringkasan yang disalin. Klik kiri tetap memperluas atau menciutkan notifikasi.

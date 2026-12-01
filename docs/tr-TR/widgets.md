@@ -125,3 +125,5 @@ Clipboard ve Devices docklet'leri varsayılan olarak etkindir.
 Dock Ayarları → Görünüm bölümünde **ARGVUS Dark** veya **ARGVUS Light** seçin. Kesintisiz taban simgelerin arkasında kalır ve büyütme sırasında simge sırasıyla genişleyerek yan simgeleri de tabanın üzerinde tutar. Simgeler önde tamamen görünür. Göstergeler tabanın üzerindedir.
 
 The Dock uses the ARGVUS Clipboard and ARGVUS Removable Devices icons for the **Clipboard** and **Devices** docklets, selecting the light or dark variant from the active appearance.
+
+Control Panel’de bildirim özetine sağ tıklayarak özeti ve gövdeyi ayrı satırlar hâlinde panoya kopyalayın. Gövde yoksa yalnızca özet kopyalanır. Sol tıklama bildirimi genişletip daraltmaya devam eder.

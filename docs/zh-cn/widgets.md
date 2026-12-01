@@ -110,3 +110,5 @@ Clipboard 和 Devices 挂件默认启用。
 在程序坞设置的外观中选择 **ARGVUS Dark** 或 **ARGVUS Light**。连续底座位于图标后方，并在放大时随图标行扩展，让两侧图标仍位于底座上。图标完整显示在前景中，指示器显示在底座上。
 
 The Dock uses the ARGVUS Clipboard and ARGVUS Removable Devices icons for the **Clipboard** and **Devices** docklets, selecting the light or dark variant from the active appearance.
+
+在 Control Panel 中，右键点击通知摘要即可将摘要和正文分别复制到剪贴板的不同行中。如果没有正文，则只复制摘要。左键点击仍用于展开或折叠通知。

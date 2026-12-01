@@ -110,3 +110,5 @@ Die Docklets Clipboard und Devices sind standardmäßig aktiviert.
 Wählen Sie **ARGVUS Dark** oder **ARGVUS Light** unter Dock-Einstellungen → Erscheinungsbild. Die durchgehende Leiste liegt unter den Symbolen und wächst bei der Vergrößerung mit der Symbolreihe. Die Symbole bleiben im Vordergrund vollständig sichtbar; die Anzeigen liegen auf der Leiste.
 
 The Dock uses the ARGVUS Clipboard and ARGVUS Removable Devices icons for the **Clipboard** and **Devices** docklets, selecting the light or dark variant from the active appearance.
+
+Klicken Sie im Control Panel mit der rechten Maustaste auf die Benachrichtigungszusammenfassung, um Zusammenfassung und Textkörper in getrennten Zeilen in die Zwischenablage zu kopieren. Ohne Textkörper wird nur die Zusammenfassung kopiert. Ein Linksklick klappt die Benachrichtigung weiterhin auf oder zu.

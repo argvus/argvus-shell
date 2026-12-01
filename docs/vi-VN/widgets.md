@@ -123,3 +123,5 @@ Các docklet Clipboard và Devices được bật theo mặc định.
 Chọn **ARGVUS Dark** hoặc **ARGVUS Light** trong Cài đặt Dock → Giao diện. Đế liền nằm phía sau và mở rộng theo hàng biểu tượng khi phóng to, giữ các biểu tượng hai bên trên đế. Biểu tượng luôn hiện đầy đủ ở lớp trước. Chỉ báo nằm trên đế.
 
 The Dock uses the ARGVUS Clipboard and ARGVUS Removable Devices icons for the **Clipboard** and **Devices** docklets, selecting the light or dark variant from the active appearance.
+
+Trong Control Panel, nhấp chuột phải vào phần tóm tắt thông báo để sao chép phần tóm tắt và nội dung vào bảng tạm trên các dòng riêng. Nếu không có nội dung, chỉ phần tóm tắt được sao chép. Nhấp chuột trái vẫn mở rộng hoặc thu gọn thông báo.

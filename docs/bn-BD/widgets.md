@@ -123,3 +123,5 @@ Clipboard ও Devices ডকলেটগুলো ডিফল্টভাবে
 ডক সেটিংসের চেহারা বিভাগে **ARGVUS Dark** অথবা **ARGVUS Light** বেছে নিন। একটানা ভিত্তিটি আইকনের নিচে থাকে এবং বড় হলে আইকনের সারির প্রস্থ অনুসরণ করে। আইকনগুলো সামনে সম্পূর্ণ দৃশ্যমান থাকে। নির্দেশক ভিত্তির উপরে থাকে।
 
 The Dock uses the ARGVUS Clipboard and ARGVUS Removable Devices icons for the **Clipboard** and **Devices** docklets, selecting the light or dark variant from the active appearance.
+
+কন্ট্রোল প্যানেলে বিজ্ঞপ্তির সারাংশে ডান-ক্লিক করলে সারাংশ ও বার্তার মূল অংশ ক্লিপবোর্ডে আলাদা লাইনে কপি হয়। মূল অংশ না থাকলে শুধু সারাংশ কপি হয়। বাম-ক্লিকের প্রসারিত বা সঙ্কুচিত করার আচরণ অপরিবর্তিত থাকে।

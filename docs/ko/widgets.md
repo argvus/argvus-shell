@@ -110,3 +110,5 @@ Clipboard 및 Devices 독릿이 기본적으로 활성화됩니다.
 독 설정의 모양에서 **ARGVUS Dark** 또는 **ARGVUS Light**를 선택하세요. 이어진 받침대는 아이콘 뒤에 배치되며 확대할 때 아이콘 줄의 너비에 맞춰 넓어져 양쪽 아이콘도 받침대 위에 유지됩니다. 아이콘 전체가 앞쪽에 표시되고 표시기는 받침대 위에 표시됩니다.
 
 The Dock uses the ARGVUS Clipboard and ARGVUS Removable Devices icons for the **Clipboard** and **Devices** docklets, selecting the light or dark variant from the active appearance.
+
+Control Panel에서 알림 요약을 마우스 오른쪽 버튼으로 클릭하면 요약과 본문이 별도의 줄로 클립보드에 복사됩니다. 본문이 없으면 요약만 복사됩니다. 왼쪽 클릭은 계속 알림을 펼치거나 접습니다.

@@ -127,3 +127,5 @@ Clipboard اور Devices ڈاکلیٹ بطورِ طبعی فعال ہوتے ہی
 ڈاک کی ترتیبات میں ظاہری شکل سے **ARGVUS Dark** یا **ARGVUS Light** منتخب کریں۔ مسلسل پٹی آئیکونوں کے پیچھے رہتی ہے اور بڑا ہونے پر آئیکونوں کی قطار کے ساتھ پھیلتی ہے، تاکہ اطراف کے آئیکن بھی پٹی پر رہیں۔ آئیکن پیش منظر میں مکمل دکھائی دیتے ہیں۔ اشاریے پٹی کے اوپر دکھتے ہیں۔
 
 The Dock uses the ARGVUS Clipboard and ARGVUS Removable Devices icons for the **Clipboard** and **Devices** docklets, selecting the light or dark variant from the active appearance.
+
+Control Panel میں اطلاع کے خلاصے پر دائیں کلک کرنے سے خلاصہ اور متن الگ سطروں میں کلپ بورڈ پر نقل ہو جاتے ہیں۔ متن نہ ہو تو صرف خلاصہ نقل ہوتا ہے۔ بائیں کلک اطلاع کو پھیلانے یا سمیٹنے کا کام کرتا رہے گا۔

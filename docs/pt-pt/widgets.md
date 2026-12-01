@@ -123,3 +123,5 @@ O raio da ampliação é medido em passos entre centros de ícones vizinhos. O s
 Escolha **ARGVUS Dark** ou **ARGVUS Light** em Definições da Dock → Aparência. A base contínua fica atrás dos ícones e acompanha a largura da fila durante a ampliação, mantendo os ícones laterais sobre ela. Os ícones permanecem totalmente visíveis em primeiro plano. Os indicadores ficam sobre a base. Sticky usa cantos retos e Spaced usa cantos arredondados.
 
 The Dock uses the ARGVUS Clipboard and ARGVUS Removable Devices icons for the **Clipboard** and **Devices** docklets, selecting the light or dark variant from the active appearance.
+
+No Control Panel, clique com o botão direito no resumo da notificação para copiar o resumo e o corpo para a área de transferência, em linhas separadas. Se não houver corpo, apenas o resumo será copiado. O clique esquerdo continua a expandir ou recolher a notificação.

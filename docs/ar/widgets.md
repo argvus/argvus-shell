@@ -121,3 +121,5 @@ argvus config dock-reset
 اختر **ARGVUS Dark** أو **ARGVUS Light** من إعدادات الشريط ← المظهر. تمتد القاعدة المتصلة أسفل الأيقونات وتتابع عرضها عند التكبير، وتُرسم الأيقونات في المقدمة لتظل كاملة الوضوح. تظهر المؤشرات فوق القاعدة.
 
 The Dock uses the ARGVUS Clipboard and ARGVUS Removable Devices icons for the **Clipboard** and **Devices** docklets, selecting the light or dark variant from the active appearance.
+
+في لوحة التحكم، انقر بزر الفأرة الأيمن على ملخص الإشعار لنسخ الملخص والمتن إلى الحافظة، كلٌّ في سطر. إذا لم يوجد متن، يُنسخ الملخص فقط. يظل النقر الأيسر يوسّع الإشعار أو يطويه.

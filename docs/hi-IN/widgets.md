@@ -125,3 +125,5 @@ Clipboard और Devices डॉकलेट डिफ़ॉल्ट रूप �
 डॉक सेटिंग → रूप में **ARGVUS Dark** या **ARGVUS Light** चुनें। लगातार आधार आइकन के पीछे रहता है और आवर्धन के दौरान आइकन पंक्ति के साथ चौड़ा होता है, ताकि किनारे के आइकन भी आधार पर रहें। आइकन सामने पूरी तरह दिखाई देते हैं। संकेतक आधार के ऊपर दिखते हैं।
 
 The Dock uses the ARGVUS Clipboard and ARGVUS Removable Devices icons for the **Clipboard** and **Devices** docklets, selecting the light or dark variant from the active appearance.
+
+Control Panel में सूचना के सारांश पर दायाँ-क्लिक करने से सारांश और मुख्य संदेश क्लिपबोर्ड में अलग-अलग पंक्तियों में कॉपी होते हैं। मुख्य संदेश न होने पर केवल सारांश कॉपी होता है। बायाँ-क्लिक सूचना को फैलाने या समेटने का काम करता रहेगा।
