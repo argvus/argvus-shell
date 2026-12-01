@@ -225,7 +225,7 @@ Scope {
             + "if [ \"$agent\" != /usr/bin/argvus-ai ]; then argvus-ai status --check || exit 1; fi; "
             + "exec argvus-ai status"], interval: 5, json: true,
           toggleCommand: ["env", "ARGVUS_AI_MANAGED_MENU=1", "argvus-ai", "menu"] },
-        { id: "password_generator", label: "󰌉", left: ["argvus", "password-generator"] },
+        { id: "password_generator", label: "󰌆", left: ["argvus", "password-generator"] },
         { id: "notifications", command: ["argvus", "notifications", "taskbar", "--follow"],
           stream: true, json: true, fallbackCommand: [script("notifications")],
           left: ["argvus", "notifications", "dnd", "toggle"] },
