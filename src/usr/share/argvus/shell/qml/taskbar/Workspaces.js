@@ -31,6 +31,10 @@ function workspaceLabel(name, active, projects) {
     return active && isProject(projects, name) ? projects[name].label : name;
 }
 
+function shouldShowWorkspace(entry, projects) {
+    return !isProject(projects, entry.name) || entry.live?.active === true;
+}
+
 function projectEntries(workspaces, minimized, projects) {
     return entries(workspaces, minimized, "").filter(entry => isProject(projects, entry.name))
         .map(entry => {

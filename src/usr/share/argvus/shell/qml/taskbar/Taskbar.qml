@@ -506,6 +506,18 @@ Scope {
             }
 
             property var gtkFallback: null
+            readonly property bool projectsOpen: morph.panelOpen && morph.panelKind === "projects"
+
+            function presentProjects(button: TaskbarButton, x: real, y: real): void {
+                const point = bar.absolutePosition(x, y);
+                if (projectsOpen) {
+                    morph.closePanel();
+                    return;
+                }
+                root.closeCompetingPopups();
+                morph.projectEntries = root.openProjects;
+                morph.showContent(button, "projects", Qt.resolvedUrl("ProjectsPanel.qml"), "", false, true);
+            }
 
             function activeApplication(): var {
                 return morph.panelOpen
@@ -672,6 +684,18 @@ Scope {
                     const position = bar.absolutePosition(button.width / 2, button.height / 2);
                     bar.presentApplication("taskbar-calendar", "show", "", position, false);
                 }
+                onProjectsHovered: button => bar.presentProjects(button, button.width / 2, button.height / 2)
+                onProjectSelected: name => {
+                    const entry = root.openProjects.find(project => project.name === name);
+                    if (entry?.live)
+                        entry.live.activate();
+                    else if (entry) {
+                        const command = Workspaces.activationCommand(entry.name, entry.output);
+                        if (command.length)
+                            root.invoke(command, 0, 0);
+                    }
+                    morph.closePanel();
+                }
                 onLoadFailed: kind => { if (kind !== "sidebar") bar.fallback() }
                 onBackendFailed: (_, wasReady) => { if (!wasReady) bar.fallback() }
                 onPanelOpenChanged: {
@@ -755,48 +779,49 @@ Scope {
 
                     Repeater {
                         model: Workspaces.entries(Hyprland.workspaces.values, root.minimizedWorkspaces, bar.monitor?.name ?? "")
+                            .filter(entry => Workspaces.shouldShowWorkspace(entry, root.projectNames))
                         delegate: StyledButton {
-                                styleKey: "workspace"
+                            styleKey: "workspace"
                                 required property var modelData
 
-                                height: Math.max(0, workspaceRow.height - 8)
-                                y: 4
-                                workspace: true
-                                bold: true
-                                leftPadding: 9
-                                workspaceText: bar.backgroundColor
-                                readonly property var project: root.projectNames[modelData?.name] ?? null
-                                readonly property bool activeProject: !!project && modelData?.live?.active === true
-                                readonly property string workspaceLabel: Workspaces.workspaceLabel(modelData?.name ?? "", activeProject, root.projectNames)
-                                glyph: root.leadingIcon(workspaceLabel)
-                                label: glyph ? workspaceLabel.slice(glyph.length).trim() : workspaceLabel
-                                tooltip: {
-                                    const title = [tooltipLabels.values?.workspace, modelData?.live?.id ?? modelData?.name].filter(Boolean).join(" ");
-                                    const windows = root.floatingWindows ? [] : (modelData?.live?.toplevels.values ?? [])
-                                        .map(window => window?.title).filter(Boolean);
-                                    return [title, project?.tooltip || "", ...windows].filter(Boolean).join("\n");
-                                }
-                                appIcons: !root.floatingWindows && root.presentation.workspacePresentation === "app-icons"
-                                    ? (modelData?.live?.toplevels.values ?? []).map(window =>
-                                        Quickshell.iconPath(window?.wayland?.appId ?? "", "application-x-executable"))
-                                    : []
-                                selected: modelData?.live?.active ?? false
+                            height: Math.max(0, workspaceRow.height - 8)
+                            y: 4
+                            workspace: true
+                            bold: true
+                            leftPadding: 9
+                            workspaceText: bar.backgroundColor
+                            readonly property var project: root.projectNames[modelData?.name] ?? null
+                            readonly property bool activeProject: !!project && modelData?.live?.active === true
+                            readonly property string workspaceLabel: Workspaces.workspaceLabel(modelData?.name ?? "", activeProject, root.projectNames)
+                            glyph: root.leadingIcon(workspaceLabel)
+                            label: glyph ? workspaceLabel.slice(glyph.length).trim() : workspaceLabel
+                            tooltip: {
+                                const title = [tooltipLabels.values?.workspace, modelData?.live?.id ?? modelData?.name].filter(Boolean).join(" ");
+                                const windows = root.floatingWindows ? [] : (modelData?.live?.toplevels.values ?? [])
+                                    .map(window => window?.title).filter(Boolean);
+                                return [title, project?.tooltip || "", ...windows].filter(Boolean).join("\n");
+                            }
+                            appIcons: !root.floatingWindows && root.presentation.workspacePresentation === "app-icons"
+                                ? (modelData?.live?.toplevels.values ?? []).map(window =>
+                                    Quickshell.iconPath(window?.wayland?.appId ?? "", "application-x-executable"))
+                                : []
+                            selected: modelData?.live?.active ?? false
                                 // Minimized-only workspaces may no longer exist in Hyprland's
                                 // live model; activate them on the monitor that owns this bar.
-                                readonly property var minimizedWorkspaceCommand: modelData?.hasMinimized
-                                    ? Workspaces.activationCommand(modelData.name, bar.monitor?.name ?? "") : []
-                                foreground: modelData?.live?.urgent ? (root.presentation.danger ?? "#e06c75")
-                                    : (root.presentation.foreground ?? "white")
-                                onClicked: (_, _, button) => { if (button === Qt.LeftButton) {
-                                    if (minimizedWorkspaceCommand.length)
-                                        root.invoke(minimizedWorkspaceCommand, 0, 0);
-                                    else if (modelData.live)
-                                        modelData.live.activate();
-                                    else
-                                        Quickshell.execDetached(["hyprctl", "dispatch", "workspace", /^\d+$/.test(modelData.name) ? modelData.name : "name:" + modelData.name]);
-                                } }
-                                onScrolled: direction => root.invoke(["argvus", "config", "workspace-cycle", direction > 0 ? "next" : "previous", "--monitor", "cursor"], 0, 0)
-                            }
+                            readonly property var minimizedWorkspaceCommand: modelData?.hasMinimized
+                                ? Workspaces.activationCommand(modelData.name, bar.monitor?.name ?? "") : []
+                            foreground: modelData?.live?.urgent ? (root.presentation.danger ?? "#e06c75")
+                                : (root.presentation.foreground ?? "white")
+                            onClicked: (_, _, button) => { if (button === Qt.LeftButton) {
+                                if (minimizedWorkspaceCommand.length)
+                                    root.invoke(minimizedWorkspaceCommand, 0, 0);
+                                else if (modelData.live)
+                                    modelData.live.activate();
+                                else
+                                    Quickshell.execDetached(["hyprctl", "dispatch", "workspace", /^\d+$/.test(modelData.name) ? modelData.name : "name:" + modelData.name]);
+                            } }
+                            onScrolled: direction => root.invoke(["argvus", "config", "workspace-cycle", direction > 0 ? "next" : "previous", "--monitor", "cursor"], 0, 0)
+                        }
                     }
                 }
 
@@ -1055,7 +1080,11 @@ Scope {
                         rightPadding: Math.ceil(root.iconSpacing / 2)
                         glyph: root.openProjects.length ? "\uf0f2" : ""
                         label: ""
-                        tooltip: root.openProjects.map(project => project.details).join("\n\n")
+                        tooltip: "Projects"
+                        onClicked: (x, y, button) => {
+                            if (button === Qt.LeftButton && root.openProjects.length > 0)
+                                bar.presentProjects(projectsButton, x, y);
+                        }
                     }
 
                     component UtilityButton: IndicatorButton {

@@ -69,6 +69,9 @@ Item {
     signal focusHovered(TaskbarButton button)
     signal clockHovered(TaskbarButton button)
     signal calendarHovered(TaskbarButton button)
+    signal projectsHovered(TaskbarButton button)
+    signal projectSelected(string name)
+    property var projectEntries: []
     property bool calendarHoverEnabled: false
     readonly property bool controlPanelOpen: panelOpen && panelKind === "sidebar"
     property bool panelLoaded: false
@@ -278,6 +281,8 @@ Item {
                     root.clockHovered(root.candidate);
                 } else if (root.candidate.styleKey === "date" && root.calendarHoverEnabled) {
                     root.calendarHovered(root.candidate);
+                } else if (root.candidate.styleKey === "projects") {
+                    root.projectsHovered(root.candidate);
                 } else {
                     if (root.panelOpen)
                         root.closePanel();
@@ -424,9 +429,11 @@ Item {
                 else {
                     content.panelTheme = Qt.binding(() => root.theme)
                     content.initialPage = Qt.binding(() => root.initialPage)
-                    if (["clock", "taskbar-calendar"].includes(root.panelKind))
+                    if (root.panelKind === "projects")
+                        content.entries = Qt.binding(() => root.projectEntries)
+                    if (["clock", "taskbar-calendar", "projects"].includes(root.panelKind))
                         content.panelCapacity = Qt.binding(() => root.capacity - 10)
-                    if (["focus", "clock", "taskbar-calendar"].includes(root.panelKind))
+                    if (["focus", "clock", "taskbar-calendar", "projects"].includes(root.panelKind))
                         content.focusOnOpen = Qt.binding(() => root.takePanelFocus)
                 }
                 if (root.panelOpen && root.takePanelFocus)
@@ -448,6 +455,7 @@ Item {
                 target: panelLoader.item
                 ignoreUnknownSignals: true
                 function onCloseRequested(): void { root.closePanel() }
+                function onProjectSelected(name: string): void { root.projectSelected(name) }
                 function onKeyboardRequested(): void {
                     if (root.panelOpen) {
                         keyboardGrace.restart()
