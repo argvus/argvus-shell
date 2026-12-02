@@ -116,3 +116,5 @@ Ao minimizar uma janela no modo Floating Windows, o workspace de origem continua
 Utilitários · Agentes AI · `argvus password-generator` · `Super + Shift + P`
 
 Control Center → Aparência → Barra de tarefas → Ícones → Módulos opcionais → Gerador de Palavras-passe · `/taskbar/icons/password_generator_enabled` = `true`
+
+Os ícones das aplicações no espaço de trabalho usam o ícone registado quando a janela corresponde à entrada de ambiente de trabalho.

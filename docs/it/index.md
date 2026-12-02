@@ -92,7 +92,9 @@ La cancellazione del gruppo usa un’icona con suggerimento; il pulsante globale
 
 **ASPETTO → Colore accento** → **ARGVUS Colore accento** (`argvus config accent`).
 
-**ARGVUS Tempo atmosferico** · `argvus weather-location` · `Super + Shift + W` · `Tab` · `↑` `↓` · `Enter` · `/` Cerca · `A` Automatico (tramite IP) · `Delete` Cancella recenti · `Esc` Chiudi
+**ARGVUS Tempo atmosferico** · `argvus weather` · `Super + Shift + W` · Ora · Prossime 24 ore · 7 giorni
+
+Località · `argvus weather-location`
 
 **Azioni** → **Unità di temperatura** · `Enter` · °C ↔ °F
 

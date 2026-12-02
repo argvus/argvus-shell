@@ -120,3 +120,5 @@ Floating Windows موڈ میں ونڈو کم سے کم کرنے پر، اس کی
 تقسیم · %000 جینز ایجنٹ · `argvus password-generator` · `Super + Shift + P`
 
 Control Center → غیر متصل → دستیاب → نام → پُراسرار اجزا → پاس ورڈ جنریٹر · `/taskbar/icons/password_generator_enabled` = `true`
+
+ونڈو کے ڈیسک ٹاپ اندراج سے مطابقت رکھنے پر ورک اسپیس میں رجسٹرڈ ایپ آئیکن دکھائی دیتا ہے۔

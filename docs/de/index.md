@@ -92,7 +92,9 @@ Das Löschen einer Gruppe erfolgt über ein Symbol mit Tooltip; die globale Scha
 
 **AUSSEHEN → Akzentfarbe** → **ARGVUS Akzentfarbe** (`argvus config accent`).
 
-**ARGVUS Wetter** · `argvus weather-location` · `Super + Shift + W` · `Tab` · `↑` `↓` · `Enter` · `/` Suchen · `A` Automatisch (nach IP) · `Delete` Letzte Orte löschen · `Esc` Schließen
+**ARGVUS Wetter** · `argvus weather` · `Super + Shift + W` · Jetzt · Nächste 24 Stunden · 7 Tage
+
+Ort · `argvus weather-location`
 
 **Aktionen** → **Temperatureinheit** · `Enter` · °C ↔ °F
 

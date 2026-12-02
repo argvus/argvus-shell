@@ -108,7 +108,9 @@ See  for the installed and user paths.(/docs/argvus-shell/taskbar/)             
 
 **اِس شمارے میں → رنگ** → **ARGVUS رنگ** (`argvus config accent`).
 
-**ARGVUS موسم** · `argvus weather-location` · `Super + Shift + W` · `Tab` · `↑` `↓` · `Enter` · `/` تلاش کریں · `A` خودکار (جی پی ایچ000) · `Delete` حالیہ مقامات صاف کریں · `Esc` بند کریں
+**ARGVUS موسم** · `argvus weather` · `Super + Shift + W` · ابھی · اگلے 24 گھنٹے · 7 دن
+
+جگہ · `argvus weather-location`
 
 **کارروائیاں** → **درجہ حرارت کی اکائی** · `Enter` · °C ↔ °F
 

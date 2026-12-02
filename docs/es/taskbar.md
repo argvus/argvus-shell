@@ -111,3 +111,5 @@ Al minimizar una ventana en el modo Floating Windows, su espacio de trabajo orig
 Utilidades · Agentes de IA · `argvus password-generator` · `Super + Shift + P`
 
 Control Center → Apariencia → Barra de tareas → Iconos → Módulos opcionales → Generador de contraseñas · `/taskbar/icons/password_generator_enabled` = `true`
+
+Los iconos de aplicaciones del espacio de trabajo usan el icono registrado cuando la ventana coincide con su entrada de escritorio.

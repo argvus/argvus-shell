@@ -102,7 +102,9 @@ The group clear action is an icon with a tooltip; the global Clear button keeps 
 
 **APPEARANCE → Accent color** → **ARGVUS Accent Color** (`argvus config accent`).
 
-**ARGVUS Weather** · `argvus weather-location` · `Super + Shift + W` · `Tab` · `↑` `↓` · `Enter` · `/` Search · `A` Automatic (by IP) · `Delete` Clear recent · `Esc` Close
+**ARGVUS Weather** · `argvus weather` · `Super + Shift + W` · Now · Next 24 hours · 7 days
+
+Location · `argvus weather-location`
 
 **Actions** → **Temperature unit** · `Enter` · °C ↔ °F
 

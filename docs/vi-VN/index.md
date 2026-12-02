@@ -106,7 +106,9 @@ Thao tác xóa nhóm dùng biểu tượng có chú giải; nút xóa chung gi�
 
 **ĐƯỢC RỒI → Màu triều đại** → **ARGVUS Màu triều đại** (`argvus config accent`).
 
-**ARGVUS Comment** · `argvus weather-location` · `Super + Shift + W` · `Tab` · `↑` `↓` · `Enter` · `/` Tìm kiếm · `A` Tự động · `Delete` Xóa vị trí gần đây · `Esc` Đóng
+**ARGVUS Comment** · `argvus weather` · `Super + Shift + W` · Bây giờ · 24 giờ tới · 7 ngày
+
+Địa điểm · `argvus weather-location`
 
 **Thao tác** → **Đơn vị nhiệt độ** · `Enter` · °C ↔ °F
 

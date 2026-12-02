@@ -92,7 +92,9 @@ La acción de borrar cada grupo es un icono con ayuda emergente; el botón gener
 
 **APARIENCIA → Color de acento** → **ARGVUS Color de acento** (`argvus config accent`).
 
-**ARGVUS Clima** · `argvus weather-location` · `Super + Shift + W` · `Tab` · `↑` `↓` · `Enter` · `/` Buscar · `A` Automático (por IP) · `Delete` Borrar recientes · `Esc` Cerrar
+**ARGVUS Clima** · `argvus weather` · `Super + Shift + W` · Ahora · Próximas 24 horas · 7 días
+
+Ubicación · `argvus weather-location`
 
 **Acciones** → **Unidad de temperatura** · `Enter` · °C ↔ °F
 

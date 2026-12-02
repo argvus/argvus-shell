@@ -92,7 +92,9 @@ cards-config.sh move <card> <index>
 
 **外観 → アクセント色** → **ARGVUS アクセントカラー** (`argvus config accent`).
 
-**ARGVUS 天気** · `argvus weather-location` · `Super + Shift + W` · `Tab` · `↑` `↓` · `Enter` · `/` 検索 · `A` 自動（IPによる） · `Delete` 履歴を消去 · `Esc` 閉じる
+**ARGVUS 天気** · `argvus weather` · `Super + Shift + W` · 現在 · 今後24時間 · 7日間
+
+場所 · `argvus weather-location`
 
 **操作** → **温度の単位** · `Enter` · °C ↔ °F
 

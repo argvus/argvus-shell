@@ -103,7 +103,9 @@ A ação de limpar cada grupo é um ícone com dica ao passar o rato ou focar pe
 
 **APPEARANCE → Cor do sotaque** → **ARGVUS Cor do sotaque** (`argvus config accent`).
 
-**ARGVUS Tempo** · `argvus weather-location` · `Super + Shift + W` · `Tab` · `↑` `↓` · `Enter` · `/` Pesquisar · `A` Automático (por IP) · `Delete` Limpar recentes · `Esc` Fechar
+**ARGVUS Tempo** · `argvus weather` · `Super + Shift + W` · Agora · Próximas 24 horas · 7 dias
+
+Localização · `argvus weather-location`
 
 **Ações** → **Unidade de temperatura** · `Enter` · °C ↔ °F
 

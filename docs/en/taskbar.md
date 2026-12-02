@@ -116,3 +116,5 @@ When a window is minimized in Floating Windows mode, its original workspace rema
 Utilities · AI Agents · `argvus password-generator` · `Super + Shift + P`
 
 Control Center → Appearance → Taskbar → Icons → Optional modules → Password Generator · `/taskbar/icons/password_generator_enabled` = `true`
+
+Workspace application icons use the registered desktop icon when the window matches its Desktop Entry.

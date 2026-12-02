@@ -113,3 +113,5 @@ Lorsqu’une fenêtre est réduite en mode Floating Windows, son espace de trava
 Utilitaires · Agents IA · `argvus password-generator` · `Super + Shift + P`
 
 Control Center → Apparence → Barre des tâches → Icônes → Modules optionnels → Générateur de mots de passe · `/taskbar/icons/password_generator_enabled` = `true`
+
+Les icônes des applications de l’espace de travail utilisent l’icône enregistrée lorsque la fenêtre correspond à son entrée de bureau.

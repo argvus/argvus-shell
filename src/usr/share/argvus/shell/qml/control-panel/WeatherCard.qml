@@ -24,6 +24,9 @@ BaseCard {
     property bool   hasError:    false
     property bool   hasData:     false
     property bool   refreshPending: false
+    property bool   forcePending: false
+    property bool   stale: false
+    property double updatedAt: 0
 
     function formatTemperature(value) {
         const raw = value === null || value === undefined ? "" : String(value).trim()
@@ -59,12 +62,15 @@ BaseCard {
         return isNaN(date.getTime()) ? dateValue : Strings.dayNames[date.getDay()]
     }
 
-    function refreshWeather() {
+    function refreshWeather(force) {
+        forcePending = forcePending || force === true
         if (fetchProc.running) {
             refreshPending = true
             return
         }
         refreshPending = false
+        fetchProc.force = forcePending
+        forcePending = false
         fetchProc.requestLocation = location
         fetchProc.requestRevision = locationRevision
         fetchProc.running = true
@@ -121,7 +127,8 @@ BaseCard {
         id: fetchProc
         property string requestLocation: ""
         property int requestRevision: -1
-        command: [Theme.systemConfig + "/shell/sh/control-panel/weather-fetch.sh", requestLocation]
+        property bool force: false
+        command: ["argvus", "weather", "forecast", "--json"].concat(force ? ["--refresh"] : [], ["--", requestLocation])
         onStarted: { if (!hasData) loading = true; hasError = false }
         stdout: StdioCollector {
             onStreamFinished: {
@@ -133,15 +140,17 @@ BaseCard {
                     var area = d.nearest_area[0]
 
                     cityName  = root.locationName || [area.areaName[0].value, area.country[0].value].filter(Boolean).join(", ")
-                    tempC     = cur.temp_C
-                    feelsLike = cur.FeelsLikeC
-                    humidity  = cur.humidity
-                    windKmh   = cur.windspeedKmph
+                    tempC     = cur.temp_C == null ? "" : String(cur.temp_C)
+                    feelsLike = cur.FeelsLikeC == null ? "" : String(cur.FeelsLikeC)
+                    humidity  = cur.humidity == null ? "" : String(cur.humidity)
+                    windKmh   = cur.windspeedKmph == null ? "" : String(cur.windspeedKmph)
                     condition = cur.weatherDesc[0].value
                     forecastDays = d.forecast || []
 
                     weatherIcon = iconForCode(cur.weatherCode)
 
+                    root.stale = d.stale === true
+                    root.updatedAt = Number(d.updated) || 0
                     hasData = true
                     hasError = false
                 } catch(e) {
@@ -152,7 +161,11 @@ BaseCard {
         onExited: function(code) {
             if (requestRevision === root.locationRevision) {
                 loading = false
-                if (code !== 0 && !hasData) hasError = true
+                if (code !== 0) {
+                    if (Date.now() - root.updatedAt * 1000 > 86400000) root.hasData = false
+                    if (root.hasData) root.stale = true
+                    else root.hasError = true
+                }
             }
             if (root.refreshPending) {
                 root.refreshPending = false
@@ -168,6 +181,17 @@ BaseCard {
             locationFile.reload()
             temperatureUnitFile.reload()
         }
+    }
+
+    Text {
+        visible: root.hasData && root.stale
+        Layout.fillWidth: true
+        wrapMode: Text.WordWrap
+        text: root.updatedAt > 0
+            ? Strings.weatherStale + " · " + new Date(root.updatedAt * 1000).toLocaleString(Qt.locale(), Locale.ShortFormat)
+            : Strings.weatherStale
+        color: Theme.accent
+        font.family: Theme.fontFamily
     }
 
     // Estado: loading
@@ -315,8 +339,8 @@ BaseCard {
             rowSpacing: 4
             readonly property var metrics: [
                 { label: Strings.weatherFeelsLike, value: root.formatTemperature(feelsLike) },
-                { label: Strings.weatherHumidity, value: humidity + "%" },
-                { label: Strings.weatherWind, value: windKmh + " km/h" }
+                { label: Strings.weatherHumidity, value: humidity ? humidity + "%" : "—" },
+                { label: Strings.weatherWind, value: windKmh ? windKmh + " km/h" : "—" }
             ]
 
             Repeater {
@@ -434,7 +458,7 @@ BaseCard {
             iconText: "󰑓"
             label: Strings.weatherRefresh
             active: false
-            onClicked: root.refreshWeather()
+            onClicked: root.refreshWeather(true)
         }
     }
 }

@@ -103,7 +103,9 @@ A ação de limpar cada grupo é um ícone com dica ao passar o mouse ou focar p
 
 **APARÊNCIA → Destaque** → **ARGVUS Cor de destaque** (`argvus config accent`).
 
-**ARGVUS Clima** · `argvus weather-location` · `Super + Shift + W` · `Tab` · `↑` `↓` · `Enter` · `/` Buscar · `A` Automático (por IP) · `Delete` Limpar recentes · `Esc` Fechar
+**ARGVUS Clima** · `argvus weather` · `Super + Shift + W` · Agora · Próximas 24 horas · 7 dias
+
+Local · `argvus weather-location`
 
 **Ações** → **Unidade de temperatura** · `Enter` · °C ↔ °F
 

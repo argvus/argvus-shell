@@ -113,3 +113,5 @@ Wenn ein Fenster im Modus „Floating Windows“ minimiert wird, bleibt sein urs
 Dienstprogramme · KI-Agenten · `argvus password-generator` · `Super + Shift + P`
 
 Control Center → Erscheinungsbild → Taskleiste → Symbole → Optionale Module → Passwortgenerator · `/taskbar/icons/password_generator_enabled` = `true`
+
+Anwendungssymbole im Arbeitsbereich verwenden das registrierte Symbol, wenn das Fenster einem Desktop-Eintrag zugeordnet ist.

@@ -111,3 +111,5 @@ Floating Windows モードでウィンドウを最小化しても、元のワー
 公共事業 · AIエージェント · `argvus password-generator` · `Super + Shift + P`
 
 Control Center → 外観 → タスクバー → アイコン → オプションモジュール → パスワード生成 · `/taskbar/icons/password_generator_enabled` = `true`
+
+ウィンドウがデスクトップエントリに一致すると、ワークスペースに登録済みのアプリアイコンが表示されます。

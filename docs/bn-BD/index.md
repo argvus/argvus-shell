@@ -104,7 +104,9 @@ Appearance কার্ডে দুটি স্বাধীন সুইচ �
 
 **ঠিক আছে → বিল্ট-ইন রং** → **ARGVUS বিল্ট-ইন রং** (`argvus config accent`).
 
-**ARGVUS আবহাওয়া** · `argvus weather-location` · `Super + Shift + W` · `Tab` · `↑` `↓` · `Enter` · `/` খুঁজুন · `A` স্বয়ংক্রিয় · `Delete` সাম্প্রতিক স্থান মুছুন · `Esc` বন্ধ করুন
+**ARGVUS আবহাওয়া** · `argvus weather` · `Super + Shift + W` · এখন · আগামী ২৪ ঘণ্টা · ৭ দিন
+
+অবস্থান · `argvus weather-location`
 
 **কার্যক্রম** → **তাপমাত্রার একক** · `Enter` · °C ↔ °F
 

@@ -104,7 +104,9 @@ Grup temizleme işlemi ipuçlu bir simgedir; genel düğmenin metni korunur.
 
 **APPEARANCE → Acent renk** → **ARGVUS Acent renk** (`argvus config accent`).
 
-**ARGVUS Hava** · `argvus weather-location` · `Super + Shift + W` · `Tab` · `↑` `↓` · `Enter` · `/` Ara · `A` Otomatik (by IP) · `Delete` Son konumları temizle · `Esc` Kapat
+**ARGVUS Hava** · `argvus weather` · `Super + Shift + W` · Şimdi · Sonraki 24 saat · 7 gün
+
+Konum Location · `argvus weather-location`
 
 **Eylemler** → **Sıcaklık birimi** · `Enter` · °C ↔ °F
 

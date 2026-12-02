@@ -149,6 +149,7 @@ QtObject {
     readonly property string weatherLocationTooLong:  tr("weather.location.too_long")
     readonly property string weatherNotificationTitle: tr("weather.notification.title")
     readonly property string weatherNotificationAuto:  tr("weather.notification.auto")
+    readonly property string weatherStale: tr("weather.stale")
     readonly property string weatherConditionClearSky:   tr("weather.condition.clear_sky")
     readonly property string weatherConditionPartlyCloudy: tr("weather.condition.partly_cloudy")
     readonly property string weatherConditionFog:        tr("weather.condition.fog")

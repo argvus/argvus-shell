@@ -122,3 +122,5 @@ The taskbar Control Panel button, the shortcut, and the IPC command open the int
 المنافع · AIالعميلات · `argvus password-generator` · `Super + Shift + P`
 
 Control Center → الإفادات → Taskbar → Icons → الوحدات الاختيارية → مولّد كلمات المرور · `/taskbar/icons/password_generator_enabled` = `true`
+
+تستخدم أيقونات التطبيقات في مساحة العمل الأيقونة المسجلة عندما تطابق النافذة إدخال سطح المكتب.

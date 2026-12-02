@@ -122,3 +122,5 @@ Floating Windows modunda bir pencere küçültüldüğünde, kaynak çalışma a
 Utilities · AI Agents · `argvus password-generator` · `Super + Shift + P`
 
 Control Center → Görünüm görünümü → Taskbar → Icons → Seçmeli modüller → Parola Üretici · `/taskbar/icons/password_generator_enabled` = `true`
+
+Pencere masaüstü girdisiyle eşleştiğinde çalışma alanında kayıtlı uygulama simgesi gösterilir.

@@ -68,6 +68,14 @@ Scope {
     }
 
     required property var presentation
+    function workspaceAppIcon(appId: string): string {
+        const direct = DesktopEntries.byId(appId);
+        const matching = !direct && appId ? DesktopEntries.applications.values.filter(entry =>
+            String(entry.startupClass || "").toLowerCase() === appId.toLowerCase()) : [];
+        const entry = direct || (matching.length === 1 ? matching[0] : null);
+        return Quickshell.iconPath(entry?.icon || appId, "application-x-executable");
+    }
+
     property bool displayed: true
     // The layer surfaces stay mapped while the shelf fades out, so hiding by
     // the shortcut animates instead of unmapping the taskbar in one frame.
@@ -813,7 +821,7 @@ Scope {
                             }
                             appIcons: !root.floatingWindows && root.presentation.workspacePresentation === "app-icons"
                                 ? (modelData?.live?.toplevels.values ?? []).map(window =>
-                                    Quickshell.iconPath(window?.wayland?.appId ?? "", "application-x-executable"))
+                                    root.workspaceAppIcon(window?.wayland?.appId ?? ""))
                                 : []
                             selected: modelData?.live?.active ?? false
                                 // Minimized-only workspaces may no longer exist in Hyprland's

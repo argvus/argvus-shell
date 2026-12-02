@@ -92,7 +92,9 @@ La suppression d’un groupe utilise une icône avec infobulle ; le bouton globa
 
 **APPARENCE → Accent** → **ARGVUS Couleur d'accentuation** (`argvus config accent`).
 
-**ARGVUS Météo** · `argvus weather-location` · `Super + Shift + W` · `Tab` · `↑` `↓` · `Enter` · `/` Rechercher · `A` Automatique (par IP) · `Delete` Effacer les lieux récents · `Esc` Fermer
+**ARGVUS Météo** · `argvus weather` · `Super + Shift + W` · Actuel · Prochaines 24 heures · 7 jours
+
+Lieu · `argvus weather-location`
 
 **Actions** → **Unité de température** · `Enter` · °C ↔ °F
 

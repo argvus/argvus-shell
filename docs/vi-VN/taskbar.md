@@ -122,3 +122,5 @@ Khi thu nhỏ cửa sổ ở chế độ Floating Windows, không gian làm vi�
 Tiện ích · Đặc vụ · `argvus password-generator` · `Super + Shift + P`
 
 Control Center → Diện mạo → Thanh tác vụ → Biểu tượng → Mô- đun tùy chọn → Trình tạo mật khẩu · `/taskbar/icons/password_generator_enabled` = `true`
+
+Biểu tượng ứng dụng trong không gian làm việc dùng biểu tượng đã đăng ký khi cửa sổ khớp với mục desktop.

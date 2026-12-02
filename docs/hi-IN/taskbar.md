@@ -122,3 +122,5 @@ Floating Windows मोड में विंडो को मिनिमा�
 उपयोगिता · AI एजेंट · `argvus password-generator` · `Super + Shift + P`
 
 Control Center → दिखावट → टास्कबार → प्रतीक → वैकल्पिक मॉड्यूल → पासवर्ड जनरेटर · `/taskbar/icons/password_generator_enabled` = `true`
+
+विंडो के डेस्कटॉप प्रविष्टि से मेल खाने पर कार्यस्थान में पंजीकृत ऐप आइकन दिखता है।
