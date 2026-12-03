@@ -122,3 +122,7 @@ Floating Windows موڈ میں ونڈو کم سے کم کرنے پر، اس کی
 Control Center → غیر متصل → دستیاب → نام → پُراسرار اجزا → پاس ورڈ جنریٹر · `/taskbar/icons/password_generator_enabled` = `true`
 
 ونڈو کے ڈیسک ٹاپ اندراج سے مطابقت رکھنے پر ورک اسپیس میں رجسٹرڈ ایپ آئیکن دکھائی دیتا ہے۔
+
+### معاون ٹولز
+
+`argvus-assistive-tools` · اسکرین ریڈر (Orca) · گفتار کی شناخت (Whisper)

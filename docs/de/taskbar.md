@@ -115,3 +115,7 @@ Dienstprogramme · KI-Agenten · `argvus password-generator` · `Super + Shift +
 Control Center → Erscheinungsbild → Taskleiste → Symbole → Optionale Module → Passwortgenerator · `/taskbar/icons/password_generator_enabled` = `true`
 
 Anwendungssymbole im Arbeitsbereich verwenden das registrierte Symbol, wenn das Fenster einem Desktop-Eintrag zugeordnet ist.
+
+### Bedienungshilfen
+
+`argvus-assistive-tools` · Bildschirmleser (Orca) · Spracherkennung (Whisper)

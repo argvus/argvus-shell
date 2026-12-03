@@ -113,3 +113,7 @@ Floating Windows 모드에서 창을 최소화해도 원래 작업 공간은 해
 Control Center → 모양 → 작업 표시줄 → 아이콘 → 선택적 모듈 → 비밀번호 생성기 · `/taskbar/icons/password_generator_enabled` = `true`
 
 창이 데스크톱 항목과 일치하면 작업 공간에 등록된 앱 아이콘이 표시됩니다.
+
+### 보조 도구
+
+`argvus-assistive-tools` · 화면 읽기 프로그램 (Orca) · 음성 인식 (Whisper)

@@ -112,3 +112,7 @@ Focus 和 Clock 默认内嵌在任务栏中。将指针悬停在时间上即可�
 Control Center → 外观 → 任务栏 → 图标 → 可选模块 → 密码生成器 · `/taskbar/icons/password_generator_enabled` = `true`
 
 当窗口与桌面条目匹配时，工作区会使用该条目中注册的应用图标。
+
+### 辅助工具
+
+`argvus-assistive-tools` · 屏幕阅读器 (Orca) · 语音识别 (Whisper)

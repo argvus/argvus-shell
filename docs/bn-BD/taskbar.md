@@ -124,3 +124,7 @@ Floating Windows মোডে কোনো উইন্ডো মিনিমা
 Control Center → চেহারা → টাস্কবার → আইকন → ঐচ্ছিক মডিউল → পাসওয়ার্ড জেনারেটর · `/taskbar/icons/password_generator_enabled` = `true`
 
 উইন্ডোটি ডেস্কটপ এন্ট্রির সঙ্গে মিললে কর্মক্ষেত্রে নিবন্ধিত অ্যাপ আইকন দেখানো হয়।
+
+### সহায়ক সরঞ্জাম
+
+`argvus-assistive-tools` · স্ক্রিন রিডার (Orca) · কথা শনাক্তকরণ (Whisper)

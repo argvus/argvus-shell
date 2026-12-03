@@ -124,3 +124,7 @@ Utilities · AI Agents · `argvus password-generator` · `Super + Shift + P`
 Control Center → Görünüm görünümü → Taskbar → Icons → Seçmeli modüller → Parola Üretici · `/taskbar/icons/password_generator_enabled` = `true`
 
 Pencere masaüstü girdisiyle eşleştiğinde çalışma alanında kayıtlı uygulama simgesi gösterilir.
+
+### Yardımcı Araçlar
+
+`argvus-assistive-tools` · Ekran okuyucu (Orca) · Konuşma tanıma (Whisper)

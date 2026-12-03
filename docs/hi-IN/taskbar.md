@@ -124,3 +124,7 @@ Floating Windows मोड में विंडो को मिनिमा�
 Control Center → दिखावट → टास्कबार → प्रतीक → वैकल्पिक मॉड्यूल → पासवर्ड जनरेटर · `/taskbar/icons/password_generator_enabled` = `true`
 
 विंडो के डेस्कटॉप प्रविष्टि से मेल खाने पर कार्यस्थान में पंजीकृत ऐप आइकन दिखता है।
+
+### सहायक उपकरण
+
+`argvus-assistive-tools` · स्क्रीन रीडर (Orca) · वाक् पहचान (Whisper)

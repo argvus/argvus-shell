@@ -223,6 +223,21 @@ Scope {
 
     PwObjectTracker { objects: [root.input, root.output].filter(node => node != null) }
 
+    FileView {
+        id: assistiveManifest
+        path: (Quickshell.env("ARGVUS_SYSTEM_CONFIG") || "/usr/share/argvus") + "/assistive-tools/keybindings.json"
+        printErrors: false
+        watchChanges: true
+        onFileChanged: reload()
+    }
+
+    Timer {
+        interval: 3000
+        repeat: true
+        running: !assistiveManifest.loaded
+        onTriggered: assistiveManifest.reload()
+    }
+
     readonly property var utilitySpecs: [
         { id: "spotify", command: [script("spotify-mpris")], interval: 5, json: true,
           left: [script("spotify-playpause")], right: [script("spotify-focus")] },
@@ -233,6 +248,10 @@ Scope {
             + "if [ \"$agent\" != /usr/bin/argvus-ai ]; then argvus-ai status --check || exit 1; fi; "
             + "exec argvus-ai status"], interval: 5, json: true,
           toggleCommand: ["env", "ARGVUS_AI_MANAGED_MENU=1", "argvus-ai", "menu"] },
+        { id: "screen_reader", command: ["argvus", "screen-reader", "status", "--taskbar"], interval: 2, json: true,
+          assistive: true, left: ["argvus", "screen-reader", "toggle"] },
+        { id: "speech_recognition", command: ["argvus", "dictation", "status", "--taskbar"], interval: 2, json: true,
+          assistive: true, left: ["argvus", "dictation", "toggle"] },
         { id: "password_generator", label: "󰌆", left: ["argvus", "password-generator"] },
         { id: "notifications", command: ["argvus", "notifications", "taskbar", "--follow"],
           stream: true, json: true, fallbackCommand: [script("notifications")],
@@ -486,6 +505,7 @@ Scope {
             spec: modelData
             enabled: (spec.id === "mode" ? root.icons.mode_enabled === true : root.icons[spec.id + "_enabled"] !== false)
                 && (spec.id !== "spotify" || root.icons.audio_player_enabled !== false)
+                && (!spec.assistive || assistiveManifest.loaded)
         }
     }
 
@@ -973,6 +993,7 @@ Scope {
                 glyph: root.leadingIcon(statusLabel)
                 label: glyph ? statusLabel.slice(glyph.length).trim() : statusLabel
                 tooltip: indicator ? root.indicatorTooltip(indicator) : ""
+                Accessible.name: indicator?.spec.assistive ? tooltip : (label || tooltip)
                 foreground: root.indicatorColor(providerId, indicator?.status ?? "")
                 SequentialAnimation on opacity {
                     running: root.presentation.animations !== false && indicatorButton.indicator?.status === "recording"
@@ -1089,6 +1110,8 @@ Scope {
 
                     UtilityButton { providerId: "mode" }
                     UtilityButton { providerId: "ai_agents" }
+                    UtilityButton { providerId: "screen_reader" }
+                    UtilityButton { providerId: "speech_recognition" }
                     UtilityButton { providerId: "password_generator" }
 
                     StyledButton {

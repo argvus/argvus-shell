@@ -113,3 +113,7 @@ Floating Windows モードでウィンドウを最小化しても、元のワー
 Control Center → 外観 → タスクバー → アイコン → オプションモジュール → パスワード生成 · `/taskbar/icons/password_generator_enabled` = `true`
 
 ウィンドウがデスクトップエントリに一致すると、ワークスペースに登録済みのアプリアイコンが表示されます。
+
+### 支援ツール
+
+`argvus-assistive-tools` · スクリーンリーダー (Orca) · 音声認識 (Whisper)

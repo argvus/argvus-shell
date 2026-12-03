@@ -118,3 +118,7 @@ Utilitários · Agentes de IA · `argvus password-generator` · `Super + Shift +
 Control Center → Aparência → Barra de tarefas → Ícones → Módulos opcionais → Gerador de Senhas · `/taskbar/icons/password_generator_enabled` = `true`
 
 Os ícones dos aplicativos no workspace usam o ícone cadastrado quando a janela corresponde à entrada de desktop.
+
+### Ferramentas assistivas
+
+`argvus-assistive-tools` · Leitor de tela (Orca) · Reconhecimento de fala (Whisper)

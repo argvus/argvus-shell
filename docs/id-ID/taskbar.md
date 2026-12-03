@@ -128,3 +128,7 @@ Utilitas · Agen · `argvus password-generator` · `Super + Shift + P`
 Control Center → Penampilan → Taskbar → Ikon → Modul opsional → Pembuat Kata Sandi · `/taskbar/icons/password_generator_enabled` = `true`
 
 Ikon aplikasi di ruang kerja menggunakan ikon terdaftar jika jendela cocok dengan entri desktop.
+
+### Alat Bantu
+
+`argvus-assistive-tools` · Pembaca layar (Orca) · Pengenalan suara (Whisper)

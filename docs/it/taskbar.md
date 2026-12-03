@@ -115,3 +115,7 @@ Utilità · Agenti dell'intelligenza artificiale · `argvus password-generator` 
 Control Center → Aspetto → Barra delle applicazioni → Icone → Moduli opzionali → Generatore di password · `/taskbar/icons/password_generator_enabled` = `true`
 
 Le icone delle applicazioni nell’area di lavoro usano l’icona registrata quando la finestra corrisponde alla sua voce desktop.
+
+### Strumenti assistivi
+
+`argvus-assistive-tools` · Lettore dello schermo (Orca) · Riconoscimento vocale (Whisper)
