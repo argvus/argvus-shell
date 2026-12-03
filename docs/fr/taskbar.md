@@ -119,3 +119,5 @@ Les icônes des applications de l’espace de travail utilisent l’icône enreg
 ### Outils d’accessibilité
 
 `argvus-assistive-tools` · Lecteur d’écran (Orca) · Reconnaissance vocale (Whisper)
+
+Utilisez `Tab` et `Shift+Tab` pour passer d’une commande à l’autre et `Esc` pour fermer le panneau.

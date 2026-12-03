@@ -37,7 +37,12 @@ FocusScope {
         switch (page) {
         case "editor": eventTitle.forceActiveFocus(); break
         case "settings": fontFamily.forceActiveFocus(); break
-        default: calendarGrid.forceActiveFocus()
+        default: {
+            const index = (snapshot.days ?? []).findIndex(day => day.selected)
+            const day = calendarDays.itemAt(Math.max(0, index))
+            const target = day ?? calendarGrid
+            target.forceActiveFocus(Qt.TabFocusReason)
+        }
         }
     }
 
@@ -429,6 +434,9 @@ FocusScope {
 
                         GridLayout {
                             id: calendarGrid
+                            Accessible.role: Accessible.Table
+                            Accessible.name: root.label("Calendar")
+                            Accessible.focusable: true
                             Layout.fillWidth: true
                             columns: 7
                             columnSpacing: 4
@@ -446,6 +454,7 @@ FocusScope {
                                 }
                             }
                             Repeater {
+                                id: calendarDays
                                 model: root.snapshot.days ?? []
                                 delegate: PanelButton {
                                     required property var modelData

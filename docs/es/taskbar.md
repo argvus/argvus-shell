@@ -117,3 +117,5 @@ Los iconos de aplicaciones del espacio de trabajo usan el icono registrado cuand
 ### Herramientas de accesibilidad
 
 `argvus-assistive-tools` · Lector de pantalla (Orca) · Reconocimiento de voz (Whisper)
+
+Usa `Tab` y `Shift+Tab` para moverte entre controles y `Esc` para cerrar el panel.

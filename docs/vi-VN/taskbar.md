@@ -128,3 +128,5 @@ Biểu tượng ứng dụng trong không gian làm việc dùng biểu tượng
 ### Công cụ hỗ trợ
 
 `argvus-assistive-tools` · Trình đọc màn hình (Orca) · Nhận dạng giọng nói (Whisper)
+
+Dùng `Tab` và `Shift+Tab` để di chuyển giữa các điều khiển, và `Esc` để đóng bảng.

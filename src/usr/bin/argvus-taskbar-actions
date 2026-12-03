@@ -72,7 +72,7 @@ term_exec() {
   _title="$3"
   _tab_title="$4"
   shift 4
-  exec argvus tui-terminal --class "$_class" --term kitty --profile "$_profile" \
+  exec argvus tui-terminal --class "$_class" --profile "$_profile" \
     --title "$_title" --tab-title "$_tab_title" -- "$@"
 }
 

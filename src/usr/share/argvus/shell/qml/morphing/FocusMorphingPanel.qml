@@ -29,11 +29,18 @@ FocusScope {
         connection.send("preference", { field: field, value: value })
     }
 
+    readonly property string currentPhase: snapshot.phase ?? ""
+    onCurrentPhaseChanged: if (visible && activeFocus && currentPhase !== "") {
+        const message = label("phase." + currentPhase)
+        if (message !== "")
+            Accessible.announce(message, Accessible.Polite)
+    }
+
     function focusContent(): void {
         if (page === "timer")
             primary.forceActiveFocus()
         else
-            navigation.forceActiveFocus()
+            (page === "history" ? historyTab : settingsTab).forceActiveFocus(Qt.TabFocusReason)
     }
 
     function showPage(name: string): void {
@@ -334,12 +341,14 @@ FocusScope {
                         onClicked: root.showPage("timer")
                     }
                     PillTab {
+                        id: settingsTab
                         text: root.label("action.settings")
                         checked: root.page === "settings"
                         accent: true
                         onClicked: root.showPage("settings")
                     }
                     PillTab {
+                        id: historyTab
                         text: root.label("action.history")
                         checked: root.page === "history"
                         accent: true

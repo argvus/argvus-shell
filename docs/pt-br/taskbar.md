@@ -122,3 +122,5 @@ Os ícones dos aplicativos no workspace usam o ícone cadastrado quando a janela
 ### Ferramentas assistivas
 
 `argvus-assistive-tools` · Leitor de tela (Orca) · Reconhecimento de fala (Whisper)
+
+Use `Tab` e `Shift+Tab` para navegar entre os controles e `Esc` para fechar o painel.

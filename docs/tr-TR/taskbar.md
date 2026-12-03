@@ -128,3 +128,5 @@ Pencere masaüstü girdisiyle eşleştiğinde çalışma alanında kayıtlı uyg
 ### Yardımcı Araçlar
 
 `argvus-assistive-tools` · Ekran okuyucu (Orca) · Konuşma tanıma (Whisper)
+
+Denetimler arasında `Tab` ve `Shift+Tab` ile geçin. Paneli kapatmak için `Esc` tuşuna basın.

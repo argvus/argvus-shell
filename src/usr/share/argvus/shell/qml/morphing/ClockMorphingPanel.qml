@@ -61,13 +61,17 @@ FocusScope {
         connection.send("preference", { field: field, value: value })
     }
 
+    readonly property string spokenNotice: snapshot.notice?.[0] ?? ""
+    onSpokenNoticeChanged: if (visible && activeFocus && spokenNotice !== "")
+        Accessible.announce(spokenNotice, Accessible.Polite)
+
     function focusContent(): void {
         if (page === "add_city")
             search.forceActiveFocus()
         else if (page === "alarm_editor")
             alarmName.forceActiveFocus()
         else
-            pageTabs.forceActiveFocus()
+            (clockTabs.itemAt(Math.max(0, pages.indexOf(page))) ?? pageTabs).forceActiveFocus(Qt.TabFocusReason)
     }
 
     function showPage(name: string): void {
@@ -334,6 +338,7 @@ FocusScope {
                 spacing: 4
                 activeFocusOnTab: true
                 Repeater {
+                    id: clockTabs
                     model: root.pages
                     delegate: ClockButton {
                         required property string modelData

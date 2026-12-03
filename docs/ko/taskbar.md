@@ -117,3 +117,5 @@ Control Center → 모양 → 작업 표시줄 → 아이콘 → 선택적 모�
 ### 보조 도구
 
 `argvus-assistive-tools` · 화면 읽기 프로그램 (Orca) · 음성 인식 (Whisper)
+
+`Tab`과 `Shift+Tab`으로 컨트롤 사이를 이동하고 `Esc`로 패널을 닫습니다.

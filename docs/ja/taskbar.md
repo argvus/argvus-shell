@@ -117,3 +117,5 @@ Control Center → 外観 → タスクバー → アイコン → オプショ�
 ### 支援ツール
 
 `argvus-assistive-tools` · スクリーンリーダー (Orca) · 音声認識 (Whisper)
+
+`Tab` と `Shift+Tab` で操作項目を移動し、`Esc` でパネルを閉じます。

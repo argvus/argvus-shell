@@ -132,3 +132,5 @@ Ikon aplikasi di ruang kerja menggunakan ikon terdaftar jika jendela cocok denga
 ### Alat Bantu
 
 `argvus-assistive-tools` · Pembaca layar (Orca) · Pengenalan suara (Whisper)
+
+Gunakan `Tab` dan `Shift+Tab` untuk berpindah antarkontrol dan `Esc` untuk menutup panel.

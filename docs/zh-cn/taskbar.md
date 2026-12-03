@@ -116,3 +116,5 @@ Control Center → 外观 → 任务栏 → 图标 → 可选模块 → 密码�
 ### 辅助工具
 
 `argvus-assistive-tools` · 屏幕阅读器 (Orca) · 语音识别 (Whisper)
+
+按 `Tab` 和 `Shift+Tab` 在控件间移动，按 `Esc` 关闭面板。

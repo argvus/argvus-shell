@@ -119,3 +119,5 @@ Le icone delle applicazioni nell’area di lavoro usano l’icona registrata qua
 ### Strumenti assistivi
 
 `argvus-assistive-tools` · Lettore dello schermo (Orca) · Riconoscimento vocale (Whisper)
+
+Usa `Tab` e `Shift+Tab` per spostarti tra i controlli ed `Esc` per chiudere il pannello.

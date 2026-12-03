@@ -128,3 +128,5 @@ Control Center → الإفادات → Taskbar → Icons → الوحدات ا�
 ### أدوات مساعدة
 
 `argvus-assistive-tools` · قارئ الشاشة (Orca) · التعرف على الكلام (Whisper)
+
+استخدم `Tab` و`Shift+Tab` للتنقل بين عناصر التحكم، و`Esc` لإغلاق اللوحة.

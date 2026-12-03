@@ -122,3 +122,5 @@ Os ícones das aplicações no espaço de trabalho usam o ícone registado quand
 ### Ferramentas de acessibilidade
 
 `argvus-assistive-tools` · Leitor de ecrã (Orca) · Reconhecimento de fala (Whisper)
+
+Use `Tab` e `Shift+Tab` para navegar entre os controlos e `Esc` para fechar o painel.

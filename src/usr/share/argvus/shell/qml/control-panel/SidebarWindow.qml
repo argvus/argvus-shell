@@ -30,7 +30,7 @@ PanelWindow {
     }
 
     WlrLayershell.keyboardFocus: sidebarVisible
-        ? WlrKeyboardFocus.OnDemand
+        ? (focusGrace.running ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.OnDemand)
         : WlrKeyboardFocus.None
 
     anchors {
@@ -67,9 +67,15 @@ PanelWindow {
 
     onSidebarVisibleChanged: {
         publishControlPanelState()
-        if (sidebarVisible)
+        if (sidebarVisible) {
+            focusGrace.restart()
             content.focusContent()
+        } else {
+            focusGrace.stop()
+        }
     }
+
+    Timer { id: focusGrace; interval: 180 }
 
     Component.onCompleted: publishControlPanelState()
 

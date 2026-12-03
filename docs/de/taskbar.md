@@ -119,3 +119,5 @@ Anwendungssymbole im Arbeitsbereich verwenden das registrierte Symbol, wenn das 
 ### Bedienungshilfen
 
 `argvus-assistive-tools` · Bildschirmleser (Orca) · Spracherkennung (Whisper)
+
+Mit `Tab` und `Shift+Tab` zwischen den Steuerelementen wechseln und mit `Esc` das Panel schließen.

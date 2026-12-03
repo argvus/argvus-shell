@@ -41,6 +41,8 @@ Item {
             return
         if (windowActive) {
             focusedOnce = true
+            if (takePanelFocus)
+                Qt.callLater(root.focusPanel)
         } else if (panelKind === "taskbar-calendar" && focusedOnce && !pointerOpenedCalendar && !activatingKeyboard
                    && !panelHover.hovered && !calendarDismissalPaused) {
             lastCalendarDismissal = Date.now()
@@ -103,9 +105,9 @@ Item {
         focusedOnce = windowActive
         panelOpen = true
         panelLoaded = true
-        if (kind !== "sidebar" && (kind !== "clock" || takeFocus))
+        if (takeFocus)
             keyboardGrace.restart()
-        else if (kind === "clock")
+        else
             keyboardGrace.stop()
         if (kind !== "sidebar" && kind !== "taskbar-calendar")
             updatePointerDismissal()
@@ -121,6 +123,8 @@ Item {
         calendarSettingsGrace.stop()
         previousCalendarPage = ""
         panelOpen = false
+        if (target?.visible && takePanelFocus)
+            target.forceActiveFocus(Qt.BacktabFocusReason)
         if (panelKind !== "sidebar")
             panelLoaded = false
         pointerOpenedCalendar = false
@@ -157,7 +161,7 @@ Item {
     }
 
     function focusPanel(): void {
-        if (panelContent)
+        if (panelOpen && takePanelFocus && panelContent)
             panelContent.focusContent()
     }
 

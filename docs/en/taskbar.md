@@ -122,3 +122,5 @@ Workspace application icons use the registered desktop icon when the window matc
 ### Assistive Tools
 
 `argvus-assistive-tools` · Screen reader (by Orca) · Speech recognition (by Whisper)
+
+Use `Tab` and `Shift+Tab` to move between controls and `Esc` to close the panel.

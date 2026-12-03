@@ -224,7 +224,17 @@ FocusScope {
     property bool embedded: false
     readonly property int preferredWidth: Theme.sidebarWidth
 
-    function focusContent() { flick.forceActiveFocus() }
+    function focusContent() {
+        const first = flick.nextItemInFocusChain(true)
+        for (let item = first; item; item = item.parent) {
+            if (item === flick && first !== flick) {
+                first.forceActiveFocus(Qt.TabFocusReason)
+                return
+            }
+        }
+        flick.forceActiveFocus(Qt.TabFocusReason)
+    }
+    Accessible.role: Accessible.Pane
     onSidebarVisibleChanged: if (sidebarVisible) focusContent()
 
     Item {
