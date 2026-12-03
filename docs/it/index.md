@@ -103,3 +103,7 @@ La scheda Meteo mostra la città scelta tramite il pulsante della posizione o la
 Il pulsante Control Panel della barra, la scorciatoia e il comando IPC aprono il pannello Morphing interattivo nel processo della barra; Esc o un clic esterno lo chiude.
 
 **Control Panel → Appearance → Wallpapers** → **ARGVUS Wallpapers** (`argvus wallpapers`).
+
+**Dock · Taskbar** → `argvus accessibility motion on|off`
+
+**Control Panel · Taskbar** → `argvus accessibility contrast on|off`

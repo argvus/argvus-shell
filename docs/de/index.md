@@ -103,3 +103,7 @@ Die Wetterkarte im Control Panel zeigt den Ort an, den du über die Schaltfläch
 Die Control-Panel-Schaltfläche der Taskbar, die Tastenkombination und der IPC-Befehl öffnen das interaktive Morphing-Panel im Taskbar-Prozess; Esc oder ein Klick außerhalb schließt es.
 
 **Control Panel → Appearance → Wallpapers** → **ARGVUS Wallpapers** (`argvus wallpapers`).
+
+**Dock · Taskbar** → `argvus accessibility motion on|off`
+
+**Control Panel · Taskbar** → `argvus accessibility contrast on|off`

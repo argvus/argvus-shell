@@ -103,3 +103,7 @@ La carte météo affiche la ville choisie via le bouton de localisation ou le ra
 Le bouton Control Panel de la barre, le raccourci et la commande IPC ouvrent le panneau Morphing interactif dans le processus de la barre ; Échap ou un clic à l'extérieur le ferme.
 
 **Control Panel → Appearance → Wallpapers** → **ARGVUS Wallpapers** (`argvus wallpapers`).
+
+**Dock · Taskbar** → `argvus accessibility motion on|off`
+
+**Control Panel · Taskbar** → `argvus accessibility contrast on|off`

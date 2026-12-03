@@ -46,6 +46,22 @@ Item {
         ? marginLeft + marginRight + Math.max(minimumWidth, caption.width + glyphItem.width + (iconPath !== "" ? iconSize : 0) + appIcons.length * iconSize
             + (contentCount - 1) * contents.spacing + leftPadding + rightPadding)
         : 0
+    activeFocusOnTab: actionable
+    Accessible.role: actionable ? Accessible.Button : Accessible.StaticText
+    Accessible.name: root.label || root.tooltip
+    Accessible.selected: root.selected
+    Accessible.focusable: root.actionable
+    Accessible.onPressAction: activate()
+    Keys.onReturnPressed: activate()
+    Keys.onEnterPressed: activate()
+    Keys.onSpacePressed: activate()
+    function activate(): void {
+        if (!root.actionable || !root.enabled) return;
+        const point = buttonBody.mapToItem(null, buttonBody.width / 2, buttonBody.height / 2);
+        root.tooltipDismissed();
+        root.clicked(point.x, point.y, Qt.LeftButton);
+    }
+
     visible: contentCount > 0
     width: implicitWidth
 
@@ -64,8 +80,8 @@ Item {
         anchors.rightMargin: root.workspace ? 1 : 0
         color: root.workspaceHighlighted ? root.foreground : root.background
         opacity: root.workspaceHighlighted ? 0.85 : 1
-        border.width: root.borderWidth
-        border.color: root.borderColor
+        border.width: root.activeFocus ? Math.max(2, root.borderWidth) : root.borderWidth
+        border.color: root.activeFocus ? root.foreground : root.borderColor
     }
 
     TextMetrics {

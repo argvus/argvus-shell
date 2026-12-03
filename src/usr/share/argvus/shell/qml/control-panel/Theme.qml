@@ -10,6 +10,7 @@ Singleton {
     property string themeName: "argvus-dark"
     property string activeThemeFromFile: ""
     property string gtkMode: "dark"
+    property bool highContrast: false
     property string animationsState: "enabled"
     property string controlPanelTransparencyState: "enabled"
     property int controlPanelTransparency: 50
@@ -45,7 +46,15 @@ Singleton {
     readonly property string dataConfig: configHome + "/argvus/data"
 
     FileView { id: appearanceConfigFile; path: root.configHome + "/argvus/config/appearance.json"; onTextChanged: root.loadAppearance(text()) }
-    FileView { id: effectsConfigFile; path: root.configHome + "/argvus/config/effects.json"; onTextChanged: root.loadEffects(text()) }
+    FileView {
+        id: effectsConfigFile
+        path: root.configHome + "/argvus/config/effects.json"
+        printErrors: false
+        watchChanges: true
+        onFileChanged: reload()
+        onTextChanged: root.loadEffects(text())
+        onLoadFailed: root.highContrast = false
+    }
     FileView { id: layoutConfigFile; path: root.configHome + "/argvus/config/layout.json"; onTextChanged: root.loadLayout(text()) }
     FileView { id: powerConfigFile; path: root.configHome + "/argvus/config/power.json"; onTextChanged: root.loadPower(text()) }
 
@@ -187,6 +196,7 @@ Singleton {
 
     function loadEffects(contents) {
         var effects = parseSection(contents)
+        root.highContrast = effects?.high_contrast === true
         if (!effects) return
         if (typeof effects.animations === "boolean") root.animationsState = effects.animations ? "enabled" : "disabled"
         if (typeof effects.widget_telemetry_enabled === "boolean") root.widgetTelemetryEnabled = effects.widget_telemetry_enabled
@@ -291,18 +301,18 @@ Singleton {
     readonly property var modeColors: gtkMode === "light" && themeObj && themeObj.light
         ? themeObj.light : null
 
-    readonly property color accent:          themeObj ? themeObj.accent          : "#3590bd"
-    readonly property color accentDim:       themeObj ? themeObj.accentDim       : "#223590bd"
-    readonly property color accentMid:       themeObj ? themeObj.accentMid       : "#553590bd"
-    readonly property color accentFaint:     themeObj ? themeObj.accentFaint     : "#0f3590bd"
-    readonly property color accentLight:     themeObj ? themeObj.accentLight     : "#3590bd"
-    readonly property color fgTitle:         themeObj ? themeObj.fgTitle         : "#3590bd"
-    readonly property color fgText:          modeColors ? modeColors.fgText          : (themeObj ? themeObj.fgText         : "#cdd6f4")
-    readonly property color fgDim:           modeColors ? modeColors.fgDim           : (themeObj ? themeObj.fgDim          : "#bac2de")
-    readonly property color fgSubtle:        modeColors ? modeColors.fgSubtle        : (themeObj ? themeObj.fgSubtle       : "#a6adc8")
-    readonly property color fgFaint:         modeColors ? modeColors.fgFaint         : (themeObj ? themeObj.fgFaint        : "#6c7086")
-    readonly property color fgOnAccent:      themeObj ? themeObj.fgOnAccent      : "#111316"
-    readonly property color bg:              modeColors ? modeColors.bg              : (themeObj ? themeObj.bg             : "#1e1e2e")
+    readonly property color accent:          highContrast ? "#ffdf70" : (themeObj ? themeObj.accent          : "#3590bd")
+    readonly property color accentDim:       highContrast ? "#333333" : (themeObj ? themeObj.accentDim       : "#223590bd")
+    readonly property color accentMid:       highContrast ? "#555555" : (themeObj ? themeObj.accentMid       : "#553590bd")
+    readonly property color accentFaint:     highContrast ? "#202020" : (themeObj ? themeObj.accentFaint     : "#0f3590bd")
+    readonly property color accentLight:     highContrast ? "#ffdf70" : (themeObj ? themeObj.accentLight     : "#3590bd")
+    readonly property color fgTitle:         highContrast ? "#ffdf70" : (themeObj ? themeObj.fgTitle         : "#3590bd")
+    readonly property color fgText:          highContrast ? "#ffffff" : (modeColors ? modeColors.fgText          : (themeObj ? themeObj.fgText         : "#cdd6f4"))
+    readonly property color fgDim:           highContrast ? "#e5e5e5" : (modeColors ? modeColors.fgDim           : (themeObj ? themeObj.fgDim          : "#bac2de"))
+    readonly property color fgSubtle:        highContrast ? "#cdcdcd" : (modeColors ? modeColors.fgSubtle        : (themeObj ? themeObj.fgSubtle       : "#a6adc8"))
+    readonly property color fgFaint:         highContrast ? "#b8b8b8" : (modeColors ? modeColors.fgFaint         : (themeObj ? themeObj.fgFaint        : "#6c7086"))
+    readonly property color fgOnAccent:      highContrast ? "#000000" : (themeObj ? themeObj.fgOnAccent      : "#111316")
+    readonly property color bg:              highContrast ? "#000000" : (modeColors ? modeColors.bg              : (themeObj ? themeObj.bg             : "#1e1e2e"))
     // Cards sit on top of the panel, so their alpha is scaled down. Otherwise the
     // stacked layers reach 1-(1-a)^n opacity and the slider barely changes what is seen.
     readonly property real nestedLayerAlphaScale: 0.5
@@ -313,23 +323,23 @@ Singleton {
         var factor = Math.max(0, Math.min(1, (100 - controlPanelTransparency) / 100.0)) * scale
         return Qt.rgba(c.r, c.g, c.b, factor)
     }
-    readonly property color bgPanel:         solidWhenTransparencyDisabled(modeColors ? modeColors.bgPanel : (themeObj ? themeObj.bgPanel   : "#b01e1e2e"))
-    readonly property color bgCard:          solidWhenTransparencyDisabled(modeColors ? modeColors.bgCard  : (themeObj ? themeObj.bgCard    : "#b0313244"), nestedLayerAlphaScale)
-    readonly property color bgCardAlt:       solidWhenTransparencyDisabled(modeColors ? modeColors.bgCardAlt : (themeObj ? themeObj.bgCardAlt : "#b045475a"), nestedLayerAlphaScale)
-    readonly property color bgHeader:        solidWhenTransparencyDisabled(modeColors ? modeColors.bgHeader : (themeObj ? themeObj.bgHeader  : "#b011111b"), nestedLayerAlphaScale)
-    readonly property color bgItem:          modeColors ? modeColors.bgItem          : (themeObj ? themeObj.bgItem         : "#0acdd6f4")
-    readonly property color bgItemHover:     modeColors ? modeColors.bgItemHover     : (themeObj ? themeObj.bgItemHover    : "#14cdd6f4")
-    readonly property color bgActive:        themeObj ? themeObj.bgActive        : "#223590bd"
-    readonly property color border:          themeObj ? themeObj.border          : "#223590bd"
-    readonly property color borderStrong:    themeObj ? themeObj.borderStrong    : "#553590bd"
-    readonly property color borderItem:      themeObj ? themeObj.borderItem      : "#0f3590bd"
-    readonly property color borderSubtle:    modeColors ? modeColors.borderSubtle    : (themeObj ? themeObj.borderSubtle   : "#45475a")
-    readonly property color scrollbarFg:     modeColors ? modeColors.scrollbarFg     : (themeObj ? themeObj.scrollbarFg    : "#cdd6f4")
-    readonly property color scrollbarBg:     modeColors ? modeColors.scrollbarBg     : (themeObj ? themeObj.scrollbarBg    : "#45475a")
-    readonly property color danger:          modeColors ? modeColors.danger          : (themeObj ? themeObj.danger         : "#f38ba8")
-    readonly property color dangerDim:       modeColors ? modeColors.dangerDim       : (themeObj ? themeObj.dangerDim      : "#f38ba866")
-    readonly property color warn:            modeColors ? modeColors.warn            : (themeObj ? themeObj.warn           : "#f9e2af")
-    readonly property color ok:              modeColors ? modeColors.ok              : (themeObj ? themeObj.ok             : "#a6e3a1")
+    readonly property color bgPanel:         highContrast ? "#000000" : (solidWhenTransparencyDisabled(modeColors ? modeColors.bgPanel : (themeObj ? themeObj.bgPanel   : "#b01e1e2e")))
+    readonly property color bgCard:          highContrast ? "#202020" : (solidWhenTransparencyDisabled(modeColors ? modeColors.bgCard  : (themeObj ? themeObj.bgCard    : "#b0313244"), nestedLayerAlphaScale))
+    readonly property color bgCardAlt:       highContrast ? "#303030" : (solidWhenTransparencyDisabled(modeColors ? modeColors.bgCardAlt : (themeObj ? themeObj.bgCardAlt : "#b045475a"), nestedLayerAlphaScale))
+    readonly property color bgHeader:        highContrast ? "#000000" : (solidWhenTransparencyDisabled(modeColors ? modeColors.bgHeader : (themeObj ? themeObj.bgHeader  : "#b011111b"), nestedLayerAlphaScale))
+    readonly property color bgItem:          highContrast ? "#202020" : (modeColors ? modeColors.bgItem          : (themeObj ? themeObj.bgItem         : "#0acdd6f4"))
+    readonly property color bgItemHover:     highContrast ? "#404040" : (modeColors ? modeColors.bgItemHover     : (themeObj ? themeObj.bgItemHover    : "#14cdd6f4"))
+    readonly property color bgActive:        highContrast ? "#404040" : (themeObj ? themeObj.bgActive        : "#223590bd")
+    readonly property color border:          highContrast ? "#cdcdcd" : (themeObj ? themeObj.border          : "#223590bd")
+    readonly property color borderStrong:    highContrast ? "#ffdf70" : (themeObj ? themeObj.borderStrong    : "#553590bd")
+    readonly property color borderItem:      highContrast ? "#b8b8b8" : (themeObj ? themeObj.borderItem      : "#0f3590bd")
+    readonly property color borderSubtle:    highContrast ? "#b8b8b8" : (modeColors ? modeColors.borderSubtle    : (themeObj ? themeObj.borderSubtle   : "#45475a"))
+    readonly property color scrollbarFg:     highContrast ? "#ffffff" : (modeColors ? modeColors.scrollbarFg     : (themeObj ? themeObj.scrollbarFg    : "#cdd6f4"))
+    readonly property color scrollbarBg:     highContrast ? "#202020" : (modeColors ? modeColors.scrollbarBg     : (themeObj ? themeObj.scrollbarBg    : "#45475a"))
+    readonly property color danger:          highContrast ? "#ffacac" : (modeColors ? modeColors.danger          : (themeObj ? themeObj.danger         : "#f38ba8"))
+    readonly property color dangerDim:       highContrast ? "#482828" : (modeColors ? modeColors.dangerDim       : (themeObj ? themeObj.dangerDim      : "#f38ba866"))
+    readonly property color warn:            highContrast ? "#ffdf70" : (modeColors ? modeColors.warn            : (themeObj ? themeObj.warn           : "#f9e2af"))
+    readonly property color ok:              highContrast ? "#a6ffb4" : (modeColors ? modeColors.ok              : (themeObj ? themeObj.ok             : "#a6e3a1"))
     readonly property string fontMono:       monoFontFamily
     readonly property string fontIcon:       "Symbols Nerd Font Mono"
     readonly property int borderRadius:      bordersRounded ? Math.min(Math.max(bordersRounding, 2), 10) : 0

@@ -115,3 +115,7 @@ cards-config.sh move <card> <index>
 The taskbar Control Panel button, the shortcut, and the IPC command open the interactive Morphing panel inside the taskbar process; Esc or clicking outside closes it.
 
 **Control Panel → Appearance → Wallpapers** → **ARGVUS Wallpapers** (`argvus wallpapers`).
+
+**Dock · Taskbar** → `argvus accessibility motion on|off`
+
+**Control Panel · Taskbar** → `argvus accessibility contrast on|off`

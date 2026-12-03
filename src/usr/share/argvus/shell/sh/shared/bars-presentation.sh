@@ -116,7 +116,26 @@ snapshot=$(jq -en \
       foreground: $telemetry_colors["th-foreground"],
       accent: $telemetry_colors["th-header"]
     }
-  }')
+  } |
+  if $effects.high_contrast == true then
+    .taskbar += {
+      background: "#000000", opacity: 1, foreground: "#ffffff", accent: "#ffdf70",
+      groupBorder: [1, 1, 1, 1], windowForeground: "#ffffff", powerForeground: "#ffffff",
+      mediaBackground: [0.13, 0.13, 0.13, 1], mediaBorder: [1, 1, 1, 1],
+      utilityBackground: "#202020", systemBackground: "#202020",
+      danger: "#ffacac", warning: "#ffdf70", paused: "#ffdf70",
+      secondaryForeground: "#cdcdcd", borderWidth: 1,
+      time: {
+        foreground: "#ffffff", surface: "#202020", focus: "#ffdf70",
+        shortBreak: "#a6ffb4", longBreak: "#d0ddff", danger: "#ffacac"
+      },
+      calendar: { foreground: "#ffffff", surface: "#202020", focus: "#ffdf70" }
+    } |
+    .telemetry += {
+      background: "#000000", opacity: 1, foreground: "#ffffff",
+      accent: "#ffdf70", transparencyEnabled: false
+    }
+  else . end')
 temporary=$(mktemp "$runtime/.presentation.XXXXXX")
 trap 'unlink "$temporary" 2>/dev/null || :' EXIT
 printf '%s\n' "$snapshot" > "$temporary"

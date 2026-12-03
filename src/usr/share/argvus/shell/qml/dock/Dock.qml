@@ -14,6 +14,7 @@ import "ApplicationModel.js" as ApplicationModel
 Scope {
     id: root
     required property var presentation
+    property bool desktopAnimationsEnabled: true
     property var snapshot: ({})
     readonly property bool shown: snapshot.floating === true || snapshot.recovering === true
     property bool displayed: true
@@ -89,7 +90,15 @@ Scope {
     property var themes: ({})
     property var customThemes: ({})
     readonly property var availableThemes: Object.assign({}, themes, customThemes)
-    readonly property var palette: availableThemes[preferences.theme ?? "native"] ?? {}
+    readonly property var palette: {
+        const selectedTheme = availableThemes[preferences.theme ?? "native"] ?? {};
+        if (!Panel.Theme.highContrast) return selectedTheme;
+        return Object.assign({}, selectedTheme, {
+            highContrast: true, top: "#000000", bottom: "#000000", opacity: 1, border: "#ffffff", borderWidth: 1,
+            popup: "#000000", foreground: "#ffffff", focus: "#ffdf70", indicator: "#ffdf70",
+            separator: "#cdcdcd", shadow: false, reflection: false
+        });
+    }
     FolderListModel {
         id: userThemes
         folder: "file://" + (Quickshell.env("XDG_DATA_HOME") || (Quickshell.env("HOME") + "/.local/share")) + "/argvus/dock/themes"
@@ -409,7 +418,7 @@ Scope {
                 padding: panel.padding
                 margin: panel.edgeMargin
                 reserve: !panel.autoHide && !panel.intelligentHide && !panel.dodge && !panel.fullscreen
-                bounceHeight: root.preferences.bounce_animation === false ? 0 : (root.preferences.bounce_height ?? 12)
+                bounceHeight: !root.desktopAnimationsEnabled || root.preferences.bounce_animation === false ? 0 : (root.preferences.bounce_height ?? 12)
                 strength: root.preferences.magnification === false ? 1 : (root.preferences.magnification_strength ?? 1.5)
             }
             readonly property int normalDepth: geometry.normalDepth
@@ -722,6 +731,7 @@ Scope {
                         required property int index
                         Accessible.name: item.label
                         Accessible.role: Accessible.Button
+                        Accessible.onPressAction: item.activate()
                         readonly property var windows: JSON.parse(windowJson)
                         readonly property var entry: {
                             const revision = root.desktopRevision;
@@ -730,7 +740,7 @@ Scope {
                         readonly property bool launchable: !!entry
                         property real iconSize: panel.baseIconSize
                         readonly property real scaleFactor: {
-                            if (dock.draggingPin || dock.openPopups > 0 || !dockHover.hovered || root.preferences.magnification === false)
+                            if (!root.desktopAnimationsEnabled || dock.draggingPin || dock.openPopups > 0 || !dockHover.hovered || root.preferences.magnification === false)
                                 return 1;
                             const center = dock.offset + dock.normalStart + (index + 0.5) * dock.pitch - panel.spacing / 2 - dock.scrollOffset;
                             return Motion.scale(dock.pointerPosition, center, dock.pitch, root.preferences.magnification_radius ?? 2,
@@ -745,6 +755,7 @@ Scope {
                             y: bounce.y + (parent.height - height) / 2
                             property DockBounce bounceMotion: DockBounce {
                                 id: bounce
+                                desktopAnimationsEnabled: root.desktopAnimationsEnabled
                                 preferences: root.preferences
                                 edge: panel.position
                                 onDistanceChanged: {
@@ -766,7 +777,7 @@ Scope {
                                 shadowBlur: 0.25
                                 shadowVerticalOffset: 1
                             }
-                            Behavior on width { NumberAnimation { duration: root.preferences.animation_duration ?? 150; easing.type: Easing.OutCubic } }
+                            Behavior on width { NumberAnimation { duration: root.desktopAnimationsEnabled ? (root.preferences.animation_duration ?? 150) : 0; easing.type: Easing.OutCubic } }
 
                         }
                         Rectangle {

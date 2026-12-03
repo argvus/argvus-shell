@@ -14,6 +14,9 @@ Rectangle {
     signal clicked()
 
     activeFocusOnTab: true
+    Accessible.role: Accessible.Button
+    Accessible.name: root.label || root.tooltipText
+    Accessible.onPressAction: if (root.enabled) root.clicked()
 
     implicitHeight: 38
     Layout.minimumHeight: (root.vertical ? verticalContent.implicitHeight : horizontalContent.implicitHeight) + 12

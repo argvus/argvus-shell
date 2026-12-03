@@ -6,7 +6,8 @@ Translate {
     required property string edge
     property real distance: 0
     property real pixelScale: 1
-    readonly property bool enabled: preferences.bounce_animation !== false
+    property bool desktopAnimationsEnabled: true
+    readonly property bool enabled: desktopAnimationsEnabled && preferences.bounce_animation !== false
     readonly property int duration: preferences.bounce_duration ?? 450
     x: edge === "left" ? distance : edge === "right" ? -distance : 0
     y: edge === "top" ? distance : edge === "bottom" ? -distance : 0

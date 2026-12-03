@@ -154,6 +154,7 @@ ShellRoot {
         active: floatingActivation.text() === "enabled\n"
         Dock {
             presentation: root.presentation.dock || root.presentation.taskbar || {}
+            desktopAnimationsEnabled: root.presentation.taskbar?.animations !== false
             configPath: root.configurationDirectory + "/dock.json"
         }
     }

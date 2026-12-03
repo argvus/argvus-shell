@@ -103,3 +103,7 @@ La tarjeta del tiempo se actualiza con la ciudad que selecciones mediante el bot
 El botón Control Panel de la barra, el atajo y el comando IPC abren el panel Morphing interactivo en el proceso de la barra; Esc o hacer clic fuera lo cierra.
 
 **Control Panel → Appearance → Wallpapers** → **ARGVUS Wallpapers** (`argvus wallpapers`).
+
+**Dock · Taskbar** → `argvus accessibility motion on|off`
+
+**Control Panel · Taskbar** → `argvus accessibility contrast on|off`

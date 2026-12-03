@@ -46,9 +46,11 @@ Rectangle {
         GradientStop { position: 0; color: root.theme.top ?? root.presentation.background ?? "#252830" }
         GradientStop { position: 1; color: root.theme.bottom ?? root.presentation.background ?? "#252830" }
     }
-    opacity: preferences.background_opacity >= 0 ? preferences.background_opacity : root.theme.opacity ?? root.presentation.opacity ?? 0.85
+    opacity: root.theme.highContrast === true ? 1
+        : preferences.background_opacity >= 0 ? preferences.background_opacity : root.theme.opacity ?? root.presentation.opacity ?? 0.85
     border.color: root.theme.border ?? root.presentation.border ?? "#55ffffff"
-    border.width: preferences.border_width >= 0 ? preferences.border_width : root.theme.borderWidth ?? root.presentation.borderWidth ?? 1
+    border.width: root.theme.highContrast === true ? 1
+        : preferences.border_width >= 0 ? preferences.border_width : root.theme.borderWidth ?? root.presentation.borderWidth ?? 1
 
     TapHandler {
         acceptedButtons: Qt.RightButton
