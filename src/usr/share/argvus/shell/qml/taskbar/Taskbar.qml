@@ -29,8 +29,10 @@ Scope {
 		tray: { sizeOffset: 0, left: 0, right: 0, top: 0, bottom: 0 },
 		expander: { sizeOffset: 0, left: 0, right: 0, top: 0, bottom: 0 },
 		mode: { sizeOffset: -4, left: 4, right: 4, top: 0, bottom: 0 },
-		ai_agents: { sizeOffset: -3, left: 2, right: 2, top: 0, bottom: 0 },
-		password_generator: { sizeOffset: -3, left: 2, right: 2, top: 0, bottom: 0 },
+        ai_agents: { sizeOffset: -3, left: 2, right: 2, top: 0, bottom: 0 },
+        screen_reader: { sizeOffset: -1, left: 2, right: 2, top: 1, bottom: 0 },
+		speech_recognition: { sizeOffset: -3, left: 2, right: 2, top: 1, bottom: 0 },
+		password_generator: { sizeOffset: -1, left: 2, right: 2, top: 1, bottom: 0 },
 		projects: { sizeOffset: -3, left: 2, right: 2, top: 0, bottom: 0 },
 		notifications: { sizeOffset: -2, left: 2, right: 2, top: 0, bottom: 0 },
 		removable_devices: { sizeOffset: -2, left: 1, right: 1, top: 0, bottom: 0 },
@@ -370,6 +372,10 @@ Scope {
 
     function indicatorLabel(indicator: TaskbarIndicator): string {
         switch (indicator.spec.id) {
+        case "speech_recognition":
+            if (!indicator.label)
+                return "";
+            return indicator.status === "recording" ? "󰍩" : "󰍪";
         case "audio_input":
             return input?.audio ? (input.audio.muted ? "󰍭" : "󰍬") : "";
         case "audio_output":
