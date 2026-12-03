@@ -46,6 +46,7 @@ Item {
         ? marginLeft + marginRight + Math.max(minimumWidth, caption.width + glyphItem.width + (iconPath !== "" ? iconSize : 0) + appIcons.length * iconSize
             + (contentCount - 1) * contents.spacing + leftPadding + rightPadding)
         : 0
+    readonly property bool showFocusBorder: actionable && activeFocus && (root.Window.window?.active ?? false)
     activeFocusOnTab: actionable
     Accessible.role: actionable ? Accessible.Button : Accessible.StaticText
     Accessible.name: root.label || root.tooltip
@@ -80,8 +81,8 @@ Item {
         anchors.rightMargin: root.workspace ? 1 : 0
         color: root.workspaceHighlighted ? root.foreground : root.background
         opacity: root.workspaceHighlighted ? 0.85 : 1
-        border.width: root.activeFocus ? Math.max(2, root.borderWidth) : root.borderWidth
-        border.color: root.activeFocus ? root.foreground : root.borderColor
+        border.width: root.showFocusBorder ? Math.max(2, root.borderWidth) : root.borderWidth
+        border.color: root.showFocusBorder ? root.foreground : root.borderColor
     }
 
     TextMetrics {
