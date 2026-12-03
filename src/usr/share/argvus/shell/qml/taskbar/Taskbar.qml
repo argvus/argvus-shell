@@ -332,7 +332,7 @@ Scope {
     }
 
     function indicatorColor(name: string, status: string): color {
-        if (status === "error" || status === "bluetooth-off" || status === "recording")
+        if (status === "error" || status === "bluetooth-off")
             return presentation.danger ?? "#e06c75";
         if (name === "battery" && batteryPercent <= 30)
             return batteryPercent <= 15 ? (presentation.danger ?? "#e06c75") : (presentation.warning ?? "#e5c07b");
@@ -372,10 +372,6 @@ Scope {
 
     function indicatorLabel(indicator: TaskbarIndicator): string {
         switch (indicator.spec.id) {
-        case "speech_recognition":
-            if (!indicator.label)
-                return "";
-            return indicator.status === "recording" ? "󰍩" : "󰍪";
         case "audio_input":
             return input?.audio ? (input.audio.muted ? "󰍭" : "󰍬") : "";
         case "audio_output":
