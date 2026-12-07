@@ -190,6 +190,14 @@ Scope {
         sidebarCommand("reload-cards", "");
     }
 
+    // The indicators get their text from commands; they run again at once
+    // instead of waiting for their interval or for the next login.
+    function reloadLocale(): void {
+        tooltipLabels.reload();
+        for (const indicator of Object.values(indicators))
+            indicator?.reloadLocale();
+    }
+
     function reloadSidebarLocale(): void {
         sidebarCommand("reload-locale", "");
     }

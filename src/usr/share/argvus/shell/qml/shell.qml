@@ -300,9 +300,12 @@ ShellRoot {
 
         function reloadLocale(): void {
             (floating.item as Dock)?.reloadLocale();
+            (telemetry.item as WidgetTelemetry)?.reloadLocale();
             const bar = taskbar.item as Taskbar;
-            if (bar)
+            if (bar) {
+                bar.reloadLocale();
                 bar.reloadSidebarLocale();
+            }
             const panel = standaloneControlPanel.item as ControlPanel.SidebarWindow;
             if (panel)
                 panel.reloadLocale();

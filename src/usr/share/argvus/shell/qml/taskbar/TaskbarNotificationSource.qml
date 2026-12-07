@@ -33,6 +33,21 @@ Scope {
         // Let the legacy wrapper reap its own children.
     }
 
+    // Set while the stream stops for a language change: its exit then neither
+    // switches to the legacy command nor waits for the reconnect delay.
+    property bool restarting: false
+
+    // Prints the status again in the language just selected. The current
+    // status stays until the new line arrives.
+    function restart(): void {
+        if (fallbackActive)
+            pollFallback();
+        if (provider.running) {
+            restarting = true;
+            provider.running = false;
+        }
+    }
+
     function consume(line: string): void {
         try {
             const value = JSON.parse(line);
@@ -92,6 +107,11 @@ Scope {
         running: true
         stdout: SplitParser { onRead: line => root.consume(line) }
         onExited: {
+            if (root.restarting) {
+                root.restarting = false;
+                Qt.callLater(() => provider.running = true);
+                return;
+            }
             root.setFallback(true);
             // Old dispatchers exit before producing a protocol line.
             if (root.streamReady)

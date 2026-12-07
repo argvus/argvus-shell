@@ -45,6 +45,33 @@ Scope {
             provider.running = true;
     }
 
+    // Set while the provider stops for a language change, so its exit neither
+    // clears the label nor waits for the reconnect delay.
+    property bool restarting: false
+    // A run that was already in progress printed text in the old language.
+    property bool rerunPending: false
+
+    // Runs the provider again at once, so the text follows the language just
+    // selected. The current text stays until the new output arrives.
+    function reloadLocale(): void {
+        if (!enabled || !spec.command)
+            return;
+        if (spec.fallbackCommand || spec.recordingFallbackCommand) {
+            const source = (spec.fallbackCommand ? notificationSource : recordingSource).item;
+            if (source)
+                source.restart();
+            return;
+        }
+        if (!provider.running) {
+            refresh();
+        } else if (spec.stream) {
+            restarting = true;
+            provider.running = false;
+        } else {
+            rerunPending = true;
+        }
+    }
+
     onEnabledChanged: {
         if (enabled)
             refresh();
@@ -55,6 +82,7 @@ Scope {
     }
 
     LazyLoader {
+        id: notificationSource
         active: root.enabled && !!root.spec.fallbackCommand
 
         TaskbarNotificationSource {
@@ -65,6 +93,7 @@ Scope {
     }
 
     LazyLoader {
+        id: recordingSource
         active: root.enabled && !!root.spec.recordingFallbackCommand
 
         TaskbarRecordingSource {
@@ -100,6 +129,13 @@ Scope {
         command: root.spec.command ?? []
         stdout: SplitParser { onRead: line => root.consume(line) }
         onExited: function (exitCode: int): void {
+            if (root.restarting || root.rerunPending) {
+                root.restarting = false;
+                root.rerunPending = false;
+                // After the exit handler, so the process counts as stopped.
+                Qt.callLater(root.refresh);
+                return;
+            }
             if (exitCode !== 0)
                 root.consume(root.spec.json ? "{}" : "");
             if (root.enabled && retry.interval > 0 && (exitCode !== 0 || root.status === "error"))

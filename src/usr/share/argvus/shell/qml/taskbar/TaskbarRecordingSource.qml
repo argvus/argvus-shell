@@ -32,6 +32,21 @@ Scope {
             pollFallback();
     }
 
+    // Set while the stream stops for a language change: its exit then neither
+    // switches to the legacy command nor waits for the retry delay.
+    property bool restarting: false
+
+    // Prints the status again in the language just selected. The current
+    // status stays until the new line arrives.
+    function restart(): void {
+        if (fallbackActive)
+            pollFallback();
+        if (provider.running) {
+            restarting = true;
+            provider.running = false;
+        }
+    }
+
     function consume(line: string): void {
         try {
             const value = JSON.parse(line);
@@ -99,6 +114,12 @@ Scope {
         running: true
         stdout: SplitParser { onRead: line => root.consume(line) }
         onExited: {
+            if (root.restarting) {
+                root.restarting = false;
+                root.awaitingFirstLine = true;
+                Qt.callLater(() => provider.running = true);
+                return;
+            }
             root.awaitingFirstLine = false;
             root.setFallback(true);
             if (root.recognized)

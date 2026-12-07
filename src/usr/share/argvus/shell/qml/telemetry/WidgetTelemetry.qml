@@ -54,6 +54,13 @@ Scope {
         layoutRefresh.restart();
     }
 
+    // Block titles and contents come from commands; they run again at once
+    // instead of waiting for their interval.
+    function reloadLocale(): void {
+        for (let index = 0; index < providers.count; ++index)
+            (providers.objectAt(index) as TelemetryData)?.refresh();
+    }
+
     Component.onCompleted: refreshLayout()
 
     Connections {

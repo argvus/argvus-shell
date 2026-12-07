@@ -28,7 +28,46 @@ Scope {
     signal requestKeyboard()
     signal toggleDocklet(string id)
     Panel.LocaleProvider { id: locale; domain: "control-center" }
-    function reloadLocale(): void { locale.reload() }
+    function reloadLocale(): void {
+        locale.reload();
+        launchEnvironmentQuery.running = false;
+        Qt.callLater(() => launchEnvironmentQuery.running = true);
+    }
+
+    // The language variables saved in locale.conf (LANG, LC_MESSAGES,
+    // LANGUAGE). The Dock keeps the environment of the login, so applications
+    // started with it would miss a language changed during the session.
+    property var launchEnvironment: null
+    Process {
+        id: launchEnvironmentQuery
+        command: ["argvus", "i18n", "environment"]
+        running: true
+        stdout: StdioCollector {
+            onStreamFinished: {
+                try {
+                    const value = JSON.parse(text);
+                    root.launchEnvironment = typeof value?.LANGUAGE === "string" ? value : null;
+                } catch (_) {
+                    // An argvus without the command: start applications as before.
+                    root.launchEnvironment = null;
+                }
+            }
+        }
+    }
+    // Starts applications detached, like DesktopEntry.execute(), with that
+    // environment. Quickshell 0.3 does not convert a context object passed to
+    // Quickshell.execDetached().
+    Process { id: detachedLaunch }
+    function startApplication(entry: var, executable: var): void {
+        if (!launchEnvironment || !(executable?.command?.length > 0)) {
+            executable.execute();
+            return;
+        }
+        detachedLaunch.command = executable.command;
+        detachedLaunch.workingDirectory = entry?.workingDirectory ?? "";
+        detachedLaunch.environment = launchEnvironment;
+        detachedLaunch.startDetached();
+    }
     function toggleVisibility(): void {
         if (snapshot.floating !== true) return;
         displayed = !displayed;
@@ -197,7 +236,7 @@ Scope {
         if (now - (lastLaunchById.get(id) ?? 0) < 1500) return false;
         lastLaunchById.set(id, now);
         keyboardActive = false;
-        entry.execute();
+        startApplication(entry, entry);
         return true;
     }
 
@@ -618,7 +657,7 @@ Scope {
                         function requestNewWindow(): void {
                             if (!newWindowAction) return;
                             root.keyboardActive = false;
-                            newWindowAction.execute();
+                            root.startApplication(entry, newWindowAction);
                             playBounce();
                         }
                         function selectWindow(window: var, moveHere: bool, toggle: bool): void {
@@ -690,7 +729,7 @@ Scope {
                                 break;
                             case "new_window": item.requestNewWindow(); break;
                             case "desktop_action":
-                                action.action.execute();
+                                root.startApplication(item.entry, action.action);
                                 if (action.action.id.toLowerCase() === "new-window") item.playBounce();
                                 break;
                             }

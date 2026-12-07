@@ -32,7 +32,15 @@ Scope {
         return labels;
     }
 
+    // Reads the interface language again; the catalogs of a new language load
+    // when the locale changes.
+    function reload(): void {
+        localeQuery.running = false;
+        Qt.callLater(() => localeQuery.running = true);
+    }
+
     Process {
+        id: localeQuery
         command: ["argvus", "i18n", "locale"]
         running: true
         stdout: StdioCollector {
