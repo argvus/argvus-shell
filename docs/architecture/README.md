@@ -60,6 +60,10 @@ The Shell ships `argvus-dark` and `argvus-light` in `qml/dock/themes.json`. The 
 
 `DockBackground` uses the outer-edge padding plus `shelfOverlap × iconSize` to set the shelf depth. Along the dock axis, it follows the animated content bounds and clamps its expansion to the output. This keeps magnified side icons over the shelf without changing the compositor reservation. The shelf renders behind fully visible icon delegates, and running indicators render above it. The preview shares this composition.
 
+### Dock availability
+
+`qml/dock/Dock.qml` derives `available` from the window snapshot and the canonical `/dock/tile_mode` preference (`dock.json`). Floating Windows always makes the Dock available. Tile Windows makes it available only when `tile_mode` is true. An empty snapshot never makes it available. Unavailable Docks create no panels and reserve no screen space. The Dock's `displayed` flag is independent of availability: Super+Backspace toggles it through the taskbar IPC handler, Super+Alt+D reveals it through the Dock IPC handler, and entering Floating Windows reveals it again. Visibility policies and the reservation rules apply to the Dock whenever it is available.
+
 ### Dock workspace scope
 
 The window service publishes `global_windows` independently of Dock preferences. Each entry identifies the window's output and workspace of origin, including for minimized windows. The `windows` and `all_windows` fields remain available to legacy consumers.

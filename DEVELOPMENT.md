@@ -93,7 +93,18 @@ remote URL as described in `docs/migration/README.md`.
 The shared host starts the Dock through the legacy `window-bar.active` activation
 file. The window service remains responsible for minimize and restore. The Dock
 reads the canonical `dock.json` section and writes pins with `argvus config set
-/dock/pins`. Desktop Entries supply app names, icons and launch actions. The Dock
+/dock/pins`.
+
+Availability is decided in QML by `available`: it is true when the window
+snapshot reports Floating Windows, or when it reports Tile Windows and
+`/dock/tile_mode` is true. An empty snapshot never presents the Dock. When
+`available` is false, `dockScreens` is empty, so the panel `Variants` creates no
+Dock panel, and
+`toggleVisibility()` and the `dock focus` IPC do nothing. Entering Floating
+Windows sets `displayed` to true, so a Dock hidden with Super+Backspace in Tile
+is revealed. Super+Backspace reaches the Dock through the `taskbar toggle` IPC
+handler, and only when the Dock is available. Minimize and restore stay Floating
+Windows features. Desktop Entries supply app names, icons and launch actions. The Dock
 updates the ListModel by key so title and focus changes preserve delegates.
 
 Intelligent Hide compares the resting Dock footprint against geometry in the

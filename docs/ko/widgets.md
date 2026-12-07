@@ -46,21 +46,25 @@ AI 런처는 Symbols Nerd Font Mono와 함께 nf-md-robot(U+F06A9)을 사용합�
 
 최소화는 예약된 `special:argvus-minimized` 작업 공간을 사용합니다. 해당 작업 공간을 수동으로 사용하지 마십시오. `argvus windows service` 프로세스는 컴포지터 인스턴스별 런타임 레지스트리에 `$XDG_RUNTIME_DIR/argvus` 아래에서 정체, 원래 작업 공간/모니터, 지오메트리, 전체 화면/최대화 및 고정 상태를 기록합니다. 기록은 서비스 재시작이나 설정 다시 불러오기 후에도 남아 있지만, 컴포지터 세션 간에는 공유되지 않습니다. 창을 닫으면 해당 기록이 삭제됩니다. 모니터가 사라지면 복원은 사용 가능한 출력으로 수행됩니다. 누락되거나 복원에 실패한 바는 새로운 최소화를 방해하며, 복원 실패 시 기록과 복원 바가 유지됩니다.
 
-세션은 `argvus-windows.service` 및 `argvus-window-bar.service`를 소유합니다. 후자는 Tile에서 Quickshell 하위 항목을 대기 상태로 유지합니다. hyprbars 플러그인은 `argvus-hyprland`에 번들로 포함되어 있으며, x86_64에서 Hyprland 0.57.0 ABI용으로 빌드되었습니다; 사용자의 홈 디렉토리에서 컴파일되지 않았습니다. 컴포지터 ABI 업데이트 시 플러그인을 다시 빌드하십시오. 명령어: `argvus windows list --json`, `watch --json`, `position top|bottom`, `restore-all`, `minimize|restore|activate|maximize|close ADDRESS`. 창 주소는 리스트에서 가져옵니다. `position top --persist`는 메인 바를 재시작하지 않고도 환경 설정을 저장/프로젝트합니다. 구성 및 런타임 오류 세부 사항은 저널에 기록되며, 눈에 보이는 동작 실패는 번역된 알림으로 표시됩니다.
+세션은 `argvus-windows.service` 및 `argvus-window-bar.service`를 소유합니다. 후자는 Dock을 호스팅하며, Tile에서는 **Tile Windows에서 표시**를 켠 경우에만 Dock이 표시됩니다. hyprbars 플러그인은 `argvus-hyprland`에 번들로 포함되어 있으며, x86_64에서 Hyprland 0.57.0 ABI용으로 빌드되었습니다; 사용자의 홈 디렉토리에서 컴파일되지 않았습니다. 컴포지터 ABI 업데이트 시 플러그인을 다시 빌드하십시오. 명령어: `argvus windows list --json`, `watch --json`, `position top|bottom`, `restore-all`, `minimize|restore|activate|maximize|close ADDRESS`. 창 주소는 리스트에서 가져옵니다. `position top --persist`는 메인 바를 재시작하지 않고도 환경 설정을 저장/프로젝트합니다. 구성 및 런타임 오류 세부 사항은 저널에 기록되며, 눈에 보이는 동작 실패는 번역된 알림으로 표시됩니다.
 
 **Spaced + Floating** 모드에서, 창은 외부 간격과 두 바가 예약한 영역을 존중합니다. 경계에는 테두리와 제목이 포함되며, 제목은 같은 창 테두리 안에 위치합니다. ARGVUS 제어를 통해 최대화하면 이 영역이 여백과 함께 채워지고, 복원하면 이전 지오메트리를 복구하며, 서비스 재시작 이후에도 마찬가지입니다. 전체 화면은 여전히 전체 출력 영역을 사용합니다. 플로팅 창은 겹칠 수 있으며, 타일링 내부 간격은 창을 분리하지 않습니다.
 
 프로세스 목록은 매초 갱신되며 최근 CPU 사용률과 상주 메모리 비율의 합계가 가장 높은 프로세스 5개를 표시합니다.
 
-`Super + Backspace`는 작업 표시줄을 페이드 효과와 함께 숨기거나 표시하며, Floating Windows 모드에서는 ARGVUS Dock도 함께 숨기거나 표시합니다.
+`Super + Backspace`는 작업 표시줄을 페이드 효과와 함께 숨기거나 표시하며, 현재 모드에서 ARGVUS Dock을 사용할 수 있으면 Dock도 함께 숨기거나 표시합니다. Dock은 Floating Windows에서 항상 사용할 수 있고, Tile Windows에서는 **Tile Windows에서 표시**를 켠 경우에만 사용할 수 있습니다.
 
 **ARGVUS Dock** · **Super+Alt+D** · Dock 표시 및 포커스
+
+ARGVUS Dock을 사용할 수 있으면 **Super+Alt+D**로 Dock을 표시하고 키보드 포커스를 넘깁니다. Tile에서 **Super+Backspace**로 숨긴 Dock은 Floating Windows로 들어가면 다시 표시됩니다. 표시 정책은 두 모드 모두에 적용되며, 항상 표시 모드는 두 모드 모두에서 화면 공간을 예약합니다. 최소화와 복원은 계속 Floating Windows 기능입니다.
 
 앱 아이콘에 포인터를 올리면 이름이 표시됩니다. 클릭해 앱을 열거나 표시하면 아이콘이 튀어 오릅니다.
 
 ### ARGVUS Dock Settings
 
 독 배경을 마우스 오른쪽 버튼으로 클릭하여 설정을 열고 화면 가장자리, 정렬, 테마를 선택하세요. 항상 표시 모드는 기본 아이콘 크기와 안팎 여백만큼 공간을 예약합니다. 확대에는 별도 영역을 사용합니다. 자동 숨김과 창 겹침 정책은 공간을 예약하지 않습니다. 설정을 초기화해도 고정한 앱과 순서는 유지됩니다.
+
+동작 탭의 표시 그룹에서 첫 번째 항목은 **Tile Windows에서 표시**(`/dock/tile_mode`, 기본값 끔)입니다. 같은 설정은 `argvus config set /dock/tile_mode true`로 지정하며 실행 중에 적용되고, 기본값 복원 및 `argvus config dock-reset`으로 꺼집니다.
 
 ```sh
 argvus config dock-theme import harbor.json

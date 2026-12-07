@@ -61,7 +61,7 @@ Ikon mode jendela tersembunyi secara default; aktifkan di Control Center → App
 
 Minimisasi menggunakan workspace cadangan `special:argvus-minimized`. Jangan gunakan workspace itu secara manual. Proses `argvus windows service` mencatat identitas, workspace/monitor asli, geometri, layar penuh/maksimalisasi, dan status pin dalam registry runtime spesifik-instansi compositor di bawah `$XDG_RUNTIME_DIR/argvus`. Catatan tetap ada saat layanan dimulai ulang atau konfigurasi dimuat ulang, tetapi tidak melintasi sesi compositor. Menutup jendela menghapus catatannya. Jika sebuah monitor hilang, pemulihan menggunakan output yang tersedia. Bar pemulihan yang hilang atau gagal mencegah minimisasi baru; pemulihan yang gagal mempertahankan catatan dan bar pemulihan.
 
-Sesi memiliki `argvus-windows.service` dan `argvus-window-bar.service`. Yang terakhir menjaga child Quickshell-nya tetap dorman di Tile. Plugin hyprbars dibundel oleh `argvus-hyprland`, dibuat untuk Hyprland 0.57.0 ABI di x86_64; itu tidak dikompilasi di direktori home pengguna. Bangun ulang plugin dengan pembaruan ABI compositor.
+Sesi memiliki `argvus-windows.service` dan `argvus-window-bar.service`. Yang terakhir menampung Dock; di Tile, Dock hanya ditampilkan saat **Tampilkan di Tile Windows** diaktifkan. Plugin hyprbars dibundel oleh `argvus-hyprland`, dibuat untuk Hyprland 0.57.0 ABI di x86_64; itu tidak dikompilasi di direktori home pengguna. Bangun ulang plugin dengan pembaruan ABI compositor.
 
 Commands: `argvus windows list --json`, `watch --json`, `position top|bottom`, `restore-all`, dan `minimize|restore|activate|maximize|close ADDRESS`. Alamat jendela berasal dari daftar. `position top --persist` menyimpan/memproyeksikan preferensi tanpa memulai ulang bilah utama. Detail konfigurasi dan kesalahan runtime dicatat di jurnal; kegagalan tindakan yang terlihat juga menampilkan notifikasi yang diterjemahkan.
 
@@ -69,15 +69,19 @@ Dalam **Spaced + Floating**, jendela menghormati celah luar dan area yang dicada
 
 Daftar diperbarui setiap detik dan menampilkan lima proses dengan jumlah persentase penggunaan CPU terkini dan memori residen tertinggi.
 
-`Super + Backspace` menyembunyikan dan menampilkan bilah tugas dengan efek fade dan, dalam Floating Windows, ARGVUS Dock.
+`Super + Backspace` menyembunyikan dan menampilkan bilah tugas dengan efek fade dan, jika ARGVUS Dock tersedia di mode saat ini, juga Dock. Dock selalu tersedia di Floating Windows; di Tile Windows hanya tersedia jika **Tampilkan di Tile Windows** diaktifkan.
 
 **ARGVUS Dock** · **Super+Alt+D** · Tampilkan dan fokuskan Dock
+
+Jika ARGVUS Dock tersedia, **Super+Alt+D** menampilkannya dan memindahkan fokus keyboard. Beralih ke Floating Windows menampilkan kembali Dock yang disembunyikan dengan **Super+Backspace** di Tile. Kebijakan visibilitas berlaku di kedua mode; Selalu terlihat menyediakan ruang di kedua mode. Minimisasi dan pemulihan tetap merupakan fitur Floating Windows.
 
 Arahkan kursor ke ikon aplikasi untuk melihat namanya. Saat ikon diklik untuk membuka atau menampilkan aplikasi, ikon akan memantul.
 
 ### ARGVUS Dock Settings
 
 Klik kanan latar Dock untuk membuka pengaturan. Pilih tepi layar, perataan, dan tema. Mode selalu terlihat menyediakan ruang untuk ukuran ikon normal beserta bantalan dan margin luar. Pembesaran memakai area tambahan. Sembunyi otomatis dan kebijakan tumpang tindih tidak mencadangkan ruang. Mengatur ulang preferensi mempertahankan aplikasi tersemat dan urutannya.
+
+Item pertama dalam grup visibilitas pada tab perilaku adalah **Tampilkan di Tile Windows** (`/dock/tile_mode`, nonaktif secara default). Preferensi yang sama diatur dengan `argvus config set /dock/tile_mode true`, diterapkan saat runtime, dan dinonaktifkan oleh Atur ulang default serta `argvus config dock-reset`.
 
 ```sh
 argvus config dock-theme import harbor.json

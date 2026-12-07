@@ -6,10 +6,12 @@ ARGVUS Shell is the Quickshell project for the ARGVUS Desktop Environment's surf
 ARGVUS Taskbar, ARGVUS Telemetry, ARGVUS Control Panel, and ARGVUS Dock. Morphing Tooltips host the embedded surfaces in the shared shell.
 
 The shell uses one Quickshell process. Each surface retains its own activation
-and presentation behavior. In Floating Windows, the Dock groups running
-applications and preserves pinned applications in user-defined order. Press
-**Super+Alt+D** to reveal and focus it, or open **Control Center → Desktop
-Style → Dock** to configure it.
+and presentation behavior. The Dock groups running applications and preserves
+pinned applications in user-defined order. It is always presented in Floating
+Windows; in Tile Windows it is presented only when **Show in Tile Windows** is
+enabled (`argvus config set /dock/tile_mode true`). Press **Super+Alt+D** to
+reveal and focus it, or open **Control Center → Desktop Style → Dock** to
+configure it.
 
 ## Build and validate
 

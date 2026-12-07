@@ -46,21 +46,25 @@ AI 启动器使用 nf-md-robot (U+F06A9) 与 Symbols Nerd Font Mono。外观投�
 
 最小化使用保留的 `special:argvus-minimized` 工作区。不要手动使用该工作区。`argvus windows service` 进程在特定于合成器实例的运行时注册表下的 `$XDG_RUNTIME_DIR/argvus` 记录身份、原始工作区/显示器、几何形状、全屏/最大化和固定状态。记录在服务重启或配置重新加载后仍然存在，但不会跨合成器会话。关闭窗口会删除其记录。如果显示器消失，恢复将使用可用的输出。缺失或恢复条失败会阻止新的最小化；恢复失败会保留记录和恢复条。
 
-会话拥有 `argvus-windows.service` 和 `argvus-window-bar.service`。后者保持其 Quickshell 子项在 Tile 中处于休眠状态。hyprbars 插件由 `argvus-hyprland` 打包，为 x86_64 上的 Hyprland 0.57.0 ABI 构建；它未在用户的主目录中编译。更新合成器 ABI 后重新构建该插件。命令：`argvus windows list --json`、`watch --json`、`position top|bottom`、`restore-all` 和 `minimize|restore|activate|maximize|close ADDRESS`。窗口地址来自列表。`position top --persist` 存储/应用偏好设置而无需重新启动主栏。配置和运行时错误详细信息会记录到日志中；可见的操作失败也会显示翻译后的通知。
+会话拥有 `argvus-windows.service` 和 `argvus-window-bar.service`。后者托管 Dock；在 Tile 中，只有启用 **在 Tile Windows 中显示** 时才会显示 Dock。hyprbars 插件由 `argvus-hyprland` 打包，为 x86_64 上的 Hyprland 0.57.0 ABI 构建；它未在用户的主目录中编译。更新合成器 ABI 后重新构建该插件。命令：`argvus windows list --json`、`watch --json`、`position top|bottom`、`restore-all` 和 `minimize|restore|activate|maximize|close ADDRESS`。窗口地址来自列表。`position top --persist` 存储/应用偏好设置而无需重新启动主栏。配置和运行时错误详细信息会记录到日志中；可见的操作失败也会显示翻译后的通知。
 
 在 **Spaced + Floating** 模式下，窗口会遵循外部间隙和两个栏位预留的区域。边界包括边框和标题，标题位于同一窗口边框内。通过 ARGVUS 控制最大化时，会用边距填充该区域；恢复时会恢复之前的几何设置，包括服务重启后。全屏仍然占用整个输出区域。浮动窗口可能重叠；铺砖模式中的内部间隙不会将它们分开。
 
 进程列表每秒刷新一次，显示近期 CPU 使用率与常驻内存占比之和最高的五个进程。
 
-`Super + Backspace` 以淡出淡入效果隐藏并显示任务栏，在浮动窗口模式下还会隐藏并显示 ARGVUS Dock。
+`Super + Backspace` 以淡出淡入效果隐藏并显示任务栏；当 ARGVUS Dock 在当前模式下可用时，也会隐藏并显示 Dock。Dock 在浮动窗口模式下始终可用；在 Tile 模式下，只有启用 **在 Tile Windows 中显示** 时才可用。
 
 **ARGVUS Dock** · **Super+Alt+D** · 显示并聚焦 Dock
+
+当 ARGVUS Dock 可用时，**Super+Alt+D** 会显示它并转移键盘焦点。切换到浮动窗口模式时，会重新显示在 Tile 模式下被 **Super+Backspace** 隐藏的 Dock。可见性策略在两种模式下都适用；始终可见会在两种模式下预留屏幕空间。最小化和恢复仍然是浮动窗口模式的功能。
 
 将指针悬停在应用图标上即可查看名称。点击图标以打开或显示应用时，图标会跳动。
 
 ### ARGVUS Dock Settings
 
 右键点击程序坞背景即可打开设置，选择屏幕边缘、对齐方式和主题。始终显示模式为图标正常尺寸和内外边距预留空间。放大动画使用额外的表面区域。自动隐藏和重叠隐藏模式不预留空间。重置偏好设置会保留固定应用及其顺序。
+
+行为选项卡中可见性分组的第一项是 **在 Tile Windows 中显示**（`/dock/tile_mode`，默认关闭）。也可以使用 `argvus config set /dock/tile_mode true` 设置，运行时立即生效；恢复默认设置和 `argvus config dock-reset` 会将其关闭。
 
 ```sh
 argvus config dock-theme import harbor.json

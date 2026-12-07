@@ -57,7 +57,7 @@ Biểu tượng chế độ cửa sổ bị ẩn theo mặc định; bật tại
 
 Việc thu gọn sử dụng không gian làm việc `special:argvus-minimized` đã được dành riêng. Không sử dụng không gian làm việc đó một cách thủ công. Quá trình `argvus windows service` ghi nhận danh tính, không gian làm việc/màn hình gốc, hình học, chế độ toàn màn hình/tối đa hóa và trạng thái ghim trong một đăng ký thời gian chạy cụ thể cho từng phiên bản compositor dưới `$XDG_RUNTIME_DIR/argvus`. Bản ghi tồn tại sau khi dịch vụ khởi động lại hoặc tải lại cấu hình, nhưng không vượt quá các phiên bản compositor. Đóng cửa sổ sẽ xóa bản ghi của nó. Nếu một màn hình biến mất, việc khôi phục sẽ sử dụng một đầu ra có sẵn. Thanh phục hồi bị mất hoặc thất bại sẽ ngăn việc thu gọn mới; việc khôi phục thất bại sẽ giữ lại bản ghi và thanh phục hồi.
 
-Phiên làm việc sở hữu `argvus-windows.service` và `argvus-window-bar.service`. Cái sau giữ con Quickshell của nó trong trạng thái ngủ trong Tile. Plugin hyprbars được đóng gói bởi `argvus-hyprland`, được xây dựng cho ABI Hyprland 0.57.0 trên x86_64; nó không được biên dịch trong thư mục nhà của người dùng. Xây dựng lại plugin với cập nhật ABI trình hợp nhất.
+Phiên làm việc sở hữu `argvus-windows.service` và `argvus-window-bar.service`. Cái sau lưu trữ Dock; trong Tile, Dock chỉ được hiển thị khi bật **Hiển thị trong Tile Windows**. Plugin hyprbars được đóng gói bởi `argvus-hyprland`, được xây dựng cho ABI Hyprland 0.57.0 trên x86_64; nó không được biên dịch trong thư mục nhà của người dùng. Xây dựng lại plugin với cập nhật ABI trình hợp nhất.
 
 Commands: `argvus windows list --json`, `watch --json`, `position top|bottom`, `restore-all`, và `minimize|restore|activate|maximize|close ADDRESS`. Các địa chỉ cửa sổ được lấy từ danh sách. `position top --persist` lưu/truyền sở thích mà không cần khởi động lại thanh chính. Chi tiết cấu hình và lỗi thời gian chạy được ghi vào nhật ký; các thất bại hành động hiển thị cũng hiện thông báo đã được dịch.
 
@@ -65,15 +65,19 @@ Trong **Spaced + Floating**, các cửa sổ tuân theo khoảng trống bên ng
 
 Danh sách cập nhật mỗi giây và hiển thị năm tiến trình có tổng tỷ lệ sử dụng CPU gần đây và tỷ lệ bộ nhớ thường trú cao nhất.
 
-`Super + Backspace` ẩn và hiện thanh tác vụ với hiệu ứng mờ dần và, trong chế độ Floating Windows, ARGVUS Dock.
+`Super + Backspace` ẩn và hiện thanh tác vụ với hiệu ứng mờ dần và, khi ARGVUS Dock khả dụng ở chế độ hiện tại, cả Dock. Dock luôn khả dụng trong Floating Windows; trong Tile Windows, Dock chỉ khả dụng khi bật **Hiển thị trong Tile Windows**.
 
 **ARGVUS Dock** · **Super+Alt+D** · Hiện và chuyển tiêu điểm đến Dock
+
+Khi ARGVUS Dock khả dụng, **Super+Alt+D** hiện Dock và chuyển tiêu điểm bàn phím sang Dock. Chuyển sang Floating Windows sẽ hiện lại Dock đã bị ẩn bằng **Super+Backspace** trong Tile. Các chính sách hiển thị áp dụng ở cả hai chế độ; Luôn hiện sẽ dành chỗ trên màn hình ở cả hai chế độ. Thu nhỏ và khôi phục vẫn là tính năng của Floating Windows.
 
 Di chuột lên biểu tượng ứng dụng để xem tên. Khi nhấp để mở hoặc hiển thị ứng dụng, biểu tượng sẽ nảy lên.
 
 ### ARGVUS Dock Settings
 
 Nhấp chuột phải vào nền Dock để mở cài đặt. Chọn cạnh màn hình, căn chỉnh và giao diện. Chế độ luôn hiện dành chỗ cho kích thước biểu tượng thông thường, khoảng đệm và lề ngoài. Hiệu ứng phóng đại dùng vùng bổ sung. Chế độ tự ẩn và ẩn khi chồng lấp không dành chỗ. Đặt lại tùy chọn vẫn giữ các ứng dụng đã ghim và thứ tự.
+
+Mục đầu tiên của nhóm hiển thị trong tab hành vi là **Hiển thị trong Tile Windows** (`/dock/tile_mode`, mặc định tắt). Cùng tùy chọn này đặt bằng `argvus config set /dock/tile_mode true`, áp dụng ngay khi chạy và được tắt bởi Đặt lại mặc định cũng như `argvus config dock-reset`.
 
 ```sh
 argvus config dock-theme import harbor.json

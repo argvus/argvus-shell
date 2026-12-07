@@ -49,13 +49,13 @@ A opção é compartilhada com **Control Center → Desktop e entrada → Hyprla
 
 O modo flutuante adiciona uma barra de título ARGVUS com **Minimizar**, **Maximizar / Restaurar** e **Fechar** às janelas normais de aplicativos. O clique duplo na barra alterna a maximização. A decoração adicional fica oculta em mosaico e tela cheia. Aplicativos que desenham seus próprios controles podem exibir as duas barras; os controles ARGVUS uniformes são intencionais.
 
-Em Floating Windows, a ARGVUS Dock agrupa aplicativos e exibe os itens fixados no Shell compartilhado. Ajuste a posição e a visibilidade em Central de Controle → Estilo da área de trabalho → Dock.
+A ARGVUS Dock agrupa aplicativos e exibe os itens fixados no Shell compartilhado. Em Floating Windows ela é sempre exibida; em Tile Windows só é exibida quando **Exibir no Tile Windows** está ativado. Ajuste a posição, a visibilidade e essa opção em Central de Controle → Estilo da área de trabalho → Dock.
 
 O ícone de modo de janela fica oculto por padrão. Ative-o em Control Center → Appearance → Taskbar → Icons → Optional modules.
 
 A minimização usa o workspace reservado `special:argvus-minimized`. Não use esse workspace manualmente. O processo `argvus windows service` registra identidade, workspace/monitor de origem, geometria, tela cheia/maximização e fixação em um registro de runtime separado por instância do compositor, em `$XDG_RUNTIME_DIR/argvus`. Os registros sobrevivem ao reinício do serviço ou reload da configuração, mas não atravessam sessões do compositor. Fechar uma janela remove seu registro. Se um monitor desaparecer, a restauração usa uma saída disponível. Uma barra de recuperação ausente ou com falha impede novas minimizações; falhas de restauração preservam o registro e a barra de recuperação.
 
-A sessão gerencia `argvus-windows.service` e `argvus-window-bar.service`. O segundo mantém sua Quickshell inativa em mosaico. O plugin hyprbars é distribuído por `argvus-hyprland`, compilado para a ABI do Hyprland 0.57.0 em x86_64; não é compilado no diretório pessoal do usuário. Recompile o plugin ao atualizar a ABI do compositor.
+A sessão gerencia `argvus-windows.service` e `argvus-window-bar.service`. O segundo hospeda a Dock, que em mosaico só é exibida quando **Exibir no Tile Windows** está ativado. O plugin hyprbars é distribuído por `argvus-hyprland`, compilado para a ABI do Hyprland 0.57.0 em x86_64; não é compilado no diretório pessoal do usuário. Recompile o plugin ao atualizar a ABI do compositor.
 
 Comandos: `argvus windows list --json`, `watch --json`, `position top|bottom`, `restore-all` e `minimize|restore|activate|maximize|close ADDRESS`. Os endereços das janelas vêm da listagem. `position top --persist` salva/projeta a preferência sem reiniciar a barra principal. Detalhes de erros vão para o journal; falhas de ações visíveis também exibem uma notificação traduzida.
 
@@ -63,15 +63,17 @@ No modo **Spaced + Floating**, as janelas respeitam os espaços externos e as á
 
 A seção de processos atualiza a cada segundo e mostra os cinco processos com a maior soma dos percentuais de CPU recente e memória residente.
 
-`Super + Backspace` oculta e mostra a taskbar com um fade e, no modo Floating Windows, a ARGVUS Dock.
+`Super + Backspace` oculta e mostra a taskbar com um fade e, quando a ARGVUS Dock está disponível no modo atual, a Dock. Ela está sempre disponível em Floating Windows; em Tile Windows só fica disponível quando **Exibir no Tile Windows** está ativado.
 
-No modo Floating Windows, o host compartilhado apresenta a ARGVUS Dock. **Super+Alt+D** revela a Dock e transfere o foco do teclado. O nome legado do serviço continua sendo o contrato de ativação.
+Quando a ARGVUS Dock está disponível, **Super+Alt+D** a revela e transfere o foco do teclado. Entrar no modo Floating Windows exibe novamente uma Dock que foi ocultada com **Super+Backspace** no modo Tile. As políticas de visibilidade valem nos dois modos; Sempre visível reserva espaço nos dois modos. Minimizar e restaurar continuam sendo recursos do modo Floating Windows. O nome legado do serviço continua sendo o contrato de ativação.
 
 Passe o mouse sobre um ícone de aplicativo para ver seu nome. Ao clicar para abrir ou mostrar o aplicativo, o ícone salta.
 
 ### ARGVUS Dock Settings
 
 Clique com o botão direito no fundo da Dock para abrir as configurações. Escolha a borda, o alinhamento e o tema. Sempre visível reserva a dimensão normal dos ícones, o preenchimento e a margem externa. A ampliação usa uma área adicional da superfície. A ocultação automática e as políticas de sobreposição reservam zero. Restaurar as preferências preserva os aplicativos fixados e sua ordem.
+
+Na aba de comportamento, o primeiro item do grupo de visibilidade é **Exibir no Tile Windows** (`/dock/tile_mode`, desativado por padrão). A mesma preferência é definida com `argvus config set /dock/tile_mode true`, é aplicada em tempo de execução e é desativada por Redefinir padrões e por `argvus config dock-reset`.
 
 ```sh
 argvus config dock-theme import harbor.json

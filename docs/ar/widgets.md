@@ -57,21 +57,25 @@ argvus widget-telemetry-toggle blocks apply
 
 أيقونة وضع النوافذ مخفية افتراضيًا ويمكن تفعيلها من Control Center ← Appearance ← Taskbar ← Icons ← Optional modules.
 
-في وضع النوافذ العائمة، يجمع ARGVUS Dock التطبيقات ويعرض العناصر المثبتة في Shell المشترك. يمكن ضبط الموضع والظهور من مركز التحكم.
+يجمع ARGVUS Dock التطبيقات ويعرض العناصر المثبتة في Shell المشترك. يظهر دائمًا في وضع النوافذ العائمة، وفي وضع النوافذ المبلطة يظهر فقط عند تفعيل **إظهار في Tile Windows**. يمكن ضبط الموضع والظهور وهذا الخيار من مركز التحكم.
 
 Commands:  argvus-hyprland argvus-window-bar.service argvus-windows.service $XDG_RUNTIME_DIR/argvus argvus خدمة ويندوز `special:argvus-minimized` `argvus windows service` `$XDG_RUNTIME_DIR/argvus` `argvus-windows.service` `argvus-window-bar.service` `argvus-hyprland` `argvus windows list --json`، `watch --json`، `position top|bottom`، `restore-all`، و`minimize|restore|activate|maximize|close ADDRESS`. عناوين النافذة تأتي من القائمة. `position top --persist` يخزن/يعرض التفضيلات دون إعادة تشغيل الشريط الرئيسي. تتم كتابة تفاصيل أخطاء التكوين ووقت التشغيل إلى المجلة؛ تُظهر حالات فشل الإجراء المرئي أيضًا إشعارًا مترجمًا.
 
 تُحدَّث قائمة العمليات كل ثانية وتعرض العمليات الخمس ذات أعلى مجموع لنسب استخدام المعالج مؤخرًا والذاكرة المقيمة.
 
-`Super + Backspace` يخفي شريط المهام ويعرضه بتأثير تلاشٍ، وفي وضع Floating Windows يخفي ARGVUS Dock ويعرضه أيضًا.
+`Super + Backspace` يخفي شريط المهام ويعرضه بتأثير تلاشٍ، كما يخفي Dock ويعرضه عندما يكون ARGVUS Dock متاحًا في الوضع الحالي. Dock متاح دائمًا في وضع النوافذ العائمة، وفي وضع النوافذ المبلطة يكون متاحًا فقط عند تفعيل **إظهار في Tile Windows**.
 
 **ARGVUS Dock** · **Super+Alt+D** · إظهار شريط التطبيقات وتركيزه
+
+عندما يكون ARGVUS Dock متاحًا، يعرضه **Super+Alt+D** وينقل إليه تركيز لوحة المفاتيح. الانتقال إلى وضع النوافذ العائمة يعرض Dock الذي أُخفي بـ **Super+Backspace** في وضع النوافذ المبلطة. تنطبق سياسات الظهور على الوضعين؛ ويحجز الظهور الدائم مساحة في الوضعين. التصغير والاستعادة يبقيان ميزتين لوضع النوافذ العائمة.
 
 مرّر المؤشر فوق أيقونة تطبيق لعرض اسمه. عند النقر على أيقونة لفتح التطبيق أو إظهاره، تقفز الأيقونة.
 
 ### ARGVUS Dock Settings
 
 انقر بزر الفأرة الأيمن على خلفية الشريط لفتح الإعدادات. اختر الحافة والمحاذاة والسمة. يحجز وضع الظهور الدائم مساحة للأيقونات بحجمها العادي مع الحشو والهامش الخارجي. يستخدم التكبير مساحة إضافية. لا يحجز الإخفاء التلقائي أو الإخفاء عند التداخل أي مساحة. تبقى التطبيقات المثبتة وترتيبها عند إعادة ضبط التفضيلات.
+
+الخيار الأول في مجموعة الظهور ضمن تبويب السلوك هو **إظهار في Tile Windows** (`/dock/tile_mode`، مُعطّل افتراضيًا). يُضبط التفضيل نفسه بالأمر `argvus config set /dock/tile_mode true`، ويُطبّق أثناء التشغيل، ويُعطَّل بإعادة ضبط الافتراضيات أو بالأمر `argvus config dock-reset`.
 
 ```sh
 argvus config dock-theme import harbor.json

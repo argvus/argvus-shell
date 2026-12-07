@@ -59,7 +59,7 @@ Pencere modu simgesi varsayılan olarak gizlidir; Control Center → Appearance 
 
 Minimize etme, rezerve edilmiş `special:argvus-minimized` çalışma alanını kullanır. Bu çalışma alanını manuel olarak kullanmayın. `argvus windows service` işlemi, kimliği, orijinal çalışma alanını/monitörü, geometrisini, tam ekran/masimleştirme ve sabitleme durumunu `$XDG_RUNTIME_DIR/argvus` altında her kompozitör örneğine özgü bir çalışma zamanı kaydında kaydeder. Kayıtlar bir servis yeniden başlatması veya yapılandırma yeniden yüklemesini geçirir, ancak kompozitör oturumlarını geçmez. Bir pencere kapatıldığında kaydı silinir. Bir monitör kaybolursa, geri yükleme mevcut bir çıktı kullanır. Eksik veya başarısız bir geri kazanım çubuğu, yeni minimize işlemlerini engeller; başarısız geri yükleme kaydı ve geri kazanım çubuğunu korur.
 
-Oturum `argvus-windows.service` ve `argvus-window-bar.service` adlı öğelere sahiptir. İkincisi Quickshell alt öğesini Tile içinde pasif tutar. hyprbars eklentisi `argvus-hyprland` tarafından paketlenmiştir, Hyprland 0.57.0 ABI için x86_64 üzerinde oluşturulmuştur; kullanıcı ev dizininde derlenmemiştir. Eklentiyi bir compositor ABI güncellemesi ile yeniden derleyin.
+Oturum `argvus-windows.service` ve `argvus-window-bar.service` adlı öğelere sahiptir. İkincisi Dock'u barındırır; Tile'da Dock yalnızca **Tile Windows modunda göster** açıkken gösterilir. hyprbars eklentisi `argvus-hyprland` tarafından paketlenmiştir, Hyprland 0.57.0 ABI için x86_64 üzerinde oluşturulmuştur; kullanıcı ev dizininde derlenmemiştir. Eklentiyi bir compositor ABI güncellemesi ile yeniden derleyin.
 
 Commands: `argvus windows list --json`, `watch --json`, `position top|bottom`, `restore-all` ve `minimize|restore|activate|maximize|close ADDRESS`. Pencere adresleri listeden gelir. `position top --persist` tercihi ana çubuğu yeniden başlatmadan kaydeder/projeler. Yapılandırma ve çalışma zamanı hata detayları günlük dosyasına yazılır; görülebilen işlem hataları ayrıca çevrilmiş bir bildirim gösterir.
 
@@ -67,15 +67,19 @@ Commands: `argvus windows list --json`, `watch --json`, `position top|bottom`, `
 
 Süreç listesi her saniye güncellenir ve yakın zamandaki CPU kullanımı ile yerleşik bellek yüzdelerinin toplamı en yüksek beş süreci gösterir.
 
-`Super + Backspace` görev çubuğunu bir solma efektiyle gizler veya gösterir; Floating Windows modunda ARGVUS Dock'u da gizler veya gösterir.
+`Super + Backspace` görev çubuğunu bir solma efektiyle gizler veya gösterir; ARGVUS Dock geçerli modda kullanılabilirse Dock'u da gizler veya gösterir. Dock Floating Windows modunda her zaman kullanılabilir; Tile Windows modunda yalnızca **Tile Windows modunda göster** açıksa kullanılabilir.
 
 **ARGVUS Dock** · **Super+Alt+D** · Dock’u göster ve odakla
+
+ARGVUS Dock kullanılabilir olduğunda **Super+Alt+D** Dock'u gösterir ve klavye odağını ona verir. Floating Windows moduna geçmek, Tile modunda **Super+Backspace** ile gizlenen Dock'u yeniden gösterir. Görünürlük ilkeleri iki modda da geçerlidir; Her zaman görünür modu iki modda da yer ayırır. Küçültme ve geri yükleme Floating Windows modunun özellikleridir.
 
 Uygulama adını görmek için simgenin üzerine gelin. Uygulamayı açmak veya göstermek için simgeye tıkladığınızda simge zıplar.
 
 ### ARGVUS Dock Settings
 
 Ayarları açmak için Dock arka planına sağ tıklayın. Kenarı, hizalamayı ve temayı seçin. Her zaman görünür modu normal simge boyutuyla birlikte iç ve dış boşluğu ayırır. Büyütme ek bir alan kullanır. Otomatik gizleme ve çakışma ilkeleri yer ayırmaz. Ayarları sıfırlamak sabitlenen uygulamaları ve sıralarını korur.
+
+Davranış sekmesindeki görünürlük grubunun ilk seçeneği **Tile Windows modunda göster** seçeneğidir (`/dock/tile_mode`, varsayılan olarak kapalı). Aynı tercih `argvus config set /dock/tile_mode true` ile ayarlanır, çalışma zamanında uygulanır ve Varsayılanları sıfırla ile `argvus config dock-reset` komutuyla kapatılır.
 
 ```sh
 argvus config dock-theme import harbor.json

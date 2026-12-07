@@ -45,22 +45,26 @@ El icono del modo de ventanas está oculto de forma predeterminada; actívelo en
 
 La minimización utiliza el espacio de trabajo reservado `special:argvus-minimized`. No use ese espacio de trabajo manualmente. El proceso `argvus windows service` registra la identidad, el espacio de trabajo/monitor original, la geometría, el estado de pantalla completa/maximización y el estado de fijación en un registro de tiempo de ejecución específico de la instancia del compositor bajo `$XDG_RUNTIME_DIR/argvus`. Los registros sobreviven a un reinicio del servicio o recarga de configuración, pero no cruzan sesiones del compositor. Cerrar una ventana elimina su registro. Si un monitor desaparece, la restauración utiliza una salida disponible. Una barra de recuperación faltante o con fallo evita nuevas minimizaciones; la restauración fallida conserva el registro y la barra de recuperación.
 
-La sesión posee `argvus-windows.service` y `argvus-window-bar.service`. Esta última mantiene su hijo de Quickshell inactivo en Tile. El plugin hyprbars se incluye con `argvus-hyprland`, construido para la ABI de Hyprland 0.57.0 en x86_64; no se compila en el directorio personal del usuario. Reconstruya el plugin con una actualización de ABI del compositor.
+La sesión posee `argvus-windows.service` y `argvus-window-bar.service`. Esta última aloja el Dock, que en Tile solo se muestra cuando **Mostrar en Tile Windows** está activado. El plugin hyprbars se incluye con `argvus-hyprland`, construido para la ABI de Hyprland 0.57.0 en x86_64; no se compila en el directorio personal del usuario. Reconstruya el plugin con una actualización de ABI del compositor.
 Comandos: `argvus windows list --json`, `watch --json`, `position top|bottom`, `restore-all` y `minimize|restore|activate|maximize|close ADDRESS`. Las direcciones de las ventanas provienen de la lista. `position top --persist` almacena/proyecta la preferencia sin reiniciar la barra principal. Los detalles de errores de configuración y de ejecución se escriben en el diario; las fallas visibles de acción también muestran una notificación traducida.
 
 En **Espaciado + Flotante**, las ventanas respetan los huecos exteriores y las áreas reservadas por ambas barras. Los límites incluyen el borde y el título, que se encuentra dentro del mismo borde de la ventana. Maximizar a través de los controles ARGVUS llena esta área con márgenes; restaurar recupera la geometría anterior, incluso después de reiniciar un servicio. Pantalla completa aún usa toda la salida. Las ventanas flotantes pueden superponerse; los huecos internos en mosaico no las separan.
 
 La sección de procesos se actualiza cada segundo y muestra los cinco procesos con la mayor suma de los porcentajes de CPU reciente y memoria residente.
 
-`Super + Backspace` oculta y muestra la barra de tareas con un fundido y, en Floating Windows, el ARGVUS Dock.
+`Super + Backspace` oculta y muestra la barra de tareas con un fundido y, cuando el ARGVUS Dock está disponible en el modo actual, el Dock. El Dock siempre está disponible en Floating Windows; en Tile Windows solo lo está si **Mostrar en Tile Windows** está activado.
 
 **ARGVUS Dock** · **Super+Alt+D** · Mostrar y enfocar el Dock
+
+Cuando el ARGVUS Dock está disponible, **Super+Alt+D** lo muestra y transfiere el foco del teclado. Pasar a Floating Windows vuelve a mostrar un Dock que se ocultó con **Super+Backspace** en Tile. Las políticas de visibilidad se aplican en ambos modos; Siempre visible reserva espacio en ambos. Minimizar y restaurar siguen siendo funciones de Floating Windows.
 
 Pasa el cursor sobre el icono de una aplicación para ver su nombre. Al hacer clic para abrir o mostrar una aplicación, el icono da un salto.
 
 ### ARGVUS Dock Settings
 
 Haga clic derecho en el fondo del Dock para abrir sus ajustes. Elija borde, alineación y tema. Siempre visible reserva el tamaño normal de los iconos con relleno y margen exterior. La ampliación usa una zona adicional. La ocultación automática y las políticas de solapamiento reservan cero. Restablecer las preferencias conserva las aplicaciones fijadas y su orden.
+
+El primer elemento del grupo de visibilidad en la pestaña de comportamiento es **Mostrar en Tile Windows** (`/dock/tile_mode`, desactivado de forma predeterminada). La misma preferencia se define con `argvus config set /dock/tile_mode true`, se aplica en tiempo de ejecución y se desactiva con Restablecer valores predeterminados y con `argvus config dock-reset`.
 
 ```sh
 argvus config dock-theme import harbor.json

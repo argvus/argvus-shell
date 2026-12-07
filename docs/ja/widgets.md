@@ -46,21 +46,25 @@ AI ランチャーは Symbols Nerd Font Mono の nf-md-robot (U+F06A9) を使用
 
 最小化は予約された `special:argvus-minimized` ワークスペースを使用します。そのワークスペースを手動で使用しないでください。`argvus windows service` プロセスは、識別情報、元のワークスペース/モニター、ジオメトリ、全画面/最大化状態、およびピン状態を、コンポジタインスタンス固有のランタイムレジストリの `$XDG_RUNTIME_DIR/argvus` 下に記録します。記録はサービスの再起動や設定の再読み込み後も保持されますが、コンポジタセッションをまたぐことはありません。ウィンドウを閉じると、その記録は削除されます。モニターが消えた場合、復元は利用可能な出力を使用します。欠落または復旧に失敗したバーは新しい最小化を防ぎます。復元に失敗しても記録と復旧バーは保持されます。
 
-セッションは `argvus-windows.service` および `argvus-window-bar.service` を所有します。後者は Quickshell の子を Tile 内で休止状態に保ちます。hyprbars プラグインは `argvus-hyprland` によってバンドルされ、x86_64 上の Hyprland 0.57.0 ABI 用にビルドされています。ユーザーのホームディレクトリでコンパイルされたものではありません。コンポジタ ABI のアップデート時にはプラグインを再ビルドしてください。コマンド: `argvus windows list --json`、`watch --json`、`position top|bottom`、`restore-all`、および `minimize|restore|activate|maximize|close ADDRESS`。ウィンドウアドレスはリストから取得されます。`position top --persist` はメインバーを再起動せずに設定を保存/適用します。構成および実行時のエラーの詳細はジャーナルに書き込まれます。表示可能なアクションの失敗も翻訳された通知として表示されます。
+セッションは `argvus-windows.service` および `argvus-window-bar.service` を所有します。後者は Dock をホストします。Tile では、**Tile Windows で表示** が有効な場合にのみ Dock が表示されます。hyprbars プラグインは `argvus-hyprland` によってバンドルされ、x86_64 上の Hyprland 0.57.0 ABI 用にビルドされています。ユーザーのホームディレクトリでコンパイルされたものではありません。コンポジタ ABI のアップデート時にはプラグインを再ビルドしてください。コマンド: `argvus windows list --json`、`watch --json`、`position top|bottom`、`restore-all`、および `minimize|restore|activate|maximize|close ADDRESS`。ウィンドウアドレスはリストから取得されます。`position top --persist` はメインバーを再起動せずに設定を保存/適用します。構成および実行時のエラーの詳細はジャーナルに書き込まれます。表示可能なアクションの失敗も翻訳された通知として表示されます。
 
 **Spaced + Floating** では、ウィンドウは外側のギャップと両方のバーによって確保された領域を尊重します。ボーダーとタイトルを含む境界は、同じウィンドウボーダー内にタイトルが配置されます。ARGVUS コントロールを使った最大化は、この領域をマージン付きで埋めます。復元するとサービス再起動後も以前のジオメトリを回復します。フルスクリーンは依然として出力全体を使用します。フローティングウィンドウは重なり合う可能性があります。タイル内の内部ギャップはそれらを分離しません。
 
 プロセス一覧は毎秒更新され、直近の CPU 使用率と常駐メモリの使用率の合計が最も高い 5 件を表示します。
 
-`Super + Backspace` はフェード付きでタスクバーの表示を切り替え、Floating Windows モードでは ARGVUS Dock も切り替えます。
+`Super + Backspace` はフェード付きでタスクバーの表示を切り替え、ARGVUS Dock が現在のモードで利用可能な場合は Dock も切り替えます。Dock は Floating Windows では常に利用可能で、Tile Windows では **Tile Windows で表示** が有効な場合にのみ利用可能です。
 
 **ARGVUS Dock** · **Super+Alt+D** · Dock を表示してフォーカスする
+
+ARGVUS Dock が利用可能な場合、**Super+Alt+D** で Dock を表示してキーボードフォーカスを移します。Tile で **Super+Backspace** により非表示にした Dock は、Floating Windows に切り替えると再表示されます。表示ポリシーは両方のモードに適用され、常時表示は両方のモードで画面領域を予約します。最小化と復元は引き続き Floating Windows の機能です。
 
 アプリのアイコンにポインターを合わせると名前が表示されます。クリックしてアプリを起動または表示すると、アイコンが跳ねます。
 
 ### ARGVUS Dock Settings
 
 Dock の背景を右クリックして設定を開き、画面の辺、配置、テーマを選びます。常時表示では通常のアイコン寸法と内外の余白を予約します。拡大表示には追加領域を使います。自動非表示やウィンドウの重なりによる非表示では領域を予約しません。設定をリセットしても固定アプリとその順序は保持されます。
+
+設定の動作タブにある表示グループの最初の項目は **Tile Windows で表示**（`/dock/tile_mode`、既定ではオフ）です。`argvus config set /dock/tile_mode true` でも設定でき、実行時に適用されます。「デフォルトに戻す」と `argvus config dock-reset` でオフになります。
 
 ```sh
 argvus config dock-theme import harbor.json

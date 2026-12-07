@@ -40,27 +40,31 @@ Die Einstellung wird mit **Control Center → Desktop & Eingabe → Hyprland →
 
 Der Floating-Modus fügt normalen Anwendungsfenstern eine ARGVUS-Titelleiste mit **Minimieren**, **Maximieren / Wiederherstellen** und **Schließen** hinzu. Doppelklick auf die Titelleiste wechselt die Maximierung. Die zusätzliche Dekoration wird im Kachel- und Vollbildmodus ausgeblendet. Anwendungen, die ihre eigenen Steuerungen zeichnen, können beide Leisten anzeigen; einheitliche ARGVUS-Steuerungen sind beabsichtigt.
 
-Im Floating-Modus gruppiert das ARGVUS Dock Anwendungen und zeigt angeheftete Einträge im gemeinsamen Shell-Prozess. Position und Sichtbarkeit lassen sich im Control Center einstellen.
+Das ARGVUS Dock gruppiert Anwendungen und zeigt angeheftete Einträge im gemeinsamen Shell-Prozess. Im Floating-Modus wird es immer angezeigt. Im Tile-Modus wird es nur angezeigt, wenn **In Tile Windows anzeigen** aktiviert ist. Position, Sichtbarkeit und diese Option lassen sich im Control Center unter Desktop-Stil → Dock einstellen.
 
 Das Fenstermodus-Symbol ist standardmäßig ausgeblendet und kann unter Control Center → Appearance → Taskbar → Icons → Optional modules aktiviert werden.
 
 Die Minimierung verwendet den reservierten Arbeitsbereich `special:argvus-minimized`. Verwenden Sie diesen Arbeitsbereich nicht manuell. Der Prozess `argvus windows service` zeichnet Identität, ursprünglichen Arbeitsbereich/Monitor, Geometrie, Vollbild/Maximierung und Pinnstatus in einem compositorspezifischen Runtime-Registry unter `$XDG_RUNTIME_DIR/argvus` auf. Die Aufzeichnungen überleben einen Dienstneustart oder ein Konfigurations-Reload, überschreiten jedoch keine Compositor-Sitzungen. Das Schließen eines Fensters entfernt dessen Eintrag. Wenn ein Monitor verschwindet, erfolgt die Wiederherstellung über einen verfügbaren Ausgang. Eine fehlende oder ausgefallene Wiederherstellungsleiste verhindert neue Minimierungen; eine fehlgeschlagene Wiederherstellung behält den Eintrag und die Wiederherstellungsleiste bei.
 
-Die Sitzung besitzt `argvus-windows.service` und `argvus-window-bar.service`. Letzteres hält sein Quickshell-Kind in Tile inaktiv. Das Hyprbars-Plugin wird von `argvus-hyprland` bereitgestellt, gebaut für die Hyprland 0.57.0 ABI auf x86_64; es wird nicht im Home-Verzeichnis des Benutzers kompiliert. Bauen Sie das Plugin bei einem Compositor-ABI-Update neu.Befehle: `argvus windows list --json`, `watch --json`, `position top|bottom`, `restore-all` und `minimize|restore|activate|maximize|close ADDRESS`. Die Fensteradressen stammen aus der Liste. `position top --persist` speichert/projektiert die Voreinstellung, ohne die Hauptleiste neu zu starten. Konfigurations- und Laufzeitfehlerdetails werden im Journal geschrieben; sichtbare Aktionsfehler zeigen ebenfalls eine übersetzte Benachrichtigung an.
+Die Sitzung besitzt `argvus-windows.service` und `argvus-window-bar.service`. Letzteres hostet das Dock, das in Tile nur angezeigt wird, wenn **In Tile Windows anzeigen** aktiviert ist. Das Hyprbars-Plugin wird von `argvus-hyprland` bereitgestellt, gebaut für die Hyprland 0.57.0 ABI auf x86_64; es wird nicht im Home-Verzeichnis des Benutzers kompiliert. Bauen Sie das Plugin bei einem Compositor-ABI-Update neu.Befehle: `argvus windows list --json`, `watch --json`, `position top|bottom`, `restore-all` und `minimize|restore|activate|maximize|close ADDRESS`. Die Fensteradressen stammen aus der Liste. `position top --persist` speichert/projektiert die Voreinstellung, ohne die Hauptleiste neu zu starten. Konfigurations- und Laufzeitfehlerdetails werden im Journal geschrieben; sichtbare Aktionsfehler zeigen ebenfalls eine übersetzte Benachrichtigung an.
 
 In **Spaced + Floating** respektieren Fenster äußere Abstände und die von beiden Leisten reservierten Bereiche. Die Begrenzungen beinhalten Rahmen und Titel, der innerhalb desselben Fensterrahmens sitzt. Maximieren über ARGVUS-Steuerungen füllt diesen Bereich mit Rand; Wiederherstellen stellt die vorherige Geometrie wieder her, einschließlich nach einem Dienstneustart. Der Vollbildmodus nutzt weiterhin den gesamten Ausgang. Schwebende Fenster können sich überlappen; Kachel-Innenabstände trennen sie nicht.
 
 Die Prozessliste wird jede Sekunde aktualisiert und zeigt die fünf Prozesse mit der höchsten Summe aus aktueller CPU-Auslastung und residentem Speicheranteil.
 
-`Super + Backspace` blendet die Taskleiste mit einem Fade und im Floating-Modus auch das ARGVUS Dock ein oder aus.
+`Super + Backspace` blendet die Taskleiste mit einem Fade und, sofern das ARGVUS Dock im aktuellen Modus verfügbar ist, auch das Dock ein oder aus. Im Floating-Modus ist das Dock immer verfügbar; im Tile-Modus nur, wenn **In Tile Windows anzeigen** aktiviert ist.
 
 **ARGVUS Dock** · **Super+Alt+D** · Dock anzeigen und fokussieren
+
+Wenn das ARGVUS Dock verfügbar ist, zeigt **Super+Alt+D** es an und überträgt den Tastaturfokus. Der Wechsel in den Floating-Modus zeigt ein Dock wieder an, das im Tile-Modus mit **Super+Backspace** ausgeblendet wurde. Die Sichtbarkeitsregeln gelten in beiden Modi; Immer sichtbar reserviert in beiden Modi Platz. Minimieren und Wiederherstellen bleiben Funktionen des Floating-Modus.
 
 Bewegen Sie den Mauszeiger über ein Anwendungssymbol, um den Namen zu sehen. Beim Klicken zum Öffnen oder Anzeigen der Anwendung springt das Symbol.
 
 ### ARGVUS Dock Settings
 
 Ein Rechtsklick auf den Dock-Hintergrund öffnet die Einstellungen. Wählen Sie Bildschirmkante, Ausrichtung und Thema. Immer sichtbar reserviert die normale Symbolgröße einschließlich Innen- und Außenabstand. Die Vergrößerung nutzt einen zusätzlichen Bereich. Automatisches Ausblenden und Überlappungsregeln reservieren keinen Platz. Beim Zurücksetzen bleiben angeheftete Anwendungen und ihre Reihenfolge erhalten.
+
+Der erste Eintrag der Sichtbarkeitsgruppe im Reiter Verhalten ist **In Tile Windows anzeigen** (`/dock/tile_mode`, standardmäßig aus). Dieselbe Einstellung setzt `argvus config set /dock/tile_mode true`; sie wird zur Laufzeit angewendet und durch Zurücksetzen der Standardwerte sowie `argvus config dock-reset` deaktiviert.
 
 ```sh
 argvus config dock-theme import harbor.json
