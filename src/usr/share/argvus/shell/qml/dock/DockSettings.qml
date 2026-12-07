@@ -52,6 +52,7 @@ FloatingWindow {
     ]
     readonly property var behaviorGroups: [
         { heading: "dock_visibility", fields: [
+            field("tile_mode","tile_mode",[false,true],false),
             field("visibility","dock_visibility",["always_visible","auto_hide","intelligent_hide","dodge_active","dodge_any","dodge_maximized"],"always_visible"),
             field("reveal_delay","reveal_delay",[0,100,250,500,1000,3000],0),
             field("hide_delay","dock_hide_delay",[0,150,250,500,1000,2000,3000],250),

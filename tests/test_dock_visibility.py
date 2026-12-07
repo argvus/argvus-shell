@@ -1,4 +1,4 @@
-"""Verify the Dock visibility toggle is limited to Floating Windows."""
+"""Verify Dock availability and visibility in Floating and Tile Windows."""
 
 import os
 from pathlib import Path
@@ -11,7 +11,7 @@ import pytest
 DOCK = Path(__file__).resolve().parents[1] / "src/usr/share/argvus/shell/qml/dock"
 
 
-def test_dock_visibility_toggle_requires_floating(tmp_path):
+def test_dock_visibility_follows_window_mode_and_preference(tmp_path):
     qs = shutil.which("qs")
     if qs is None:
         pytest.skip("Quickshell is unavailable")
@@ -46,6 +46,21 @@ ShellRoot {
             if (!dock.displayed) { Qt.exit(6); return; }
             dock.snapshot = { floating: true };
             if (!dock.displayed) { Qt.exit(7); return; }
+            // Tile Windows: off by default, opt-in through the preference.
+            dock.snapshot = { floating: false };
+            if (dock.available) { Qt.exit(8); return; }
+            dock.preferences = { tile_mode: true };
+            if (!dock.available) { Qt.exit(9); return; }
+            dock.toggleVisibility();
+            if (dock.displayed) { Qt.exit(10); return; }
+            // A new window snapshot must not reveal a Dock the user hid.
+            dock.snapshot = { floating: false, windows: [] };
+            if (dock.displayed) { Qt.exit(11); return; }
+            // Floating Windows always presents it, whatever the preference.
+            dock.snapshot = { floating: true };
+            if (!dock.displayed) { Qt.exit(12); return; }
+            dock.preferences = { tile_mode: false };
+            if (!dock.available) { Qt.exit(13); return; }
             console.log("Dock visibility fixture passed");
             Qt.quit();
         }

@@ -217,8 +217,8 @@ ShellRoot {
         target: "taskbar"
 
         function toggle(): void {
-            // In Floating Windows the same key hides and shows the taskbar and
-            // the ARGVUS Dock together; the taskbar is the reference when present.
+            // When the ARGVUS Dock is available, the same key hides and shows it
+            // with the taskbar; the taskbar is the reference when present.
             const bar = taskbar.item as Taskbar;
             const dock = floating.item as Dock;
             const visible = bar ? !bar.displayed : dock ? !dock.displayed : false;

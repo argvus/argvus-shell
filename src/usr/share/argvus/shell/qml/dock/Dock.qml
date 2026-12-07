@@ -18,6 +18,17 @@ Scope {
     property var snapshot: ({})
     readonly property bool shown: snapshot.floating === true || snapshot.recovering === true
     property bool displayed: true
+    // Mandatory in Floating Windows, opt-in in Tile Windows. An empty snapshot
+    // (service not connected) never presents the Dock.
+    readonly property bool available: snapshot.floating === true
+        || (snapshot.floating === false && preferences.tile_mode === true)
+    readonly property bool floatingMode: snapshot.floating === true
+    onAvailableChanged: if (!available) {
+        keyboardActive = false;
+        displayed = true;
+    }
+    // Entering Floating Windows reveals a Dock the user had hidden in Tile.
+    onFloatingModeChanged: if (floatingMode) displayed = true
     required property string configPath
     property var runningOrder: []
     property var pins: []
@@ -69,7 +80,7 @@ Scope {
         detachedLaunch.startDetached();
     }
     function toggleVisibility(): void {
-        if (snapshot.floating !== true) return;
+        if (!available) return;
         displayed = !displayed;
         if (!displayed) keyboardActive = false;
     }
@@ -84,14 +95,14 @@ Scope {
         function settings(): void { root.openSettings() }
         function toggle(): void { root.toggleVisibility() }
         function pin(id: string): bool {
-            if (root.snapshot.floating !== true || root.preferences.lock_items === true
+            if (!root.available || root.preferences.lock_items === true
                     || savePins.running || !DesktopEntries.byId(id))
                 return false;
             root.changePin(id, "add");
             return true;
         }
         function focus(): void {
-            if (root.snapshot.floating !== true || !apps.count) return;
+            if (!root.available || !apps.count) return;
             root.displayed = true;
             root.select(Math.max(0, root.selectedIndex));
             root.keyboardActive = true;
@@ -255,7 +266,7 @@ Scope {
     readonly property string monitorPolicy: preferences.monitor_policy ?? "all"
     readonly property var dockScreens: {
         const screens = Quickshell.screens;
-        if (snapshot.floating !== true || screens.length === 0) return [];
+        if (!available || screens.length === 0) return [];
         if (monitorPolicy === "active")
             return [screens.find(screen => screen.name === Hyprland.focusedMonitor?.name) ?? screens[0]];
         if (monitorPolicy === "specific") return screens.filter(screen => screen.name === preferences.monitor_name);
@@ -382,13 +393,7 @@ Scope {
         }
         onExited: { root.snapshot = {}; reconnect.restart(); }
     }
-    onSnapshotChanged: {
-        if (snapshot.floating !== true) {
-            keyboardActive = false;
-            displayed = true;
-        }
-        rebuild();
-    }
+    onSnapshotChanged: rebuild()
     function action(name: string, address: string): void {
         if (name === "activate" || name === "restore" || name === "toggle")
             keyboardActive = false;
