@@ -4,7 +4,7 @@ description: Verwenden Sie die Quickshell-Steuerfeldkarten.
 ---
 Die Systemsteuerung ist die Schnellzugriffs-Quickshell-Oberfläche für die aktive Sitzung. Sie ist der Ort, um den Status zu prüfen oder eine häufige Aktion auszuführen, ohne die vollständige Einstellungsanwendung zu öffnen.
 
-Das Panel nutzt das Shared `argvus-i18n` Kataloge. Wenn in **Control Center → Preferences → Language & Region → Language** eine andere Schnittstellensprache ausgewählt wird, wird der Systemsteuerungsdienst automatisch neu gestartet, sodass der ausgewählte Katalog geladen wird. Diese Präferenz ist unabhängig von `LANG`, die das regionale Gebietsschema für Formatierungs- und Drittanbieteranwendungen bleibt. Arabisch und Urdu verwenden rechts nach links Layout.
+Das Panel nutzt das Shared `argvus-i18n` Kataloge. Wenn in **Control Center → Preferences → Language & Region → Language** eine andere Schnittstellensprache ausgewählt wird, wird das Panel direkt neu geladen, sodass der ausgewählte Katalog geladen wird. Taskleiste und Widget-Telemetrie wechseln sofort, und das Dock öffnet Anwendungen in der neuen Sprache. Diese Präferenz ist unabhängig von `LANG`, die das regionale Gebietsschema für Formatierungs- und Drittanbieteranwendungen bleibt. Arabisch und Urdu verwenden rechts nach links Layout.
 
 Die Systemsteuerung teilt den Taskleistenrand mit ARGVUS Focus und ARGVUS Clock. Das Öffnen des Panels schließt zunächst beide Popups; das Öffnen von Focus oder Clock schließt das Panel.
 
