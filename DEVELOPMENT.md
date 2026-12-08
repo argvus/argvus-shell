@@ -78,10 +78,10 @@ configuration remains in its existing XDG locations.
 ## Releases
 
 CI validates and builds local source without fetching the project repository.
-Release Actions package a version tag, run namcap, sign the package, and update
-the existing `argvus/packages` repository using its configured secrets. Release
-workflows must not print secret values and are not run as part of local
-migration validation.
+Release Actions package a version tag, run namcap, create the GitHub Release with
+`SHA256SUMS`, and send a publish request to `orbitbits/packaging` using the
+`ORBITBITS_PACKAGING_TOKEN` secret. Release workflows must not print secret
+values and are not run as part of local migration validation.
 
 Do not publish tags or packages during the repository migration. After local
 validation, the operator renames the GitHub repository and updates the local
