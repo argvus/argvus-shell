@@ -57,12 +57,13 @@ FocusScope {
 
     // ── Theme-aware color tokens ──────────────────────────────────────
     readonly property color morphingFill: Contrast.panelFill(panelTheme)
-    readonly property color foreground: Contrast.readableInk(panelTheme.time?.foreground ?? panelTheme.foreground ?? "white")
-    readonly property color accentInk: Contrast.readableInk(accent)
+    readonly property bool lightTheme: Contrast.isLight(panelTheme)
+    readonly property color foreground: Contrast.readableInk(panelTheme.time?.foreground ?? panelTheme.foreground ?? "white", lightTheme)
+    readonly property color accentInk: Contrast.readableInk(accent, lightTheme)
     readonly property color accent: panelTheme.time?.focus ?? panelTheme.accent ?? "#8eb9c4"
     readonly property real elementRadius: Math.max(0, panelTheme.elementRadius ?? panelTheme.radius ?? 0)
     readonly property color accentForeground: Contrast.accentForeground(accent)
-    readonly property color surface: Contrast.limitBrightness(panelTheme.time?.surface ?? panelTheme.systemBackground ?? "#30343b", 0.30)
+    readonly property color surface: Contrast.surfaceColor(panelTheme.time?.surface ?? panelTheme.systemBackground ?? "#30343b", 0.30, lightTheme)
     readonly property color subtle: Qt.alpha(foreground, 0.08)
     readonly property color divider: Qt.alpha(foreground, 0.24)
     readonly property color cardBackground: Qt.alpha(foreground, 0.10)

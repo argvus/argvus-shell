@@ -1,30 +1,54 @@
 .pragma library
 
-function limitBrightness(color, ceiling) {
-    color = Qt.alpha(color, 1)
-    const factor = Math.min(1, ceiling / Math.max(color.r, color.g, color.b, 0.001))
-    return Qt.rgba(color.r * factor, color.g * factor, color.b * factor, 1)
-}
-
-function readableInk(color) {
-    color = Qt.alpha(color, 1)
-    const floor = Math.min(color.r, color.g, color.b)
-    const lift = Math.max(0, (0.72 - floor) / Math.max(0.001, 1 - floor))
-    return Qt.tint(color, Qt.rgba(1, 1, 1, lift))
-}
+// Relative luminance above which a theme background calls for dark text.
+const LIGHT_BACKGROUND = 0.4
+// Highest luminance of text and accent ink on a light background.
+const LIGHT_INK_CEILING = 0.1
 
 function linearChannel(channel) {
     return channel <= 0.04045 ? channel / 12.92 : Math.pow((channel + 0.055) / 1.055, 2.4)
 }
 
-// Keep the backdrop visible while limiting the contribution of bright windows.
+function luminance(color) {
+    return 0.2126 * linearChannel(color.r) + 0.7152 * linearChannel(color.g)
+        + 0.0722 * linearChannel(color.b)
+}
+
+function isLight(theme) {
+    return luminance(Qt.alpha(theme.background ?? "#252830", 1)) >= LIGHT_BACKGROUND
+}
+
+function scale(color, factor) {
+    return Qt.rgba(color.r * factor, color.g * factor, color.b * factor, 1)
+}
+
+// Card and control background: dark themes cap its brightness.
+function surfaceColor(color, ceiling, light) {
+    color = Qt.alpha(color, 1)
+    if (light)
+        return color
+    return scale(color, Math.min(1, ceiling / Math.max(color.r, color.g, color.b, 0.001)))
+}
+
+// Lift the ink on dark backgrounds, darken it on light ones.
+function readableInk(color, light) {
+    color = Qt.alpha(color, 1)
+    if (light)
+        return scale(color, Math.min(1, Math.pow(LIGHT_INK_CEILING / Math.max(luminance(color), 0.001), 1 / 2.2)))
+    const floor = Math.min(color.r, color.g, color.b)
+    const lift = Math.max(0, (0.72 - floor) / Math.max(0.001, 1 - floor))
+    return Qt.tint(color, Qt.rgba(1, 1, 1, lift))
+}
+
+// Keep the backdrop visible while limiting its contribution to the panel.
 function panelFill(theme) {
-    return Qt.alpha(limitBrightness(theme.background ?? "#252830", 0.20),
-        Math.min(0.96, Math.max(0.90, theme.opacity ?? 0.85)))
+    const background = theme.background ?? "#252830"
+    const opacity = Math.max(0.90, theme.opacity ?? 0.85)
+    if (isLight(theme))
+        return Qt.alpha(background, Math.min(1, opacity))
+    return Qt.alpha(surfaceColor(background, 0.20, false), Math.min(0.96, opacity))
 }
 
 function accentForeground(accent) {
-    const luminance = 0.2126 * linearChannel(accent.r) + 0.7152 * linearChannel(accent.g)
-        + 0.0722 * linearChannel(accent.b)
-    return luminance >= 0.179 ? "#000000" : "#ffffff"
+    return luminance(accent) >= 0.179 ? "#000000" : "#ffffff"
 }

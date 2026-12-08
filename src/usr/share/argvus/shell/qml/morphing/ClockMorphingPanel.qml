@@ -109,9 +109,10 @@ FocusScope {
     LayoutMirroring.enabled: snapshot.rtl === true
     LayoutMirroring.childrenInherit: true
     readonly property color morphingFill: Contrast.panelFill(panelTheme)
-    readonly property color foreground: Contrast.readableInk(panelTheme.calendar?.foreground ?? panelTheme.foreground ?? "white")
-    readonly property color accentInk: Contrast.readableInk(accent)
-    readonly property color surface: Contrast.limitBrightness(panelTheme.calendar?.surface ?? panelTheme.systemBackground ?? "#30343b", 0.30)
+    readonly property bool lightTheme: Contrast.isLight(panelTheme)
+    readonly property color foreground: Contrast.readableInk(panelTheme.calendar?.foreground ?? panelTheme.foreground ?? "white", lightTheme)
+    readonly property color accentInk: Contrast.readableInk(accent, lightTheme)
+    readonly property color surface: Contrast.surfaceColor(panelTheme.calendar?.surface ?? panelTheme.systemBackground ?? "#30343b", 0.30, lightTheme)
     palette.windowText: foreground
     palette.text: foreground
     palette.buttonText: foreground
