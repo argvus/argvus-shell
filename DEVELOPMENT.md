@@ -78,8 +78,8 @@ configuration remains in its existing XDG locations.
 ## Releases
 
 CI validates and builds local source without fetching the project repository.
-Release Actions package a version tag, run namcap, create the GitHub Release with
-`SHA256SUMS`, and send a publish request to `orbitbits/packaging` using the
+Release Actions package a version tag, run namcap, upload the package and
+`SHA256SUMS` as a one-day workflow artifact, and send a publish request to `orbitbits/packaging` using the
 `ORBITBITS_PACKAGING_TOKEN` secret. Release workflows must not print secret
 values and are not run as part of local migration validation.
 
