@@ -25,17 +25,23 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v7
 
+      # makepkg refuses to run as root.
+      - name: Prepare build user
+        run: |
+          useradd --create-home --shell /bin/bash builder
+          chown -R builder:builder "$GITHUB_WORKSPACE"
+
       - name: Validate repository
         shell: bash
         run: |
           set -euo pipefail
-          make validate
+          sudo -u builder env HOME=/home/builder make validate
 
       - name: Run regression tests
         shell: bash
         run: |
           set -euo pipefail
-          make test
+          sudo -u builder env HOME=/home/builder make test
 
   spellcheck:
     name: Spellcheck
