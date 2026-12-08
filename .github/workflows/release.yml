@@ -31,7 +31,7 @@ jobs:
     steps:
       - name: Install packaging tools
         run: |
-          pacman -Syu --noconfirm --needed git namcap pacman-contrib shellcheck sudo
+          pacman -Syu --noconfirm --needed git jq namcap pacman-contrib shellcheck sudo
 
       - name: Checkout source
         uses: actions/checkout@v7
