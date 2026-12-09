@@ -91,7 +91,7 @@ Next/previous cycles existing numeric workspaces, then named workspaces and proj
 
 Clipboard is enabled by default. Open it from the taskbar utility group. To stop recording text and images, clear the Clipboard option under Control Center → Appearance → Taskbar → Icons → Optional modules and select Apply. This also hides the icon and blocks opening history. Re-enable the option to access previously saved entries.
 
-Browser playback appears only when the player identifies Spotify as the source. Hover tips use a borderless background.
+Browser playback appears only when the player identifies Spotify as the source. Hover tips use a borderless background. Right-click a player to activate its window, including on another workspace; when no window matches the player, the previous action runs.
 
 If the check fails, the taskbar retries after 30 seconds.
 

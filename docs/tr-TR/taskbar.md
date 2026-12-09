@@ -97,7 +97,7 @@ Sonraki/önceki yalnızca odaklanılan monitördeki mevcut çalışma alanların
 
 Pano varsayılan olarak etkindir ve görev çubuğunun yardımcı araçlar grubundan açılır. Metin ve görüntü kaydını durdurmak için Control Center → Appearance → Taskbar → Icons → Optional modules bölümündeki seçeneğin işaretini kaldırıp Apply seçin. Simge gizlenir ve seçenek yeniden açılana kadar geçmişe erişilemez. Kayıtlı öğeler korunur.
 
-Tarayıcıda oynatılan medya yalnızca oynatıcı kaynak olarak Spotify’ı bildirdiğinde görünür. Araç ipuçlarının kenarlığı yoktur.
+Tarayıcıda oynatılan medya yalnızca oynatıcı kaynak olarak Spotify’ı bildirdiğinde görünür. Araç ipuçlarının kenarlığı yoktur. Oynatıcıya sağ tıklamak, penceresini başka bir çalışma alanında olsa bile etkinleştirir; oynatıcıyla eşleşen bir pencere yoksa önceki eylem çalışır.
 
 Denetim başarısız olursa görev çubuğu 30 saniye sonra yeniden dener.
 

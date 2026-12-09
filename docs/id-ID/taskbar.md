@@ -99,7 +99,7 @@ Berikutnya/sebelumnya berputar hanya pada ruang kerja yang ada di monitor terfok
 
 Papan klip aktif secara default dan dapat dibuka dari grup utilitas di bilah tugas. Untuk berhenti merekam teks dan gambar, hapus centang pada opsi di Control Center → Appearance → Taskbar → Icons → Optional modules lalu pilih Apply. Ikon akan disembunyikan dan riwayat tidak bisa dibuka hingga opsi diaktifkan kembali. Entri yang tersimpan tetap tersedia.
 
-Pemutaran dari peramban muncul hanya jika pemutar mengidentifikasi Spotify sebagai sumber. Tooltip memakai latar tanpa bingkai.
+Pemutaran dari peramban muncul hanya jika pemutar mengidentifikasi Spotify sebagai sumber. Tooltip memakai latar tanpa bingkai. Klik kanan pada pemutar untuk mengaktifkan jendelanya, termasuk di ruang kerja lain; jika tidak ada jendela yang cocok dengan pemutar, tindakan sebelumnya dijalankan.
 
 Jika pemeriksaan gagal, bilah tugas mencoba lagi setelah 30 detik.
 
