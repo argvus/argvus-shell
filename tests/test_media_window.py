@@ -62,6 +62,54 @@ process.stdout.write(JSON.stringify(cases.map(c => context.matches(...c.slice(0,
         )
         self.assertEqual(json.loads(result), [case[5] for case in cases])
 
+    def test_find_window_returns_player_window_or_null(self):
+        windows = [
+            {"wayland": {"appId": "firefox"}, "title": "Other page - Mozilla Firefox", "activated": True,
+             "lastIpcObject": {"address": "0xaaa"}},
+            {"wayland": {"appId": "firefox"}, "title": "Song - Spotify - Mozilla Firefox", "activated": False,
+             "lastIpcObject": {"address": "0xbbb"}},
+            {"wayland": {"appId": "terminal"}, "title": "Song", "activated": False,
+             "lastIpcObject": {"address": "0xccc"}},
+        ]
+        script = """
+const fs = require('fs');
+const vm = require('vm');
+const context = {};
+vm.runInNewContext(fs.readFileSync(process.argv[1], 'utf8'), context);
+const windows = JSON.parse(process.argv[2]);
+const found = [
+    context.findWindow(windows, 'firefox.instance1', '', 'Song'),
+    context.findWindow(windows, 'spotify', '', 'Song'),
+    context.findWindow([], 'spotify', '', 'Song'),
+    context.findWindow(windows, 'firefox.instance1', '', ''),
+];
+process.stdout.write(JSON.stringify(found.map(w => w ? w.lastIpcObject.address : null)));
+"""
+        result = subprocess.check_output(
+            ["node", "-e", script, str(MATCHER), json.dumps(windows)], text=True
+        )
+        self.assertEqual(json.loads(result), ["0xbbb", None, None, None])
+
+    def test_find_window_prefers_active_match(self):
+        windows = [
+            {"wayland": {"appId": "com.spotify.Client"}, "title": "Spotify", "activated": False,
+             "lastIpcObject": {"address": "0x111"}},
+            {"wayland": {"appId": "spotify"}, "title": "Spotify", "activated": True,
+             "lastIpcObject": {"address": "0x222"}},
+        ]
+        script = """
+const fs = require('fs');
+const vm = require('vm');
+const context = {};
+vm.runInNewContext(fs.readFileSync(process.argv[1], 'utf8'), context);
+const windows = JSON.parse(process.argv[2]);
+process.stdout.write(JSON.stringify(context.findWindow(windows, 'spotify', '', '').lastIpcObject.address));
+"""
+        result = subprocess.check_output(
+            ["node", "-e", script, str(MATCHER), json.dumps(windows)], text=True
+        )
+        self.assertEqual(json.loads(result), "0x222")
+
 
 if __name__ == "__main__":
     unittest.main()

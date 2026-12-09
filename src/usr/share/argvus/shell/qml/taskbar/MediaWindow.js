@@ -31,6 +31,14 @@ function matches(appId, windowTitle, service, desktopEntry, trackTitle) {
         || (id === "spotify" && app === "com.spotify.client"));
 }
 
+// Returns the toplevel that hosts the player: the active one when it is a match,
+// otherwise the first match. Returns null when no window belongs to the player.
+function findWindow(windows, service, desktopEntry, trackTitle) {
+    const candidates = (windows || []).filter(window =>
+        matches(window.wayland?.appId, window.title, service, desktopEntry, trackTitle));
+    return candidates.find(window => window.activated) ?? candidates[0] ?? null;
+}
+
 function displayTitle(title, submap, mediaWindowFocused) {
     const shownTitle = mediaWindowFocused ? "" : String(title || "");
     const prefix = submap ? "[ " + String(submap).slice(0, 20) + " ]" : "";

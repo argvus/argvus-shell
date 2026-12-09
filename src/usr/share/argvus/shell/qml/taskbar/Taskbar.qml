@@ -459,6 +459,18 @@ Scope {
                 : arg === "{y}" ? String(Math.round(y)) : arg));
     }
 
+    // Activates the window that hosts the player (switching to its workspace).
+    // Returns false when no window belongs to the player.
+    function focusPlayerWindow(service: string, desktopEntry: string, trackTitle: string): bool {
+        const window = MediaWindow.findWindow(Hyprland.toplevels.values, service, desktopEntry, trackTitle);
+        const address = String(window?.lastIpcObject?.address || window?.address || "");
+        if (!address)
+            return false;
+        Quickshell.execDetached(["argvus", "windows", "activate",
+            address.startsWith("0x") ? address : "0x" + address]);
+        return true;
+    }
+
     property var indicators: ({})
 
     function refreshUpdates(): void {
@@ -881,8 +893,13 @@ Scope {
 
                     mediaText: player?.enabled ? player.label.slice(0, 80) : ""
                     tooltip: player?.tooltip ?? ""
-                    onClicked: (x, y, button) => root.invoke(button === Qt.LeftButton
-                        ? player?.spec.left : button === Qt.RightButton ? player?.spec.right : null, x, y)
+                    onClicked: (x, y, button) => {
+                        if (button === Qt.RightButton
+                                && root.focusPlayerWindow(player?.player ?? "", "", player?.trackTitle ?? ""))
+                            return;
+                        root.invoke(button === Qt.LeftButton
+                            ? player?.spec.left : button === Qt.RightButton ? player?.spec.right : null, x, y);
+                    }
                 }
 
                 MediaButton {
@@ -897,7 +914,11 @@ Scope {
                     onClicked: (_, _, button) => {
                         if (button === Qt.LeftButton && root.media?.canTogglePlaying)
                             root.media.togglePlaying();
-                        if (button === Qt.RightButton && root.media?.canRaise)
+                        if (button !== Qt.RightButton)
+                            return;
+                        if (!root.focusPlayerWindow(root.media?.dbusName ?? "",
+                                root.media?.desktopEntry ?? "", root.media?.trackTitle ?? "")
+                                && root.media?.canRaise)
                             root.media.raise();
                     }
                 }
