@@ -51,6 +51,13 @@ class ClockMorphingPanelTests(unittest.TestCase):
         self.assertNotIn('"--tooltip"', (taskbar / "TaskbarTooltipQueries.qml").read_text())
         self.assertNotIn("tooltipQueries.clock", (taskbar / "Taskbar.qml").read_text())
 
+    def test_panel_changes_never_leave_keyboard_focus_on_a_bar_button(self):
+        host = PANEL.with_name("MorphingTooltipHost.qml").read_text()
+        self.assertNotIn("target.forceActiveFocus", host)
+        for name in ("showContent", "closePanel"):
+            body = host.split(f"function {name}(", 1)[1].split("\n    }", 1)[0]
+            self.assertIn("releaseButtonFocus()", body)
+
     def test_hover_does_not_launch_gtk_when_clock_fails(self):
         taskbar = PANEL.parent.parent / "taskbar/Taskbar.qml"
         source = taskbar.read_text()

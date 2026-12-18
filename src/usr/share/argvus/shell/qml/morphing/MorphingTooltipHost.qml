@@ -113,8 +113,15 @@ Item {
             updatePointerDismissal()
         else if (kind === "sidebar" && fromShortcut && !panelHover.hovered && !button.hovered)
             shortcutGraceTimer.restart()
+        releaseButtonFocus()
         if (takePanelFocus)
             focusPanel()
+    }
+
+    // The bar only has keyboard focus while a panel is open. A button that kept
+    // the focus would show its focus border the next time the window activates.
+    function releaseButtonFocus(): void {
+        root.forceActiveFocus(Qt.OtherFocusReason)
     }
 
     function closePanel(): void {
@@ -123,8 +130,7 @@ Item {
         calendarSettingsGrace.stop()
         previousCalendarPage = ""
         panelOpen = false
-        if (target?.visible && takePanelFocus)
-            target.forceActiveFocus(Qt.BacktabFocusReason)
+        releaseButtonFocus()
         if (panelKind !== "sidebar")
             panelLoaded = false
         pointerOpenedCalendar = false
