@@ -39,6 +39,18 @@ class ClockMorphingPanelTests(unittest.TestCase):
             self.assertIn(operation, retry)
         self.assertIn('reply.error === "unavailable"', client)
 
+    def test_clock_session_is_launched_again_when_the_first_launch_is_lost(self):
+        client = PANEL.with_name("MorphingClient.qml").read_text()
+        relaunch = client.split("id: relaunch", 1)[1].split("}", 1)[0]
+        self.assertIn('running: root.command === "clock" && !root.ready && !root.waiting && !root.finished',
+                      relaunch)
+        self.assertIn('"--morphing-session"', relaunch)
+
+    def test_clock_hover_does_not_race_with_a_tooltip_process(self):
+        taskbar = PANEL.parent.parent / "taskbar"
+        self.assertNotIn('"--tooltip"', (taskbar / "TaskbarTooltipQueries.qml").read_text())
+        self.assertNotIn("tooltipQueries.clock", (taskbar / "Taskbar.qml").read_text())
+
     def test_hover_does_not_launch_gtk_when_clock_fails(self):
         taskbar = PANEL.parent.parent / "taskbar/Taskbar.qml"
         source = taskbar.read_text()

@@ -969,8 +969,8 @@ Scope {
                 iconSize: Math.max(1, fontSize + root.iconSizeOffset + (adjustment.sizeOffset ?? 0))
                 contentSpacing: root.iconSpacing
                 onHoveredChanged: {
-                    if (hovered && (styleKey === "date" || styleKey === "clock"))
-                        tooltipQueries.request(styleKey);
+                    if (hovered && styleKey === "date")
+                        tooltipQueries.requestDate();
                     morph.hoverChanged(button);
                 }
                 onVisibleChanged: if (!visible || width <= 0) morph.invalidate(button)
@@ -1221,7 +1221,6 @@ Scope {
                         height: dateGroup.buttonHeight
                         id: clockButton
                         styleKey: "clock"
-                        tooltip: tooltipQueries.clock
                         glyph: label ? "󰅐" : ""
                         leftPadding: 0
                         label: root.icons.clock_enabled === false ? "" : Qt.formatTime(clock.date, root.presentation.timeFormat === "12h"

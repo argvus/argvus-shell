@@ -161,6 +161,17 @@ Item {
         onTriggered: if (!socket.connected) socket.connected = true
     }
     Timer {
+        // Clock is a single instance: a launch that reaches a previous process
+        // while it exits is lost, and no socket ever appears. Launching again is
+        // harmless when the first one is only slow. Calendar cannot do this, a
+        // second process hides the first.
+        id: relaunch
+        interval: 300
+        repeat: true
+        running: root.command === "clock" && !root.ready && !root.waiting && !root.finished
+        onTriggered: Quickshell.execDetached(["argvus", root.command, "--morphing-session"])
+    }
+    Timer {
         id: startupTimeout
         interval: 4500
         onTriggered: if (!root.ready) root.fail()

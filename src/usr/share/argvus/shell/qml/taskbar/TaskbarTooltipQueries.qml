@@ -3,31 +3,22 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
+// The clock has no query: hovering it opens the Clock panel, and a short-lived
+// `argvus clock --tooltip` would take the application name from that session.
 Scope {
     id: root
     property string date: ""
-    property string clock: ""
 
-    function request(key: string): void {
-        const query = key === "date" ? calendarQuery : clockQuery;
-        if (query.running)
+    function requestDate(): void {
+        if (calendarQuery.running)
             return;
-        if (key === "date")
-            date = "";
-        else
-            clock = "";
-        query.running = true;
+        date = "";
+        calendarQuery.running = true;
     }
 
     Process {
         id: calendarQuery
         command: ["argvus", "taskbar-calendar", "tooltip"]
         stdout: StdioCollector { onStreamFinished: root.date = text.trim() }
-    }
-
-    Process {
-        id: clockQuery
-        command: ["argvus", "clock", "--tooltip"]
-        stdout: StdioCollector { onStreamFinished: root.clock = text.trim() }
     }
 }
