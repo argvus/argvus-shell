@@ -35,7 +35,7 @@ require_session() {
   case "$XDG_SESSION_DESKTOP" in
     Hyprland | sway) return 0 ;;
     *)
-      notify-send "argvus-taskbar" "$(argvus_tr taskbar session.unsupported "session=${XDG_SESSION_DESKTOP:-unknown}")"
+      notify-send -a ARGVUS -i user-desktop "argvus-taskbar" "$(argvus_tr taskbar session.unsupported "session=${XDG_SESSION_DESKTOP:-unknown}")"
       exit 1
       ;;
   esac
@@ -116,7 +116,7 @@ case $1 in
     sidebar_toggle
     ;;
   *)
-    notify-send "argvus-taskbar" "$(argvus_tr taskbar parameter.invalid "parameter=${1:-empty}")"
+    notify-send -a ARGVUS -i user-desktop "argvus-taskbar" "$(argvus_tr taskbar parameter.invalid "parameter=${1:-empty}")"
     exit 1
     ;;
 esac
