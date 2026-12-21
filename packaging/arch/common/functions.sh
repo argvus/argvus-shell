@@ -30,7 +30,7 @@ arch_check_shell_payload() {
 
   test -x "$source_root/src/usr/bin/argvus-taskbar-actions"
   test -f "$source_root/src/usr/share/argvus/shell/qml/shell.qml"
-  test -f "$source_root/src/usr/share/argvus/shell/qml/control-panel/shell.qml"
+  test -f "$source_root/src/usr/share/argvus/shell/qml/control-panel/EmbeddedPanel.qml"
   test -f "$source_root/src/usr/share/argvus/shell/themes/taskbar/menu.svg"
   test -f "$source_root/src/usr/share/argvus/shell/themes/taskbar/theme.css"
   test -f "$source_root/src/usr/share/argvus/shell/themes/control-panel/Theme.qml"
@@ -59,9 +59,6 @@ arch_package_shell_payload() {
     "$pkgdir/usr/share/argvus/taskbar/"
   ln -s ../shell/qml "$pkgdir/usr/share/argvus/taskbar/quickshell"
   ln -s ../shell/sh/taskbar "$pkgdir/usr/share/argvus/taskbar/sh"
-  install -dm755 "$pkgdir/usr/share/argvus/control-panel/config/quickshell"
-  ln -s ../../../shell/qml/control-panel \
-    "$pkgdir/usr/share/argvus/control-panel/config/quickshell/argvus-control-panel"
   ln -s ../shell/sh/control-panel "$pkgdir/usr/share/argvus/control-panel/sh"
   install -Dm644 "$source_root/docs/architecture/control-panel-compatibility.md" \
     "$pkgdir/usr/share/argvus/control-panel/docs/README.md"

@@ -45,18 +45,17 @@ if bash "$SCRIPT" set about disabled >/dev/null 2>&1; then
   exit 1
 fi
 
-# The master switch recreates the panel only when it changes.
+# The master switch tells the running shell to show or hide the docked panel.
 mkdir -p "$TEMP_DIR/bin"
-cat > "$TEMP_DIR/bin/systemctl" <<'STUB'
+cat > "$TEMP_DIR/bin/qs" <<'STUB'
 #!/usr/bin/env bash
-printf '%s\n' "$*" >> "$SYSTEMCTL_LOG"
+printf '%s\n' "$*" >> "$QS_LOG"
 STUB
-chmod +x "$TEMP_DIR/bin/systemctl"
-export SYSTEMCTL_LOG="$TEMP_DIR/systemctl.log"
-master() { PATH="$TEMP_DIR/bin:$PATH" bash "$SCRIPT" master set "$1" >/dev/null; tail -n 1 "$SYSTEMCTL_LOG"; }
+chmod +x "$TEMP_DIR/bin/qs"
+export QS_LOG="$TEMP_DIR/qs.log"
+master() { PATH="$TEMP_DIR/bin:$PATH" bash "$SCRIPT" master set "$1" >/dev/null; tail -n 1 "$QS_LOG"; }
 
-[[ "$(master enabled)" == '--user start argvus-control-panel.service' ]]
-[[ "$(master disabled)" == '--user stop argvus-control-panel.service' ]]
-[[ "$(master disabled)" == '--user stop argvus-control-panel.service' ]]
-[[ "$(master enabled)" == '--user restart argvus-control-panel.service' ]]
+[[ "$(master disabled)" == *'/shell/qml/shell.qml ipc call sidebar reloadSwitch' ]]
+[[ "$(bash "$SCRIPT" master status)" == 'disabled' ]]
+[[ "$(master enabled)" == *'ipc call sidebar reloadSwitch' ]]
 [[ "$(bash "$SCRIPT" master status)" == 'enabled' ]]

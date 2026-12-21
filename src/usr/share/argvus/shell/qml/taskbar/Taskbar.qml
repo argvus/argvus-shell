@@ -172,6 +172,8 @@ Scope {
     }
 
     function openSidebar(): void {
+        if (!controlPanelEnabled)
+            return;
         closeCompetingPopups();
         const target = Hyprland.focusedMonitor?.name ?? Quickshell.screens[0]?.name ?? "";
         if (target !== "")
@@ -203,7 +205,8 @@ Scope {
     }
     readonly property var battery: UPower.displayDevice
     readonly property int batteryPercent: Math.round((battery?.percentage ?? 0) * 100)
-    property string sidebarStatePath
+    property bool controlPanelEnabled: true
+    onControlPanelEnabledChanged: if (!controlPanelEnabled) closeSidebar()
     readonly property string dateFormat: presentation.dateFormat ?? "weekday_day_month"
     readonly property var icons: presentation.icons ?? {}
     readonly property var media: Mpris.players.values.find(player => {
@@ -475,14 +478,6 @@ Scope {
 
     function refreshUpdates(): void {
         indicators.update_status?.refresh();
-    }
-
-    FileView {
-        id: sidebar
-        path: root.sidebarStatePath
-        printErrors: false
-        watchChanges: true
-        onFileChanged: reload()
     }
 
     FileView {
@@ -1259,7 +1254,8 @@ Scope {
                     rightPadding: Math.ceil(root.iconSpacing / 2)
                     id: sidebarButton
                     styleKey: "sidebar"
-                    glyph: morph.controlPanelOpen || sidebar.text().trim() === "open" ? "" : "󰍜"
+                    visible: root.controlPanelEnabled
+                    glyph: morph.controlPanelOpen ? "" : "󰍜"
                     onClicked: (_, _, button) => {
                         if (button === Qt.LeftButton) {
                             if (!morph.controlPanelOpen)

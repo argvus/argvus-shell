@@ -1,13 +1,10 @@
 #!/usr/bin/env sh
 # shellcheck shell=sh
 #
-# toggle-sidebar.sh — toggles the argvus-control-panel on/off.
+# toggle-sidebar.sh — toggles the Control Panel docked in the taskbar.
 #
-# The sidebar runs as a long-lived quickshell process (qs -c argvus-control-panel).
-# The bare `qs ... ipc call sidebar toggle` only works while that process is
-# already running; on a fresh user/session it may not be up yet, so the button
-# and SUPER+, would silently do nothing. This helper starts the sidebar if it
-# is not running, otherwise it toggles it via IPC.
+# The panel belongs to the shared ARGVUS Shell. On a fresh session the shell may
+# not be up yet, so this helper starts the taskbar before it sends the IPC call.
 
 set -eu
 

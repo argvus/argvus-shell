@@ -12,8 +12,14 @@ class ShellArchitectureTests(unittest.TestCase):
         shell = (QML / "shell.qml").read_text()
         for module in ("taskbar", "telemetry", "dock", "control-panel"):
             self.assertIn(f'import "./{module}"', shell)
-        self.assertIn("/control-panel.active", shell)
-        self.assertIn('case "control-panel": return standaloneControlPanel.item !== null;', shell)
+
+    def test_control_panel_exists_only_inside_the_taskbar(self):
+        shell = (QML / "shell.qml").read_text()
+        for standalone in ("control-panel.active", "SidebarWindow", "standaloneControlPanel"):
+            self.assertNotIn(standalone, shell)
+        self.assertNotIn("SidebarWindow", (QML / "control-panel/qmldir").read_text())
+        taskbar = (QML / "taskbar/Taskbar.qml").read_text()
+        self.assertIn("visible: root.controlPanelEnabled", taskbar)
 
     def test_control_panel_morphing_source_is_internal(self):
         host = (QML / "morphing/MorphingTooltipHost.qml").read_text()

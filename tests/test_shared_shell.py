@@ -430,7 +430,6 @@ esac
                 activate("window-bar")
                 activate("control-panel")
                 self.wait_for(lambda: all("argvus-" + name in layers() for name in ("taskbar", "dock")))
-                self.wait_for(lambda: "argvus-control-panel" in layers())
                 self.assertNotIn("argvus-widget-telemetry", layers())
                 if os.environ.get("ARGVUS_TEST_SKIP_INDICATOR_CAPTURE") != "1":
                     self.check_indicators(root, runtime, env, config)
@@ -441,8 +440,8 @@ esac
                 self.wait_for(lambda: (root / "floating-ready").exists())
                 (runtime / "widget-telemetry.active").unlink()
                 self.wait_for(lambda: "argvus-widget-telemetry" not in layers())
-                (runtime / "control-panel.active").unlink()
-                self.wait_for(lambda: "argvus-control-panel" not in layers())
+                # A marker left by an older session never draws a panel of its own.
+                self.assertNotIn("argvus-control-panel", layers())
                 self.assertEqual(layers()["argvus-taskbar"], shell.pid)
                 subprocess.run(config + ["ipc", "call", "taskbar", "toggle"], env=env, check=True)
                 self.wait_for(lambda: "argvus-taskbar" not in layers())

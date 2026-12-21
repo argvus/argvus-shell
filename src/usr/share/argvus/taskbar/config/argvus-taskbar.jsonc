@@ -293,9 +293,7 @@
     "tooltip": true
   },
   "custom/settings": {
-      "exec": "[ \"$(cat ${XDG_CACHE_HOME:-$HOME/.cache}/argvus/taskbar/control-panel-state 2>/dev/null)\" = 'open' ] && echo '' || echo '󰍜'",
-      "interval": 1,
-      "format": "{}",
+      "format": "󰍜",
       "tooltip": false,
       "on-click": "argvus taskbar-actions --sidebar-toggle"
   },

@@ -17,55 +17,9 @@ ShellRoot {
     property var presentation: ({})
     property string appliedPresentation: ""
     signal telemetryRefreshRequested()
-    readonly property bool controlPanelActive: controlPanelActivation.text() === "enabled\n"
-    property int pendingPopupClosures: 0
-    property bool controlPanelReady: false
-    property bool controlPanelVisible: false
-
-    function finishPopupClose(): void {
-        pendingPopupClosures--
-        if (pendingPopupClosures <= 0 && controlPanelActive) {
-            controlPanelReady = true
-            controlPanelVisible = true
-        }
-    }
-
-    onControlPanelActiveChanged: {
-        if (!controlPanelActive) {
-            pendingPopupClosures = 0
-            controlPanelReady = false
-            controlPanelVisible = false
-            const bar = taskbar.item as Taskbar
-            if (bar)
-                bar.closeSidebar()
-            return
-        }
-        const bar = taskbar.item as Taskbar
-        if (bar)
-            bar.closeSidebar()
-        controlPanelReady = false
-        controlPanelVisible = false
-        pendingPopupClosures = 3
-        closeFocusProcess.running = true
-        closeClockProcess.running = true
-        closeCalendarProcess.running = true
-    }
-
-    Process {
-        id: closeFocusProcess
-        command: ["gapplication", "action", "sh.argvus.Focus", "close"]
-        onExited: root.finishPopupClose()
-    }
-    Process {
-        id: closeClockProcess
-        command: ["gapplication", "action", "sh.argvus.Clock", "close"]
-        onExited: root.finishPopupClose()
-    }
-    Process {
-        id: closeCalendarProcess
-        command: ["argvus", "taskbar-calendar", "hide"]
-        onExited: root.finishPopupClose()
-    }
+    // The master switch of the Control Center. Without the file, the docked
+    // Control Panel is available.
+    readonly property bool controlPanelEnabled: controlPanelSwitch.text().split("\n")[0] !== "disabled"
 
     function readSettings(contents: string): void {
         if (!contents)
@@ -168,19 +122,11 @@ ShellRoot {
     }
 
     FileView {
-        id: controlPanelActivation
-        path: root.runtimeDirectory + "/control-panel.active"
+        id: controlPanelSwitch
+        path: root.configurationDirectory.replace(/config$/, "data/state/control-panel")
         watchChanges: true
         printErrors: false
         onFileChanged: reload()
-    }
-
-    LazyLoader {
-        id: standaloneControlPanel
-        active: root.controlPanelActive && root.controlPanelReady && root.controlPanelVisible
-        ControlPanel.SidebarWindow {
-            sidebarVisible: root.controlPanelVisible
-        }
     }
 
     LazyLoader {
@@ -190,8 +136,7 @@ ShellRoot {
             floatingWindows: floating.item?.shown ?? false
             minimizedWorkspaces: floating.item?.snapshot?.minimized_workspaces ?? []
             presentation: root.presentation.taskbar || {}
-            sidebarStatePath: (Quickshell.env("XDG_CACHE_HOME") || Quickshell.env("HOME") + "/.cache")
-                              + "/argvus/taskbar/control-panel-state"
+            controlPanelEnabled: root.controlPanelEnabled
         }
     }
 
@@ -203,7 +148,6 @@ ShellRoot {
             case "taskbar": return taskbar.item !== null;
             case "widget-telemetry": return telemetry.item !== null;
             case "window-bar": return floating.item !== null;
-            case "control-panel": return standaloneControlPanel.item !== null;
             default: return false;
             }
         }
@@ -269,18 +213,14 @@ ShellRoot {
 
         function toggle(): void {
             const bar = taskbar.item as Taskbar;
-            if (bar) {
-                root.controlPanelVisible = false;
+            if (bar)
                 bar.toggleSidebar();
-            }
         }
 
         function open(): void {
             const bar = taskbar.item as Taskbar;
-            if (bar) {
-                root.controlPanelVisible = false;
+            if (bar)
                 bar.openSidebar();
-            }
         }
 
         function close(): void {
@@ -289,13 +229,14 @@ ShellRoot {
                 bar.closeSidebar();
         }
 
+        function reloadSwitch(): void {
+            controlPanelSwitch.reload();
+        }
+
         function reloadCards(): void {
             const bar = taskbar.item as Taskbar;
             if (bar)
                 bar.reloadSidebarCards();
-            const panel = standaloneControlPanel.item as ControlPanel.SidebarWindow;
-            if (panel)
-                panel.reloadCards();
         }
 
         function reloadLocale(): void {
@@ -306,9 +247,6 @@ ShellRoot {
                 bar.reloadLocale();
                 bar.reloadSidebarLocale();
             }
-            const panel = standaloneControlPanel.item as ControlPanel.SidebarWindow;
-            if (panel)
-                panel.reloadLocale();
         }
     }
 
@@ -323,9 +261,6 @@ ShellRoot {
                 bar.reloadSidebarTheme();
                 debounce.restart();
             }
-            const panel = standaloneControlPanel.item as ControlPanel.SidebarWindow;
-            if (panel)
-                panel.reloadTheme();
         }
     }
 }
