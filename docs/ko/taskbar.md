@@ -68,7 +68,7 @@ Open project workspaces appear in the workspace row. The active project shows it
 
 `$XDG_RUNTIME_DIR/argvus/project-workspaces.json` · `argvus projects`
 
-**업데이트 상태(Update Status)** 모듈은 유틸리티(Utilities)와 네트워크/성능(network/performance) 사이에 자체 그룹이 있으며, 사용 가능한 패키지 업데이트 수를 표시합니다. 이 모듈은 시작 시와 매시간 `checkupdates`(`pacman-contrib`에서 가져옴)을 사용하여 공식 저장소를 확인하며 패키지를 업그레이드하지는 않습니다. **AUR 확인(Check AUR)**은 기본적으로 꺼져 있으며, 활성화하면 `paru` 또는 `yay`과 확인합니다. 툴팁은 소스를 구분하고 실패를 보고하며, `?`는 총합이 불완전함을 의미합니다. 모듈을 클릭하면 패키지에서 공식 업데이트가 열립니다. 두 옵션은 **아이콘 → 선택적 모듈(Icons → Optional modules)**에서 구성하고 작업 표시줄 초안을 적용합니다. 모듈은 기본적으로 활성화되어 있습니다.
+**업데이트 상태(Update Status)** 모듈은 유틸리티(Utilities)와 네트워크/성능(network/performance) 사이에 자체 그룹이 있으며, 사용 가능한 패키지 업데이트 수를 표시합니다. 이 모듈은 시작 시와 매시간 `checkupdates`(`pacman-contrib`에서 가져옴)을 사용하여 공식 저장소를 확인하며 패키지를 업그레이드하지는 않습니다. **AUR 확인(Check AUR)**은 기본적으로 꺼져 있으며, 활성화하면 `paru` 또는 `yay`과 확인합니다. 시작할 때 모듈은 네트워크가 준비되지 않은 동안 빨간색 `0?` 대신 `$XDG_CACHE_HOME/argvus/taskbar/update-status/`(보통 `~/.cache/argvus/taskbar/update-status/`)에 저장된 마지막 결과를 표시합니다. 그 이후 업그레이드되거나 제거된 패키지는 계산하지 않습니다. 성공한 확인마다 저장된 결과가 갱신됩니다. 확인이 실패했고 저장된 결과가 있으면 개수는 일반 색상으로 유지되고, 툴팁에는 해당 소스 옆에 실패가 표시되며, 30초 후에 새 확인이 실행됩니다. 툴팁은 소스를 구분하고 실패를 보고합니다. 빨간색 `?`는 총합이 불완전함을 의미하며, 소스가 실패했는데 저장된 결과가 없거나 **AUR 확인(Check AUR)**이 켜져 있는데 `paru`와 `yay`가 모두 설치되지 않은 경우에만 나타납니다. 모듈을 클릭하면 패키지에서 공식 업데이트가 열립니다. 두 옵션은 **아이콘 → 선택적 모듈(Icons → Optional modules)**에서 구성하고 작업 표시줄 초안을 적용합니다. 모듈은 기본적으로 활성화되어 있습니다.
 
 Control Center의 패키지 작업(공식 저장소 및 AUR 업그레이드 포함)이 끝나면 작업 표시줄이 재시작 없이 남은 업데이트를 자동으로 확인합니다. 일부 패키지가 이미 변경되었을 수 있으므로 실패 후에도 확인합니다. 매시간 확인도 계속 유지되어 Control Center 외부의 작업을 감지합니다.
 
