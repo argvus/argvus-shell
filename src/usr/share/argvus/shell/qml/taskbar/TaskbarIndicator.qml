@@ -138,7 +138,8 @@ Scope {
             }
             if (exitCode !== 0)
                 root.consume(root.spec.json ? "{}" : "");
-            if (root.enabled && retry.interval > 0 && (exitCode !== 0 || root.status === "error"))
+            // "stale" shows the last known result, so it still needs a new check.
+            if (root.enabled && retry.interval > 0 && (exitCode !== 0 || ["error", "stale"].includes(root.status)))
                 retry.restart();
             else
                 retry.stop();
