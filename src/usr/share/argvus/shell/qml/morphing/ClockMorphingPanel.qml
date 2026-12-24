@@ -1,6 +1,5 @@
 pragma ComponentBehavior: Bound
 import QtQuick
-import "MorphingContrast.js" as Contrast
 import QtQuick.Controls
 import QtQuick.Layouts
 
@@ -9,16 +8,11 @@ FocusScope {
     property var panelTheme: ({})
     property string initialPage: ""
     property bool focusOnOpen: true
-    readonly property int preferredWidth: 940
-    readonly property int preferredHeight: Math.ceil(Math.min(
-        Math.max(0, pageContent.implicitHeight) + 56,
-        Math.max(1, panelCapacity)))
     property int panelCapacity: 640
+    readonly property int preferredWidth: 940
+    readonly property int preferredHeight: Math.min(content.preferredHeight, Math.max(1, panelCapacity))
+    readonly property color morphingFill: look.panelFill
     readonly property bool wideLayout: width >= 730
-    readonly property real elementRadius: Math.max(0, panelTheme.elementRadius ?? panelTheme.radius ?? 0)
-    readonly property color accent: palette.highlight
-    readonly property color line: Qt.alpha(foreground, 0.24)
-    readonly property color cardColor: Qt.alpha(foreground, 0.10)
     readonly property var pageIcons: ({
         clock: "\uf017", world: "\uf0ac", stopwatch: "\uf252", timer: "\uf250",
         alarms: "\uf0f3", settings: "\uf013", add_city: "\uf067", alarm_editor: "\uf044"
@@ -28,6 +22,7 @@ FocusScope {
     readonly property var timer: snapshot.timer ?? ({})
     readonly property var stopwatch: snapshot.stopwatch ?? ({})
     readonly property var pages: ["clock", "world", "stopwatch", "timer", "alarms", "settings"]
+    readonly property bool timerActive: timer.status === "running" || timer.status === "paused"
     property string page: "clock"
     property string lastTab: "clock"
     property real stopwatchAnchor: 0
@@ -45,6 +40,14 @@ FocusScope {
         const hundredths = String(Math.floor(milliseconds / 10) % 100).padStart(2, "0")
         return (hours ? String(hours) + ":" : "") + minutes + ":" + seconds + "." + hundredths
     }
+
+    function formatDuration(wholeSeconds: int): string {
+        const seconds = String(wholeSeconds % 60).padStart(2, "0")
+        const minutes = String(Math.floor(wholeSeconds / 60) % 60).padStart(2, "0")
+        const hours = Math.floor(wholeSeconds / 3600)
+        return (hours ? String(hours) + ":" : "") + minutes + ":" + seconds
+    }
+
     property var cities: []
     property var draft: null
     property string preview: ""
@@ -71,7 +74,7 @@ FocusScope {
         else if (page === "alarm_editor")
             alarmName.forceActiveFocus()
         else
-            (clockTabs.itemAt(Math.max(0, pages.indexOf(page))) ?? pageTabs).forceActiveFocus(Qt.TabFocusReason)
+            header.focusTab(page)
     }
 
     function showPage(name: string): void {
@@ -80,9 +83,7 @@ FocusScope {
         if (pages.includes(name) && name !== "settings")
             lastTab = name
         page = name
-        const viewport = scroll.contentItem as Flickable
-        if (viewport)
-            viewport.contentY = 0
+        content.scrollToTop()
         focusContent()
     }
 
@@ -104,21 +105,17 @@ FocusScope {
         previewDelay.restart()
     }
 
+    function toggleTimer(): void {
+        if (timerActive)
+            connection.send("timer_toggle")
+        else
+            connection.send("timer_start", configuredDuration)
+    }
+
     onInitialPageChanged: if (initialPage !== "") showPage(initialPage)
 
     LayoutMirroring.enabled: snapshot.rtl === true
     LayoutMirroring.childrenInherit: true
-    readonly property color morphingFill: Contrast.panelFill(panelTheme)
-    readonly property bool lightTheme: Contrast.isLight(panelTheme)
-    readonly property color foreground: Contrast.readableInk(panelTheme.calendar?.foreground ?? panelTheme.foreground ?? "white", lightTheme)
-    readonly property color accentInk: Contrast.readableInk(accent, lightTheme)
-    readonly property color surface: Contrast.surfaceColor(panelTheme.calendar?.surface ?? panelTheme.systemBackground ?? "#30343b", 0.30, lightTheme)
-    palette.windowText: foreground
-    palette.text: foreground
-    palette.buttonText: foreground
-    palette.highlight: panelTheme.calendar?.focus ?? panelTheme.accent ?? "#a8c7ff"
-    palette.base: surface
-    palette.button: surface
 
     Keys.onPressed: event => {
         if (event.key === Qt.Key_Escape) {
@@ -144,6 +141,8 @@ FocusScope {
         }
         event.accepted = true
     }
+
+    PanelStyle { id: look; theme: root.panelTheme }
 
     MorphingClient {
         id: connection
@@ -188,310 +187,218 @@ FocusScope {
         onTriggered: if (root.page === "alarm_editor") connection.send("alarm_preview", root.draft)
     }
 
-    component PanelLabel: Label {
-        color: root.palette.windowText
-        wrapMode: Text.Wrap
-        textFormat: Text.PlainText
-    }
-
-    component ClockButton: Button {
-        id: control
-        property string glyph: ""
-        leftPadding: 10
-        rightPadding: 10
-        topPadding: 7
-        bottomPadding: 7
-        background: Rectangle {
-            radius: root.elementRadius
-            color: control.checked || control.down ? Qt.alpha(root.accent, 0.22)
-                : control.hovered ? root.cardColor : "transparent"
-            border.color: control.checked || control.visualFocus ? root.accentInk : root.line
-            opacity: control.enabled ? 1 : 0.45
-        }
-        contentItem: RowLayout {
-            spacing: 7
-            Label {
-                visible: control.glyph !== ""
-                text: control.glyph
-                color: root.accentInk
-                font.family: "Symbols Nerd Font Mono"
-            }
-            Label {
-                Layout.fillWidth: true
-                text: control.text
-                color: root.foreground
-                textFormat: Text.PlainText
-                elide: Text.ElideRight
-                verticalAlignment: Text.AlignVCenter
-                opacity: control.enabled ? 1 : 0.55
-            }
-        }
-    }
-
-    component ClockCard: Rectangle {
-        default property alias fields: body.data
-        Layout.fillWidth: true
-        implicitHeight: body.implicitHeight + 28
-        radius: root.elementRadius
-        color: root.cardColor
-        border.color: root.line
-
-        ColumnLayout {
-            id: body
-            anchors.fill: parent
-            anchors.margins: 14
-            spacing: 10
-        }
-    }
-
-    component SectionTitle: RowLayout {
-        id: section
-        required property string glyph
-        required property string title
-        Label { text: section.glyph; color: root.accentInk; font.family: "Symbols Nerd Font Mono" }
-        PanelLabel { Layout.fillWidth: true; text: section.title; font.weight: Font.DemiBold; font.pixelSize: 15 }
-    }
-
-    component PanelNumber: ColumnLayout {
-        id: field
-        required property string title
-        required property int current
-        property int minimum: 0
-        required property int maximum
-        signal edited(int number)
-        PanelLabel { text: field.title }
-        SpinBox {
-            Accessible.name: field.title
-            from: field.minimum
-            to: field.maximum
-            value: field.current
-            editable: true
-            onValueModified: field.edited(value)
-        }
-    }
-
-    component SoundOptions: RowLayout {
+    component SoundOptions: Flow {
         id: options
-        property string selected: ""
-        signal select(string id)
+        property string choice: ""
+        signal choose(string id)
+        Layout.fillWidth: true
+        spacing: 6
         Repeater {
             model: ["chime", "beacon"]
-            delegate: ClockButton {
+            delegate: PanelButton {
                 required property string modelData
+                ui: look
                 text: root.label("sound." + modelData)
-                checked: options.selected === modelData
-                onClicked: options.select(modelData)
+                selected: options.choice === modelData
+                onClicked: options.choose(modelData)
             }
         }
     }
 
-    ScrollView {
-        id: scroll
-        anchors.fill: parent
-        anchors.margins: 20
-        contentWidth: availableWidth
-        font.family: root.panelTheme.applicationFontFamily ?? root.panelTheme.fontFamily ?? "sans-serif"
-        font.pixelSize: root.panelTheme.applicationFontSize ?? root.panelTheme.fontSize ?? 13
-        clip: true
+    component TimerToggle: PanelButton {
+        ui: look
+        glyph: root.timer.status === "running" ? "\uf04c" : "\uf04b"
+        text: root.label(root.timer.status === "running" ? "action.pause"
+            : root.timer.status === "paused" ? "action.resume" : "action.start")
+        enabled: root.timerActive || root.configuredDuration > 0
+        onClicked: root.toggleTimer()
+    }
+
+    component TimerExtend: PanelButton {
+        ui: look
+        visible: root.timerActive && !!root.timer.extend
+        text: root.timer.extend?.label ?? ""
+        Accessible.name: root.timer.extend?.description ?? ""
+        onClicked: connection.send("timer_extend")
+    }
+
+    component StopwatchToggle: PanelButton {
+        ui: look
+        glyph: root.stopwatch.running ? "\uf04c" : "\uf04b"
+        text: root.label(root.stopwatch.running ? "action.pause" : root.stopwatch.started ? "action.resume" : "action.start")
+        onClicked: connection.send("stopwatch_toggle")
+    }
+
+    component AddAlarm: PanelButton {
+        ui: look
+        glyph: "\uf067"
+        text: root.label("alarms.add")
+        onClicked: root.editAlarm(root.snapshot.new_alarm)
+    }
+
+    PanelPage {
+        id: content
+        ui: look
         visible: connection.ready
 
-        ColumnLayout {
-            id: pageContent
-            width: scroll.availableWidth
-            spacing: 14
+        PanelHeader {
+            id: header
+            ui: look
+            title: "Clock"
+            subtitle: root.page === "clock" ? "" : root.snapshot.time ?? ""
+            labels: root.snapshot.labels ?? {}
+            currentPage: root.page === "alarm_editor" ? "alarms" : root.page === "add_city" ? "world" : root.page
+            tabs: root.pages.map(page => ({ page: page, glyph: root.pageIcons[page], key: "page." + page }))
+            onPageRequested: page => root.showPage(page)
+        }
 
-            RowLayout {
-                Layout.fillWidth: true
-                Rectangle {
-                    implicitWidth: brand.implicitWidth + 16
-                    implicitHeight: brand.implicitHeight + 8
-                    radius: root.elementRadius
-                    color: root.accent
-                    Layout.alignment: Qt.AlignVCenter
-                    Label {
-                        id: brand
-                        anchors.centerIn: parent
-                        text: "ARGVUS"
-                        color: Contrast.accentForeground(root.accent)
-                        font.bold: true
-                        font.weight: Font.DemiBold
-                        textFormat: Text.PlainText
-                    }
-                }
+        PanelNotice {
+            ui: look
+            message: root.snapshot.notice?.[0] ?? ""
+            dismissLabel: root.label("action.dismiss")
+            onDismissed: connection.send("dismiss_notice")
+        }
+        PanelNotice {
+            ui: look
+            warning: true
+            message: [root.snapshot.audio_error, connection.error].filter(Boolean).join("\n")
+        }
+        Repeater {
+            model: root.snapshot.ringing ?? []
+            delegate: PanelListRow {
+                id: ring
+                required property var modelData
+                ui: look
+                border.color: look.accentInk
+                Label { text: root.pageIcons.alarms; color: look.accentInk; font.family: look.iconFont; font.pixelSize: look.headingSize }
                 PanelLabel {
-                    text: root.label("page.clock")
-                    font.pixelSize: 20
-                    font.weight: Font.DemiBold
-                    Layout.alignment: Qt.AlignVCenter
-                }
-                Item { Layout.fillWidth: true }
-                ClockButton {
-                    visible: root.page === "settings" || !root.pages.includes(root.page)
-                    glyph: root.snapshot.rtl ? "\uf061" : "\uf060"
-                    text: root.label("action.back")
-                    onClicked: root.goBack()
-                }
-            }
-
-            Flow {
-                id: pageTabs
-                Layout.fillWidth: true
-                spacing: 4
-                activeFocusOnTab: true
-                Repeater {
-                    id: clockTabs
-                    model: root.pages
-                    delegate: ClockButton {
-                        required property string modelData
-                        glyph: root.pageIcons[modelData]
-                        text: root.label("page." + modelData)
-                        checked: root.page === modelData
-                        onClicked: root.showPage(modelData)
-                    }
-                }
-            }
-
-            RowLayout {
-                visible: !!root.snapshot.notice
-                PanelLabel { text: root.snapshot.notice?.[0] ?? ""; Layout.fillWidth: true }
-                ClockButton { text: root.label("action.dismiss"); onClicked: connection.send("dismiss_notice") }
-            }
-            PanelLabel {
-                Layout.fillWidth: true
-                visible: !!root.snapshot.audio_error || connection.error !== ""
-                text: [root.snapshot.audio_error, connection.error].filter(Boolean).join("\n")
-            }
-            Repeater {
-                model: root.snapshot.ringing ?? []
-                delegate: RowLayout {
-                    required property var modelData
-                    PanelLabel {
-                        Layout.fillWidth: true
-                        text: [parent.modelData.title, parent.modelData.time, parent.modelData.late].filter(Boolean).join(" · ")
-                    }
-                    ClockButton {
-                        visible: !!parent.modelData.snooze
-                        text: parent.modelData.snooze ?? ""
-                        onClicked: connection.send("alarm_snooze", parent.modelData.id)
-                    }
-                    ClockButton {
-                        text: root.label("action.dismiss")
-                        onClicked: connection.send("ring_dismiss", parent.modelData.id)
-                    }
-                }
-            }
-
-            GridLayout {
-                visible: root.page === "clock"
-                Layout.fillWidth: true
-                columns: root.wideLayout ? 2 : 1
-                columnSpacing: 18
-                rowSpacing: 14
-
-                ColumnLayout {
+                    ui: look
                     Layout.fillWidth: true
-                    Layout.alignment: Qt.AlignTop
-                    spacing: 14
+                    text: [ring.modelData.title, ring.modelData.time, ring.modelData.late].filter(Boolean).join(" · ")
+                    font.weight: Font.DemiBold
+                }
+                PanelButton {
+                    ui: look
+                    visible: !!ring.modelData.snooze
+                    text: ring.modelData.snooze ?? ""
+                    onClicked: connection.send("alarm_snooze", ring.modelData.id)
+                }
+                PanelButton {
+                    ui: look
+                    primary: true
+                    text: root.label("action.dismiss")
+                    onClicked: connection.send("ring_dismiss", ring.modelData.id)
+                }
+            }
+        }
 
-                    ClockCard {
-                        color: root.surface
-                        SectionTitle { glyph: root.pageIcons.clock; title: root.label("page.clock") }
-                        PanelLabel {
-                            Layout.fillWidth: true
-                            text: root.snapshot.time ?? ""
-                            font.pixelSize: root.wideLayout ? 66 : 42
-                            font.weight: Font.DemiBold
-                        }
-                        PanelLabel { Layout.fillWidth: true; text: root.snapshot.date ?? ""; font.pixelSize: 17 }
-                        PanelLabel { Layout.fillWidth: true; text: root.snapshot.zone ?? ""; opacity: 0.8 }
-                    }
+        GridLayout {
+            id: overview
+            visible: root.page === "clock"
+            Layout.fillWidth: true
+            columns: root.wideLayout ? 2 : 1
+            columnSpacing: 14
+            rowSpacing: 14
 
-                    ClockCard {
-                        color: root.surface
-                        SectionTitle { glyph: root.pageIcons.alarms; title: root.label("page.alarms") }
-                        PanelLabel { Layout.fillWidth: true; text: root.snapshot.next ?? "" }
-                        ClockButton {
-                            glyph: "\uf067"
-                            text: root.label("alarms.add")
-                            onClicked: root.editAlarm(root.snapshot.new_alarm)
-                        }
+            ColumnLayout {
+                Layout.fillWidth: true
+                Layout.alignment: Qt.AlignTop
+                spacing: 14
+
+                PanelCard {
+                    ui: look
+                    PanelHeading { ui: look; glyph: root.pageIcons.clock; title: root.label("page.clock") }
+                    PanelLabel {
+                        ui: look
+                        Layout.fillWidth: true
+                        text: root.snapshot.time ?? ""
+                        font.pixelSize: root.wideLayout ? 66 : 42
+                        font.weight: Font.DemiBold
                     }
+                    PanelLabel { ui: look; Layout.fillWidth: true; text: root.snapshot.date ?? ""; font.pixelSize: look.headingSize + 2 }
+                    PanelLabel { ui: look; muted: true; Layout.fillWidth: true; text: root.snapshot.zone ?? "" }
                 }
 
-                ColumnLayout {
-                    Layout.fillWidth: !root.wideLayout
-                    Layout.preferredWidth: root.wideLayout ? 290 : -1
-                    Layout.minimumWidth: 0
-                    Layout.alignment: Qt.AlignTop
-                    spacing: 14
-
-                    ClockCard {
-                        SectionTitle { glyph: root.pageIcons.world; title: root.label("page.world") }
-                        PanelLabel { visible: !root.snapshot.cities?.length; text: root.label("world.empty"); Layout.fillWidth: true }
-                        Repeater {
-                            model: root.page === "clock" ? (root.snapshot.cities ?? []).slice(0, 3) : []
-                            delegate: RowLayout {
-                                id: overviewCity
-                                required property var modelData
-                                Layout.fillWidth: true
-                                PanelLabel {
-                                    Layout.fillWidth: true
-                                    text: overviewCity.modelData.name
-                                    maximumLineCount: 1
-                                    elide: Text.ElideRight
-                                }
-                                PanelLabel { text: overviewCity.modelData.time; font.bold: true }
-                            }
-                        }
-                    }
-
-                    ClockCard {
-                        SectionTitle { glyph: root.pageIcons.timer; title: root.label("page.timer") }
-                        PanelLabel { visible: root.timer.status !== "ready"; text: root.timer.remaining ?? ""; font.pixelSize: 22 }
-                        ProgressBar {
-                            Layout.fillWidth: true
-                            Layout.preferredHeight: 4
-                            visible: root.timer.status !== "ready"
-                            value: 1 - (root.timer.progress ?? 0)
-                            Accessible.name: root.label("timer.progress")
-                        }
-                    }
-
-                    ClockCard {
-                        SectionTitle { glyph: root.pageIcons.stopwatch; title: root.label("page.stopwatch") }
-                        PanelLabel { visible: root.stopwatch.started === true; text: root.stopwatchText; font.pixelSize: 22 }
-                    }
+                PanelCard {
+                    ui: look
+                    PanelHeading { ui: look; glyph: root.pageIcons.alarms; title: root.label("page.alarms") }
+                    PanelLabel { ui: look; Layout.fillWidth: true; text: root.snapshot.next ?? "" }
+                    AddAlarm {}
                 }
             }
 
-            ClockCard {
-                visible: root.page === "world"
-                SectionTitle { glyph: root.pageIcons.world; title: root.label("page.world") }
-                PanelLabel { visible: !root.snapshot.cities?.length; text: root.label("world.empty") }
-                Repeater {
-                    model: root.page === "world" ? root.snapshot.cities ?? [] : []
-                    delegate: ClockCard {
-                        id: city
-                        required property var modelData
-                        required property int index
-                        PanelLabel { Layout.fillWidth: true; text: city.modelData.name + " · " + city.modelData.region; font.bold: true }
-                        PanelLabel { text: city.modelData.time + " · " + city.modelData.relative }
-                        RowLayout {
-                            ClockButton {
-                                text: root.label("world.move_up")
-                                enabled: city.index > 0
-                                onClicked: connection.send("city_move", { zone: city.modelData.zone, direction: -1 })
+            ColumnLayout {
+                id: summaries
+                Layout.fillWidth: !root.wideLayout
+                Layout.preferredWidth: root.wideLayout ? 310 : -1
+                Layout.minimumWidth: 0
+                Layout.alignment: Qt.AlignTop
+                spacing: 14
+
+                PanelCard {
+                    ui: look
+                    PanelHeading { ui: look; glyph: root.pageIcons.world; title: root.label("page.world") }
+                    PanelLabel { ui: look; muted: true; visible: !root.snapshot.cities?.length; text: root.label("world.empty"); Layout.fillWidth: true }
+                    Repeater {
+                        model: root.page === "clock" ? (root.snapshot.cities ?? []).slice(0, 3) : []
+                        delegate: RowLayout {
+                            id: overviewCity
+                            required property var modelData
+                            Layout.fillWidth: true
+                            PanelLabel {
+                                ui: look
+                                Layout.fillWidth: true
+                                text: overviewCity.modelData.name
+                                maximumLineCount: 1
+                                elide: Text.ElideRight
                             }
-                            ClockButton {
-                                text: root.label("world.move_down")
-                                enabled: city.index + 1 < root.snapshot.cities.length
-                                onClicked: connection.send("city_move", { zone: city.modelData.zone, direction: 1 })
-                            }
-                            ClockButton { text: root.label("world.remove"); onClicked: connection.send("city_remove", city.modelData.zone) }
+                            PanelLabel { ui: look; text: overviewCity.modelData.time; font.weight: Font.DemiBold }
                         }
                     }
                 }
-                ClockButton {
+
+                PanelCard {
+                    ui: look
+                    PanelHeading { ui: look; glyph: root.pageIcons.timer; title: root.label("page.timer") }
+                    PanelLabel {
+                        ui: look
+                        muted: !root.timerActive
+                        text: root.timerActive ? root.timer.remaining ?? "" : root.formatDuration(root.configuredDuration)
+                        font.pixelSize: 24
+                    }
+                    PanelProgressBar {
+                        ui: look
+                        visible: root.timerActive
+                        value: 1 - (root.timer.progress ?? 0)
+                        Accessible.name: root.label("timer.progress")
+                    }
+                    RowLayout {
+                        spacing: 8
+                        TimerToggle {}
+                        TimerExtend {}
+                    }
+                }
+
+                PanelCard {
+                    ui: look
+                    PanelHeading { ui: look; glyph: root.pageIcons.stopwatch; title: root.label("page.stopwatch") }
+                    PanelLabel { ui: look; muted: root.stopwatch.started !== true; text: root.stopwatchText; font.pixelSize: 24 }
+                    StopwatchToggle {}
+                }
+            }
+        }
+
+        PanelCard {
+            ui: look
+            visible: root.page === "world"
+            PanelHeading {
+                ui: look
+                glyph: root.pageIcons.world
+                title: root.label("page.world")
+                PanelButton {
+                    ui: look
+                    primary: true
+                    glyph: "\uf067"
                     text: root.label("world.add")
                     onClicked: {
                         search.clear()
@@ -501,273 +408,390 @@ FocusScope {
                     }
                 }
             }
-
-            ClockCard {
-                visible: root.page === "add_city"
-                SectionTitle { glyph: root.pageIcons.add_city; title: root.label("page.add_city") }
-                TextField {
-                    id: search
-                    Layout.fillWidth: true
-                    placeholderText: root.label("world.search_placeholder")
-                    Accessible.name: placeholderText
-                    onTextEdited: searchDelay.restart()
-                    onAccepted: if (root.cities.length) connection.send("city_add", root.cities[0].zone)
-                }
-                Repeater {
-                    model: root.page === "add_city" ? root.cities : []
-                    delegate: ClockButton {
-                        required property var modelData
+            PanelLabel { ui: look; muted: true; Layout.fillWidth: true; visible: !root.snapshot.cities?.length; text: root.label("world.empty") }
+            Repeater {
+                model: root.page === "world" ? root.snapshot.cities ?? [] : []
+                delegate: PanelListRow {
+                    id: city
+                    required property var modelData
+                    required property int index
+                    ui: look
+                    ColumnLayout {
                         Layout.fillWidth: true
-                        text: modelData.name + " · " + modelData.region
-                        onClicked: connection.send("city_add", modelData.zone)
-                    }
-                }
-            }
-
-            ClockCard {
-                visible: root.page === "stopwatch"
-                SectionTitle { glyph: root.pageIcons.stopwatch; title: root.label("page.stopwatch") }
-                PanelLabel { Layout.alignment: Qt.AlignHCenter; font.pixelSize: 44; text: root.stopwatchText }
-                RowLayout {
-                    Layout.alignment: Qt.AlignHCenter
-                    ClockButton {
-                        text: root.label(root.stopwatch.running ? "action.pause" : root.stopwatch.started ? "action.resume" : "action.start")
-                        onClicked: connection.send("stopwatch_toggle")
-                    }
-                    ClockButton { text: root.label("stopwatch.lap"); enabled: root.stopwatch.running === true; onClicked: connection.send("stopwatch_lap") }
-                    ClockButton { text: root.label("action.reset"); enabled: root.stopwatch.started === true; onClicked: connection.send("stopwatch_reset") }
-                }
-                PanelLabel { visible: !!root.stopwatch.laps?.length; text: root.label("stopwatch.laps") }
-                Repeater {
-                    model: root.page === "stopwatch" ? root.stopwatch.laps ?? [] : []
-                    delegate: RowLayout {
-                        id: lap
-                        required property var modelData
-                        Layout.fillWidth: true
-                        PanelLabel { Layout.fillWidth: true; text: lap.modelData.name }
-                        PanelLabel { text: lap.modelData.split }
-                        PanelLabel { text: lap.modelData.total; font.bold: true }
-                    }
-                }
-            }
-
-            ClockCard {
-                visible: root.page === "timer"
-                SectionTitle { glyph: root.pageIcons.timer; title: root.label("page.timer") }
-                PanelLabel {
-                    Layout.alignment: Qt.AlignHCenter
-                    font.pixelSize: 44
-                    text: root.timer.remaining ?? ""
-                    visible: root.timer.status !== "ready"
-                }
-                ProgressBar {
-                    Layout.fillWidth: true
-                    visible: root.timer.status !== "ready"
-                    value: 1 - (root.timer.progress ?? 0)
-                    Accessible.name: root.label("timer.progress")
-                }
-                RowLayout {
-                    visible: root.timer.status === "ready"
-                    PanelNumber {
-                        title: root.label("timer.hours")
-                        current: Math.floor(root.configuredDuration / 3600)
-                        maximum: 23
-                        onEdited: value => root.configuredDuration = root.configuredDuration % 3600 + value * 3600
-                    }
-                    PanelNumber {
-                        title: root.label("timer.minutes")
-                        current: Math.floor(root.configuredDuration / 60) % 60
-                        maximum: 59
-                        onEdited: value => root.configuredDuration = Math.floor(root.configuredDuration / 3600) * 3600 + value * 60 + root.configuredDuration % 60
-                    }
-                    PanelNumber {
-                        title: root.label("timer.seconds")
-                        current: root.configuredDuration % 60
-                        maximum: 59
-                        onEdited: value => root.configuredDuration = Math.floor(root.configuredDuration / 60) * 60 + value
-                    }
-                }
-                Flow {
-                    visible: root.timer.status === "ready"
-                    Layout.fillWidth: true
-                    spacing: 5
-                    Repeater {
-                        model: root.snapshot.presets ?? []
-                        delegate: ClockButton {
-                            required property var modelData
-                            text: modelData.label
-                            onClicked: {
-                                root.configuredDuration = modelData.seconds
-                                connection.send("timer_start", root.configuredDuration)
-                            }
-                        }
-                    }
-                }
-                RowLayout {
-                    ClockButton {
-                        text: root.label(root.timer.status === "running" ? "action.pause"
-                            : root.timer.status === "paused" ? "action.resume" : "action.start")
-                        enabled: root.timer.status !== "ready" || root.configuredDuration > 0
-                        onClicked: {
-                            if (root.timer.status === "ready")
-                                connection.send("timer_start", root.configuredDuration)
-                            else
-                                connection.send("timer_toggle")
-                        }
-                    }
-                    ClockButton { visible: root.timer.status !== "ready"; text: root.label("timer.restart"); onClicked: connection.send("timer_restart") }
-                    ClockButton { visible: root.timer.status !== "ready"; text: root.label("action.cancel"); onClicked: connection.send("timer_cancel") }
-                }
-            }
-
-            ClockCard {
-                visible: root.page === "alarms"
-                SectionTitle { glyph: root.pageIcons.alarms; title: root.label("page.alarms") }
-                PanelLabel { visible: !!root.snapshot.missed?.length; text: root.label("alarms.missed_title") }
-                Repeater {
-                    model: root.page === "alarms" ? root.snapshot.missed ?? [] : []
-                    delegate: PanelLabel { required property string modelData; text: modelData }
-                }
-                ClockButton { visible: !!root.snapshot.missed?.length; text: root.label("action.dismiss"); onClicked: connection.send("clear_missed") }
-                PanelLabel { visible: !root.snapshot.alarms?.length; text: root.label("alarms.empty") }
-                Repeater {
-                    model: root.page === "alarms" ? root.snapshot.alarms ?? [] : []
-                    delegate: RowLayout {
-                        id: alarm
-                        required property var modelData
-                        ClockButton {
+                        spacing: 2
+                        PanelLabel { ui: look; Layout.fillWidth: true; text: city.modelData.name; font.weight: Font.DemiBold }
+                        PanelLabel {
+                            ui: look
+                            muted: true
                             Layout.fillWidth: true
-                            text: [alarm.modelData.time, alarm.modelData.title, alarm.modelData.repeat,
-                                alarm.modelData.snoozed, alarm.modelData.next].filter(Boolean).join(" · ")
-                            onClicked: root.editAlarm(alarm.modelData.draft)
-                        }
-                        Switch {
-                            Accessible.name: alarm.modelData.accessibility
-                            checked: alarm.modelData.enabled
-                            onToggled: connection.send("alarm_enable", { id: alarm.modelData.draft.id, enabled: checked })
+                            text: [city.modelData.region, city.modelData.relative].filter(Boolean).join(" · ")
+                            font.pixelSize: look.smallSize
                         }
                     }
-                }
-                ClockButton { text: root.label("alarms.add"); onClicked: root.editAlarm(root.snapshot.new_alarm) }
-            }
-
-            ClockCard {
-                visible: root.page === "alarm_editor"
-                SectionTitle { glyph: root.pageIcons.alarm_editor; title: root.label("page.alarm_editor") }
-                TextField {
-                    id: alarmName
-                    text: root.draft?.label ?? ""
-                    placeholderText: root.label("editor.name")
-                    Accessible.name: placeholderText
-                    Layout.fillWidth: true
-                    onTextEdited: root.edit("label", text)
-                }
-                RowLayout {
-                    PanelNumber { title: root.label("editor.hour"); current: root.draft?.hour ?? 0; maximum: 23; onEdited: value => root.edit("hour", value) }
-                    PanelNumber { title: root.label("editor.minute"); current: root.draft?.minute ?? 0; maximum: 59; onEdited: value => root.edit("minute", value) }
-                }
-                PanelLabel { Layout.fillWidth: true; text: root.preview }
-                PanelLabel { text: root.label("editor.repeat") }
-                Flow {
-                    Layout.fillWidth: true
-                    spacing: 4
-                    Repeater {
-                        model: root.snapshot.weekdays ?? []
-                        delegate: CheckBox {
-                            required property int index
-                            required property string modelData
-                            text: modelData
-                            checked: root.draft?.repeat?.[index] === true
-                            onToggled: {
-                                const values = root.draft.repeat.slice()
-                                values[index] = checked
-                                root.edit("repeat", values)
-                            }
-                        }
+                    PanelLabel { ui: look; text: city.modelData.time; font.pixelSize: look.titleSize; font.weight: Font.DemiBold }
+                    PanelIconButton {
+                        ui: look
+                        glyph: "\uf062"
+                        hint: root.label("world.move_up")
+                        enabled: city.index > 0
+                        onClicked: connection.send("city_move", { zone: city.modelData.zone, direction: -1 })
                     }
-                }
-                PanelLabel { visible: !root.draft?.repeat?.some(day => day); text: root.label("editor.rings_once") }
-                PanelLabel { text: root.label("editor.sound") }
-                SoundOptions { selected: root.draft?.sound ?? ""; onSelect: choice => root.edit("sound", choice) }
-                ClockButton {
-                    text: root.label("editor.sound_test")
-                    onClicked: connection.send("test_alarm_sound", root.draft)
-                }
-                PanelNumber { title: root.label("editor.snooze"); minimum: 1; maximum: root.snapshot.snooze_max ?? 60; current: root.draft?.snooze ?? 5; onEdited: value => root.edit("snooze", value) }
-                Flow {
-                    Layout.fillWidth: true
-                    spacing: 4
-                    ClockButton { text: root.label("editor.save"); onClicked: connection.send("alarm_save", root.draft) }
-                    ClockButton { text: root.label("action.cancel"); onClicked: root.showPage("alarms") }
-                    ClockButton { visible: !!root.draft?.id; text: root.label("editor.delete"); onClicked: connection.send("alarm_delete", root.draft.id) }
+                    PanelIconButton {
+                        ui: look
+                        glyph: "\uf063"
+                        hint: root.label("world.move_down")
+                        enabled: city.index + 1 < root.snapshot.cities.length
+                        onClicked: connection.send("city_move", { zone: city.modelData.zone, direction: 1 })
+                    }
+                    PanelIconButton {
+                        ui: look
+                        danger: true
+                        glyph: "\uf1f8"
+                        hint: root.label("world.remove")
+                        onClicked: connection.send("city_remove", city.modelData.zone)
+                    }
                 }
             }
+        }
 
-            ClockCard {
-                visible: root.page === "settings"
-                SectionTitle { glyph: root.pageIcons.settings; title: root.label("page.settings") }
-                SectionTitle { glyph: "\uf108"; title: root.label("settings.section.display") }
-                RowLayout {
-                    PanelLabel { text: root.label("settings.hour_cycle") }
-                    ClockButton {
-                        text: root.label("settings.hour_12")
-                        checked: root.settings.hour_cycle === "h12"
-                        onClicked: root.preference("hour_cycle", "h12")
-                    }
-                    ClockButton {
-                        text: root.label("settings.hour_24")
-                        checked: root.settings.hour_cycle === "h24"
-                        onClicked: root.preference("hour_cycle", "h24")
-                    }
+        PanelCard {
+            ui: look
+            visible: root.page === "add_city"
+            PanelHeading {
+                ui: look
+                glyph: root.pageIcons.add_city
+                title: root.label("page.add_city")
+                PanelButton { ui: look; text: root.label("action.cancel"); onClicked: root.goBack() }
+            }
+            PanelTextField {
+                id: search
+                ui: look
+                placeholderText: root.label("world.search_placeholder")
+                Accessible.name: placeholderText
+                onTextEdited: searchDelay.restart()
+                onAccepted: if (root.cities.length) connection.send("city_add", root.cities[0].zone)
+            }
+            Repeater {
+                model: root.page === "add_city" ? root.cities : []
+                delegate: PanelButton {
+                    required property var modelData
+                    ui: look
+                    alignLeft: true
+                    glyph: "\uf067"
+                    Layout.fillWidth: true
+                    text: modelData.name + " · " + modelData.region
+                    onClicked: connection.send("city_add", modelData.zone)
                 }
-                CheckBox {
-                    text: root.label("settings.show_seconds")
-                    checked: root.settings.show_seconds === true
-                    onToggled: root.preference("show_seconds", checked)
+            }
+        }
+
+        PanelCard {
+            ui: look
+            visible: root.page === "stopwatch"
+            PanelHeading { ui: look; glyph: root.pageIcons.stopwatch; title: root.label("page.stopwatch") }
+            PanelLabel { ui: look; Layout.alignment: Qt.AlignHCenter; font.pixelSize: 54; font.weight: Font.Light; text: root.stopwatchText }
+            RowLayout {
+                Layout.alignment: Qt.AlignHCenter
+                spacing: 8
+                StopwatchToggle { primary: true }
+                PanelButton { ui: look; glyph: "\uf024"; text: root.label("stopwatch.lap"); enabled: root.stopwatch.running === true; onClicked: connection.send("stopwatch_lap") }
+                PanelButton { ui: look; glyph: "\uf0e2"; text: root.label("action.reset"); enabled: root.stopwatch.started === true; onClicked: connection.send("stopwatch_reset") }
+            }
+            PanelHeading { ui: look; visible: !!root.stopwatch.laps?.length; glyph: "\uf0cb"; title: root.label("stopwatch.laps") }
+            Repeater {
+                model: root.page === "stopwatch" ? root.stopwatch.laps ?? [] : []
+                delegate: PanelListRow {
+                    id: lap
+                    required property var modelData
+                    ui: look
+                    PanelLabel { ui: look; Layout.fillWidth: true; text: lap.modelData.name }
+                    PanelLabel { ui: look; muted: true; text: lap.modelData.split }
+                    PanelLabel { ui: look; text: lap.modelData.total; font.weight: Font.DemiBold }
                 }
-                SectionTitle { glyph: "\uf028"; title: root.label("settings.section.sounds") }
+            }
+        }
+
+        PanelCard {
+            ui: look
+            visible: root.page === "timer"
+            PanelHeading { ui: look; glyph: root.pageIcons.timer; title: root.label("page.timer") }
+            ProgressRing {
+                ui: look
+                visible: root.timerActive
+                progress: 1 - (root.timer.progress ?? 0)
+                time: root.timer.remaining ?? ""
+                caption: root.label("timer.progress")
+                Accessible.name: root.label("timer.progress")
+            }
+            PanelFlow {
+                visible: !root.timerActive
+                spacing: 14
                 PanelNumber {
+                    ui: look
+                    stacked: true
+                    title: root.label("timer.hours")
+                    current: Math.floor(root.configuredDuration / 3600)
+                    maximum: 23
+                    onEdited: value => root.configuredDuration = root.configuredDuration % 3600 + value * 3600
+                }
+                PanelNumber {
+                    ui: look
+                    stacked: true
+                    title: root.label("timer.minutes")
+                    current: Math.floor(root.configuredDuration / 60) % 60
+                    maximum: 59
+                    onEdited: value => root.configuredDuration = Math.floor(root.configuredDuration / 3600) * 3600 + value * 60 + root.configuredDuration % 60
+                }
+                PanelNumber {
+                    ui: look
+                    stacked: true
+                    title: root.label("timer.seconds")
+                    current: root.configuredDuration % 60
+                    maximum: 59
+                    onEdited: value => root.configuredDuration = Math.floor(root.configuredDuration / 60) * 60 + value
+                }
+            }
+            PanelFlow {
+                visible: !root.timerActive
+                spacing: 6
+                Accessible.role: Accessible.Grouping
+                Accessible.name: root.label("timer.presets")
+                Repeater {
+                    model: root.snapshot.presets ?? []
+                    delegate: PanelButton {
+                        required property var modelData
+                        ui: look
+                        text: modelData.label
+                        onClicked: {
+                            root.configuredDuration = modelData.seconds
+                            connection.send("timer_start", root.configuredDuration)
+                        }
+                    }
+                }
+            }
+            PanelFlow {
+                spacing: 8
+                TimerToggle { primary: true }
+                TimerExtend {}
+                PanelButton { ui: look; visible: root.timerActive; glyph: "\uf0e2"; text: root.label("timer.restart"); onClicked: connection.send("timer_restart") }
+                PanelButton { ui: look; visible: root.timerActive; glyph: "\uf00d"; text: root.label("action.cancel"); onClicked: connection.send("timer_cancel") }
+            }
+        }
+
+        PanelCard {
+            ui: look
+            visible: root.page === "alarms"
+            PanelHeading {
+                ui: look
+                glyph: root.pageIcons.alarms
+                title: root.label("page.alarms")
+                AddAlarm { primary: true }
+            }
+            PanelNotice {
+                ui: look
+                warning: true
+                message: root.snapshot.missed?.length
+                    ? [root.label("alarms.missed_title"), ...root.snapshot.missed].join("\n") : ""
+                dismissLabel: root.label("action.dismiss")
+                onDismissed: connection.send("clear_missed")
+            }
+            PanelLabel { ui: look; muted: true; Layout.fillWidth: true; visible: !root.snapshot.alarms?.length; text: root.label("alarms.empty") }
+            Repeater {
+                model: root.page === "alarms" ? root.snapshot.alarms ?? [] : []
+                delegate: PanelListRow {
+                    id: alarm
+                    required property var modelData
+                    ui: look
+                    PanelLabel {
+                        ui: look
+                        muted: !alarm.modelData.enabled
+                        text: alarm.modelData.time ?? ""
+                        font.pixelSize: look.titleSize
+                        font.weight: Font.DemiBold
+                    }
+                    ColumnLayout {
+                        Layout.fillWidth: true
+                        spacing: 2
+                        PanelLabel { ui: look; Layout.fillWidth: true; text: alarm.modelData.title; font.weight: Font.DemiBold }
+                        PanelLabel {
+                            ui: look
+                            muted: true
+                            Layout.fillWidth: true
+                            text: [alarm.modelData.repeat, alarm.modelData.snoozed, alarm.modelData.next].filter(Boolean).join(" · ")
+                            font.pixelSize: look.smallSize
+                        }
+                    }
+                    PanelIconButton {
+                        ui: look
+                        glyph: root.pageIcons.alarm_editor
+                        hint: alarm.modelData.title
+                        onClicked: root.editAlarm(alarm.modelData.draft)
+                    }
+                    PanelSwitch {
+                        ui: look
+                        Accessible.name: alarm.modelData.accessibility
+                        checked: alarm.modelData.enabled
+                        onToggled: connection.send("alarm_enable", { id: alarm.modelData.draft.id, enabled: checked })
+                    }
+                }
+            }
+        }
+
+        PanelCard {
+            ui: look
+            visible: root.page === "alarm_editor"
+            PanelHeading { ui: look; glyph: root.pageIcons.alarm_editor; title: root.label("page.alarm_editor") }
+            PanelTextField {
+                id: alarmName
+                ui: look
+                text: root.draft?.label ?? ""
+                placeholderText: root.label("editor.name")
+                Accessible.name: placeholderText
+                onTextEdited: root.edit("label", text)
+            }
+            Flow {
+                Layout.fillWidth: true
+                spacing: 14
+                PanelNumber { ui: look; stacked: true; title: root.label("editor.hour"); current: root.draft?.hour ?? 0; maximum: 23; onEdited: value => root.edit("hour", value) }
+                PanelNumber { ui: look; stacked: true; title: root.label("editor.minute"); current: root.draft?.minute ?? 0; maximum: 59; onEdited: value => root.edit("minute", value) }
+                PanelNumber { ui: look; stacked: true; title: root.label("editor.snooze"); minimum: 1; maximum: root.snapshot.snooze_max ?? 60; current: root.draft?.snooze ?? 5; onEdited: value => root.edit("snooze", value) }
+            }
+            PanelLabel { ui: look; muted: true; Layout.fillWidth: true; text: root.preview }
+            PanelLabel { ui: look; text: root.label("editor.repeat"); font.weight: Font.DemiBold }
+            Flow {
+                Layout.fillWidth: true
+                spacing: 6
+                Repeater {
+                    model: root.snapshot.weekdays ?? []
+                    delegate: PanelButton {
+                        required property int index
+                        required property string modelData
+                        ui: look
+                        text: modelData
+                        selected: root.draft?.repeat?.[index] === true
+                        onClicked: {
+                            const values = root.draft.repeat.slice()
+                            values[index] = !values[index]
+                            root.edit("repeat", values)
+                        }
+                    }
+                }
+            }
+            PanelLabel { ui: look; muted: true; Layout.fillWidth: true; visible: !root.draft?.repeat?.some(day => day); text: root.label("editor.rings_once") }
+            PanelLabel { ui: look; text: root.label("editor.sound"); font.weight: Font.DemiBold }
+            SoundOptions { choice: root.draft?.sound ?? ""; onChoose: id => root.edit("sound", id) }
+            PanelButton {
+                ui: look
+                glyph: "\uf028"
+                text: root.label("editor.sound_test")
+                onClicked: connection.send("test_alarm_sound", root.draft)
+            }
+            Rectangle { Layout.fillWidth: true; implicitHeight: 1; color: look.divider }
+            RowLayout {
+                spacing: 8
+                PanelButton { ui: look; primary: true; glyph: "\uf00c"; text: root.label("editor.save"); onClicked: connection.send("alarm_save", root.draft) }
+                PanelButton { ui: look; glyph: "\uf00d"; text: root.label("action.cancel"); onClicked: root.showPage("alarms") }
+                Item { Layout.fillWidth: true }
+                PanelButton { ui: look; danger: true; visible: !!root.draft?.id; glyph: "\uf1f8"; text: root.label("editor.delete"); onClicked: connection.send("alarm_delete", root.draft.id) }
+            }
+        }
+
+        GridLayout {
+            visible: root.page === "settings"
+            Layout.fillWidth: true
+            columns: root.wideLayout ? 2 : 1
+            columnSpacing: 14
+            rowSpacing: 14
+            uniformCellWidths: true
+
+            ColumnLayout {
+                Layout.fillWidth: true
+                Layout.alignment: Qt.AlignTop
+                spacing: 14
+                PanelCard {
+                    ui: look
+                    PanelHeading { ui: look; glyph: "\uf108"; title: root.label("settings.section.display") }
+                    PanelLabel { ui: look; text: root.label("settings.hour_cycle") }
+                    Flow {
+                        Layout.fillWidth: true
+                        spacing: 6
+                        PanelButton {
+                            ui: look
+                            text: root.label("settings.hour_12")
+                            selected: root.settings.hour_cycle === "h12"
+                            onClicked: root.preference("hour_cycle", "h12")
+                        }
+                        PanelButton {
+                            ui: look
+                            text: root.label("settings.hour_24")
+                            selected: root.settings.hour_cycle === "h24"
+                            onClicked: root.preference("hour_cycle", "h24")
+                        }
+                    }
+                    PanelSwitch {
+                        ui: look
+                        text: root.label("settings.show_seconds")
+                        checked: root.settings.show_seconds === true
+                        onToggled: root.preference("show_seconds", checked)
+                    }
+                }
+                PanelCard {
+                    ui: look
+                    PanelHeading { ui: look; glyph: "\uf011"; title: root.label("settings.section.running") }
+                    PanelSwitch {
+                        ui: look
+                        text: root.label("settings.background")
+                        checked: root.settings.keep_in_background === true
+                        onToggled: root.preference("keep_in_background", checked)
+                    }
+                    PanelSwitch {
+                        ui: look
+                        text: root.label("settings.autostart")
+                        enabled: typeof root.snapshot.autostart === "boolean"
+                        checked: root.snapshot.autostart === true
+                        onToggled: root.preference("autostart", checked)
+                    }
+                    PanelLabel {
+                        ui: look
+                        muted: true
+                        Layout.fillWidth: true
+                        text: root.label(typeof root.snapshot.autostart === "boolean" ? "settings.autostart_hint" : "settings.autostart_unavailable")
+                        font.pixelSize: look.smallSize
+                    }
+                    PanelLabel { ui: look; muted: true; Layout.fillWidth: true; text: root.label("settings.reliability"); font.pixelSize: look.smallSize }
+                }
+            }
+
+            PanelCard {
+                ui: look
+                PanelHeading { ui: look; glyph: "\uf028"; title: root.label("settings.section.sounds") }
+                PanelNumber {
+                    ui: look
                     title: root.label("settings.volume")
                     minimum: 10
                     maximum: 100
                     current: root.settings.alarm_volume ?? 80
                     onEdited: value => root.preference("alarm_volume", value)
                 }
-                ClockButton { text: root.label("settings.sound_test"); onClicked: connection.send("test_sound", "chime") }
-                PanelLabel { text: root.label("settings.timer_sound") }
-                SoundOptions { selected: root.settings.timer_sound?.sound ?? ""; onSelect: choice => root.preference("timer_sound", choice) }
-                ClockButton { text: root.label("action.test_sound"); onClicked: connection.send("test_sound") }
-                PanelLabel { text: root.label("settings.ring_limit") }
+                PanelButton { ui: look; glyph: "\uf028"; text: root.label("settings.sound_test"); onClicked: connection.send("test_sound", "chime") }
+                PanelLabel { ui: look; Layout.fillWidth: true; text: root.label("settings.timer_sound") }
+                SoundOptions { choice: root.settings.timer_sound?.sound ?? ""; onChoose: id => root.preference("timer_sound", id) }
+                PanelButton { ui: look; glyph: "\uf028"; text: root.label("action.test_sound"); onClicked: connection.send("test_sound") }
+                PanelLabel { ui: look; Layout.fillWidth: true; text: root.label("settings.ring_limit") }
                 Flow {
                     Layout.fillWidth: true
-                    spacing: 4
+                    spacing: 6
                     Repeater {
                         model: root.snapshot.ring_limits ?? []
-                        delegate: ClockButton {
+                        delegate: PanelButton {
                             required property var modelData
+                            ui: look
                             text: modelData.label
-                            checked: root.settings.ring_limit_minutes === modelData.minutes
+                            selected: root.settings.ring_limit_minutes === modelData.minutes
                             onClicked: root.preference("ring_limit_minutes", modelData.minutes)
                         }
                     }
                 }
-                SectionTitle { glyph: "\uf011"; title: root.label("settings.section.running") }
-                CheckBox {
-                    text: root.label("settings.background")
-                    checked: root.settings.keep_in_background === true
-                    onToggled: root.preference("keep_in_background", checked)
-                }
-                CheckBox {
-                    text: root.label("settings.autostart")
-                    enabled: typeof root.snapshot.autostart === "boolean"
-                    checked: root.snapshot.autostart === true
-                    onToggled: root.preference("autostart", checked)
-                }
-                PanelLabel {
-                    Layout.fillWidth: true
-                    text: root.label(typeof root.snapshot.autostart === "boolean" ? "settings.autostart_hint" : "settings.autostart_unavailable")
-                }
-                PanelLabel { Layout.fillWidth: true; text: root.label("settings.reliability") }
             }
         }
     }

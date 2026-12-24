@@ -1,4 +1,4 @@
-"""Check the Calendar header and thin borders stay consistent."""
+"""Check the Calendar header, days and agenda stay consistent."""
 
 from pathlib import Path
 import unittest
@@ -13,32 +13,26 @@ class CalendarMorphingPanelTests(unittest.TestCase):
         cls.source = PANEL.read_text()
 
     def test_brand_header_has_no_calendar_glyph(self):
-        header_start = self.source.index("Layout.bottomMargin: 4")
-        header_end = self.source.index(
-            "Rectangle { Layout.fillWidth: true; implicitHeight: 1", header_start
-        )
-        header = self.source[header_start:header_end]
+        header = self.source.split("PanelHeader {", 1)[1].split("}", 1)[0]
+        self.assertIn('title: "Calendar"', header)
+        self.assertNotIn("glyph", header)
+        self.assertIn('text: "ARGVUS"', PANEL.with_name("PanelHeader.qml").read_text())
 
-        self.assertIn('text: "ARGVUS"', header)
-        self.assertIn('text: "Calendar"', header)
-        self.assertNotIn(r'"\uf073"', header)
+    def test_today_is_the_primary_action_and_days_mark_the_selection(self):
+        self.assertIn('primary: true; glyph: "\\uf05b"; text: root.label("Today")', self.source)
+        day = self.source.split("id: dayButton", 1)[1].split("contentItem:", 1)[0]
+        self.assertIn("selected: modelData.selected", day)
+        self.assertIn("highlighted: modelData.current", day)
 
-    def test_today_and_day_cells_use_thin_borders(self):
-        self.assertIn("property bool thinBorder: false", self.source)
-        self.assertIn("border.width: control.thinBorder ? 1", self.source)
-        self.assertIn('text: root.label("Today"); primary: true; thinBorder: true', self.source)
-        self.assertIn("checkable: true\n                                    thinBorder: true", self.source)
+    def test_events_and_their_add_action_share_a_card(self):
+        card = self.source.split("title: root.snapshot.agenda", 1)[1].split("PanelCard {", 1)[0]
+        self.assertIn('root.label("Events")', card)
+        self.assertIn("root.snapshot.events ?? []", card)
+        self.assertIn('root.label("AddEvent")', card)
+        self.assertIn("root.snapshot.can_add === true", card)
 
-    def test_add_event_action_is_in_the_events_card_header(self):
-        agenda_start = self.source.index("id: agendaContent")
-        list_start = self.source.index(
-            'model: root.page === "calendar" ? root.snapshot.events ?? []', agenda_start
-        )
-        header = self.source[agenda_start:list_start]
-        self.assertIn('root.label("Events")', header)
-        self.assertIn('root.label("AddEvent")', header)
-        self.assertIn("root.snapshot.can_add === true", header)
-        self.assertNotIn("Layout.alignment: Qt.AlignLeft", header)
+    def test_import_and_export_labels_are_not_repeated(self):
+        self.assertNotIn('" ICS"', self.source)
 
 
 if __name__ == "__main__":

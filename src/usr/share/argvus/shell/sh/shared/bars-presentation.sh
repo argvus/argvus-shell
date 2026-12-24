@@ -119,7 +119,7 @@ snapshot=$(jq -en \
   } |
   if $effects.high_contrast == true then
     .taskbar += {
-      background: "#000000", opacity: 1, foreground: "#ffffff", accent: "#ffdf70",
+      highContrast: true, background: "#000000", opacity: 1, foreground: "#ffffff", accent: "#ffdf70",
       groupBorder: [1, 1, 1, 1], windowForeground: "#ffffff", powerForeground: "#ffffff",
       mediaBackground: [0.13, 0.13, 0.13, 1], mediaBorder: [1, 1, 1, 1],
       utilityBackground: "#202020", systemBackground: "#202020",

@@ -1,4 +1,4 @@
-"""Keep the Clock summary cards read-only and their top navigation available."""
+"""Keep the Clock summary cards in place and their top navigation available."""
 
 import os
 from pathlib import Path
@@ -66,27 +66,19 @@ class ClockMorphingPanelTests(unittest.TestCase):
             self.assertIn('kind !== "clock" || takePanelFocus', handler)
             self.assertIn("bar.fallback()", handler)
 
-    def test_summary_cards_keep_content_without_navigation_buttons(self):
-        overview_start = self.source.index(
-            'GridLayout {\n                visible: root.page === "clock"'
-        )
-        overview_end = self.source.index(
-            '\n            ClockCard {\n                visible: root.page === "world"', overview_start
-        )
-        overview = self.source[overview_start:overview_end]
-        summary_start = overview.index("Layout.fillWidth: !root.wideLayout")
-        summaries = overview[summary_start:]
+    def test_summary_cards_control_the_timers_without_navigation_buttons(self):
+        summaries = self.source.split("id: summaries", 1)[1].split(
+            'visible: root.page === "world"', 1)[0]
 
         self.assertIn("root.snapshot.cities", summaries)
         self.assertIn("root.timer.remaining", summaries)
         self.assertIn("root.stopwatchText", summaries)
-        self.assertNotIn("ClockButton {", summaries)
+        self.assertNotIn("showPage", summaries)
+        for control in ("TimerToggle {", "TimerExtend {", "StopwatchToggle {"):
+            self.assertIn(control, summaries)
 
-        timer_card = summaries.split(
-            'ClockCard {\n                        SectionTitle { glyph: root.pageIcons.timer;', 1
-        )[1].split("\n                    ClockCard {", 1)[0]
-        self.assertIn("ProgressBar {", timer_card)
-        self.assertIn("Layout.preferredHeight: 4", timer_card)
+        timer_card = summaries.split("glyph: root.pageIcons.timer;", 1)[1].split("PanelCard {", 1)[0]
+        self.assertIn("PanelProgressBar {", timer_card)
         self.assertIn("value: 1 - (root.timer.progress ?? 0)", timer_card)
         self.assertIn('Accessible.name: root.label("timer.progress")', timer_card)
 
@@ -95,8 +87,8 @@ class ClockMorphingPanelTests(unittest.TestCase):
             'readonly property var pages: ["clock", "world", "stopwatch", "timer", "alarms", "settings"]',
             self.source,
         )
-        self.assertIn("model: root.pages", self.source)
-        self.assertIn("onClicked: root.showPage(modelData)", self.source)
+        self.assertIn("tabs: root.pages.map(", self.source)
+        self.assertIn("onPageRequested: page => root.showPage(page)", self.source)
 
 
 if __name__ == "__main__":

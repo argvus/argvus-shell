@@ -1,7 +1,5 @@
 pragma ComponentBehavior: Bound
 import QtQuick
-import "MorphingContrast.js" as Contrast
-import QtQuick.Controls
 import Quickshell.Io
 import QtQuick.Layouts
 
@@ -10,11 +8,10 @@ FocusScope {
     property var panelTheme: ({})
     property string initialPage: ""
     property bool focusOnOpen: true
-    readonly property int preferredWidth: 940
-    readonly property int preferredHeight: Math.ceil(Math.min(
-        Math.max(0, pageContent.implicitHeight) + 56,
-        Math.max(1, panelCapacity)))
     property int panelCapacity: 640
+    readonly property int preferredWidth: 940
+    readonly property int preferredHeight: Math.min(content.preferredHeight, Math.max(1, panelCapacity))
+    readonly property color morphingFill: look.panelFill
     readonly property bool wideLayout: width >= 730
     readonly property var snapshot: connection.snapshot ?? ({})
     readonly property bool auxiliaryFocus: choosingFile || (localeList.popup?.visible ?? false)
@@ -26,6 +23,7 @@ FocusScope {
     property string transfer: ""
     property bool startPending: false
     property bool choosingFile: false
+    property bool confirmingDelete: false
     readonly property bool backendReady: connection.ready
     signal closeRequested()
     signal backendFailed(bool wasReady)
@@ -37,6 +35,7 @@ FocusScope {
         switch (page) {
         case "editor": eventTitle.forceActiveFocus(); break
         case "settings": fontFamily.forceActiveFocus(); break
+        case "report": reportBack.forceActiveFocus(Qt.TabFocusReason); break
         default: {
             const index = (snapshot.days ?? []).findIndex(day => day.selected)
             const day = calendarDays.itemAt(Math.max(0, index))
@@ -47,20 +46,26 @@ FocusScope {
     }
 
     function showPage(name: string): void {
+        confirmingDelete = false
         page = name
-        const viewport = scroll.contentItem as Flickable
-        if (viewport)
-            viewport.contentY = 0
+        content.scrollToTop()
         focusContent()
     }
 
     function back(): void {
-        if (page === "editor")
+        if (confirmingDelete)
+            cancelDelete()
+        else if (page === "editor")
             connection.send("cancel")
         else if (page === "calendar")
             closeRequested()
         else
             showPage("calendar")
+    }
+
+    function cancelDelete(): void {
+        confirmingDelete = false
+        deleteEvent.forceActiveFocus(Qt.TabFocusReason)
     }
 
     function edit(field: string, value: var): void {
@@ -88,23 +93,6 @@ FocusScope {
 
     LayoutMirroring.enabled: snapshot.rtl === true
     LayoutMirroring.childrenInherit: true
-    readonly property color morphingFill: Contrast.panelFill(panelTheme)
-    readonly property bool lightTheme: Contrast.isLight(panelTheme)
-    readonly property color foreground: Contrast.readableInk(panelTheme.calendar?.foreground ?? panelTheme.foreground ?? "white", lightTheme)
-    readonly property color accent: panelTheme.calendar?.focus ?? panelTheme.accent ?? "#8eb9c4"
-    readonly property color accentInk: Contrast.readableInk(accent, lightTheme)
-    readonly property real elementRadius: Math.max(0, panelTheme.elementRadius ?? panelTheme.radius ?? 0)
-    readonly property color surface: Contrast.surfaceColor(
-        panelTheme.calendar?.surface ?? panelTheme.systemBackground ?? "#30343b", 0.30, lightTheme)
-    readonly property color subtle: Qt.alpha(foreground, 0.10)
-    readonly property color divider: Qt.alpha(foreground, 0.24)
-    readonly property color accentForeground: Contrast.accentForeground(accent)
-    palette.windowText: foreground
-    palette.text: foreground
-    palette.buttonText: foreground
-    palette.highlight: panelTheme.calendar?.focus ?? panelTheme.accent ?? "#a8c7ff"
-    palette.base: surface
-    palette.button: surface
 
     Keys.onPressed: event => {
         if (choosingFile)
@@ -128,6 +116,14 @@ FocusScope {
             return
         }
         event.accepted = true
+    }
+
+    // Calendar has its own font preference; colors and corners stay shared.
+    PanelStyle {
+        id: look
+        theme: root.panelTheme
+        fontFamily: root.snapshot.settings?.font_family || (theme.applicationFontFamily ?? theme.fontFamily ?? "sans-serif")
+        fontSize: root.snapshot.settings?.font_size ?? theme.applicationFontSize ?? theme.fontSize ?? 13
     }
 
     MorphingClient {
@@ -179,131 +175,6 @@ FocusScope {
         }
     }
 
-    component PanelLabel: Label {
-        color: root.palette.windowText
-        wrapMode: Text.Wrap
-        textFormat: Text.PlainText
-        font.family: root.snapshot.settings?.font_family ?? root.panelTheme.applicationFontFamily ?? "monospace"
-    }
-
-    component PanelButton: Button {
-        id: control
-        property string glyph: ""
-        property bool primary: false
-        property bool thinBorder: false
-        readonly property bool accentFill: enabled && (checked || down || primary)
-        readonly property color buttonInk: accentFill ? root.accentForeground : enabled
-            ? root.foreground : Qt.tint(root.foreground, Qt.alpha(root.surface, 0.35))
-        property int labelSize: root.snapshot.settings?.font_size ?? root.panelTheme.fontSize ?? 13
-        implicitWidth: Math.max(32, contentItem.implicitWidth + 14)
-        implicitHeight: Math.max(32, contentItem.implicitHeight + 12)
-        background: Rectangle {
-            radius: root.elementRadius
-            color: control.accentFill ? root.accent
-                : control.hovered || control.visualFocus ? Qt.tint(root.surface, root.subtle) : root.surface
-            border.width: control.thinBorder ? 1
-                : control.visualFocus || control.checked || control.highlighted || control.primary ? 2 : 1
-            border.color: control.enabled && (control.visualFocus || control.checked || control.highlighted || control.primary)
-                ? root.accentInk : root.divider
-        }
-        contentItem: RowLayout {
-            spacing: control.glyph !== "" && control.text !== "" ? 7 : 0
-            Text {
-                visible: control.glyph !== ""
-                text: control.glyph
-                color: control.accentFill || !control.enabled ? control.buttonInk : root.accentInk
-                font.family: "Symbols Nerd Font Mono"
-                font.pixelSize: control.labelSize
-            }
-            Text {
-                text: control.text
-                Layout.fillWidth: true
-                horizontalAlignment: control.glyph === "" ? Text.AlignHCenter : Text.AlignLeft
-                textFormat: Text.PlainText
-                color: control.buttonInk
-                font.bold: control.font.bold
-                font.family: root.snapshot.settings?.font_family ?? root.panelTheme.applicationFontFamily ?? "monospace"
-                font.pixelSize: control.labelSize
-                elide: Text.ElideRight
-            }
-        }
-    }
-
-    component PanelCheckBox: CheckBox {
-        id: control
-        contentItem: Text {
-            text: control.text
-            color: root.foreground
-            font.family: root.snapshot.settings?.font_family ?? root.panelTheme.applicationFontFamily ?? "monospace"
-            font.pixelSize: root.snapshot.settings?.font_size ?? root.panelTheme.fontSize ?? 13
-            verticalAlignment: Text.AlignVCenter
-            leftPadding: control.indicator.width + control.spacing
-        }
-        indicator: Rectangle {
-            implicitWidth: 20
-            implicitHeight: 20
-            x: control.leftPadding
-            y: control.height / 2 - height / 2
-            radius: root.elementRadius
-            color: control.checked ? root.accent : root.surface
-            border.color: control.checked || control.visualFocus ? root.accent : root.divider
-            Text {
-                anchors.centerIn: parent
-                text: control.checked ? "✓" : ""
-                color: root.accentForeground
-                font.bold: true
-            }
-        }
-    }
-
-    component SettingsCard: Rectangle {
-        default property alias fields: cardFields.data
-        Layout.fillWidth: true
-        implicitHeight: cardFields.implicitHeight + 20
-        radius: root.elementRadius
-        color: root.subtle
-        border.color: root.divider
-
-        ColumnLayout {
-            id: cardFields
-            anchors.fill: parent
-            anchors.margins: 10
-            spacing: 8
-        }
-    }
-
-    component SettingsHeading: RowLayout {
-        id: heading
-        property string glyph
-        property string title
-
-        PanelLabel {
-            text: heading.glyph
-            color: root.accentInk
-            font.family: "Symbols Nerd Font Mono"
-        }
-        PanelLabel { text: heading.title; font.bold: true; font.pixelSize: 15 }
-    }
-
-    component NumberField: ColumnLayout {
-        id: field
-        required property string title
-        required property int current
-        required property int maximum
-        property int minimum: 0
-        signal edited(int number)
-        PanelLabel { text: field.title }
-        SpinBox {
-            Accessible.name: field.title
-            from: field.minimum
-            to: field.maximum
-            value: field.current
-            editable: true
-            onValueModified: field.edited(value)
-            background: Rectangle { radius: root.elementRadius; color: root.surface; border.color: field.activeFocus ? root.accent : root.divider }
-        }
-    }
-
     component TextFieldRow: ColumnLayout {
         id: field
         required property string title
@@ -311,14 +182,14 @@ FocusScope {
         property alias input: input
         signal edited(string value)
         Layout.fillWidth: true
-        PanelLabel { text: field.title }
-        TextField {
+        spacing: 6
+        PanelLabel { ui: look; muted: true; text: field.title }
+        PanelTextField {
             id: input
+            ui: look
             Accessible.name: field.title
-            Layout.fillWidth: true
             text: field.current
             onTextEdited: field.edited(text)
-            background: Rectangle { radius: root.elementRadius; color: root.surface; border.color: input.activeFocus ? root.accent : root.divider }
         }
     }
 
@@ -328,504 +199,493 @@ FocusScope {
         required property string hours
         required property string minutes
         property bool movesStart: false
-        PanelLabel { text: pair.title }
+        spacing: 6
+
+        function change(field: string, value: int): void {
+            if (movesStart)
+                root.changeStart(field, value)
+            else
+                root.edit(field, value)
+        }
+
+        PanelLabel { ui: look; text: pair.title }
         RowLayout {
-            NumberField {
+            spacing: 14
+            PanelNumber {
+                ui: look
+                stacked: true
                 title: root.label("HourShort")
                 current: root.form[pair.hours] ?? 0
                 maximum: 23
-                onEdited: value => {
-                    if (pair.movesStart)
-                        root.changeStart(pair.hours, value)
-                    else
-                        root.edit(pair.hours, value)
-                }
+                onEdited: value => pair.change(pair.hours, value)
             }
-            NumberField {
+            PanelNumber {
+                ui: look
+                stacked: true
                 title: root.label("MinuteShort")
                 current: root.form[pair.minutes] ?? 0
                 maximum: 59
-                onEdited: value => {
-                    if (pair.movesStart)
-                        root.changeStart(pair.minutes, value)
-                    else
-                        root.edit(pair.minutes, value)
-                }
+                onEdited: value => pair.change(pair.minutes, value)
             }
         }
     }
 
-    ScrollView {
-        id: scroll
-        anchors.fill: parent
-        anchors.margins: 20
-        contentWidth: availableWidth
-        font.family: root.snapshot.settings?.font_family ?? root.panelTheme.applicationFontFamily ?? "monospace"
-        font.pixelSize: root.snapshot.settings?.font_size ?? root.panelTheme.fontSize ?? 13
-        clip: true
+    PanelPage {
+        id: content
+        ui: look
         visible: connection.ready
 
-        ColumnLayout {
-            id: pageContent
-            width: scroll.availableWidth
-            spacing: 14
-            PanelLabel { Layout.fillWidth: true; visible: connection.error !== ""; text: connection.error }
+        PanelHeader {
+            ui: look
+            title: "Calendar"
+            subtitle: root.snapshot.title ?? ""
+        }
 
-            ColumnLayout {
-                id: calendarPage
-                spacing: 8
-                visible: root.page === "calendar"
-                Layout.fillWidth: true
+        PanelNotice { ui: look; warning: true; message: connection.error }
+
+        GridLayout {
+            id: calendarColumns
+            visible: root.page === "calendar"
+            Layout.fillWidth: true
+            columns: root.wideLayout ? 2 : 1
+            columnSpacing: 14
+            rowSpacing: 14
+
+            PanelCard {
+                ui: look
+                Layout.fillHeight: true
                 RowLayout {
-                    Layout.fillWidth: true
-                    Layout.bottomMargin: 4
-                    Rectangle {
-                        radius: root.elementRadius
-                        color: root.accent
-                        implicitWidth: brandName.implicitWidth + 16
-                        implicitHeight: brandName.implicitHeight + 8
-                        Label {
-                            id: brandName
-                            anchors.centerIn: parent
-                            text: "ARGVUS"
-                            color: root.accentForeground
-                            font.bold: true
-                            font.weight: Font.DemiBold
-                        }
-                    }
-                    PanelLabel {
-                        text: "Calendar"
-                        font.pixelSize: 17
-                        font.weight: Font.DemiBold
-                    }
-                    Item { Layout.fillWidth: true }
-                    PanelLabel {
-                        Layout.fillWidth: true
-                        horizontalAlignment: Text.AlignRight
-                        wrapMode: Text.NoWrap
-                        text: (root.snapshot.title ?? "").toLocaleUpperCase()
-                        color: root.accentInk
-                        font.bold: true
-                        font.pixelSize: 17
-                        font.letterSpacing: 0.5
-                        elide: Text.ElideRight
-                        maximumLineCount: 1
-                    }
+                    Layout.alignment: Qt.AlignHCenter
+                    spacing: 6
+                    PanelIconButton { ui: look; glyph: root.snapshot.rtl ? "\uf101" : "\uf100"; hint: root.label("PreviousYear"); onClicked: connection.send("year", -1) }
+                    PanelIconButton { ui: look; glyph: root.snapshot.rtl ? "\uf105" : "\uf104"; hint: root.label("PreviousMonth"); onClicked: connection.send("month", -1) }
+                    PanelButton { ui: look; primary: true; glyph: "\uf05b"; text: root.label("Today"); onClicked: connection.send("today") }
+                    PanelIconButton { ui: look; glyph: root.snapshot.rtl ? "\uf104" : "\uf105"; hint: root.label("NextMonth"); onClicked: connection.send("month", 1) }
+                    PanelIconButton { ui: look; glyph: root.snapshot.rtl ? "\uf100" : "\uf101"; hint: root.label("NextYear"); onClicked: connection.send("year", 1) }
                 }
-                Rectangle { Layout.fillWidth: true; implicitHeight: 1; color: root.divider }
-
-                RowLayout {
-                    id: calendarColumns
-                    Layout.fillWidth: true
-                    spacing: 18
-                    ColumnLayout {
-                        Layout.fillWidth: true
-                        Layout.minimumWidth: root.wideLayout ? 380 : 0
-                        Layout.alignment: Qt.AlignTop
-                        spacing: 12
-                        RowLayout {
-                            Layout.alignment: Qt.AlignHCenter
-                            spacing: 8
-                            PanelButton { labelSize: 14; Layout.preferredWidth: 36; Layout.preferredHeight: 32; text: "«"; Accessible.name: root.label("PreviousYear"); onClicked: connection.send("year", -1) }
-                            PanelButton { labelSize: 14; Layout.preferredWidth: 36; Layout.preferredHeight: 32; text: "‹"; Accessible.name: root.label("PreviousMonth"); onClicked: connection.send("month", -1) }
-                            PanelButton { labelSize: 14; Layout.preferredHeight: 32; glyph: "\uf05b"; text: root.label("Today"); primary: true; thinBorder: true; onClicked: connection.send("today") }
-                            PanelButton { labelSize: 14; Layout.preferredWidth: 36; Layout.preferredHeight: 32; text: "›"; Accessible.name: root.label("NextMonth"); onClicked: connection.send("month", 1) }
-                            PanelButton { labelSize: 14; Layout.preferredWidth: 36; Layout.preferredHeight: 32; text: "»"; Accessible.name: root.label("NextYear"); onClicked: connection.send("year", 1) }
-                        }
-
-                        GridLayout {
-                            id: calendarGrid
-                            Accessible.role: Accessible.Table
-                            Accessible.name: root.label("Calendar")
-                            Accessible.focusable: true
-                            Layout.fillWidth: true
-                            columns: 7
-                            columnSpacing: 4
-                            uniformCellWidths: true
-                            rowSpacing: 4
-                            Repeater {
-                                model: root.snapshot.weekdays ?? []
-                                delegate: PanelLabel {
-                                    required property string modelData
-                                    Layout.fillWidth: true
-                                    horizontalAlignment: Text.AlignHCenter
-                                    text: modelData
-                                    font.bold: true
-                                    font.pixelSize: 12
-                                }
-                            }
-                            Repeater {
-                                id: calendarDays
-                                model: root.snapshot.days ?? []
-                                delegate: PanelButton {
-                                    required property var modelData
-                                    Layout.fillWidth: true
-                                    Layout.preferredHeight: root.wideLayout ? 42 : 34
-                                    Layout.minimumWidth: 12
-                                    labelSize: 13
-                                    checkable: true
-                                    thinBorder: true
-                                    leftPadding: 1
-                                    rightPadding: 1
-                                    id: dayButton
-                                    text: String(modelData.day)
-                                    contentItem: Item {
-                                        Text {
-                                            anchors.centerIn: parent
-                                            text: dayButton.text
-                                            color: dayButton.checked || dayButton.down ? root.accentForeground
-                                                : dayButton.modelData.in_month ? root.foreground : Qt.tint(root.foreground, Qt.alpha(root.surface, 0.19))
-                                            font.family: scroll.font.family
-                                            font.pixelSize: dayButton.labelSize
-                                            font.bold: dayButton.checked || dayButton.highlighted
-                                        }
-                                        Rectangle {
-                                            visible: dayButton.modelData.has_event
-                                            anchors.horizontalCenter: parent.horizontalCenter
-                                            anchors.bottom: parent.bottom
-                                            anchors.bottomMargin: -3
-                                            width: 4
-                                            height: 4
-                                            radius: Math.min(2, root.elementRadius)
-                                            color: dayButton.checked || dayButton.down ? root.accentForeground : root.accentInk
-                                        }
-                                    }
-                                    Accessible.name: modelData.label
-                                    checked: modelData.selected
-                                    highlighted: modelData.current
-                                    onClicked: connection.send("select", modelData.date)
-                                }
-                            }
-                        }
-                    }
-
-                    Rectangle {
-                        visible: root.wideLayout
-                        Layout.preferredWidth: 1
-                        Layout.fillHeight: true
-                        color: root.divider
-                    }
-
-                    ColumnLayout {
-                        Layout.alignment: Qt.AlignTop
-                        Layout.preferredWidth: 290
-                        Layout.minimumWidth: 0
-                        Layout.maximumWidth: 290
-                        spacing: 14
-                        visible: root.wideLayout
-                        Rectangle {
-                            Layout.fillWidth: true
-                            Layout.preferredHeight: Math.max(96, dateSummary.implicitHeight + 28)
-                            radius: root.elementRadius
-                            color: root.subtle
-                            border.color: root.divider
-                            RowLayout {
-                                anchors.fill: parent
-                                id: dateSummary
-                                anchors.margins: 14
-                                PanelLabel { text: "\uf073"; color: root.accentInk; font.family: "Symbols Nerd Font Mono"; font.pixelSize: 17 }
-                                Rectangle { Layout.preferredWidth: 2; Layout.fillHeight: true; color: root.accent }
-                                ColumnLayout {
-                                    Layout.fillWidth: true
-                                    PanelLabel { Layout.fillWidth: true; text: root.snapshot.agenda ?? ""; font.bold: true; font.pixelSize: 15 }
-                                    PanelLabel { Layout.fillWidth: true; text: root.snapshot.title ?? ""; opacity: 0.75; font.pixelSize: 12 }
-                                }
-                            }
-                        }
-                        Rectangle {
-                            Layout.fillWidth: true
-                            Layout.preferredHeight: Math.max(148, agendaContent.implicitHeight + 28)
-                            radius: root.elementRadius
-                            color: root.subtle
-                            border.color: root.divider
-                            ColumnLayout {
-                                anchors.fill: parent
-                                id: agendaContent
-                                spacing: 8
-                                anchors.margins: 14
-                                RowLayout {
-                                    PanelLabel { text: "\uf03a"; color: root.accentInk; font.family: "Symbols Nerd Font Mono" }
-                                    PanelLabel { text: root.label("Events"); font.bold: true; font.pixelSize: 12 }
-                                    PanelLabel { text: "(" + String(root.snapshot.event_count ?? 0) + ")"; opacity: 0.75 }
-                                    Item { Layout.fillWidth: true }
-                                    PanelButton {
-                                        visible: root.snapshot.events_enabled === true
-                                        glyph: "\uf271"
-                                        text: root.label("AddEvent")
-                                        Layout.preferredHeight: 32
-                                        labelSize: 12
-                                        enabled: root.snapshot.can_add === true
-                                        onClicked: connection.send("new")
-                                        ToolTip.visible: hovered && !enabled
-                                        ToolTip.text: root.label("PastDate")
-                                    }
-                                }
-                                Rectangle { Layout.fillWidth: true; implicitHeight: 1; color: root.divider }
-                                Repeater {
-                                    model: root.snapshot.errors ?? []
-                                    delegate: PanelLabel { required property string modelData; Layout.fillWidth: true; text: modelData }
-                                }
-                                PanelLabel {
-                                    visible: root.snapshot.events_enabled === true && !root.snapshot.events?.length && !root.snapshot.daily_error
-                                    Layout.fillWidth: true
-                                    Layout.fillHeight: true
-                                    horizontalAlignment: Text.AlignHCenter
-                                    verticalAlignment: Text.AlignVCenter
-                                    text: root.label("NoEvents")
-                                }
-                                Repeater {
-                                    model: root.page === "calendar" ? root.snapshot.events ?? [] : []
-                                    delegate: PanelButton {
-                                        required property var modelData
-                                        Layout.fillWidth: true
-                                        Layout.minimumWidth: 0
-                                        glyph: "\uf017"
-                                        text: modelData.time + "  ·  " + modelData.title
-                                        enabled: !!modelData.id
-                                        onClicked: connection.send("edit", modelData.id)
-                                    }
-                                }
-                            }
-                        }
-                        Rectangle {
-                            Layout.fillWidth: true
-                            Layout.preferredHeight: Math.max(112, statusContent.implicitHeight + 28)
-                            radius: root.elementRadius
-                            color: root.subtle
-                            border.color: root.divider
-                            ColumnLayout {
-                                anchors.fill: parent
-                                id: statusContent
-                                spacing: 8
-                                anchors.margins: 14
-                                PanelLabel { text: "\uf080  " + root.label("Status").toUpperCase(); font.family: "Symbols Nerd Font Mono"; font.bold: true; color: root.accentInk; font.letterSpacing: 1 }
-                                Rectangle { Layout.fillWidth: true; implicitHeight: 1; color: root.divider }
-                                RowLayout {
-                                    PanelLabel { text: root.label("Events") }
-                                    Item { Layout.fillWidth: true }
-                                    PanelLabel { text: String(root.snapshot.event_count ?? 0) }
-                                }
-                                Rectangle { Layout.fillWidth: true; implicitHeight: 1; color: root.divider }
-                                RowLayout {
-                                    PanelLabel { text: "Reminders" }
-                                    Item { Layout.fillWidth: true }
-                                    PanelLabel { text: String(root.snapshot.reminder_count ?? 0) }
-                                }
-                            }
-                        }
-                    }
-                }
-
-                RowLayout {
-                    visible: !root.wideLayout && root.snapshot.events_enabled === true
-                    PanelLabel { Layout.fillWidth: true; text: root.snapshot.agenda ?? ""; font.bold: true }
-                    PanelButton { glyph: "\uf271"; text: root.label("AddEvent"); enabled: root.snapshot.can_add === true; onClicked: connection.send("new") }
-                }
-                Repeater {
-                    model: !root.wideLayout ? root.snapshot.errors ?? [] : []
-                    delegate: PanelLabel { required property string modelData; Layout.fillWidth: true; text: modelData }
-                }
-                PanelLabel {
-                    visible: !root.wideLayout && root.snapshot.events_enabled === true
-                        && !root.snapshot.events?.length && !root.snapshot.daily_error
-                    text: root.label("NoEvents")
-                }
-                Repeater {
-                    model: !root.wideLayout && root.page === "calendar" ? root.snapshot.events ?? [] : []
-                    delegate: PanelButton { required property var modelData; Layout.fillWidth: true; text: modelData.time + " · " + modelData.title; enabled: !!modelData.id; onClicked: connection.send("edit", modelData.id) }
-                }
-
-                Rectangle { Layout.fillWidth: true; implicitHeight: 1; color: root.divider }
 
                 GridLayout {
+                    id: calendarGrid
+                    Accessible.role: Accessible.Table
+                    Accessible.name: root.label("Calendar")
+                    Accessible.focusable: true
                     Layout.fillWidth: true
-                    columns: root.width >= 480 ? 5 : 2
-                    columnSpacing: 6
-                    rowSpacing: 6
-                    PanelButton { labelSize: 12; Layout.fillWidth: true; Layout.preferredHeight: 34; glyph: "\uf013"; text: root.label("Settings"); onClicked: { root.preferences = Object.assign({}, root.snapshot.settings); root.showPage("settings") } }
-                    PanelButton { labelSize: 12; Layout.fillWidth: true; Layout.preferredHeight: 34; glyph: "\uf093"; text: root.label("Import") + " ICS"; onClicked: root.selectFile("import") }
-                    PanelButton { labelSize: 12; Layout.fillWidth: true; Layout.preferredHeight: 34; glyph: "\uf019"; text: root.label("Export") + " ICS"; onClicked: root.selectFile("export") }
-                    PanelButton { labelSize: 12; Layout.fillWidth: true; Layout.preferredHeight: 34; glyph: "\uf05a"; text: root.label("Status"); onClicked: connection.send("status") }
-                    PanelButton { labelSize: 12; Layout.fillWidth: true; Layout.preferredHeight: 34; glyph: "\uf021"; text: root.label("Sync"); onClicked: connection.send("sync") }
+                    Layout.fillHeight: true
+                    columns: 7
+                    columnSpacing: 4
+                    uniformCellWidths: true
+                    rowSpacing: 4
+                    Repeater {
+                        model: root.snapshot.weekdays ?? []
+                        delegate: PanelLabel {
+                            required property string modelData
+                            ui: look
+                            muted: true
+                            Layout.fillWidth: true
+                            horizontalAlignment: Text.AlignHCenter
+                            text: modelData
+                            wrapMode: Text.NoWrap
+                            elide: Text.ElideRight
+                            font.weight: Font.DemiBold
+                            font.pixelSize: look.smallSize
+                        }
+                    }
+                    Repeater {
+                        id: calendarDays
+                        model: root.snapshot.days ?? []
+                        delegate: PanelButton {
+                            id: dayButton
+                            required property var modelData
+                            // A backend from before the counter only sends has_event.
+                            readonly property int events: modelData.event_count ?? (modelData.has_event ? 1 : 0)
+                            ui: look
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
+                            Layout.preferredHeight: root.wideLayout ? 44 : 36
+                            Layout.maximumHeight: 64
+                            Layout.minimumWidth: 12
+                            leftPadding: 1
+                            rightPadding: 1
+                            text: String(modelData.day)
+                            selected: modelData.selected
+                            highlighted: modelData.current
+                            Accessible.name: modelData.label
+                            onClicked: connection.send("select", modelData.date)
+                            contentItem: Item {
+                                PanelLabel {
+                                    ui: look
+                                    anchors.centerIn: parent
+                                    anchors.verticalCenterOffset: dayButton.events > 0 ? -3 : 0
+                                    text: dayButton.text
+                                    wrapMode: Text.NoWrap
+                                    color: dayButton.highlighted ? look.accentInk : look.foreground
+                                    opacity: dayButton.modelData.in_month ? 1 : 0.62
+                                    font.weight: dayButton.selected || dayButton.highlighted ? Font.Bold : Font.Normal
+                                }
+                                Row {
+                                    anchors.horizontalCenter: parent.horizontalCenter
+                                    anchors.bottom: parent.bottom
+                                    spacing: 3
+                                    Repeater {
+                                        model: Math.min(3, dayButton.events)
+                                        delegate: Rectangle {
+                                            implicitWidth: 4
+                                            implicitHeight: 4
+                                            radius: Math.min(2, look.radius)
+                                            color: look.accentInk
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
                 }
             }
 
             ColumnLayout {
-                visible: root.page === "editor"
-                Layout.fillWidth: true
-                enabled: root.editor?.can_save === true
-                PanelLabel { text: root.label(root.editor?.editing ? "EditEvent" : "NewEvent"); font.bold: true }
-                PanelLabel { text: root.editor?.date ?? "" }
-                TextFieldRow {
-                    id: titleRow
-                    title: root.label("Title")
-                    current: root.form.title ?? ""
-                    onEdited: value => root.edit("title", value)
-                }
-                TextFieldRow { title: root.label("Location"); current: root.form.location ?? ""; onEdited: value => root.edit("location", value) }
-                TextFieldRow { title: root.label("Description"); current: root.form.description ?? ""; onEdited: value => root.edit("description", value) }
-                PanelCheckBox { text: root.label("AllDay"); checked: root.form.all_day === true; onToggled: root.edit("all_day", checked) }
-                RowLayout {
-                    TimeFields {
-                        title: root.label(root.form.all_day ? "NotifyAt" : "StartTime")
-                        hours: "start_hour"
-                        minutes: "start_minute"
-                        movesStart: true
-                        enabled: !root.startPending
+                Layout.alignment: Qt.AlignTop
+                Layout.fillWidth: !root.wideLayout
+                Layout.preferredWidth: root.wideLayout ? 310 : -1
+                Layout.maximumWidth: root.wideLayout ? 310 : Number.POSITIVE_INFINITY
+                Layout.minimumWidth: 0
+                spacing: 14
+
+                PanelCard {
+                    ui: look
+                    PanelHeading { ui: look; glyph: "\uf073"; title: root.snapshot.agenda ?? "" }
+                    PanelLabel {
+                        ui: look
+                        muted: true
+                        visible: root.snapshot.events_enabled === true
+                        Layout.fillWidth: true
+                        text: root.label("Events") + ": " + (root.snapshot.event_count ?? 0) + "  ·  "
+                            + (root.label("Reminders") || root.label("Reminder")) + ": " + (root.snapshot.reminder_count ?? 0)
                     }
-                    TimeFields { visible: !root.form.all_day; enabled: !root.startPending; title: root.label("EndTime"); hours: "end_hour"; minutes: "end_minute" }
+                    Repeater {
+                        model: root.snapshot.errors ?? []
+                        delegate: PanelLabel { required property string modelData; ui: look; Layout.fillWidth: true; color: look.dangerInk; text: modelData }
+                    }
+                    PanelLabel {
+                        ui: look
+                        visible: root.snapshot.events_enabled === true && !root.snapshot.events?.length && !root.snapshot.daily_error
+                        Layout.fillWidth: true
+                        Layout.topMargin: 8
+                        Layout.bottomMargin: 8
+                        horizontalAlignment: Text.AlignHCenter
+                        text: root.label("NoEvents")
+                    }
+                    Repeater {
+                        model: root.page === "calendar" ? root.snapshot.events ?? [] : []
+                        delegate: PanelButton {
+                            required property var modelData
+                            ui: look
+                            alignLeft: true
+                            Layout.fillWidth: true
+                            Layout.minimumWidth: 0
+                            glyph: "\uf017"
+                            text: modelData.time + "  ·  " + modelData.title
+                            enabled: !!modelData.id
+                            onClicked: connection.send("edit", modelData.id)
+                        }
+                    }
+                    PanelButton {
+                        id: addEvent
+                        ui: look
+                        visible: root.snapshot.events_enabled === true
+                        Layout.fillWidth: true
+                        glyph: "\uf271"
+                        text: root.label("AddEvent")
+                        enabled: root.snapshot.can_add === true
+                        onClicked: connection.send("new")
+                    }
+                    PanelLabel {
+                        ui: look
+                        muted: true
+                        visible: addEvent.visible && !addEvent.enabled
+                        Layout.fillWidth: true
+                        text: root.label("PastDate")
+                        font.pixelSize: look.smallSize
+                    }
                 }
-                PanelCheckBox {
-                    text: root.label("Reminder")
-                    checked: root.form.reminder_enabled === true
-                    onToggled: root.edit("reminder_enabled", checked)
+
+                PanelCard {
+                    ui: look
+                    visible: !!root.snapshot.upcoming?.length
+                    PanelHeading { ui: look; glyph: "\uf133"; title: root.label("Upcoming") }
+                    Repeater {
+                        model: root.page === "calendar" ? root.snapshot.upcoming ?? [] : []
+                        delegate: PanelButton {
+                            id: upcoming
+                            required property var modelData
+                            ui: look
+                            Layout.fillWidth: true
+                            Layout.minimumWidth: 0
+                            text: modelData.title
+                            Accessible.name: [modelData.day, modelData.time, modelData.title].join(", ")
+                            onClicked: connection.send("select", modelData.date)
+                            contentItem: ColumnLayout {
+                                spacing: 1
+                                PanelLabel {
+                                    ui: look
+                                    Layout.fillWidth: true
+                                    text: upcoming.text
+                                    wrapMode: Text.NoWrap
+                                    elide: Text.ElideRight
+                                }
+                                PanelLabel {
+                                    ui: look
+                                    muted: true
+                                    Layout.fillWidth: true
+                                    text: upcoming.modelData.day + "  ·  " + upcoming.modelData.time
+                                    wrapMode: Text.NoWrap
+                                    elide: Text.ElideRight
+                                    font.pixelSize: look.smallSize
+                                }
+                            }
+                        }
+                    }
                 }
-                TimeFields {
-                    title: root.label("Before")
-                    visible: root.form.reminder_enabled === true
-                    hours: "reminder_hours"
-                    minutes: "reminder_minutes"
+            }
+        }
+
+        GridLayout {
+            visible: root.page === "calendar"
+            Layout.fillWidth: true
+            columns: root.wideLayout ? 5 : 2
+            columnSpacing: 6
+            rowSpacing: 6
+            PanelButton {
+                ui: look
+                Layout.fillWidth: true
+                glyph: "\uf013"
+                text: root.label("Settings")
+                onClicked: {
+                    root.preferences = Object.assign({}, root.snapshot.settings)
+                    root.showPage("settings")
                 }
-                PanelCheckBox {
-                    visible: root.form.all_day === true
-                    text: root.label("Repeat")
-                    checked: root.form.repeat_all_day === true
-                    onToggled: root.edit("repeat_all_day", checked)
+            }
+            PanelButton { ui: look; Layout.fillWidth: true; glyph: "\uf093"; text: root.label("Import"); onClicked: root.selectFile("import") }
+            PanelButton { ui: look; Layout.fillWidth: true; glyph: "\uf019"; text: root.label("Export"); onClicked: root.selectFile("export") }
+            PanelButton { ui: look; Layout.fillWidth: true; glyph: "\uf05a"; text: root.label("Status"); onClicked: connection.send("status") }
+            PanelButton { ui: look; Layout.fillWidth: true; glyph: "\uf021"; text: root.label("Sync"); onClicked: connection.send("sync") }
+        }
+
+        ColumnLayout {
+            visible: root.page === "editor"
+            Layout.fillWidth: true
+            spacing: 14
+
+            GridLayout {
+                Layout.fillWidth: true
+                enabled: root.editor?.can_save === true && !root.confirmingDelete
+                columns: root.wideLayout ? 2 : 1
+                columnSpacing: 14
+                rowSpacing: 14
+                uniformCellWidths: true
+
+                PanelCard {
+                    ui: look
+                    PanelHeading { ui: look; glyph: "\uf044"; title: root.label(root.editor?.editing ? "EditEvent" : "NewEvent") }
+                    PanelLabel { ui: look; muted: true; Layout.fillWidth: true; text: root.editor?.date ?? "" }
+                    TextFieldRow {
+                        id: titleRow
+                        title: root.label("Title")
+                        current: root.form.title ?? ""
+                        onEdited: value => root.edit("title", value)
+                    }
+                    TextFieldRow { title: root.label("Location"); current: root.form.location ?? ""; onEdited: value => root.edit("location", value) }
+                    TextFieldRow { title: root.label("Description"); current: root.form.description ?? ""; onEdited: value => root.edit("description", value) }
                 }
-                TimeFields {
-                    visible: root.form.all_day === true && root.form.repeat_all_day === true
-                    title: root.label("Repeat")
-                    hours: "repeat_hours"
-                    minutes: "repeat_minutes"
+
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    Layout.alignment: Qt.AlignTop
+                    spacing: 14
+                    PanelCard {
+                        ui: look
+                        PanelSwitch { ui: look; text: root.label("AllDay"); checked: root.form.all_day === true; onToggled: root.edit("all_day", checked) }
+                        TimeFields {
+                            title: root.label(root.form.all_day ? "NotifyAt" : "StartTime")
+                            hours: "start_hour"
+                            minutes: "start_minute"
+                            movesStart: true
+                            enabled: !root.startPending
+                        }
+                        TimeFields { visible: !root.form.all_day; enabled: !root.startPending; title: root.label("EndTime"); hours: "end_hour"; minutes: "end_minute" }
+                    }
+                    PanelCard {
+                        ui: look
+                        PanelSwitch {
+                            ui: look
+                            text: root.label("Reminder")
+                            checked: root.form.reminder_enabled === true
+                            onToggled: root.edit("reminder_enabled", checked)
+                        }
+                        TimeFields {
+                            title: root.label("Before")
+                            visible: root.form.reminder_enabled === true
+                            hours: "reminder_hours"
+                            minutes: "reminder_minutes"
+                        }
+                        PanelSwitch {
+                            ui: look
+                            visible: root.form.all_day === true
+                            text: root.label("Repeat")
+                            checked: root.form.repeat_all_day === true
+                            onToggled: root.edit("repeat_all_day", checked)
+                        }
+                        TimeFields {
+                            visible: root.form.all_day === true && root.form.repeat_all_day === true
+                            title: root.label("Repeat")
+                            hours: "repeat_hours"
+                            minutes: "repeat_minutes"
+                        }
+                    }
                 }
             }
 
+            PanelLabel { ui: look; Layout.fillWidth: true; visible: root.editor?.can_save === false; color: look.dangerInk; text: root.label("PastDate") }
+
             RowLayout {
-                visible: root.page === "editor"
-                PanelButton { text: root.label("Cancel"); onClicked: connection.send("cancel") }
+                visible: !root.confirmingDelete
+                spacing: 8
                 PanelButton {
+                    ui: look
+                    primary: true
+                    glyph: "\uf00c"
                     text: root.label("Save")
                     enabled: root.editor?.can_save === true && !root.startPending
                     onClicked: connection.send("save", root.form)
                 }
+                PanelButton { ui: look; glyph: "\uf00d"; text: root.label("Cancel"); onClicked: connection.send("cancel") }
+                Item { Layout.fillWidth: true }
                 PanelButton {
+                    id: deleteEvent
+                    ui: look
+                    danger: true
                     visible: root.editor?.editing === true
+                    glyph: "\uf1f8"
                     text: root.label("Delete")
                     enabled: root.editor?.can_save === true
-                    onClicked: connection.send("delete")
+                    onClicked: {
+                        root.confirmingDelete = true
+                        deleteConfirmation.focusCancel()
+                    }
                 }
-                PanelLabel { visible: root.editor?.can_save === false; text: root.label("PastDate") }
             }
+            PanelConfirm {
+                id: deleteConfirmation
+                ui: look
+                visible: root.confirmingDelete
+                question: root.label("DeleteConfirm") || root.label("Delete")
+                detail: root.form.title ?? ""
+                cancelLabel: root.label("Cancel")
+                confirmLabel: root.label("Delete")
+                onCanceled: root.cancelDelete()
+                onConfirmed: connection.send("delete")
+            }
+        }
 
-            ColumnLayout {
-                visible: root.page === "settings"
+        ColumnLayout {
+            visible: root.page === "settings"
+            Layout.fillWidth: true
+            spacing: 14
+            GridLayout {
+                Layout.fillWidth: true
+                columns: root.wideLayout ? 2 : 1
+                columnSpacing: 14
+                rowSpacing: 14
+                uniformCellWidths: true
+
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    Layout.alignment: Qt.AlignTop
+                    spacing: 14
+                    PanelCard {
+                        ui: look
+                        PanelHeading { ui: look; glyph: "\uf013"; title: root.label("Settings") }
+                        TextFieldRow {
+                            id: fontRow
+                            title: root.label("FontFamily")
+                            current: root.preferences.font_family ?? ""
+                            onEdited: value => root.preference("font_family", value)
+                        }
+                        PanelNumber { ui: look; title: root.label("FontSize"); current: root.preferences.font_size ?? 13; minimum: 8; maximum: 32; onEdited: value => root.preference("font_size", value) }
+                        PanelLabel { ui: look; muted: true; text: root.label("Language") }
+                        PanelComboBox {
+                            id: localeList
+                            ui: look
+                            viewport: content
+                            Accessible.name: root.label("Language")
+                            readonly property var tags: ["auto", ...(root.snapshot.locales ?? []).map(locale => locale.tag)]
+                            model: [root.label("Automatic"), ...(root.snapshot.locales ?? []).map(locale => locale.name)]
+                            currentIndex: Math.max(0, tags.indexOf(root.preferences.language))
+                            onActivated: index => root.preference("language", tags[index])
+                        }
+                        PanelLabel { ui: look; muted: true; text: root.label("WeekStart") }
+                        RowLayout {
+                            spacing: 6
+                            PanelButton {
+                                ui: look
+                                Layout.fillWidth: true
+                                text: root.snapshot.monday ?? ""
+                                selected: root.preferences.week_start !== "sunday"
+                                onClicked: root.preference("week_start", "monday")
+                            }
+                            PanelButton {
+                                ui: look
+                                Layout.fillWidth: true
+                                text: root.snapshot.sunday ?? ""
+                                selected: root.preferences.week_start === "sunday"
+                                onClicked: root.preference("week_start", "sunday")
+                            }
+                        }
+                    }
+                }
+
+                ColumnLayout {
+                    Layout.fillWidth: true
+                    Layout.alignment: Qt.AlignTop
+                    spacing: 14
+                    PanelCard {
+                        ui: look
+                        PanelHeading { ui: look; glyph: "\uf073"; title: root.label("Events") }
+                        PanelSwitch { ui: look; text: root.label("Events"); checked: root.preferences.show_events === true; onToggled: root.preference("show_events", checked) }
+                        PanelNumber { ui: look; title: root.label("DefaultDuration"); current: root.preferences.default_event_duration_minutes ?? 0; maximum: 1440; onEdited: value => root.preference("default_event_duration_minutes", value) }
+                        PanelNumber { ui: look; title: root.label("DefaultReminder"); current: root.preferences.default_reminder_minutes ?? 0; maximum: 1440; onEdited: value => root.preference("default_reminder_minutes", value) }
+                        PanelNumber { ui: look; title: root.label("SyncEvery"); current: root.preferences.sync_interval_minutes ?? 1; minimum: 1; maximum: 1440; onEdited: value => root.preference("sync_interval_minutes", value) }
+                    }
+                    PanelCard {
+                        ui: look
+                        PanelHeading { ui: look; glyph: "\uf044"; title: root.label("Editor") }
+                        TextFieldRow { title: root.label("Command"); current: root.preferences.editor_command ?? ""; onEdited: value => root.preference("editor_command", value) }
+                        TextFieldRow { title: root.label("Args"); current: root.preferences.editor_args ?? ""; onEdited: value => root.preference("editor_args", value) }
+                        PanelHeading { ui: look; glyph: "\uf120"; title: root.label("Terminal") }
+                        TextFieldRow { title: root.label("Command"); current: root.preferences.terminal_command ?? ""; onEdited: value => root.preference("terminal_command", value) }
+                        TextFieldRow { title: root.label("Args"); current: root.preferences.terminal_args ?? ""; onEdited: value => root.preference("terminal_args", value) }
+                    }
+                }
+            }
+            Flow {
                 Layout.fillWidth: true
                 spacing: 8
-                SettingsHeading { glyph: "\uf013"; title: root.label("Settings") }
-                SettingsCard {
-                    TextFieldRow {
-                        id: fontRow
-                        title: root.label("FontFamily")
-                        current: root.preferences.font_family ?? ""
-                        onEdited: value => root.preference("font_family", value)
-                    }
-                    NumberField { title: root.label("FontSize"); current: root.preferences.font_size ?? 13; minimum: 8; maximum: 32; onEdited: value => root.preference("font_size", value) }
-
-                    PanelLabel { text: root.label("Language") }
-                    ComboBox {
-                        id: localeList
-                        Layout.fillWidth: true
-                        Accessible.name: root.label("Language")
-                        popup.popupType: Popup.Item
-                        popup.height: Math.min(count * 34 + popup.topPadding + popup.bottomPadding, scroll.availableHeight / 2)
-                        popup.y: {
-                            const bottom = localeList.mapToItem(scroll, 0, localeList.height).y
-                            return bottom + popup.height + 4 <= scroll.height
-                                ? localeList.height + 4 : -popup.height - 4
-                        }
-                        readonly property var tags: ["auto", ...(root.snapshot.locales ?? []).map(locale => locale.tag)]
-                        model: [root.label("Automatic"), ...(root.snapshot.locales ?? []).map(locale => locale.name)]
-                        currentIndex: Math.max(0, tags.indexOf(root.preferences.language))
-                        implicitHeight: 34
-                        onActivated: index => root.preference("language", tags[index])
-                        background: Rectangle { radius: root.elementRadius; color: root.surface; border.color: localeList.visualFocus ? root.accent : root.divider }
-                        contentItem: Text {
-                            leftPadding: 10
-                            rightPadding: localeList.indicator.width + localeList.spacing
-                            text: localeList.displayText
-                            color: root.foreground
-                            font.family: root.snapshot.settings?.font_family ?? root.panelTheme.applicationFontFamily ?? "monospace"
-                            font.pixelSize: root.snapshot.settings?.font_size ?? root.panelTheme.fontSize ?? 13
-                            verticalAlignment: Text.AlignVCenter
-                            elide: Text.ElideRight
-                        }
-                        popup.background: Rectangle { color: root.surface; border.color: root.divider; radius: root.elementRadius }
-                        delegate: ItemDelegate {
-                            id: localeOption
-                            implicitHeight: 34
-                            required property string modelData
-                            width: localeList.width
-                            contentItem: Text {
-                                text: localeOption.modelData
-                                color: root.foreground
-                                font.family: root.snapshot.settings?.font_family ?? root.panelTheme.applicationFontFamily ?? "monospace"
-                                font.pixelSize: root.snapshot.settings?.font_size ?? root.panelTheme.fontSize ?? 13
-                                verticalAlignment: Text.AlignVCenter
-                            }
-                            background: Rectangle {
-                                radius: root.elementRadius
-                                color: localeOption.highlighted ? Qt.tint(root.surface, root.subtle) : root.surface
-                                border.color: localeOption.highlighted ? root.accent : "transparent"
-                            }
-                        }
-                    }
-
-                    PanelLabel { text: root.label("WeekStart") }
-                    RowLayout {
-                        PanelButton {
-                            Layout.fillWidth: true
-                            text: root.snapshot.monday ?? ""
-                            checked: root.preferences.week_start !== "sunday"
-                            onClicked: root.preference("week_start", "monday")
-                        }
-                        PanelButton {
-                            Layout.fillWidth: true
-                            text: root.snapshot.sunday ?? ""
-                            checked: root.preferences.week_start === "sunday"
-                            onClicked: root.preference("week_start", "sunday")
-                        }
-                    }
-
-                }
-                SettingsCard {
-                    SettingsHeading { glyph: "\uf073"; title: root.label("Events") }
-                    PanelCheckBox { text: root.label("Events"); checked: root.preferences.show_events === true; onToggled: root.preference("show_events", checked) }
-                    NumberField { title: root.label("DefaultDuration"); current: root.preferences.default_event_duration_minutes ?? 0; maximum: 1440; onEdited: value => root.preference("default_event_duration_minutes", value) }
-                    NumberField { title: root.label("DefaultReminder"); current: root.preferences.default_reminder_minutes ?? 0; maximum: 1440; onEdited: value => root.preference("default_reminder_minutes", value) }
-                    NumberField { title: root.label("SyncEvery"); current: root.preferences.sync_interval_minutes ?? 1; minimum: 1; maximum: 1440; onEdited: value => root.preference("sync_interval_minutes", value) }
-                }
-                SettingsCard {
-                    SettingsHeading { glyph: "\uf044"; title: root.label("Editor") }
-                    TextFieldRow { title: root.label("Command"); current: root.preferences.editor_command ?? ""; onEdited: value => root.preference("editor_command", value) }
-                    TextFieldRow { title: root.label("Args"); current: root.preferences.editor_args ?? ""; onEdited: value => root.preference("editor_args", value) }
-                    SettingsHeading { glyph: "\uf120"; title: root.label("Terminal") }
-                    TextFieldRow { title: root.label("Command"); current: root.preferences.terminal_command ?? ""; onEdited: value => root.preference("terminal_command", value) }
-                    TextFieldRow { title: root.label("Args"); current: root.preferences.terminal_args ?? ""; onEdited: value => root.preference("terminal_args", value) }
-                }
-                Flow {
-                    Layout.fillWidth: true
-                    spacing: 6
-                    PanelButton { glyph: "\uf00d"; text: root.label("Cancel"); onClicked: root.showPage("calendar") }
-                    PanelButton { primary: true; glyph: "\uf00c"; text: root.label("Save"); onClicked: connection.send("settings", root.preferences) }
-                    PanelButton { glyph: "\uf044"; text: root.label("EditConfigFile"); onClicked: connection.send("open_config") }
-                }
+                PanelButton { ui: look; primary: true; glyph: "\uf00c"; text: root.label("Save"); onClicked: connection.send("settings", root.preferences) }
+                PanelButton { ui: look; glyph: "\uf00d"; text: root.label("Cancel"); onClicked: root.showPage("calendar") }
+                PanelButton { ui: look; glyph: "\uf044"; text: root.label("EditConfigFile"); onClicked: connection.send("open_config") }
             }
+        }
 
-            ColumnLayout {
-                visible: root.page === "report"
-                Layout.fillWidth: true
-                PanelLabel { Layout.fillWidth: true; text: root.report }
-                PanelButton { text: root.label("Back"); onClicked: root.showPage("calendar") }
+        PanelCard {
+            ui: look
+            visible: root.page === "report"
+            PanelHeading { ui: look; glyph: "\uf05a"; title: root.label("Status") }
+            PanelLabel { ui: look; Layout.fillWidth: true; text: root.report }
+            PanelButton {
+                id: reportBack
+                ui: look
+                glyph: root.snapshot.rtl ? "\uf061" : "\uf060"
+                text: root.label("Back")
+                onClicked: root.showPage("calendar")
             }
         }
     }

@@ -14,6 +14,12 @@ function luminance(color) {
         + 0.0722 * linearChannel(color.b)
 }
 
+// WCAG contrast ratio of two opaque colors.
+function contrast(first, second) {
+    const [low, high] = [luminance(first), luminance(second)].sort((a, b) => a - b)
+    return (high + 0.05) / (low + 0.05)
+}
+
 function isLight(theme) {
     return luminance(Qt.alpha(theme.background ?? "#252830", 1)) >= LIGHT_BACKGROUND
 }

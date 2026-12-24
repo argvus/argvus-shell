@@ -444,7 +444,7 @@ Item {
                     content.initialPage = Qt.binding(() => root.initialPage)
                     if (root.panelKind === "projects")
                         content.entries = Qt.binding(() => root.projectEntries)
-                    if (["clock", "taskbar-calendar", "projects"].includes(root.panelKind))
+                    if (["focus", "clock", "taskbar-calendar", "projects"].includes(root.panelKind))
                         content.panelCapacity = Qt.binding(() => root.capacity - 10)
                     if (["focus", "clock", "taskbar-calendar", "projects"].includes(root.panelKind))
                         content.focusOnOpen = Qt.binding(() => root.takePanelFocus)
