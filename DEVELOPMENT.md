@@ -32,6 +32,24 @@ the shell; it does not resolve a second checkout or an installed Control Panel
 package. Clock, Focus, Calendar, and other application backends remain owned
 by their existing applications.
 
+## Time panel components
+
+The Focus, Clock and Calendar panels (`qml/morphing/*MorphingPanel.qml`) are
+built from shared components in `qml/morphing/`:
+
+- `PanelStyle.qml` is the only holder of colours, radii and fonts. Each panel
+  creates `PanelStyle { id: look }` and passes `ui: look` to the shared
+  components.
+- The shared components include `PanelButton`, `PanelIconButton`, `PanelCard`,
+  `PanelHeader`, `PanelSpinBox`, `PanelSwitch`, `PanelTextField`,
+  `PanelComboBox`, `PanelConfirm`, `ProgressRing` and `WeekChart`. Panels use
+  them instead of the plain Qt controls.
+- Every button keeps a 1 px border (`PanelButton.qml`).
+- New backend fields must be optional, for example
+  `visible: !!root.snapshot.extend`. ARGVUS Shell and the time application
+  packages can be updated at different times.
+- `tests/test_time_panels.py` checks these rules.
+
 ## Development environment
 
 Use the versions recorded by `.ai/skills/argvus-requirements` in the workflow
