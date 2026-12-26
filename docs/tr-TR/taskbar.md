@@ -79,7 +79,7 @@ Görev çubuğu ağ göstergesi, `argvus networkctl taskbar --follow` kullanarak
 
 Bildirim göstergesi, Dunst’un Rahatsız Etmeyin modunu `argvus notifications taskbar --follow` ile izler. Olay tabanlı izleme kullanılamadığında görev çubuğu mevcut durum komutunu iki saniyede bir çalıştırır.
 
-Kayıt göstergesi durum bilgisini `argvus hypr-screenshot status --taskbar --follow` komutundan alır. Olay izleme kullanılamadığında görev çubuğu mevcut durum komutunu saniyede bir çalıştırır.
+Kayıt göstergesi durum bilgisini `argvus capture video status --taskbar --follow` komutundan alır; her değişiklik için bir JSON satırı gelir. Olay izleme kullanılamadığında görev çubuğu `argvus capture video status` komutunu saniyede bir çalıştırır. İpucu, mikrofonun kaydedildiğini de gösterir. Bkz. [ARGVUS Capture](/docs/components/argvus-capture/).
 
 `argvus config`: `/layout/taskbar`, `/taskbar`, `/fonts/targets/taskbar`.
 

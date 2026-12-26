@@ -81,7 +81,7 @@ Indikator jaringan di taskbar mengikuti peristiwa NetworkManager menggunakan `ar
 
 Indikator notifikasi memantau mode Jangan Ganggu Dunst dengan `argvus notifications taskbar --follow`. Jika pemantauan berbasis peristiwa tidak tersedia, bilah tugas menjalankan perintah status yang ada setiap dua detik.
 
-Indikator perekaman menerima status dari `argvus hypr-screenshot status --taskbar --follow`. Jika pemantauan peristiwa tidak tersedia, bilah tugas menjalankan perintah status yang ada setiap detik.
+Indikator perekaman menerima status dari `argvus capture video status --taskbar --follow`, satu baris JSON untuk setiap perubahan. Jika pemantauan peristiwa tidak tersedia, bilah tugas menjalankan `argvus capture video status` setiap detik. Tooltip-nya juga menampilkan saat mikrofon sedang direkam. Lihat [ARGVUS Capture](/docs/components/argvus-capture/).
 
 `argvus config`: `/layout/taskbar`, `/taskbar`, `/fonts/targets/taskbar`.
 

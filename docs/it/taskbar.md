@@ -96,7 +96,7 @@ Un clic sinistro su un’icona nell’area di notifica attiva l’applicazione e
 
 L’indicatore delle notifiche segue la modalità Non disturbare di Dunst con `argvus notifications taskbar --follow`. Se il monitoraggio tramite eventi non è disponibile, la barra delle applicazioni usa il comando di stato esistente ogni due secondi.
 
-L’indicatore di registrazione riceve lo stato da `argvus hypr-screenshot status --taskbar --follow`. Se il monitoraggio degli eventi non è disponibile, la barra delle applicazioni esegue il comando di stato esistente ogni secondo.
+L’indicatore di registrazione riceve lo stato da `argvus capture video status --taskbar --follow`, una riga JSON per ogni cambiamento. Se il monitoraggio degli eventi non è disponibile, la barra delle applicazioni esegue `argvus capture video status` ogni secondo. Il suo suggerimento indica anche quando il microfono viene registrato. Vedi [ARGVUS Capture](/docs/components/argvus-capture/).
 
 Il pulsante Control Panel della barra, la scorciatoia e il comando IPC aprono il pannello Morphing interattivo nel processo della barra; Esc o un clic esterno lo chiude.
 

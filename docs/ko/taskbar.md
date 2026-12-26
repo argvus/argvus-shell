@@ -94,7 +94,7 @@ Control Center의 패키지 작업(공식 저장소 및 AUR 업그레이드 포�
 
 알림 표시기는 `argvus notifications taskbar --follow`로 Dunst의 방해 금지 모드를 확인합니다. 이벤트 기반 모니터링을 사용할 수 없으면 작업 표시줄은 2초마다 기존 상태 명령을 실행합니다.
 
-녹화 표시기는 `argvus hypr-screenshot status --taskbar --follow`에서 상태를 받습니다. 이벤트 감시를 사용할 수 없으면 작업 표시줄이 기존 상태 명령을 매초 실행합니다.
+녹화 표시기는 `argvus capture video status --taskbar --follow`에서 상태를 받으며, 변경될 때마다 JSON 한 줄을 받습니다. 이벤트 감시를 사용할 수 없으면 작업 표시줄이 `argvus capture video status`를 매초 실행합니다. 툴팁에는 마이크를 녹음하는 중인지도 표시됩니다. 자세한 내용은 [ARGVUS Capture](/docs/components/argvus-capture/)를 참고하세요.
 
 The taskbar Control Panel button, the shortcut, and the IPC command open the interactive Morphing panel inside the taskbar process; Esc or clicking outside closes it.
 

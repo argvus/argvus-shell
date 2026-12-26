@@ -94,7 +94,7 @@ Control Center でのパッケージ操作（公式リポジトリと AUR の更
 
 通知インジケーターは `argvus notifications taskbar --follow` で Dunst の「通知を停止」モードを監視します。イベントによる監視が利用できない場合、タスクバーは既存の状態確認コマンドを 2 秒ごとに実行します。
 
-録画インジケーターは `argvus hypr-screenshot status --taskbar --follow` から状態を受け取ります。イベント監視が利用できない場合、タスクバーは既存の状態取得コマンドを毎秒実行します。
+録画インジケーターは `argvus capture video status --taskbar --follow` から状態を受け取ります（変更ごとに JSON を 1 行出力）。イベント監視が利用できない場合、タスクバーは `argvus capture video status` を毎秒実行します。ツールチップには、マイクを録音しているかどうかも表示されます。詳しくは [ARGVUS Capture](/docs/components/argvus-capture/) を参照してください。
 
 The taskbar Control Panel button, the shortcut, and the IPC command open the interactive Morphing panel inside the taskbar process; Esc or clicking outside closes it.
 

@@ -79,7 +79,7 @@ Open project workspaces appear in the workspace row. The active project shows it
 
 বিজ্ঞপ্তির সূচকটি `argvus notifications taskbar --follow` দিয়ে Dunst-এর বিরক্ত করবেন না মোড অনুসরণ করে। ইভেন্ট পর্যবেক্ষণ সম্ভব না হলে টাস্কবার প্রতি দুই সেকেন্ডে বিদ্যমান স্থিতি কমান্ড চালায়।
 
-রেকর্ডিং সূচক `argvus hypr-screenshot status --taskbar --follow` থেকে অবস্থা পায়। ইভেন্ট পর্যবেক্ষণ সম্ভব না হলে টাস্কবার প্রতি সেকেন্ডে বিদ্যমান স্ট্যাটাস কমান্ড চালায়।
+রেকর্ডিং সূচক `argvus capture video status --taskbar --follow` থেকে অবস্থা পায়, প্রতিটি পরিবর্তনে একটি JSON লাইন। ইভেন্ট পর্যবেক্ষণ সম্ভব না হলে টাস্কবার প্রতি সেকেন্ডে `argvus capture video status` চালায়। এর টুলটিপ আরও বলে যে মাইক্রোফোন কখন রেকর্ড হচ্ছে। দেখুন [ARGVUS Capture](/docs/components/argvus-capture/)।
 
 `argvus config`: `/layout/taskbar`, `/taskbar`, `/fonts/targets/taskbar`.
 

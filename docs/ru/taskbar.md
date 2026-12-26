@@ -94,7 +94,7 @@ Open project workspaces appear in the workspace row. The active project shows it
 
 Индикатор уведомлений отслеживает режим «Не беспокоить» в Dunst через `argvus notifications taskbar --follow`. Если отслеживание событий недоступно, панель задач каждые две секунды запускает прежнюю команду проверки состояния.
 
-Индикатор записи получает состояние через `argvus hypr-screenshot status --taskbar --follow`. Если отслеживание событий недоступно, панель задач запускает прежнюю команду проверки состояния раз в секунду.
+Индикатор записи получает состояние через `argvus capture video status --taskbar --follow`, одна строка JSON при каждом изменении. Если отслеживание событий недоступно, панель задач запускает `argvus capture video status` раз в секунду. Подсказка также сообщает, когда записывается микрофон. См. [ARGVUS Capture](/docs/components/argvus-capture/).
 
 The taskbar Control Panel button, the shortcut, and the IPC command open the interactive Morphing panel inside the taskbar process; Esc or clicking outside closes it.
 

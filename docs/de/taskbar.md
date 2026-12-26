@@ -96,7 +96,7 @@ Ein Linksklick auf ein Taskleistensymbol aktiviert die Anwendung und fokussiert 
 
 Die Benachrichtigungsanzeige verfolgt den Nicht-stören-Modus von Dunst mit `argvus notifications taskbar --follow`. Ist die ereignisbasierte Überwachung nicht verfügbar, fragt die Taskleiste den Status alle zwei Sekunden mit dem bisherigen Befehl ab.
 
-Die Aufnahmeanzeige erhält ihren Status über `argvus hypr-screenshot status --taskbar --follow`. Ist die Ereignisüberwachung nicht verfügbar, führt die Taskleiste den bisherigen Statusbefehl jede Sekunde aus.
+Die Aufnahmeanzeige erhält ihren Status über `argvus capture video status --taskbar --follow`, eine JSON-Zeile bei jeder Änderung. Ist die Ereignisüberwachung nicht verfügbar, führt die Taskleiste `argvus capture video status` jede Sekunde aus. Ihr Tooltip zeigt außerdem an, wenn das Mikrofon aufgenommen wird. Siehe [ARGVUS Capture](/docs/components/argvus-capture/).
 
 Die Control-Panel-Schaltfläche der Taskbar, die Tastenkombination und der IPC-Befehl öffnen das interaktive Morphing-Panel im Taskbar-Prozess; Esc oder ein Klick außerhalb schließt es.
 

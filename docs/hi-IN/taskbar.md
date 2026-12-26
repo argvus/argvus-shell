@@ -79,7 +79,7 @@ Open project workspaces appear in the workspace row. The active project shows it
 
 सूचना संकेतक `argvus notifications taskbar --follow` से Dunst के परेशान न करें मोड पर नज़र रखता है। इवेंट-आधारित निगरानी उपलब्ध न होने पर टास्कबार हर दो सेकंड में मौजूदा स्थिति कमांड चलाता है।
 
-रिकॉर्डिंग संकेतक को स्थिति `argvus hypr-screenshot status --taskbar --follow` से मिलती है। इवेंट निगरानी उपलब्ध न होने पर टास्कबार हर सेकंड मौजूदा स्थिति कमांड चलाता है।
+रिकॉर्डिंग संकेतक को स्थिति `argvus capture video status --taskbar --follow` से मिलती है, हर बदलाव पर एक JSON पंक्ति। इवेंट निगरानी उपलब्ध न होने पर टास्कबार हर सेकंड `argvus capture video status` चलाता है। उसका टूलटिप यह भी बताता है कि माइक्रोफ़ोन कब रिकॉर्ड हो रहा है। देखें [ARGVUS Capture](/docs/components/argvus-capture/)।
 
 `argvus config`: `/layout/taskbar`, `/taskbar`, `/fonts/targets/taskbar`.
 
