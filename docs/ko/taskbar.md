@@ -119,3 +119,11 @@ Control Center → 모양 → 작업 표시줄 → 아이콘 → 선택적 모�
 `argvus-assistive-tools` · 화면 읽기 프로그램 (Orca) · 음성 인식 (Whisper)
 
 `Tab`과 `Shift+Tab`으로 컨트롤 사이를 이동하고 `Esc`로 패널을 닫습니다.
+
+## ARGVUS Wellness
+
+유틸리티 · `argvus wellness` · 오른쪽 클릭: `argvus wellness pause --toggle`
+
+Control Center → 모양 → 작업 표시줄 → 아이콘 → 선택적 모듈 → ARGVUS Wellness · `/taskbar/icons/wellness_enabled` = `false`
+
+이 아이콘은 기본적으로 꺼져 있으며, 선택 패키지 `argvus-wellness`가 설치된 경우에만 표시됩니다. 색은 알림 상태를 따릅니다. 알림이 실행 중이면 일반 색, 화면에 알림이 떠 있으면 강조 색, 일시 중지 중이면 일시 중지 색, 서비스가 중지되어 있으면 흐린 색으로 표시됩니다. 툴팁에는 다음 알림과 시간, 화면의 알림(또는 일시 중지나 중지 상태), 오늘의 물 섭취량이 나타납니다. 왼쪽 클릭은 ARGVUS Wellness를 엽니다. 오른쪽 클릭은 알림을 일시 중지하거나 다시 시작하며, 서비스가 중지되어 있으면 서비스를 시작합니다. 작업 표시줄은 `argvus wellness status --taskbar --follow`로 상태를 읽으며, 상태를 읽는다고 서비스가 시작되지는 않습니다.

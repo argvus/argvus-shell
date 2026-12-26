@@ -124,3 +124,11 @@ Control Center → Appearance → Taskbar → Icons → Optional modules → Pas
 `argvus-assistive-tools` · قارئ الشاشة (Orca) · التعرّف على الكلام (Whisper)
 
 استخدم `Tab` و`Shift+Tab` للتنقل بين عناصر التحكم، و`Esc` لإغلاق اللوحة.
+
+## ARGVUS Wellness
+
+Utilities · `argvus wellness` · Right-click: `argvus wellness pause --toggle`
+
+Control Center → Appearance → Taskbar → Icons → Optional modules → ARGVUS Wellness · `/taskbar/icons/wellness_enabled` = `false`
+
+الأيقونة معطّلة افتراضياً، وتظهر فقط عند تثبيت الحزمة الاختيارية `argvus-wellness`. يتبع لونها حالة التذكيرات: اللون العادي أثناء عملها، ولون التمييز أثناء ظهور تذكير على الشاشة، ولون الإيقاف المؤقت عند الإيقاف المؤقت، ولون باهت عندما تكون الخدمة متوقفة. تعرض التلميحة التذكير التالي وموعده، والتذكير الظاهر على الشاشة (أو أنها موقوفة مؤقتاً أو متوقفة)، وكمية الماء لليوم. النقر الأيسر يفتح ARGVUS Wellness. النقر الأيمن يوقف التذكيرات مؤقتاً أو يستأنفها، ويبدأ الخدمة إذا كانت متوقفة. يقرأ شريط المهام الحالة بالأمر `argvus wellness status --taskbar --follow`، ولا تبدأ قراءة الحالة الخدمة أبداً.

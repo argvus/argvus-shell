@@ -119,3 +119,11 @@ Control Center → 外観 → タスクバー → アイコン → オプショ�
 `argvus-assistive-tools` · スクリーンリーダー (Orca) · 音声認識 (Whisper)
 
 `Tab` と `Shift+Tab` で操作項目を移動し、`Esc` でパネルを閉じます。
+
+## ARGVUS Wellness
+
+ユーティリティ · `argvus wellness` · 右クリック: `argvus wellness pause --toggle`
+
+Control Center → 外観 → タスクバー → アイコン → オプションモジュール → ARGVUS Wellness · `/taskbar/icons/wellness_enabled` = `false`
+
+このアイコンは既定では無効で、オプションパッケージ `argvus-wellness` がインストールされている場合のみ表示されます。色はリマインダーの状態に従います。実行中は通常の色、画面にリマインダーが出ている間はアクセントカラー、一時停止中は一時停止の色、サービス停止中は控えめな色になります。ツールチップには次のリマインダーとその時刻、画面上のリマインダー（または一時停止・停止の状態）、今日の水分量が表示されます。左クリックで ARGVUS Wellness を開きます。右クリックでリマインダーを一時停止または再開し、サービスが停止中なら開始します。タスクバーは `argvus wellness status --taskbar --follow` で状態を読み取り、読み取るだけではサービスを開始しません。

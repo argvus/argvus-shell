@@ -124,3 +124,11 @@ Workspace application icons use the registered desktop icon when the window matc
 `argvus-assistive-tools` · Screen reader (by Orca) · Speech recognition (by Whisper)
 
 Use `Tab` and `Shift+Tab` to move between controls and `Esc` to close the panel.
+
+## ARGVUS Wellness
+
+Utilities · `argvus wellness` · Right-click: `argvus wellness pause --toggle`
+
+Control Center → Appearance → Taskbar → Icons → Optional modules → ARGVUS Wellness · `/taskbar/icons/wellness_enabled` = `false`
+
+The icon is off by default and appears only when the optional `argvus-wellness` package is installed. Its colour follows the reminders: the normal colour while they run, the accent colour while a reminder is on screen, the paused colour while they are paused and a muted colour while the service is stopped. The tooltip shows the next reminder and its time, the reminder on screen (or that reminders are paused or stopped) and the water of today. Left-click opens ARGVUS Wellness. Right-click pauses or resumes the reminders, and starts the service when it is stopped. The taskbar reads the status with `argvus wellness status --taskbar --follow`; reading the status never starts the service.

@@ -130,3 +130,11 @@ Pencere masaüstü girdisiyle eşleştiğinde çalışma alanında kayıtlı uyg
 `argvus-assistive-tools` · Ekran okuyucu (Orca) · Konuşma tanıma (Whisper)
 
 Denetimler arasında `Tab` ve `Shift+Tab` ile geçin. Paneli kapatmak için `Esc` tuşuna basın.
+
+## ARGVUS Wellness
+
+Utilities · `argvus wellness` · Sağ tık: `argvus wellness pause --toggle`
+
+Control Center → Görünüm görünümü → Taskbar → Icons → Seçmeli modüller → ARGVUS Wellness · `/taskbar/icons/wellness_enabled` = `false`
+
+Simge varsayılan olarak kapalıdır ve yalnızca isteğe bağlı `argvus-wellness` paketi kuruluysa görünür. Rengi hatırlatıcıları izler: hatırlatıcılar çalışırken normal renk, ekranda bir hatırlatıcı varken vurgu rengi, duraklatıldığında duraklatma rengi ve hizmet durduğunda soluk renk. İpucu, sonraki hatırlatıcıyı ve saatini, ekrandaki hatırlatıcıyı (ya da duraklatıldığını veya durdurulduğunu) ve bugünkü su miktarını gösterir. Sol tıklama ARGVUS Wellness'ı açar. Sağ tıklama hatırlatıcıları duraklatır veya sürdürür; hizmet durmuşsa başlatır. Taskbar durumu `argvus wellness status --taskbar --follow` ile okur; durumu okumak hizmeti hiçbir zaman başlatmaz.

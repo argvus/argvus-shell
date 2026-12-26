@@ -121,3 +121,11 @@ Anwendungssymbole im Arbeitsbereich verwenden das registrierte Symbol, wenn das 
 `argvus-assistive-tools` · Bildschirmleser (Orca) · Spracherkennung (Whisper)
 
 Mit `Tab` und `Shift+Tab` zwischen den Steuerelementen wechseln und mit `Esc` das Panel schließen.
+
+## ARGVUS Wellness
+
+Dienstprogramme · `argvus wellness` · Rechtsklick: `argvus wellness pause --toggle`
+
+Control Center → Erscheinungsbild → Taskleiste → Symbole → Optionale Module → ARGVUS Wellness · `/taskbar/icons/wellness_enabled` = `false`
+
+Das Symbol ist standardmäßig ausgeblendet und erscheint nur, wenn das optionale Paket `argvus-wellness` installiert ist. Seine Farbe richtet sich nach den Erinnerungen: normal, solange sie laufen, Akzentfarbe, während eine Erinnerung auf dem Bildschirm steht, die Pausenfarbe bei Pause und eine gedämpfte Farbe, wenn der Dienst gestoppt ist. Der Tooltip zeigt die nächste Erinnerung mit Uhrzeit, die Erinnerung auf dem Bildschirm (oder dass Erinnerungen pausiert oder gestoppt sind) und das Wasser von heute. Linksklick öffnet ARGVUS Wellness. Rechtsklick pausiert oder setzt die Erinnerungen fort und startet den Dienst, wenn er gestoppt ist. Die Taskleiste liest den Status mit `argvus wellness status --taskbar --follow`; das Lesen des Status startet den Dienst nicht.

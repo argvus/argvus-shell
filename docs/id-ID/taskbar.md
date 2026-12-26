@@ -134,3 +134,11 @@ Ikon aplikasi di ruang kerja menggunakan ikon terdaftar jika jendela cocok denga
 `argvus-assistive-tools` · Pembaca layar (Orca) · Pengenalan suara (Whisper)
 
 Gunakan `Tab` dan `Shift+Tab` untuk berpindah antarkontrol dan `Esc` untuk menutup panel.
+
+## ARGVUS Wellness
+
+Utilitas · `argvus wellness` · Klik kanan: `argvus wellness pause --toggle`
+
+Control Center → Penampilan → Bilah Tugas → Ikon → Modul opsional → ARGVUS Wellness · `/taskbar/icons/wellness_enabled` = `false`
+
+Ikon ini nonaktif secara default dan hanya tampil jika paket opsional `argvus-wellness` terpasang. Warnanya mengikuti pengingat: warna normal saat pengingat berjalan, warna aksen saat ada pengingat di layar, warna jeda saat dijeda, dan warna redup saat layanan berhenti. Tooltip menampilkan pengingat berikutnya beserta waktunya, pengingat di layar (atau status jeda atau berhenti), dan air hari ini. Klik kiri membuka ARGVUS Wellness. Klik kanan menjeda atau melanjutkan pengingat, dan memulai layanan jika sedang berhenti. Bilah tugas membaca status dengan `argvus wellness status --taskbar --follow`; membaca status tidak pernah memulai layanan.

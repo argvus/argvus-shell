@@ -130,3 +130,11 @@ Biểu tượng ứng dụng trong không gian làm việc dùng biểu tượng
 `argvus-assistive-tools` · Trình đọc màn hình (Orca) · Nhận dạng giọng nói (Whisper)
 
 Dùng `Tab` và `Shift+Tab` để di chuyển giữa các điều khiển, và `Esc` để đóng bảng.
+
+## ARGVUS Wellness
+
+Tiện ích · `argvus wellness` · Nhấp chuột phải: `argvus wellness pause --toggle`
+
+Control Center → Diện mạo → Thanh tác vụ → Biểu tượng → Mô- đun tùy chọn → ARGVUS Wellness · `/taskbar/icons/wellness_enabled` = `false`
+
+Biểu tượng này tắt theo mặc định và chỉ hiện khi đã cài gói tùy chọn `argvus-wellness`. Màu của biểu tượng theo trạng thái nhắc nhở: màu thường khi nhắc nhở đang chạy, màu nhấn khi có nhắc nhở trên màn hình, màu tạm dừng khi đang tạm dừng, và màu nhạt khi dịch vụ đã dừng. Chú thích hiển thị nhắc nhở kế tiếp và thời gian, nhắc nhở trên màn hình (hoặc trạng thái tạm dừng hay đã dừng), và lượng nước hôm nay. Nhấp chuột trái để mở ARGVUS Wellness. Nhấp chuột phải để tạm dừng hoặc tiếp tục nhắc nhở, và khởi động dịch vụ nếu đang dừng. Thanh tác vụ đọc trạng thái bằng `argvus wellness status --taskbar --follow`; việc đọc trạng thái không bao giờ khởi động dịch vụ.

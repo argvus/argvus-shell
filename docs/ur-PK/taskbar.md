@@ -124,3 +124,11 @@ Control Center → Appearance → Taskbar → Icons → Optional modules → Pas
 `argvus-assistive-tools` · Screen reader (Orca) · Speech recognition (Whisper)
 
 کنٹرولز کے درمیان حرکت کے لیے `Tab` اور `Shift+Tab` استعمال کریں، اور پینل بند کرنے کے لیے `Esc`۔
+
+## ARGVUS Wellness
+
+Utilities · `argvus wellness` · Right-click: `argvus wellness pause --toggle`
+
+Control Center → Appearance → Taskbar → Icons → Optional modules → ARGVUS Wellness · `/taskbar/icons/wellness_enabled` = `false`
+
+یہ آئیکن ڈیفالٹ طور پر بند ہوتا ہے اور صرف اس وقت نظر آتا ہے جب اختیاری پیکج `argvus-wellness` انسٹال ہو۔ اس کا رنگ یاد دہانیوں کی حالت کے مطابق ہوتا ہے: یاد دہانیاں چلنے کے دوران عام، اسکرین پر یاد دہانی ہو تو نمایاں، وقفے میں وقفے کا رنگ، اور سروس رکی ہو تو مدھم۔ ٹول ٹپ میں اگلی یاد دہانی اور اس کا وقت، اسکرین پر موجود یاد دہانی (یا وقفے یا رکنے کی حالت) اور آج کا پانی دکھایا جاتا ہے۔ بائیں کلک سے ARGVUS Wellness کھلتا ہے۔ دائیں کلک سے یاد دہانیاں روکی یا دوبارہ شروع کی جاتی ہیں، اور سروس رکی ہو تو وہ شروع کی جاتی ہے۔ ٹاسک بار `argvus wellness status --taskbar --follow` سے حالت پڑھتا ہے؛ حالت پڑھنے سے سروس کبھی شروع نہیں ہوتی۔

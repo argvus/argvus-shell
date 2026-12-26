@@ -119,3 +119,11 @@ Los iconos de aplicaciones del espacio de trabajo usan el icono registrado cuand
 `argvus-assistive-tools` · Lector de pantalla (Orca) · Reconocimiento de voz (Whisper)
 
 Usa `Tab` y `Shift+Tab` para moverte entre controles y `Esc` para cerrar el panel.
+
+## ARGVUS Wellness
+
+Utilidades · `argvus wellness` · Clic derecho: `argvus wellness pause --toggle`
+
+Control Center → Apariencia → Barra de tareas → Iconos → Módulos opcionales → ARGVUS Wellness · `/taskbar/icons/wellness_enabled` = `false`
+
+El icono está desactivado de forma predeterminada y solo aparece si está instalado el paquete opcional `argvus-wellness`. Su color sigue a los recordatorios: el color normal mientras funcionan, el color de acento mientras hay un recordatorio en pantalla, el color de pausa mientras están en pausa y un color apagado cuando el servicio está detenido. La información emergente muestra el siguiente recordatorio y su hora, el recordatorio en pantalla (o que están en pausa o detenidos) y el agua de hoy. El clic izquierdo abre ARGVUS Wellness. El clic derecho pausa o reanuda los recordatorios e inicia el servicio si estaba detenido. La barra de tareas lee el estado con `argvus wellness status --taskbar --follow`; leer el estado nunca inicia el servicio.

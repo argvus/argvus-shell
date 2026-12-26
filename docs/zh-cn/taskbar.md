@@ -118,3 +118,11 @@ Control Center → 外观 → 任务栏 → 图标 → 可选模块 → 密码�
 `argvus-assistive-tools` · 屏幕阅读器 (Orca) · 语音识别 (Whisper)
 
 按 `Tab` 和 `Shift+Tab` 在控件间移动，按 `Esc` 关闭面板。
+
+## ARGVUS Wellness
+
+公用事业 · `argvus wellness` · 右键: `argvus wellness pause --toggle`
+
+Control Center → 外观 → 任务栏 → 图标 → 可选模块 → ARGVUS Wellness · `/taskbar/icons/wellness_enabled` = `false`
+
+该图标默认关闭，只有安装了可选包 `argvus-wellness` 时才会显示。颜色随提醒状态变化：提醒运行时为普通颜色，屏幕上有提醒时为强调色，暂停时为暂停颜色，服务停止时为淡化颜色。提示信息显示下一次提醒及其时间、屏幕上的提醒（或暂停、停止状态）以及今天的饮水量。左键打开 ARGVUS Wellness。右键暂停或继续提醒；服务停止时，右键会启动服务。任务栏通过 `argvus wellness status --taskbar --follow` 读取状态，读取状态不会启动服务。

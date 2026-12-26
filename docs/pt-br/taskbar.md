@@ -124,3 +124,11 @@ Os ícones dos aplicativos no workspace usam o ícone cadastrado quando a janela
 `argvus-assistive-tools` · Leitor de tela (Orca) · Reconhecimento de fala (Whisper)
 
 Use `Tab` e `Shift+Tab` para navegar entre os controles e `Esc` para fechar o painel.
+
+## ARGVUS Wellness
+
+Utilitários · `argvus wellness` · Clique com o botão direito: `argvus wellness pause --toggle`
+
+Control Center → Aparência → Barra de tarefas → Ícones → Módulos opcionais → ARGVUS Wellness · `/taskbar/icons/wellness_enabled` = `false`
+
+O ícone fica desativado por padrão e só aparece quando o pacote opcional `argvus-wellness` está instalado. Sua cor segue os lembretes: a cor normal enquanto estão ativos, a cor de destaque enquanto um lembrete está na tela, a cor de pausa enquanto estão pausados e uma cor discreta quando o serviço está parado. A dica mostra o próximo lembrete e o horário, o lembrete na tela (ou o estado de pausa ou parada) e a água de hoje. O clique com o botão esquerdo abre o ARGVUS Wellness. O clique com o botão direito pausa ou retoma os lembretes e inicia o serviço quando ele está parado. A barra de tarefas lê o estado com `argvus wellness status --taskbar --follow`; ler o estado nunca inicia o serviço.
