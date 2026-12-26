@@ -22,7 +22,9 @@ Scope {
             const text = typeof value.text === "string" ? value.text.replace(/<\/?span(?: [^>]*)?>/g, "").trim() : "";
             label = text ? (spec.prefix ?? "") + text + (spec.suffix ?? "") : "";
             tooltip = typeof value.tooltip === "string" ? value.tooltip : "";
-            status = typeof value.class === "string" ? value.class : "";
+            // A list ends with the most specific class: ["focus", "paused"].
+            const state = Array.isArray(value.class) ? value.class[value.class.length - 1] : value.class;
+            status = typeof state === "string" ? state : "";
             player = typeof value.player === "string" ? value.player : "";
             trackTitle = typeof value.trackTitle === "string" ? value.trackTitle : "";
         } catch (error) {
