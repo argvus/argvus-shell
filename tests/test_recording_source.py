@@ -147,7 +147,7 @@ ShellRoot {{
         bin_dir.mkdir()
         program = bin_dir / "argvus"
         program.write_text("""#!/bin/sh
-if [ "$*" = 'hypr-screenshot status --taskbar --follow' ]; then
+if [ "$*" = 'capture video status --taskbar --follow' ]; then
     echo "$$" >>"$XDG_RUNTIME_DIR/streams"
     echo '{"text":"","tooltip":"Recording","class":"recording"}'
     while [ ! -f "$XDG_RUNTIME_DIR/pause" ]; do sleep 0.05; done

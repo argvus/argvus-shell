@@ -298,12 +298,12 @@
       "on-click": "argvus taskbar-actions --sidebar-toggle"
   },
   "custom/recording": {
-    "exec": "/usr/share/argvus/hyprland/sh/hypr-screenshot.sh --video-full-status",
+    "exec": "argvus capture video status",
     "return-type": "json",
     "interval": 1,
     "format": "{}",
-    "on-click": "/usr/share/argvus/hyprland/sh/hypr-screenshot.sh --video-full",
-    "on-click-right": "/usr/share/argvus/hyprland/sh/hypr-screenshot.sh --video-full-stop"
+    "on-click": "argvus capture video toggle",
+    "on-click-right": "argvus capture video stop"
   },
   "image#argvus-logo": {
     "path": "/usr/share/argvus/svg/menu-default-dark.svg",

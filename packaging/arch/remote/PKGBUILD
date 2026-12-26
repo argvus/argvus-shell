@@ -21,7 +21,6 @@ depends=(
   'bash'
   'curl'
   'fastfetch'
-  'gpu-screen-recorder'
   'hyprland'
   'jq'
   'libnotify'
