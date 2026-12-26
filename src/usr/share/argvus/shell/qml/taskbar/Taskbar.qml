@@ -33,6 +33,7 @@ Scope {
         screen_reader: { sizeOffset: -1, left: 2, right: 2, top: 1, bottom: 0 },
 		speech_recognition: { sizeOffset: -3, left: 2, right: 2, top: 1, bottom: 0 },
 		password_generator: { sizeOffset: -1, left: 2, right: 2, top: 1, bottom: 0 },
+		wellness: { sizeOffset: -2, left: 2, right: 2, top: 0, bottom: 0 },
 		projects: { sizeOffset: -3, left: 2, right: 2, top: 0, bottom: 0 },
 		notifications: { sizeOffset: -2, left: 2, right: 2, top: 0, bottom: 0 },
 		removable_devices: { sizeOffset: -2, left: 1, right: 1, top: 0, bottom: 0 },
@@ -254,7 +255,7 @@ Scope {
     readonly property var utilitySpecs: [
         { id: "spotify", command: [script("spotify-mpris")], interval: 5, json: true,
           left: [script("spotify-playpause")], right: [script("spotify-focus")] },
-        { id: "mode", command: ["argvus", "window-mode-menu", "--status"], interval: 2, json: true, left: ["argvus", "window-mode-menu"] },
+        { id: "mode", command: ["argvus", "window-mode-menu", "--status"], interval: 2, json: true, optIn: true, left: ["argvus", "window-mode-menu"] },
         { id: "ai_agents", command: ["sh", "-c",
             // The packaged status already discovers agents and returns empty JSON when none are available.
             "agent=$(command -v argvus-ai) || exit 1; "
@@ -266,6 +267,11 @@ Scope {
         { id: "speech_recognition", command: ["argvus", "dictation", "status", "--taskbar"], interval: 2, json: true,
           assistive: true, left: ["argvus", "dictation", "toggle"] },
         { id: "password_generator", label: "󰌆", left: ["argvus", "password-generator"] },
+        // Off by default. Without the optional package the check runs once a minute.
+        { id: "wellness", command: ["sh", "-c",
+            "command -v argvus-wellness >/dev/null || exec sleep 60; exec argvus wellness status --taskbar --follow"],
+          stream: true, json: true, optIn: true,
+          left: ["argvus", "wellness"], right: ["argvus", "wellness", "pause", "--toggle"] },
         { id: "notifications", command: ["argvus", "notifications", "taskbar", "--follow"],
           stream: true, json: true, fallbackCommand: [script("notifications")],
           left: ["argvus", "notifications", "dnd", "toggle"] },
@@ -349,9 +355,9 @@ Scope {
             return batteryPercent <= 15 ? (presentation.danger ?? "#e06c75") : (presentation.warning ?? "#e5c07b");
         if (status === "paused")
             return presentation.paused ?? "#e5a0a4";
-        if (status === "focus")
+        if (status === "focus" || status === "reminder")
             return presentation.accent ?? "#a8c7ff";
-        if (status === "short-break" || status === "long-break")
+        if (status === "stopped" || status === "short-break" || status === "long-break")
             return presentation.secondaryForeground ?? "#b5bbc6";
         return presentation.foreground ?? "white";
     }
@@ -520,7 +526,7 @@ Scope {
             required property var modelData
 
             spec: modelData
-            enabled: (spec.id === "mode" ? root.icons.mode_enabled === true : root.icons[spec.id + "_enabled"] !== false)
+            enabled: (spec.optIn ? root.icons[spec.id + "_enabled"] === true : root.icons[spec.id + "_enabled"] !== false)
                 && (spec.id !== "spotify" || root.icons.audio_player_enabled !== false)
                 && (!spec.assistive || assistiveManifest.loaded)
         }
@@ -1139,6 +1145,7 @@ Scope {
                     UtilityButton { providerId: "screen_reader" }
                     UtilityButton { providerId: "speech_recognition" }
                     UtilityButton { providerId: "password_generator" }
+                    UtilityButton { providerId: "wellness" }
 
                     StyledButton {
                         id: projectsButton
