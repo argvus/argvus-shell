@@ -14,11 +14,11 @@ class DockNamePopupTests(unittest.TestCase):
         self.assertIn("anchor.item: root.anchorItem", popup)
         self.assertNotIn("popupType: Popup.Window", popup)
 
-    def test_dock_attaches_popup_to_each_icon(self):
+    def test_icons_of_a_dock_share_one_popup(self):
         dock = (DOCK / "Dock.qml").read_text()
-        self.assertIn("DockNamePopup {", dock)
-        self.assertIn("anchorItem: item", dock)
-        self.assertIn("visible: hover.hovered && dock.openPopups === 0", dock)
+        self.assertEqual(dock.count("DockNamePopup {"), 1)
+        self.assertLess(dock.index("DockNamePopup {"), dock.index("id: appRepeater"))
+        self.assertIn("dock.hoverItem(item, hovered)", dock)
 
 
 if __name__ == "__main__":

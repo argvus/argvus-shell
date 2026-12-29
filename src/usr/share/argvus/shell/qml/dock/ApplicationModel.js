@@ -136,13 +136,32 @@ function reconcile(model, applications) {
     }
 }
 
-function movePin(pins, id, destination) {
-    const next = pinIds(pins);
-    const index = next.indexOf(id);
+function moveKey(order, key, destination) {
+    const next = [...order];
+    const index = next.indexOf(key);
     if (index < 0 || destination < 0 || destination >= next.length) return next;
     next.splice(index, 1);
-    next.splice(destination, 0, id);
+    next.splice(destination, 0, key);
     return next;
+}
+
+function movePin(pins, id, destination) {
+    return moveKey(pinIds(pins), id, destination);
+}
+
+// Rows an item can be dragged over: pinned items among pinned items, running
+// ones among running ones. Docklets keep their place.
+function dragRange(model, index) {
+    const group = i => {
+        const row = model.get(i);
+        return row.appKey.startsWith("docklet:") ? "docklet" : row.pinned ? "pinned" : "running";
+    };
+    if (index < 0 || index >= model.count || group(index) === "docklet") return null;
+    let first = index;
+    let last = index;
+    while (first > 0 && group(first - 1) === group(index)) first--;
+    while (last + 1 < model.count && group(last + 1) === group(index)) last++;
+    return { first, last };
 }
 
 // Presentation filters must never be passed as the known window list.

@@ -95,8 +95,7 @@ Scope {
         function settings(): void { root.openSettings() }
         function toggle(): void { root.toggleVisibility() }
         function pin(id: string): bool {
-            if (!root.available || root.preferences.lock_items === true
-                    || savePins.running || !DesktopEntries.byId(id))
+            if (!root.available || root.preferences.lock_items === true || !DesktopEntries.byId(id))
                 return false;
             root.changePin(id, "add");
             return true;
@@ -119,10 +118,12 @@ Scope {
         watchChanges: true
         printErrors: false
         onFileChanged: reload()
-        onTextChanged: {
+        onLoaded: {
             try {
                 root.preferences = JSON.parse(text() || "{}") || {};
-                root.pins = ApplicationModel.pinIds(root.preferences.pins);
+                // While an order is being saved, the file may still hold an older one.
+                if (!savePins.running && root.pendingPins === null)
+                    root.pins = ApplicationModel.pinIds(root.preferences.pins);
             } catch (error) {
                 console.warn("Invalid Dock configuration:", error);
             }
@@ -200,20 +201,44 @@ Scope {
         onExited: function(code) {
             if (code !== 0)
                 console.warn("Could not save Dock pins:", code);
-            config.reload();
+            if (root.pendingPins !== null) Qt.callLater(root.flushPins);
+            // Confirms the saved order, or restores it when saving failed.
+            else config.reload();
         }
     }
+    // Latest order waiting for the running save to finish.
+    property var pendingPins: null
 
     function changePin(id: string, operation: string): void {
-        if (savePins.running || preferences.lock_items === true) return;
         savePinOrder(ApplicationModel.changePin(pins, id, operation));
     }
 
+    // The Dock shows the new order at once and saves it in the background.
     function savePinOrder(next: var): void {
-        if (savePins.running || preferences.lock_items === true) return;
+        if (preferences.lock_items === true) return;
         if (JSON.stringify(next) === JSON.stringify(pins)) return;
-        savePins.command = ["argvus", "config", "set", "/dock/pins", JSON.stringify(next)];
+        pendingPins = next;
+        pins = next;
+        flushPins();
+    }
+
+    function flushPins(): void {
+        if (savePins.running || pendingPins === null) return;
+        savePins.command = ["argvus", "config", "set", "/dock/pins", JSON.stringify(pendingPins)];
         savePins.running = true;
+        pendingPins = null;
+    }
+
+    // Moves a dropped item to the place of another one. Only pinned items are
+    // saved; the order of running applications lasts for the session.
+    function reorder(moved: var, target: var): void {
+        if (preferences.lock_items === true) return;
+        if (moved.pinned) {
+            savePinOrder(ApplicationModel.movePin(pins, moved.desktopId, pins.indexOf(target.desktopId)));
+        } else {
+            runningOrder = ApplicationModel.moveKey(runningOrder, moved.appKey, runningOrder.indexOf(target.appKey));
+            rebuild();
+        }
     }
 
     function label(key: string, fallback: string): string {
@@ -420,6 +445,8 @@ Scope {
             ListModel { id: localApps }
             readonly property var rows: localApps
             function filterItems(items: var): void {
+                // Rows must not change under a drag; finishDrag() applies the latest items.
+                if (dock.dragging) return;
                 const local = [];
                 for (const app of items) {
                     const windows = app.windows.filter(w =>
@@ -465,7 +492,7 @@ Scope {
                 && Hyprland.activeToplevel?.wayland?.fullscreen === true
             readonly property bool suppressFullscreen: fullscreen && root.preferences.fullscreen_hide !== false
             readonly property bool revealed: root.displayed && !suppressFullscreen && ((!autoHide && !overlaps) || (root.keyboardActive && root.preferences.keyboard_reveal !== false) || hideDelay.running
-                || revealTimer.triggeredReveal || dockHover.hovered || (dock.openPopups > 0 && root.preferences.menu_visible !== false) || (dock.draggingPin && root.preferences.drag_visible !== false))
+                || revealTimer.triggeredReveal || dockHover.hovered || (dock.openPopups > 0 && root.preferences.menu_visible !== false) || (dock.dragging && root.preferences.drag_visible !== false))
             onSuppressFullscreenChanged: if (suppressFullscreen && root.keyboardOutput === modelData.name) root.keyboardActive = false
             readonly property real edgeMargin: root.presentation.layoutVariant === "sticky" ? 0 : root.preferences.external_margin >= 0 ? root.preferences.external_margin : Math.max(0, (vertical ? (atLeft ? root.presentation.marginLeft : root.presentation.marginRight) : (atTop ? root.presentation.marginTop : root.presentation.marginBottom)) ?? 0)
             DockGeometry {
@@ -543,7 +570,94 @@ Scope {
                 readonly property real offset: alignment === "start" ? panel.edgeMargin : alignment === "end" ? panel.availableLength - length - panel.edgeMargin : (panel.availableLength - length) / 2
                 x: panel.vertical ? (panel.atLeft ? panel.edgeMargin : parent.width - width - panel.edgeMargin) : offset
                 y: panel.vertical ? offset : (panel.atTop ? panel.edgeMargin : parent.height - height - panel.edgeMargin)
-                readonly property real pointerPosition: panel.vertical ? dockHover.point.position.y : dockHover.point.position.x
+                readonly property real hoverPosition: panel.vertical ? dockHover.point.position.y : dockHover.point.position.x
+                // Last pointer position over the Dock. It stays in place while the
+                // magnification fades out after the pointer leaves.
+                property real pointerPosition: 0
+                onHoverPositionChanged: if (dockHover.hovered) pointerPosition = hoverPosition
+                readonly property bool magnified: root.desktopAnimationsEnabled && root.preferences.magnification !== false
+                    && dockHover.hovered && !dragging && openPopups === 0
+                // Only entering and leaving are animated. Over the Dock the icons
+                // follow the pointer directly.
+                property real magnification: magnified ? 1 : 0
+                Behavior on magnification {
+                    NumberAnimation { duration: dock.motionDuration; easing.type: Easing.OutCubic }
+                }
+                readonly property int motionDuration: root.desktopAnimationsEnabled ? (root.preferences.animation_duration ?? 150) : 0
+                readonly property real magnificationStrength: root.preferences.magnification === false ? 1
+                    : Math.max(1, Math.min(1.8, root.preferences.magnification_strength ?? 1.5))
+                readonly property var rowLayout: Motion.layout({
+                    count: panel.rows.count, baseSize: panel.baseIconSize, gap: 8, spacing: panel.spacing,
+                    start: normalStart - scrollOffset, pointer: pointerPosition - offset,
+                    radius: root.preferences.magnification_radius ?? 2, strength: magnificationStrength,
+                    amount: magnification, minimum: -offset, maximum: panel.availableLength - offset,
+                    anchored: maxScroll === 0
+                })
+
+                // Reordering: the dragged icon follows the pointer and the others
+                // open its place. The model changes only on drop.
+                property string dragKey: ""
+                readonly property bool dragging: dragKey !== ""
+                property int dragFrom: -1
+                property int dragTo: -1
+                property var dragRange: null
+                property real dragGrab: 0
+                // Start of the dragged icon at its normal size, in the coordinates of this item.
+                property real dragStart: 0
+
+                function beginDrag(item: var, pointer: real): void {
+                    const range = ApplicationModel.dragRange(panel.rows, item.index);
+                    if (!range) return;
+                    dragRange = range;
+                    dragFrom = item.index;
+                    dragTo = item.index;
+                    // Keep the center in place while the magnification fades out.
+                    dragStart = rowLayout.origin + item.axisPosition + (item.axisLength - panel.baseIconSize - 8) / 2;
+                    dragGrab = Math.max(0, Math.min(panel.baseIconSize + 8, pointer - dragStart));
+                    dragKey = item.appKey;
+                    updateDrag(pointer);
+                }
+                function updateDrag(pointer: real): void {
+                    if (!dragging) return;
+                    const start = normalStart - scrollOffset;
+                    dragStart = Math.max(start + dragRange.first * pitch,
+                        Math.min(start + dragRange.last * pitch, pointer - dragGrab));
+                    dragTo = Math.round((dragStart - start) / pitch);
+                }
+                function finishDrag(drop: bool): void {
+                    if (!dragging) return;
+                    const shown = new Map();
+                    for (let i = 0; i < appRepeater.count; i++) {
+                        const item = appRepeater.itemAt(i);
+                        if (item) shown.set(item.appKey, rowLayout.origin + item.axisPosition);
+                    }
+                    const moved = drop && dragTo !== dragFrom ? Object.assign({}, panel.rows.get(dragFrom)) : null;
+                    const target = moved ? Object.assign({}, panel.rows.get(dragTo)) : null;
+                    dragKey = "";
+                    dragFrom = -1;
+                    dragTo = -1;
+                    if (moved) root.reorder(moved, target);
+                    panel.filterItems(root.lastItems);
+                    // Every icon continues from where it was drawn.
+                    for (let i = 0; i < appRepeater.count; i++) {
+                        const item = appRepeater.itemAt(i);
+                        if (item && shown.has(item.appKey)) item.settleFrom(shown.get(item.appKey) - rowLayout.origin);
+                    }
+                    hideDelay.restart();
+                }
+
+                // One name popup serves every icon, so crossing the Dock does not
+                // create a surface for each one.
+                property Item namedItem: null
+                Timer {
+                    id: nameRelease
+                    interval: 80
+                    onTriggered: dock.namedItem = null
+                }
+                function hoverItem(item: Item, hovered: bool): void {
+                    if (hovered) { nameRelease.stop(); namedItem = item; }
+                    else if (namedItem === item) nameRelease.restart();
+                }
                 readonly property real pitch: panel.baseIconSize + panel.spacing + 8
                 readonly property real normalSpan: Math.max(0, panel.rows.count * pitch - panel.spacing)
                 readonly property real maxScroll: Math.max(0, normalSpan + 2 * panel.axisPadding - length)
@@ -566,7 +680,6 @@ Scope {
                     }
                 }
                 property int openPopups: 0
-                property bool draggingPin: false
                 visible: panel.revealed
 
                 width: panel.vertical ? panel.normalDepth : length
@@ -624,31 +737,36 @@ Scope {
                     MenuItem { text: root.label("lock", "Lock"); checkable: true; checked: root.preferences.lock_items ?? false; onTriggered: root.setOption("lock_items", !root.preferences.lock_items) }
                     MenuItem { text: root.label("reset_defaults", "Reset Defaults"); onTriggered: Quickshell.execDetached(["argvus","config","dock-reset"]) }
                 }
-                Grid {
+                DockNamePopup {
+                    readonly property var target: dock.namedItem
+                    readonly property real iconDepth: panel.baseIconSize * (root.desktopAnimationsEnabled ? dock.magnificationStrength : 1)
+                    readonly property real iconStart: dock.normalStart - dock.scrollOffset + (target?.index ?? 0) * dock.pitch
+                    readonly property real crossStart: panel.atLeft || panel.atTop ? panel.padding : panel.normalDepth - panel.padding - iconDepth
+                    anchorItem: dock
+                    iconArea: panel.vertical ? Qt.rect(crossStart, iconStart, iconDepth, panel.baseIconSize + 8)
+                        : Qt.rect(iconStart, crossStart, panel.baseIconSize + 8, iconDepth)
+                    appName: target?.label ?? ""
+                    windowCount: target?.windows?.length ?? 0
+                    edge: panel.position
+                    atLeft: panel.atLeft
+                    atTop: panel.atTop
+                    screenWidth: panel.modelData.width
+                    popupColor: root.palette.popup ?? Panel.Theme.bg
+                    foregroundColor: root.palette.foreground ?? Panel.Theme.fgText
+                    borderColor: root.palette.border ?? Panel.Theme.borderStrong
+                    cornerRadius: root.presentation.elementRadius ?? 4
+                    fontFamily: Panel.Theme.monoFontFamily
+                    fontSize: Panel.Theme.monoFontSize
+                    visible: panel.revealed && target !== null && dock.openPopups === 0 && !dock.dragging
+                        && target.appKey !== "docklet:separator" && target.label !== ""
+                }
+                Item {
                     id: content
-                    columns: panel.vertical ? 1 : Math.max(1, panel.rows.count)
-                    spacing: panel.spacing
-                    horizontalItemAlignment: panel.atLeft ? Grid.AlignLeft : Grid.AlignRight
-                    verticalItemAlignment: panel.atTop ? Grid.AlignTop : Grid.AlignBottom
-                    readonly property real axisLength: panel.vertical ? height : width
-                    // Keep the visual row anchored near the pointer while delegates grow.
-                    // The cosine weights still use only the unscaled centers.
-                    readonly property real axisOrigin: {
-                        const base = dock.normalStart - dock.scrollOffset;
-                        if (dock.maxScroll > 0 || panel.rows.count === 0) return base;
-                        const firstCenter = (panel.baseIconSize + 8) / 2;
-                        const index = Math.max(0, Math.min(panel.rows.count - 1,
-                            (dock.pointerPosition - dock.offset - base - firstCenter) / dock.pitch));
-                        const left = appRepeater.itemAt(Math.floor(index));
-                        const right = appRepeater.itemAt(Math.ceil(index));
-                        if (!left || !right) return base;
-                        const center = item => panel.vertical ? item.y + item.height / 2 : item.x + item.width / 2;
-                        const visualCenter = center(left) + (center(right) - center(left)) * (index - Math.floor(index));
-                        const desired = base + firstCenter + index * dock.pitch - visualCenter;
-                        return Math.max(-dock.offset, Math.min(panel.availableLength - dock.offset - axisLength, desired));
-                    }
-                    x: panel.vertical ? (panel.atLeft ? panel.padding : parent.width - width - panel.padding) : axisOrigin
-                    y: panel.vertical ? axisOrigin : (panel.atTop ? panel.padding : parent.height - height - panel.padding)
+                    readonly property real crossLength: Math.max(0, ...dock.rowLayout.sizes)
+                    width: panel.vertical ? crossLength : dock.rowLayout.length
+                    height: panel.vertical ? dock.rowLayout.length : crossLength
+                    x: panel.vertical ? (panel.atLeft ? panel.padding : parent.width - width - panel.padding) : dock.rowLayout.origin
+                    y: panel.vertical ? dock.rowLayout.origin : (panel.atTop ? panel.padding : parent.height - height - panel.padding)
                 Repeater {
                     id: appRepeater
                     model: panel.rows
@@ -794,19 +912,41 @@ Scope {
                             return revision >= 0 && desktopId ? DesktopEntries.byId(desktopId) : null;
                         }
                         readonly property bool launchable: !!entry
-                        property real iconSize: panel.baseIconSize
-                        readonly property real scaleFactor: {
-                            if (!root.desktopAnimationsEnabled || dock.draggingPin || dock.openPopups > 0 || !dockHover.hovered || root.preferences.magnification === false)
-                                return 1;
-                            const center = dock.offset + dock.normalStart + (index + 0.5) * dock.pitch - panel.spacing / 2 - dock.scrollOffset;
-                            return Motion.scale(dock.pointerPosition, center, dock.pitch, root.preferences.magnification_radius ?? 2,
-                                Math.max(1, Math.min(1.8, root.preferences.magnification_strength ?? 1.5)));
+                        readonly property real iconSize: panel.baseIconSize
+                        readonly property bool dragged: dock.dragging && dock.dragKey === appKey
+                        // Slides aside while another icon is dragged over this place.
+                        property real shift: (Motion.dragSlot(index, dock.dragFrom, dock.dragTo) - index) * dock.pitch
+                        Behavior on shift {
+                            enabled: dock.dragging
+                            NumberAnimation { duration: dock.motionDuration; easing.type: Easing.OutCubic }
                         }
+                        // Remaining distance to the final place after a drop.
+                        property real settle: 0
+                        NumberAnimation {
+                            id: settleMotion
+                            target: item
+                            property: "settle"
+                            to: 0
+                            duration: dock.motionDuration
+                            easing.type: Easing.OutCubic
+                        }
+                        function settleFrom(position: real): void {
+                            settleMotion.stop();
+                            settle = position - restPosition;
+                            settleMotion.start();
+                        }
+                        readonly property real restPosition: dock.rowLayout.positions[index] ?? index * dock.pitch
+                        readonly property real axisLength: panel.vertical ? height : width
+                        readonly property real axisPosition: dragged
+                            ? dock.dragStart - dock.rowLayout.origin - (axisLength - panel.baseIconSize - 8) / 2
+                            : restPosition + shift + settle
+                        x: !panel.vertical ? axisPosition : panel.atLeft ? 0 : content.width - width
+                        y: panel.vertical ? axisPosition : panel.atTop ? 0 : content.height - height
                         width: icon.width + (panel.vertical ? 0 : 8)
                         height: icon.height + (panel.vertical ? 8 : 0)
                         Image {
                             id: icon
-                            opacity: tap.pressed ? 0.68 : pinDrag.active ? 0.78 : 1
+                            opacity: item.dragged ? 0.78 : tap.pressed ? 0.68 : 1
                             x: bounce.x + (parent.width - width) / 2
                             y: bounce.y + (parent.height - height) / 2
                             property DockBounce bounceMotion: DockBounce {
@@ -823,7 +963,7 @@ Scope {
                             }
                             visible: item.appKey !== "docklet:separator" && status !== Image.Error
                             source: item.appKey === "docklet:separator" ? "" : root.iconSource(item.iconName)
-                            width: item.iconSize * item.scaleFactor
+                            width: dock.rowLayout.sizes[item.index] ?? item.iconSize
                             height: width
                             fillMode: Image.PreserveAspectFit
                             layer.enabled: GraphicsInfo.api !== GraphicsInfo.Software && root.palette.iconShadow === true && visible
@@ -833,8 +973,6 @@ Scope {
                                 shadowBlur: 0.25
                                 shadowVerticalOffset: 1
                             }
-                            Behavior on width { NumberAnimation { duration: root.desktopAnimationsEnabled ? (root.preferences.animation_duration ?? 150) : 0; easing.type: Easing.OutCubic } }
-
                         }
                         Rectangle {
                             anchors.centerIn: parent
@@ -859,7 +997,8 @@ Scope {
                         }
                         Rectangle {
                             visible: item.index > 0 && !item.pinned && panel.rows.get(item.index - 1)?.pinned === true
-                            anchors.left: parent.left
+                            // Marks the boundary, so it stays there while the icon moves.
+                            x: panel.vertical ? 0 : item.restPosition - item.axisPosition
                             anchors.verticalCenter: parent.verticalCenter
                             width: 1
                             height: item.iconSize / 2
@@ -887,56 +1026,34 @@ Scope {
                             id: hover
                             blocking: false
                             onHoveredChanged: {
+                                dock.hoverItem(item, hovered);
                                 if (hovered && root.preferences.picker_hover && item.windows.length > 1) pickerDelay.restart()
                                 else pickerDelay.stop()
                             }
                         }
-                        z: hover.hovered ? 100 : 0
-                        DockNamePopup {
-                            id: itemNamePopup
-                            anchorItem: item
-                            appName: item.label
-                            windowCount: item.windows.length
-                            edge: panel.position
-                            atLeft: panel.atLeft
-                            atTop: panel.atTop
-                            screenWidth: panel.modelData.width
-                            popupColor: root.palette.popup ?? Panel.Theme.bg
-                            foregroundColor: root.palette.foreground ?? Panel.Theme.fgText
-                            borderColor: root.palette.border ?? Panel.Theme.borderStrong
-                            cornerRadius: root.presentation.elementRadius ?? 4
-                            fontFamily: Panel.Theme.monoFontFamily
-                            fontSize: Panel.Theme.monoFontSize
-                            visible: hover.hovered && dock.openPopups === 0 && !dock.draggingPin
-                                && item.appKey !== "docklet:separator" && item.label !== ""
-                        }
+                        z: dragged ? 200 : hover.hovered ? 100 : 0
                         Timer {
                             id: pickerDelay
                             interval: root.preferences.picker_delay ?? 450
-                            onTriggered: if (hover.hovered && !dock.draggingPin && !dock.openPopups) item.showWindows()
+                            onTriggered: if (hover.hovered && !dock.dragging && !dock.openPopups) item.showWindows()
                         }
                         DragHandler {
-                            id: pinDrag
+                            id: reorderDrag
                             target: null
-                            enabled: item.pinned && !savePins.running && !root.preferences.lock_items
+                            enabled: !item.appKey.startsWith("docklet:") && !root.preferences.lock_items
                             xAxis.enabled: !panel.vertical
                             yAxis.enabled: panel.vertical
-                            onActiveChanged: if (active) dock.draggingPin = true
+                            // The scene position does not depend on the moving icon.
+                            readonly property real pointer: panel.vertical ? centroid.scenePosition.y - dock.y
+                                : centroid.scenePosition.x - dock.x
+                            onActiveChanged: if (active) dock.beginDrag(item, pointer)
+                            onPointerChanged: if (active) dock.updateDrag(pointer)
                             onGrabChanged: function(transition, point) {
-                                if (transition !== PointerDevice.UngrabExclusive &&
-                                    transition !== PointerDevice.CancelGrabExclusive) return;
-                                dock.draggingPin = false;
-                                if (transition !== PointerDevice.UngrabExclusive) return;
-                                const drop = item.mapToItem(content, point.position.x, point.position.y);
-                                let destination = 0;
-                                while (destination + 1 < root.pins.length) {
-                                    const neighbor = appRepeater.itemAt(ApplicationModel.indexOf(panel.rows, ApplicationModel.desktopKey(root.pins[destination])));
-                                    if (!neighbor || (panel.vertical ? drop.y < neighbor.y + neighbor.height / 2 : drop.x < neighbor.x + neighbor.width / 2)) break;
-                                    destination++;
-                                }
-                                root.savePinOrder(ApplicationModel.movePin(root.pins, item.desktopId, destination));
+                                if (transition === PointerDevice.UngrabExclusive) dock.finishDrag(true);
+                                else if (transition === PointerDevice.CancelGrabExclusive) dock.finishDrag(false);
                             }
                         }
+                        Component.onDestruction: if (dragged) dock.finishDrag(false)
                         TapHandler {
                             id: tap
                             parent: icon.visible ? icon : item
@@ -959,9 +1076,8 @@ Scope {
                                 delegate: MenuItem {
                                     required property var modelData
                                     text: item.contextItemText(modelData)
-                                    enabled: modelData.id === "move_left" ? root.pins.indexOf(item.desktopId) > 0 && !savePins.running
-                                        : modelData.id === "move_right" ? root.pins.indexOf(item.desktopId) + 1 < root.pins.length && !savePins.running
-                                        : modelData.id === "pin" || modelData.id === "unpin" ? !savePins.running : true
+                                    enabled: modelData.id === "move_left" ? root.pins.indexOf(item.desktopId) > 0
+                                        : modelData.id === "move_right" ? root.pins.indexOf(item.desktopId) + 1 < root.pins.length : true
                                     onTriggered: item.triggerContextItem(modelData)
                                 }
                                 onObjectAdded: (index, object) => context.addItem(object)

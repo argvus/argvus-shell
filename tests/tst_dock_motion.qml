@@ -53,6 +53,55 @@ TestCase {
         compare(Motion.scale(pitch * 5, 0, pitch, 5, 1.5), 1);
     }
 
+    function row(changes) {
+        return Motion.layout(Object.assign({count: 8, baseSize: 48, gap: 8, spacing: 8, start: 10,
+            pointer: 200, radius: 2, strength: 1.5, amount: 1, minimum: -400, maximum: 900, anchored: true}, changes));
+    }
+
+    function test_layoutAtRest() {
+        const rest = row({amount: 0});
+        compare(rest.origin, 10);
+        compare(rest.length, 8 * 64 - 8);
+        for (let i = 0; i < 8; i++) {
+            compare(rest.sizes[i], 48);
+            compare(rest.positions[i], i * 64);
+        }
+        compare(row({count: 0}).length, 0);
+    }
+
+    function test_layoutKeepsIconsApartAndUnderPointer() {
+        let previous = null;
+        for (let pointer = 0; pointer <= 520; pointer++) {
+            const next = row({pointer});
+            for (let i = 1; i < 8; i++)
+                fuzzyCompare(next.positions[i] - next.positions[i - 1] - next.sizes[i - 1], 16, 0.001);
+            // No jump while the pointer advances one pixel.
+            if (previous) for (let i = 0; i < 8; i++)
+                verify(Math.abs(next.origin + next.positions[i] - previous.origin - previous.positions[i]) < 2);
+            previous = next;
+        }
+        // The icon under the pointer at rest stays under it when magnified.
+        const centered = row({pointer: 10 + 28 + 3 * 64});
+        fuzzyCompare(centered.origin + centered.positions[3] + (centered.sizes[3] + 8) / 2, 230, 0.001);
+        compare(centered.sizes[3], 72);
+    }
+
+    function test_layoutStaysOnOutput() {
+        const limits = {minimum: 0, maximum: 530};
+        for (const pointer of [0, 260, 530]) {
+            const next = row(Object.assign({pointer, radius: 5, strength: 1.1}, limits));
+            verify(next.origin >= 0);
+        }
+        compare(row({anchored: false, start: -30}).origin, -30);
+    }
+
+    function test_dragSlots() {
+        const order = (from, to) => [0, 1, 2, 3].map(i => Motion.dragSlot(i, from, to));
+        compare(order(-1, -1), [0, 1, 2, 3]);
+        compare(order(0, 2), [0, 0, 1, 3]);
+        compare(order(3, 1), [0, 2, 3, 3]);
+    }
+
     function test_shelfFollowsMagnifiedContentWithinOutput() {
         compare(shelf.x, -30);
         compare(shelf.width, 260);

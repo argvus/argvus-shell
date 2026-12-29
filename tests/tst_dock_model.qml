@@ -61,6 +61,23 @@ TestCase {
         compare(Apps.changePin(pins, "editor", "remove"), ["browser"]);
         compare(Apps.movePin(pins, "browser", 1), ["editor", "browser"]);
         compare(Apps.movePin(pins, "browser", 2), pins);
+        compare(Apps.moveKey(["a", "b", "c"], "a", 2), ["b", "c", "a"]);
+        compare(Apps.moveKey(["a", "b", "c"], "c", 0), ["c", "a", "b"]);
+        compare(Apps.moveKey(["a", "b"], "x", 0), ["a", "b"]);
+        compare(Apps.moveKey(["a", "b"], "a", -1), ["a", "b"]);
+    }
+
+    function test_dragRangeStaysInGroup() {
+        const app = (key, pinned) => ({key, label: key, icon: key, desktopId: key, windows: [], pinned});
+        Apps.reconcile(rows, [app("docklet:launcher", false), app("p1", true), app("p2", true),
+            app("r1", false), app("r2", false), app("docklet:devices", false)]);
+        compare(Apps.dragRange(rows, 0), null);
+        compare(Apps.dragRange(rows, 1), {first: 1, last: 2});
+        compare(Apps.dragRange(rows, 2), {first: 1, last: 2});
+        compare(Apps.dragRange(rows, 3), {first: 3, last: 4});
+        compare(Apps.dragRange(rows, 5), null);
+        compare(Apps.dragRange(rows, 9), null);
+        Apps.reconcile(rows, []);
     }
 
     function test_argvusEntryIds_data() {

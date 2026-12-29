@@ -21,7 +21,12 @@ PopupWindow {
     required property string fontFamily
     required property int fontSize
     required property Item anchorItem
+    // Icon area at rest, in the coordinates of anchorItem. It does not follow
+    // the magnification, so the popup surface only moves between icons.
+    required property rect iconArea
 
+    readonly property var placement: Geometry.placement(root.vertical, root.atLeft, root.atTop, root.gap,
+        root.iconArea.width, root.iconArea.height, root.implicitWidth, root.implicitHeight)
     readonly property string labelText: root.appName +
         (root.windowCount > 1 ? " (" + root.windowCount + ")" : "")
     readonly property bool vertical: root.edge === "left" || root.edge === "right"
@@ -30,10 +35,8 @@ PopupWindow {
     grabFocus: false
 
     anchor.item: root.anchorItem
-    anchor.rect.x: Geometry.placement(root.vertical, root.atLeft, root.atTop, root.gap,
-        root.anchorItem.width, root.anchorItem.height, root.implicitWidth, root.implicitHeight).x
-    anchor.rect.y: Geometry.placement(root.vertical, root.atLeft, root.atTop, root.gap,
-        root.anchorItem.width, root.anchorItem.height, root.implicitWidth, root.implicitHeight).y
+    anchor.rect.x: root.iconArea.x + root.placement.x
+    anchor.rect.y: root.iconArea.y + root.placement.y
 
     implicitWidth: Math.min(nameText.implicitWidth + 16, Math.max(1, root.screenWidth - 16))
     implicitHeight: nameText.implicitHeight + 10
