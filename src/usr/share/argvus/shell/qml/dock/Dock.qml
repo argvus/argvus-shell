@@ -276,6 +276,18 @@ Scope {
         screen.name === Hyprland.focusedMonitor?.name)?.name ?? dockScreens[0]?.name ?? ""
 
     function desktopEntry(id: string): var {
+        const entry = declaredEntry(id);
+        if (entry) return entry;
+        // The terminal and secondary windows of ARGVUS applications use classes
+        // that no desktop entry declares, such as argvus-backup-tui.
+        for (const candidate of ApplicationModel.argvusEntryIds(id)) {
+            const owner = DesktopEntries.byId(candidate);
+            if (owner) return owner;
+        }
+        return null;
+    }
+
+    function declaredEntry(id: string): var {
         if (!id) return null;
         const direct = DesktopEntries.byId(id);
         if (direct) return direct;

@@ -62,4 +62,34 @@ TestCase {
         compare(Apps.movePin(pins, "browser", 1), ["editor", "browser"]);
         compare(Apps.movePin(pins, "browser", 2), pins);
     }
+
+    function test_argvusEntryIds_data() {
+        return [
+            {tag: "argvus-backup-tui", id: "org.argvus.Backup"},
+            {tag: "argvus-weather-tui", id: "argvus-weather"},
+            {tag: "argvus-wallpapers-tui", id: "sh.argvus.Wallpapers"},
+            {tag: "argvus-removable-devices-tui", id: "argvus-removable-devices"},
+            {tag: "argvus-emoji-picker-tui", id: "argvus-emoji"},
+            {tag: "argvus-capture-pin", id: "argvus-capture"},
+            {tag: "sh.argvus.PasswordGenerator", id: "argvus-password-generator"},
+            {tag: "sh.argvus.LayoutModeSelector", id: "argvus-layout-mode"},
+            {tag: "org.argvus.Backup.Quick", id: "org.argvus.Backup"}
+        ];
+    }
+
+    function test_argvusEntryIds(data) {
+        verify(Apps.argvusEntryIds(data.tag).includes(data.id));
+    }
+
+    function test_otherClassesHaveNoArgvusEntry() {
+        for (const id of ["firefox", "kitty", "org.gnome.Nautilus", "my-argvus-backup-tui", "argvus", "", undefined])
+            compare(Apps.argvusEntryIds(id), []);
+    }
+
+    function test_iconOfArgvusWindowWithoutEntry() {
+        const icon = window => Apps.groups([Object.assign({address: "1"}, window)], () => null)[0].icon;
+        compare(icon({app_id: "argvus-ssh-tui", initial_class: "argvus-ssh-tui"}), "network-server");
+        compare(icon({app_id: "sh.argvus.Keybindings"}), "input-keyboard");
+        compare(icon({app_id: "firefox"}), "firefox");
+    }
 }

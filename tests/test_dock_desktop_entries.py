@@ -28,9 +28,11 @@ def test_dock_desktop_entries(tmp_path):
         ("org.example.EditorExtra", "EditorFixtureExtra"),
         ("org.example.One", "AmbiguousFixture"),
         ("org.example.Two", "AmbiguousFixture"),
+        ("org.argvus.Backup", "org.argvus.Backup"),
+        ("argvus-weather", ""),
     ):
         (apps / f"{app_id}.desktop").write_text(
-            f"[Desktop Entry]\nType=Application\nName={app_id}\n"
+            f"[Desktop Entry]\nType=Application\nName={app_id}\nIcon={app_id}\n"
             f"StartupWMClass={startup}\nExec=/usr/bin/touch {marker}\n"
         )
 
@@ -76,6 +78,14 @@ ShellRoot {
                 || dock.pins.join(",") !== "org.example.EditorExtra,org.example.Editor,org.example.Removed") {
                 Qt.exit(2);
                 return;
+            }
+            // Terminal windows of ARGVUS applications use classes no entry declares.
+            for (const [window, id] of [["argvus-backup-tui", "org.argvus.Backup"], ["argvus-weather-tui", "argvus-weather"]]) {
+                const entry = dock.desktopEntry(window);
+                if (entry?.id !== id || entry.icon !== id) {
+                    Qt.exit(5);
+                    return;
+                }
             }
             dock.snapshot = {windows: [{address: "0x1", app_id: "ChangedClass",
                 initial_class: "EditorFixture"}]};

@@ -10,13 +10,59 @@ function identity(window) {
     return "";
 }
 
+// Window names that differ from the name of their desktop entry.
+const argvusAliases = {
+    "capture-pin": "capture",
+    "emoji-picker": "emoji",
+    "layout-mode-selector": "layout-mode",
+    "wallpaper-picker": "wallpapers",
+    "window-mode": "layout-mode"
+};
+
+// ARGVUS windows without a desktop entry of their own.
+const argvusIcons = {
+    "ai-agents": "argvus-code-agent",
+    "file-manager": "system-file-manager",
+    "keybindings": "input-keyboard",
+    "keys": "dialog-password",
+    "ocr": "argvus-capture",
+    "projects": "folder-development",
+    "snippets": "argvus-code-tags",
+    "speech-recognition": "audio-input-microphone",
+    "ssh": "network-server"
+};
+
+// Name of an ARGVUS application from its window class, or "" for others.
+// Handles "argvus-backup-tui", "org.argvus.Backup" and "org.argvus.Backup.Quick".
+function argvusName(windowClass) {
+    const value = String(windowClass ?? "").trim().replace(/\.desktop$/i, "");
+    const reversed = /^(?:org|sh|com)\.argvus\.([A-Za-z0-9]+)(?:\.|$)/.exec(value);
+    const plain = /^argvus-([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(value);
+    if (!reversed && !plain) return "";
+    const name = reversed ? reversed[1].replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase()
+        : plain[1].replace(/-tui$/, "");
+    return argvusAliases[name] ?? name;
+}
+
+// Desktop entry ids an ARGVUS window can belong to, in order of preference.
+function argvusEntryIds(windowClass) {
+    const name = argvusName(windowClass);
+    if (!name) return [];
+    const title = name.split("-").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join("");
+    return ["argvus-" + name, "org.argvus." + title, "sh.argvus." + title];
+}
+
+function argvusIcon(window) {
+    return argvusIcons[argvusName(window.initial_class)] ?? argvusIcons[argvusName(window.app_id)] ?? "";
+}
+
 function groups(windows, resolve) {
     const byId = new Map();
     for (const window of windows ?? []) {
         const entry = resolve ? resolve(window) : null;
         const key = entry ? desktopKey(entry.id) : identity(window);
         if (!key || !window.address) continue;
-        if (!byId.has(key)) byId.set(key, { key, label: entry?.name || window.app_id || window.class || key, icon: entry?.icon || window.desktop_entry || window.app_id || window.class || "application-x-executable", desktopId: entry?.id || "", windows: [] });
+        if (!byId.has(key)) byId.set(key, { key, label: entry?.name || window.app_id || window.class || key, icon: entry?.icon || argvusIcon(window) || window.desktop_entry || window.app_id || window.class || "application-x-executable", desktopId: entry?.id || "", windows: [] });
         byId.get(key).windows.push(window);
     }
     return [...byId.values()];
