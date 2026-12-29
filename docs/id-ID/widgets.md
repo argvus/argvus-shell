@@ -55,7 +55,7 @@ Pengaturan dibagikan dengan **Control Center → Desktop & Input → Hyprland �
 
 Mode mengambang menambahkan bilah judul ARGVUS dengan **Perkecil**, **Perbesar / Pulihkan**, dan **Tutup** pada jendela aplikasi normal. Klik ganda pada bilah judul akan mengubah status perbesaran. Dekorasi tambahan ini disembunyikan pada mode Tile dan layar penuh. Aplikasi yang menampilkan kontrolnya sendiri mungkin menampilkan kedua bilah; kontrol ARGVUS yang seragam adalah sengaja.
 
-Dalam mode mengambang, ARGVUS Dock mengelompokkan aplikasi dan menampilkan item yang disematkan dalam Shell bersama. Atur posisi dan visibilitas di Pusat Kontrol.
+Dalam mode mengambang, ARGVUS Dock mengelompokkan aplikasi dan menampilkan item yang disematkan dalam Shell bersama. Atur posisi dan visibilitas di Pusat Kontrol. Seret ikon untuk mengubah urutannya: ikon lain bergeser memberi ruang selama diseret. Urutan item yang disematkan disimpan. Aplikasi terbuka yang tidak disematkan juga dapat diubah urutannya di antara sesamanya, tetapi urutan itu hanya berlaku untuk sesi ini. **Kunci** di menu Dock mencegah pengubahan urutan.
 
 Ikon mode jendela tersembunyi secara default; aktifkan di Control Center → Appearance → Taskbar → Icons → Optional modules.
 

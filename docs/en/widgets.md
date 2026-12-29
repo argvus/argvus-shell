@@ -51,7 +51,7 @@ The setting is shared with **Control Center → Desktop & Input → Hyprland →
 
 Floating mode adds an ARGVUS title bar with **Minimize**, **Maximize / Restore**, and **Close** to normal application windows. Double-clicking the title bar toggles maximization. The additional decoration is hidden in Tile and fullscreen. Applications that draw their own controls may display both bars; uniform ARGVUS controls are intentional.
 
-The ARGVUS Dock groups applications and displays pinned items in the shared Shell. It is always presented in Floating Windows. In Tile Windows it is presented only when **Show in Tile Windows** is enabled. Set its edge, visibility and Tile Windows option in Control Center → Desktop Style → Dock.
+The ARGVUS Dock groups applications and displays pinned items in the shared Shell. It is always presented in Floating Windows. In Tile Windows it is presented only when **Show in Tile Windows** is enabled. Set its edge, visibility and Tile Windows option in Control Center → Desktop Style → Dock. Drag an icon to reorder it: the other icons make room while you drag. The order of pinned items is saved. Open applications that are not pinned can also be reordered, among themselves, but that order lasts only for the session. **Lock** in the Dock menu prevents reordering.
 
 The window mode icon is hidden by default. Enable it under Control Center → Appearance → Taskbar → Icons → Optional modules.
 

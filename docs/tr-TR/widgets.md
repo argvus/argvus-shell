@@ -53,7 +53,7 @@ Ayar, **Kontrol Merkezi → Masaüstü ve Girdi → Hyprland → Pencereler → 
 
 Yüzen mod, normal uygulama pencerelerine **Simge Durumuna Küçült**, **Büyüt / Geri Yükle** ve **Kapat** içeren bir ARGVUS başlık çubuğu ekler. Başlık çubuğuna çift tıklamak, pencereyi büyütme durumunu değiştirir. Ek dekorasyon, Döşeme ve tam ekran modunda gizlenir. Kendi kontrollerini çizen uygulamalar her iki çubuğu da gösterebilir; standart ARGVUS kontrolleri kasıtlıdır.
 
-Yüzen pencere modunda ARGVUS Dock, uygulamaları gruplar ve sabitlenen öğeleri ortak Shell sürecinde gösterir. Konumu ve görünürlüğü Denetim Merkezi’nde ayarlayın.
+Yüzen pencere modunda ARGVUS Dock, uygulamaları gruplar ve sabitlenen öğeleri ortak Shell sürecinde gösterir. Konumu ve görünürlüğü Denetim Merkezi’nde ayarlayın. Simgeyi sürükleyerek sırasını değiştirin: sürükleme sırasında diğer simgeler yer açar. Sabitlenen öğelerin sırası kaydedilir. Sabitlenmemiş açık uygulamalar da kendi aralarında yeniden sıralanabilir, ancak bu sıra yalnızca oturum boyunca geçerlidir. Dock menüsündeki **Kilitle** sırayı değiştirmeyi engeller.
 
 Pencere modu simgesi varsayılan olarak gizlidir; Control Center → Appearance → Taskbar → Icons → Optional modules bölümünden açın.
 

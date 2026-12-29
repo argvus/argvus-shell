@@ -40,7 +40,7 @@ L'impostazione è condivisa con **Centro di Controllo → Desktop & Input → Hy
 
 La modalità flottante aggiunge una barra del titolo ARGVUS con **Minimizza**, **Massimizza / Ripristina** e **Chiudi** alle finestre delle applicazioni normali. Fare doppio clic sulla barra del titolo alterna la massimizzazione. La decorazione aggiuntiva è nascosta in Tile e a schermo intero. Le applicazioni che disegnano i propri controlli possono visualizzare entrambe le barre; i controlli ARGVUS uniformi sono intenzionali.
 
-In modalità flottante, il Dock ARGVUS raggruppa le applicazioni e mostra gli elementi fissati nello Shell condiviso. Configura posizione e visibilità nel Centro di controllo.
+In modalità flottante, il Dock ARGVUS raggruppa le applicazioni e mostra gli elementi fissati nello Shell condiviso. Configura posizione e visibilità nel Centro di controllo. Trascina un’icona per riordinarla: le altre icone si spostano per fare spazio durante il trascinamento. L’ordine degli elementi fissati viene salvato. Anche le applicazioni aperte non fissate possono essere riordinate tra loro, ma quest’ordine vale solo per la sessione. **Serratura** nel menu del Dock impedisce il riordino.
 
 L’icona della modalità finestre è nascosta per impostazione predefinita; attivala in Control Center → Appearance → Taskbar → Icons → Optional modules.
 

@@ -39,7 +39,7 @@ Le réglage est partagé avec **Centre de Contrôle → Bureau & Entrée → Hyp
 
 Le mode flottant ajoute une barre de titre ARGVUS avec **Réduire**, **Agrandir / Restaurer** et **Fermer** aux fenêtres d'application normales. Un double-clic sur la barre de titre bascule la maximisation. La décoration supplémentaire est masquée en mode Tuile et plein écran. Les applications qui dessinent leurs propres contrôles peuvent afficher les deux barres ; des contrôles ARGVUS uniformes sont intentionnels.
 
-En mode flottant, le Dock ARGVUS groupe les applications et affiche les éléments épinglés dans le Shell partagé. Réglez sa position et sa visibilité dans le Centre de contrôle.
+En mode flottant, le Dock ARGVUS groupe les applications et affiche les éléments épinglés dans le Shell partagé. Réglez sa position et sa visibilité dans le Centre de contrôle. Faites glisser une icône pour la réordonner : les autres icônes se décalent pendant le glissement. L’ordre des éléments épinglés est enregistré. Les applications ouvertes non épinglées peuvent aussi être réordonnées entre elles, mais cet ordre ne vaut que pour la session. **Verrouillage** dans le menu du Dock empêche le réordonnancement.
 
 L’icône du mode de fenêtres est masquée par défaut ; activez-la dans Control Center → Appearance → Taskbar → Icons → Optional modules.
 

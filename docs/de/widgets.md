@@ -40,7 +40,7 @@ Die Einstellung wird mit **Control Center → Desktop & Eingabe → Hyprland →
 
 Der Floating-Modus fügt normalen Anwendungsfenstern eine ARGVUS-Titelleiste mit **Minimieren**, **Maximieren / Wiederherstellen** und **Schließen** hinzu. Doppelklick auf die Titelleiste wechselt die Maximierung. Die zusätzliche Dekoration wird im Kachel- und Vollbildmodus ausgeblendet. Anwendungen, die ihre eigenen Steuerungen zeichnen, können beide Leisten anzeigen; einheitliche ARGVUS-Steuerungen sind beabsichtigt.
 
-Das ARGVUS Dock gruppiert Anwendungen und zeigt angeheftete Einträge im gemeinsamen Shell-Prozess. Im Floating-Modus wird es immer angezeigt. Im Tile-Modus wird es nur angezeigt, wenn **In Tile Windows anzeigen** aktiviert ist. Position, Sichtbarkeit und diese Option lassen sich im Control Center unter Desktop-Stil → Dock einstellen.
+Das ARGVUS Dock gruppiert Anwendungen und zeigt angeheftete Einträge im gemeinsamen Shell-Prozess. Im Floating-Modus wird es immer angezeigt. Im Tile-Modus wird es nur angezeigt, wenn **In Tile Windows anzeigen** aktiviert ist. Position, Sichtbarkeit und diese Option lassen sich im Control Center unter Desktop-Stil → Dock einstellen. Ziehen Sie ein Symbol, um es neu anzuordnen: Die anderen Symbole weichen beim Ziehen aus. Die Reihenfolge angehefteter Einträge wird gespeichert. Geöffnete Anwendungen, die nicht angeheftet sind, lassen sich ebenfalls untereinander neu anordnen; diese Reihenfolge gilt nur für die Sitzung. **Sperren** im Dock-Menü verhindert das Neuanordnen.
 
 Das Fenstermodus-Symbol ist standardmäßig ausgeblendet und kann unter Control Center → Appearance → Taskbar → Icons → Optional modules aktiviert werden.
 

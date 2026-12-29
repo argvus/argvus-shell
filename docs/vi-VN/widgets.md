@@ -51,7 +51,7 @@ Cài đặt được chia sẻ với **Control Center → Desktop & Input → Hy
 
 Chế độ nổi thêm một thanh tiêu đề ARGVUS với **Thu nhỏ**, **Phóng to / Khôi phục** và **Đóng** cho các cửa sổ ứng dụng bình thường. Nháy đúp vào thanh tiêu đề sẽ chuyển đổi giữa trạng thái phóng to và khôi phục. Trang trí bổ sung này sẽ ẩn trong chế độ Tile và toàn màn hình. Các ứng dụng tự vẽ các điều khiển của riêng chúng có thể hiển thị cả hai thanh; các điều khiển ARGVUS đồng bộ là có chủ ý.
 
-Trong chế độ cửa sổ nổi, ARGVUS Dock nhóm ứng dụng và hiển thị các mục đã ghim trong Shell dùng chung. Chỉnh vị trí và chế độ hiển thị trong Trung tâm điều khiển.
+Trong chế độ cửa sổ nổi, ARGVUS Dock nhóm ứng dụng và hiển thị các mục đã ghim trong Shell dùng chung. Chỉnh vị trí và chế độ hiển thị trong Trung tâm điều khiển. Kéo một biểu tượng để sắp xếp lại: các biểu tượng khác nhường chỗ trong khi bạn kéo. Thứ tự các mục đã ghim được lưu. Các ứng dụng đang mở chưa ghim cũng có thể sắp xếp lại với nhau, nhưng thứ tự đó chỉ có hiệu lực trong phiên làm việc này. **Khoá** trong menu Dock sẽ ngăn việc sắp xếp lại.
 
 Biểu tượng chế độ cửa sổ bị ẩn theo mặc định; bật tại Control Center → Appearance → Taskbar → Icons → Optional modules.
 

@@ -49,7 +49,7 @@ A opção é compartilhada com **Control Center → Desktop e entrada → Hyprla
 
 O modo flutuante adiciona uma barra de título ARGVUS com **Minimizar**, **Maximizar / Restaurar** e **Fechar** às janelas normais de aplicações. O clique duplo na barra alterna a maximização. A decoração adicional fica oculta em mosaico e ecrã cheia. Aplicações que desenham seus próprios controles podem exibir as duas barras; os controles ARGVUS uniformes são intencionais.
 
-A ARGVUS Dock agrupa aplicações e apresenta os itens afixados no Shell partilhado. Em Floating Windows é sempre apresentada; em Tile Windows só é apresentada quando **Mostrar no Tile Windows** está ativo. Ajuste a posição, a visibilidade e esta opção no Centro de Controlo → Estilo do ambiente de trabalho → Dock.
+A ARGVUS Dock agrupa aplicações e apresenta os itens afixados no Shell partilhado. Em Floating Windows é sempre apresentada; em Tile Windows só é apresentada quando **Mostrar no Tile Windows** está ativo. Ajuste a posição, a visibilidade e esta opção no Centro de Controlo → Estilo do ambiente de trabalho → Dock. Arraste um ícone para o reordenar: os restantes ícones abrem espaço enquanto arrasta. A ordem dos itens afixados é guardada. As aplicações abertas que não estão afixadas também podem ser reordenadas entre si, mas essa ordem dura apenas a sessão. **Bloquear** no menu da Dock impede a reordenação.
 
 O ícone do modo de janela está oculto por predefinição. Ative-o em Control Center → Appearance → Taskbar → Icons → Optional modules.
 

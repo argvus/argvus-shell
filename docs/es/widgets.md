@@ -39,7 +39,7 @@ La configuración se comparte con **Centro de Control → Escritorio y Entrada �
 
 El modo flotante agrega una barra de título ARGVUS con **Minimizar**, **Maximizar / Restaurar** y **Cerrar** a las ventanas de aplicaciones normales. Al hacer doble clic en la barra de título se alterna la maximización. La decoración adicional se oculta en Mosaico y pantalla completa. Las aplicaciones que dibujan sus propios controles pueden mostrar ambas barras; los controles uniformes de ARGVUS son intencionales.
 
-En el modo flotante, el ARGVUS Dock agrupa aplicaciones y muestra los elementos fijados en el Shell compartido. Ajusta la posición y la visibilidad desde el Centro de control.
+En el modo flotante, el ARGVUS Dock agrupa aplicaciones y muestra los elementos fijados en el Shell compartido. Ajusta la posición y la visibilidad desde el Centro de control. Arrastre un icono para reordenarlo: los demás iconos se desplazan para dejarle espacio mientras arrastra. Se guarda el orden de los elementos fijados. Las aplicaciones abiertas que no están fijadas también pueden reordenarse entre sí, pero ese orden dura solo la sesión. **Cerrar** en el menú del Dock impide reordenar.
 
 El icono del modo de ventanas está oculto de forma predeterminada; actívelo en Control Center → Appearance → Taskbar → Icons → Optional modules.
 
