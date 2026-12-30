@@ -128,4 +128,8 @@ Chọn **ARGVUS Dark** hoặc **ARGVUS Light** trong Cài đặt Dock → Giao d
 
 The Dock uses the ARGVUS Clipboard and ARGVUS Removable Devices icons for the **Clipboard** and **Devices** docklets, selecting the light or dark variant from the active appearance.
 
+Docklet và cửa sổ mà nó mở dùng chung một biểu tượng. Khi **Clipboard**, **Devices** hoặc Projects được bật làm docklet, cửa sổ của nó không thêm biểu tượng thứ hai vào Dock: docklet hiển thị chỉ báo cửa sổ đang mở, và nhấp vào đó sẽ kích hoạt cửa sổ, hoặc thu nhỏ nếu cửa sổ đã có tiêu điểm. Nếu cửa sổ chưa mở, nhấp vào docklet sẽ mở nó.
+
+Docklet **Thùng rác** tắt theo mặc định; bật trong Cài đặt Dock → Tiện ích Dock. Biểu tượng cho biết thùng rác đang trống hay đầy, và cũng tính thùng rác của các ổ đĩa khác. Nó luôn là mục cuối cùng của Dock, ở đầu bên phải hoặc phía dưới của Dock dọc, bất kể vị trí hay thứ tự của docklet, nên không có nút di chuyển lên. Nhấp vào sẽ mở thùng rác trong ARGVUS Files, hoặc trong trình quản lý tệp mặc định nếu chưa cài `argvus-files`. Nhấp chuột phải có các mục **Mở**, **Dọn sạch thùng rác** (bị vô hiệu khi thùng rác trống) và **Cài đặt Dock**. Dọn sạch luôn yêu cầu xác nhận, với **Hủy** được chọn sẵn, và xóa vĩnh viễn các mục. Gói tùy chọn: `gvfs` (trạng thái thùng rác) và `argvus-files` (mở thùng rác).
+
 Trong Control Panel, nhấp chuột phải vào phần tóm tắt thông báo để sao chép phần tóm tắt và nội dung vào bảng tạm trên các dòng riêng. Nếu không có nội dung, chỉ phần tóm tắt được sao chép. Nhấp chuột trái vẫn mở rộng hoặc thu gọn thông báo.

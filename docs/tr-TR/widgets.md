@@ -130,4 +130,8 @@ Dock Ayarları → Görünüm bölümünde **ARGVUS Dark** veya **ARGVUS Light**
 
 The Dock uses the ARGVUS Clipboard and ARGVUS Removable Devices icons for the **Clipboard** and **Devices** docklets, selecting the light or dark variant from the active appearance.
 
+Docklet ile açtığı pencere tek bir simgeyi paylaşır. **Clipboard**, **Devices** veya Projects docklet olarak etkinleştirildiğinde penceresi Dock'a ikinci bir simge eklemez: docklet açık pencere göstergesini gösterir; üzerine tıklamak pencereyi etkinleştirir, ya da pencere zaten odaktaysa küçültür. Pencere açık değilse docklet'e tıklamak onu açar.
+
+**Çöp kutusu** docklet'i varsayılan olarak kapalıdır; Dock ayarları → Dock araçları bölümünden etkinleştirin. Simgesi çöp kutusunun boş mu dolu mu olduğunu gösterir ve diğer disklerdeki çöp kutularını da sayar. Docklet konumu veya sırası ne olursa olsun her zaman Dock'un son öğesidir (yatay Dock'ta sağ uçta, dikey Dock'ta altta), bu yüzden yukarı taşıma düğmesi yoktur. Tıklamak çöp kutusunu ARGVUS Files'ta açar; `argvus-files` kurulu değilse varsayılan dosya yöneticisinde açar. Sağ tık menüsünde **Aç**, **Çöp kutusunu boşalt** (boşsa devre dışı) ve **Dock ayarları** bulunur. Boşaltma her zaman onay ister, **İptal** odaklıdır ve öğeleri kalıcı olarak siler. İsteğe bağlı paketler: `gvfs` (çöp kutusu durumu) ve `argvus-files` (çöp kutusunu açma).
+
 Control Panel’de bildirim özetine sağ tıklayarak özeti ve gövdeyi ayrı satırlar hâlinde panoya kopyalayın. Gövde yoksa yalnızca özet kopyalanır. Sol tıklama bildirimi genişletip daraltmaya devam eder.

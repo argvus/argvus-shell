@@ -115,4 +115,8 @@ Scegli **ARGVUS Dark** o **ARGVUS Light** in Impostazioni Dock → Aspetto. La b
 
 The Dock uses the ARGVUS Clipboard and ARGVUS Removable Devices icons for the **Clipboard** and **Devices** docklets, selecting the light or dark variant from the active appearance.
 
+Un docklet e la finestra che apre condividono un'unica icona. Quando **Clipboard**, **Devices** o Projects è abilitato come docklet, la sua finestra non aggiunge una seconda icona al Dock: il docklet mostra l'indicatore di finestra aperta e un clic su di esso attiva la finestra, oppure la riduce a icona se è già la finestra in primo piano. Se la finestra non è aperta, un clic sul docklet la apre.
+
+Il docklet **Cestino** è disattivato per impostazione predefinita; abilitalo in Impostazioni Dock → Accessori del Dock. La sua icona indica se il cestino è vuoto o pieno, contando anche il cestino degli altri dischi. È sempre l'ultimo elemento del Dock, all'estremità destra o in basso in un Dock verticale, indipendentemente dalla posizione o dall'ordine dei docklet, quindi non ha un pulsante per spostarlo verso l'alto. Un clic apre il cestino in ARGVUS Files o nel gestore di file predefinito se `argvus-files` non è installato. Il clic destro offre **Apri**, **Svuota il cestino** (disattivato se è vuoto) e **Impostazioni Dock**. Lo svuotamento chiede sempre conferma, con **Annulla** selezionato, ed elimina definitivamente gli elementi. Pacchetti opzionali: `gvfs` (stato del cestino) e `argvus-files` (apertura del cestino).
+
 Nel Control Panel, fai clic con il tasto destro sul riepilogo di una notifica per copiare riepilogo e corpo negli appunti su righe separate. Se il corpo è assente, viene copiato solo il riepilogo. Il clic sinistro continua a espandere o comprimere la notifica.

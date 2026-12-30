@@ -132,4 +132,8 @@ Pilih **ARGVUS Dark** atau **ARGVUS Light** di Pengaturan Dock → Tampilan. Ala
 
 The Dock uses the ARGVUS Clipboard and ARGVUS Removable Devices icons for the **Clipboard** and **Devices** docklets, selecting the light or dark variant from the active appearance.
 
+Docklet dan jendela yang dibukanya berbagi satu ikon. Saat **Clipboard**, **Devices**, atau Projects diaktifkan sebagai docklet, jendelanya tidak menambahkan ikon kedua ke Dock: docklet menampilkan indikator jendela terbuka, dan mengklik docklet itu mengaktifkan jendela, atau meminimalkannya jika jendela itu sudah menjadi jendela yang difokuskan. Jika jendela belum terbuka, mengklik docklet akan membukanya.
+
+Docklet **Tempat sampah** nonaktif secara default; aktifkan di Pengaturan Dock → Aksesori Dock. Ikonnya menunjukkan apakah tempat sampah kosong atau penuh, dan juga menghitung tempat sampah disk lain. Docklet ini selalu menjadi item terakhir di Dock, di ujung kanan atau di bagian bawah Dock vertikal, apa pun posisi atau urutan docklet, sehingga tidak memiliki tombol pindah ke atas. Mengklik ikonnya membuka tempat sampah di ARGVUS Files, atau di pengelola berkas bawaan jika `argvus-files` tidak terpasang. Klik kanan menawarkan **Buka**, **Kosongkan tempat sampah** (nonaktif saat kosong), dan **Pengaturan Dock**. Pengosongan selalu meminta konfirmasi, dengan **Batal** yang difokuskan, dan menghapus item secara permanen. Paket opsional: `gvfs` (status tempat sampah) dan `argvus-files` (membuka tempat sampah).
+
 Di Control Panel, klik kanan ringkasan notifikasi untuk menyalin ringkasan dan isi ke papan klip pada baris terpisah. Jika tidak ada isi, hanya ringkasan yang disalin. Klik kiri tetap memperluas atau menciutkan notifikasi.

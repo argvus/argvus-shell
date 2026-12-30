@@ -115,4 +115,8 @@ Elige **ARGVUS Dark** o **ARGVUS Light** en Ajustes del Dock → Apariencia. La 
 
 The Dock uses the ARGVUS Clipboard and ARGVUS Removable Devices icons for the **Clipboard** and **Devices** docklets, selecting the light or dark variant from the active appearance.
 
+Un docklet y la ventana que abre comparten un icono. Cuando **Clipboard**, **Devices** o Projects está habilitado como docklet, su ventana no añade un segundo icono al Dock: el docklet muestra el indicador de ventana abierta, y al hacer clic en él se activa la ventana o se minimiza si ya es la ventana enfocada. Si la ventana no está abierta, un clic en el docklet la abre.
+
+El docklet **Papelera** está desactivado de forma predeterminada; actívalo en Ajustes del Dock → Accesorios del Dock. Su icono indica si la papelera está vacía o llena, y cuenta también la papelera de otros discos. Siempre es el último elemento del Dock, en el extremo derecho o en la parte inferior de un Dock vertical, sin importar la posición o el orden de los docklets, por lo que no tiene botón para subir. Al hacer clic se abre la papelera en ARGVUS Files o en el gestor de archivos predeterminado si `argvus-files` no está instalado. El clic derecho ofrece **Abrir**, **Vaciar la papelera** (desactivado si está vacía) y **Ajustes del Dock**. Vaciar siempre pide confirmación, con **Cancelar** enfocado, y elimina los elementos de forma permanente. Paquetes opcionales: `gvfs` (estado de la papelera) y `argvus-files` (abrir la papelera).
+
 En Control Panel, haz clic derecho en el resumen de una notificación para copiar el resumen y el cuerpo al portapapeles en líneas separadas. Si no hay cuerpo, solo se copia el resumen. El clic izquierdo sigue expandiendo o contrayendo la notificación.

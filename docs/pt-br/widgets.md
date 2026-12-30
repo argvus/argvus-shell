@@ -124,6 +124,10 @@ O raio da ampliação é medido em passos entre centros de ícones vizinhos. O s
 
 Selecione **ARGVUS Dark** ou **ARGVUS Light** em Configurações da Dock → Aparência. A base contínua fica atrás dos ícones e acompanha a largura da fileira durante a magnificação, mantendo os ícones laterais sobre ela. Os ícones permanecem totalmente visíveis em primeiro plano. Os indicadores ficam sobre a base. Sticky usa cantos retos e Spaced usa cantos arredondados.
 
-O Dock usa os ícones ARGVUS Clipboard e ARGVUS Removable Devices nos dotlets **Clipboard** e **Devices**, com a variante clara ou escura definida pela aparência ativa.
+O Dock usa os ícones ARGVUS Clipboard e ARGVUS Removable Devices nos docklets **Clipboard** e **Devices**, com a variante clara ou escura definida pela aparência ativa.
+
+Um docklet e a janela que ele abre compartilham um único ícone. Quando **Clipboard**, **Devices** ou Projects está habilitado como docklet, a janela dele não adiciona um segundo ícone ao Dock: o docklet mostra o indicador de janela aberta, e clicar nele ativa a janela ou a minimiza, se ela já for a janela em foco. Se a janela não estiver aberta, clicar no docklet a abre.
+
+O docklet **Lixeira** vem desativado por padrão; ative-o em Configurações da Dock → Acessórios da Dock. O ícone mostra se a lixeira está vazia ou cheia, contando também a lixeira de outros discos. Ele é sempre o último item da Dock, à direita ou na parte inferior de uma Dock vertical, independentemente da posição ou da ordem dos docklets, por isso não tem botão para subir. Um clique abre a lixeira no ARGVUS Files ou no gerenciador de arquivos padrão, quando `argvus-files` não está instalado. O clique com o botão direito oferece **Abrir**, **Esvaziar a lixeira** (desativado quando ela está vazia) e **Configurações da Dock**. Esvaziar sempre pede confirmação, com **Cancelar** em foco, e exclui os itens permanentemente. Pacotes opcionais: `gvfs` (estado da lixeira) e `argvus-files` (abrir a lixeira).
 
 No Control Panel, clique com o botão direito no resumo da notificação para copiar o resumo e o corpo para a área de transferência, em linhas separadas. Se não houver corpo, somente o resumo será copiado. O clique esquerdo continua expandindo ou recolhendo a notificação.
