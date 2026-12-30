@@ -93,6 +93,13 @@ TestCase {
         compare(Apps.withoutClaimed(apps, []).length, 3);
     }
 
+    function test_moveSkipsHiddenPins() {
+        const pins = ["a", "hidden", "b"];
+        compare(Apps.changePin(pins, "b", "left", ["a", "b"]), ["b", "a", "hidden"]);
+        compare(Apps.changePin(pins, "a", "right", ["a", "b"]), ["hidden", "b", "a"]);
+        compare(Apps.changePin(["hidden", "b"], "b", "left", ["b"]), ["hidden", "b"]);
+    }
+
     function test_trashIsAlwaysLast() {
         const item = id => ({key: id});
         const apps = [item("a"), item("b")];

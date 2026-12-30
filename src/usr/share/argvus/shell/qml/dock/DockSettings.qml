@@ -93,7 +93,9 @@ FloatingWindow {
         const patch = {}
         for (const group of groups)
             for (const setting of group) if (setting.key) patch["/dock/" + setting.key] = setting.fallback
-        if (groups.some(group => group.some(setting => setting.key === "docklets_position"))) patch["/dock/docklets"] = []
+        if (groups.some(group => group.some(setting => setting.key === "docklets_position"))) patch["/dock/docklets"] = ["devices", "clipboard", "trash"]
+        // Without a saved theme the Dock is native; the packaged default is ARGVUS Dark.
+        if ("/dock/theme" in patch) patch["/dock/theme"] = "argvus-dark"
         root.patch(patch)
     }
     function choice(setting: var, value: var): string {

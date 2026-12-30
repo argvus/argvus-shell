@@ -116,13 +116,17 @@ function pinIds(value) {
     return [...new Set(value.filter(id => typeof id === "string" && /^[A-Za-z0-9_.+-]+$/.test(id)))];
 }
 
-function changePin(pins, id, operation) {
+// `shown` lists the pins the Dock displays; a move skips the hidden ones.
+function changePin(pins, id, operation, shown) {
     const next = pinIds(pins);
     const index = next.indexOf(id);
     if (operation === "add") return pinIds(next.concat(id));
     if (index < 0) return next;
     if (operation === "remove") next.splice(index, 1);
-    const destination = index + (operation === "left" ? -1 : operation === "right" ? 1 : 0);
+    const step = operation === "left" ? -1 : operation === "right" ? 1 : 0;
+    let destination = index + step;
+    while (step && shown && destination >= 0 && destination < next.length && !shown.includes(next[destination]))
+        destination += step;
     if (destination !== index && destination >= 0 && destination < next.length) {
         next.splice(index, 1);
         next.splice(destination, 0, id);

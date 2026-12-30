@@ -32,6 +32,9 @@ Scope {
     required property string configPath
     property var runningOrder: []
     property var pins: []
+    // Pins of applications that are not installed keep their place in the saved
+    // order, but stay out of the Dock until the application is installed.
+    readonly property var visiblePins: pins.filter(id => desktopRevision >= 0 && DesktopEntries.byId(id) !== null)
     property var preferences: ({})
     property int desktopRevision: 0
     property string selectedKey: ""
@@ -210,7 +213,7 @@ Scope {
     property var pendingPins: null
 
     function changePin(id: string, operation: string): void {
-        savePinOrder(ApplicationModel.changePin(pins, id, operation));
+        savePinOrder(ApplicationModel.changePin(pins, id, operation, visiblePins));
     }
 
     // The Dock shows the new order at once and saves it in the background.
@@ -396,7 +399,7 @@ Scope {
         const stable = runningOrder.filter(key => byKey.has(key));
         const existing = new Set(stable);
         runningOrder = stable.concat(grouped.map(app => app.key).filter(key => !existing.has(key)));
-        const pinned = (preferences.show_pinned === false ? [] : pins).map(id => {
+        const pinned = (preferences.show_pinned === false ? [] : pins.filter(id => DesktopEntries.byId(id) !== null)).map(id => {
             const entry = DesktopEntries.byId(id);
             const key = ApplicationModel.desktopKey(id);
             const app = byKey.get(key);
@@ -1149,8 +1152,8 @@ Scope {
                                 delegate: MenuItem {
                                     required property var modelData
                                     text: item.contextItemText(modelData)
-                                    enabled: modelData.id === "move_left" ? root.pins.indexOf(item.desktopId) > 0
-                                        : modelData.id === "move_right" ? root.pins.indexOf(item.desktopId) + 1 < root.pins.length : true
+                                    enabled: modelData.id === "move_left" ? root.visiblePins.indexOf(item.desktopId) > 0
+                                        : modelData.id === "move_right" ? root.visiblePins.indexOf(item.desktopId) + 1 < root.visiblePins.length : true
                                     onTriggered: item.triggerContextItem(modelData)
                                 }
                                 onObjectAdded: (index, object) => context.addItem(object)

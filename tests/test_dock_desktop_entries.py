@@ -62,7 +62,8 @@ ShellRoot {
             if (dock.pins.length !== 3) return;
             if (removing) {
                 if (DesktopEntries.byId("org.example.Editor")) return;
-                if (dock.applicationCount !== 3 || dock.pins[1] !== "org.example.Editor") {
+                // A removed application leaves the Dock but keeps its pin.
+                if (dock.applicationCount !== 1 || dock.pins[1] !== "org.example.Editor") {
                     Qt.exit(4);
                     return;
                 }
@@ -89,7 +90,7 @@ ShellRoot {
             }
             dock.snapshot = {windows: [{address: "0x1", app_id: "ChangedClass",
                 initial_class: "EditorFixture"}]};
-            if (dock.applicationCount !== 3 || dock.runningOrder.join(",") !== "desktop:org.example.Editor") {
+            if (dock.applicationCount !== 2 || dock.runningOrder.join(",") !== "desktop:org.example.Editor") {
                 Qt.exit(3);
                 return;
             }
