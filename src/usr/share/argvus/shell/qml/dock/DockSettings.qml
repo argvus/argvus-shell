@@ -298,7 +298,10 @@ FloatingWindow {
                     RowLayout {
                         id: extra
                         required property string modelData
-                        readonly property var ids: (root.preferences.docklets ?? []).filter(id => root.dockletIds.includes(id))
+                        readonly property var ids: {
+                            const ids = (root.preferences.docklets ?? []).filter(id => root.dockletIds.includes(id))
+                            return ids.filter(id => id !== "trash").concat(ids.filter(id => id === "trash"))
+                        }
                         readonly property int slot: ids.indexOf(modelData)
                         Basic.CheckBox {
                             palette.windowText: Panel.Theme.fgText
@@ -309,6 +312,8 @@ FloatingWindow {
                         }
                         NativeButton {
                             text: "↑"
+                            // The trash is always the last item of the Dock.
+                            visible: extra.modelData !== "trash"
                             enabled: extra.slot > 0
                             onClicked: {
                                 const ids = extra.ids.slice()

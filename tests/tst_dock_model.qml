@@ -80,6 +80,29 @@ TestCase {
         Apps.reconcile(rows, []);
     }
 
+    function test_dockletClaimsItsWindow() {
+        const windows = ["argvus-clipboard-tui", "firefox", "argvus-removable-devices-tui"]
+            .map(id => ({address: id, app_id: id, initial_class: id}));
+        const apps = Apps.groups(windows, () => null);
+        const claimed = Apps.applicationWindows(apps, "clipboard");
+        compare(claimed.map(window => window.address), ["argvus-clipboard-tui"]);
+        compare(Apps.withoutClaimed(apps, claimed).map(app => app.key), ["firefox", "argvus-removable-devices-tui"]);
+        compare(Apps.applicationWindows(apps, "removable-devices").length, 1);
+        // Without the docklet, or for one that opens no window, nothing changes.
+        compare(Apps.applicationWindows(apps, undefined), []);
+        compare(Apps.withoutClaimed(apps, []).length, 3);
+    }
+
+    function test_trashIsAlwaysLast() {
+        const item = id => ({key: id});
+        const apps = [item("a"), item("b")];
+        const docklets = [item("docklet:trash"), item("docklet:devices")];
+        const keys = atStart => Apps.placeDocklets(apps, docklets, atStart).map(app => app.key);
+        compare(keys(true), ["docklet:devices", "a", "b", "docklet:trash"]);
+        compare(keys(false), ["a", "b", "docklet:devices", "docklet:trash"]);
+        compare(Apps.placeDocklets(apps, [], true), apps);
+    }
+
     function test_argvusEntryIds_data() {
         return [
             {tag: "argvus-backup-tui", id: "org.argvus.Backup"},

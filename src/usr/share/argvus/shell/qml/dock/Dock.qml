@@ -190,7 +190,7 @@ Scope {
         onFileChanged: reload()
     }
     function iconSource(name: string): string {
-        if (name.startsWith("/"))
+        if (name.startsWith("/") || name.includes("://"))
             return name;
         const light = iconMode.text().trim() === "light" ? Quickshell.iconPath(name + "-light", true) : "";
         return light || Quickshell.iconPath(name, "application-x-executable");
@@ -328,17 +328,30 @@ Scope {
         return matches.length === 1 && matches[0].id === candidate.id ? candidate : null;
     }
 
+    // `application` names the ARGVUS application whose window the docklet opens.
     readonly property var docklets: ({
         launcher: { icon: "view-app-grid-symbolic", command: ["argvus", "launcher"] },
-        projects: { icon: "folder-development", command: ["argvus", "projects"] },
-        clipboard: { icon: "argvus-clipboard", command: ["argvus", "clipboard"] },
-        devices: { icon: "argvus-removable-devices", command: ["argvus", "removable-devices", "devices"] },
-        separator: { icon: "" }
+        projects: { icon: "folder-development", application: "projects", command: ["argvus", "projects"] },
+        clipboard: { icon: "argvus-clipboard", application: "clipboard", command: ["argvus", "clipboard"] },
+        devices: { icon: "argvus-removable-devices", application: "removable-devices", command: ["argvus", "removable-devices", "devices"] },
+        separator: { icon: "" },
+        trash: { icon: trash.icon }
     })
+    DockTrash {
+        id: trash
+        active: root.available && (root.preferences.docklets ?? []).includes("trash")
+    }
+    onDockletsChanged: rebuild()
+    function openTrash(): void {
+        keyboardActive = false;
+        startApplication(null, {command: trash.openCommand,
+            execute: () => Quickshell.execDetached(trash.openCommand)});
+    }
     Connections {
         target: root
         function onToggleDocklet(id: string): void {
             if (id === "launcher") Quickshell.execDetached(root.docklets.launcher.command);
+            else if (id === "trash") root.openTrash();
         }
     }
 
@@ -368,7 +381,7 @@ Scope {
         const grouped = ApplicationModel.groups(snapshot.global_windows ?? snapshot.all_windows ?? snapshot.windows ?? [], function(window) {
             return root.desktopEntry(window.initial_class || "") || root.desktopEntry(window.app_id || "");
         });
-        globalApps = new Map(grouped.map(app => [app.key, app.windows]));
+        const known = new Map(grouped.map(app => [app.key, app.windows]));
         if (preferences.group_windows === false) {
             const separate = [];
             for (const app of grouped) {
@@ -391,17 +404,23 @@ Scope {
                 windows: app?.windows || [], pinned: true };
         });
         const pinnedKeys = new Set(pinned.map(app => app.key));
-        const running = runningOrder.filter(key => !pinnedKeys.has(key)).map(key => byKey.get(key));
-        const items = pinned.concat(preferences.show_running === false ? [] : running);
         const extras = [];
+        const claimed = [];
         const ids = preferences.docklets ?? [];
         for (const id of new Set((preferences.launcher ? ["launcher"] : []).concat(ids))) {
             const def = docklets[id];
             if (!Object.prototype.hasOwnProperty.call(docklets, id)) continue;
-            extras.push({key: "docklet:" + id, desktopId: "docklet:" + id, label: label(id, id), icon: def.icon, windows: [], pinned: false});
+            const key = "docklet:" + id;
+            const windows = ApplicationModel.applicationWindows(grouped, def.application);
+            claimed.push(...windows);
+            known.set(key, windows);
+            extras.push({key, desktopId: key, label: label(id, id), icon: def.icon, windows, pinned: false});
         }
-        if (preferences.docklets_position === "start") items.unshift(...extras);
-        else items.push(...extras);
+        globalApps = known;
+        const running = ApplicationModel.withoutClaimed(
+            runningOrder.filter(key => !pinnedKeys.has(key)).map(key => byKey.get(key)), claimed);
+        const items = ApplicationModel.placeDocklets(pinned.concat(preferences.show_running === false ? [] : running),
+            extras, preferences.docklets_position === "start");
         ApplicationModel.reconcile(apps, items);
         lastItems = items;
         itemsChanged(items);
@@ -514,7 +533,7 @@ Scope {
                 Region { intersection: Intersection.Combine; item: panel.revealed ? shelf : null }
                 Region { intersection: Intersection.Combine; item: panel.revealed ? panel.bouncingIcon : null }
             }
-            WlrLayershell.keyboardFocus: root.displayed && !suppressFullscreen && root.keyboardActive && root.keyboardOutput === panel.modelData.name
+            WlrLayershell.keyboardFocus: trashPrompt.wantsKeyboard || root.displayed && !suppressFullscreen && root.keyboardActive && root.keyboardOutput === panel.modelData.name
                 ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
             Connections {
                 target: root
@@ -646,6 +665,15 @@ Scope {
                     hideDelay.restart();
                 }
 
+                // Area an icon covers when fully magnified, for the popups next to it.
+                function iconArea(index: int): rect {
+                    const depth = panel.baseIconSize * (root.desktopAnimationsEnabled ? magnificationStrength : 1);
+                    const start = normalStart - scrollOffset + index * pitch;
+                    const cross = panel.atLeft || panel.atTop ? panel.padding : panel.normalDepth - panel.padding - depth;
+                    return panel.vertical ? Qt.rect(cross, start, depth, panel.baseIconSize + 8)
+                        : Qt.rect(start, cross, panel.baseIconSize + 8, depth);
+                }
+
                 // One name popup serves every icon, so crossing the Dock does not
                 // create a surface for each one.
                 property Item namedItem: null
@@ -737,14 +765,51 @@ Scope {
                     MenuItem { text: root.label("lock", "Lock"); checkable: true; checked: root.preferences.lock_items ?? false; onTriggered: root.setOption("lock_items", !root.preferences.lock_items) }
                     MenuItem { text: root.label("reset_defaults", "Reset Defaults"); onTriggered: Quickshell.execDetached(["argvus","config","dock-reset"]) }
                 }
+                Menu {
+                    id: trashMenu
+                    property Item target: null
+                    palette.window: root.palette.popup ?? Panel.Theme.bg
+                    palette.windowText: root.palette.foreground ?? Panel.Theme.fgText
+                    popupType: Popup.Window
+                    font.family: Panel.Theme.monoFontFamily
+                    font.pixelSize: Panel.Theme.monoFontSize
+                    onOpened: dock.openPopups++
+                    onClosed: { dock.openPopups--; hideDelay.restart() }
+                    MenuItem { text: root.label("open", "Open"); onTriggered: root.openTrash() }
+                    MenuItem {
+                        text: root.label("empty_trash", "Empty the trash")
+                        enabled: trash.full
+                        // The menu must release its popup grab, and the Dock get the
+                        // keyboard, before the prompt opens: either would close it.
+                        onTriggered: { trashPrompt.wantsKeyboard = true; promptDelay.start(); }
+                    }
+                    MenuItem { text: root.label("dock_settings", "ARGVUS Dock Settings"); onTriggered: root.openSettings() }
+                }
+                Timer { id: promptDelay; interval: 100; onTriggered: trashPrompt.open() }
+                DockTrashPrompt {
+                    id: trashPrompt
+                    property bool wantsKeyboard: false
+                    anchorItem: dock
+                    iconArea: dock.iconArea(trashMenu.target?.index ?? 0)
+                    edge: panel.position
+                    maximumWidth: panel.modelData.width
+                    question: root.label("empty_trash_question", "Delete the items in the trash permanently ({count})? This cannot be undone.").replace("{count}", trash.count)
+                    cancelText: root.label("cancel", "Cancel")
+                    acceptText: root.label("empty_trash", "Empty the trash")
+                    popupColor: root.palette.popup ?? Panel.Theme.bg
+                    foregroundColor: root.palette.foreground ?? Panel.Theme.fgText
+                    borderColor: root.palette.border ?? Panel.Theme.borderStrong
+                    cornerRadius: root.presentation.radius ?? 0
+                    onVisibleChanged: {
+                        dock.openPopups += visible ? 1 : -1;
+                        if (!visible) { wantsKeyboard = false; hideDelay.restart(); }
+                    }
+                    onAccepted: trash.empty()
+                }
                 DockNamePopup {
                     readonly property var target: dock.namedItem
-                    readonly property real iconDepth: panel.baseIconSize * (root.desktopAnimationsEnabled ? dock.magnificationStrength : 1)
-                    readonly property real iconStart: dock.normalStart - dock.scrollOffset + (target?.index ?? 0) * dock.pitch
-                    readonly property real crossStart: panel.atLeft || panel.atTop ? panel.padding : panel.normalDepth - panel.padding - iconDepth
                     anchorItem: dock
-                    iconArea: panel.vertical ? Qt.rect(crossStart, iconStart, iconDepth, panel.baseIconSize + 8)
-                        : Qt.rect(iconStart, crossStart, panel.baseIconSize + 8, iconDepth)
+                    iconArea: dock.iconArea(target?.index ?? 0)
                     appName: target?.label ?? ""
                     windowCount: target?.windows?.length ?? 0
                     edge: panel.position
@@ -772,7 +837,15 @@ Scope {
                     model: panel.rows
                     delegate: Item {
                         id: item
-                        function openMenu(): void { if (appKey.startsWith("docklet:")) dockMenu.popup(); else context.popup(); }
+                        function openMenu(): void {
+                            if (appKey === "docklet:trash") {
+                                trashMenu.target = item;
+                                trashMenu.popup(item, panel.vertical ? (panel.atLeft ? item.width : -Math.max(trashMenu.width, trashMenu.implicitWidth)) : 0,
+                                    panel.vertical ? item.height - trashMenu.height : panel.atTop ? item.height : -trashMenu.height);
+                            }
+                            else if (appKey.startsWith("docklet:")) dockMenu.popup();
+                            else context.popup();
+                        }
                         function launchApp(): void {
                             if (root.launch(desktopId)) playBounce();
                         }
@@ -1059,7 +1132,7 @@ Scope {
                             parent: icon.visible ? icon : item
                             acceptedButtons: Qt.LeftButton | Qt.RightButton
                             onTapped: function(point, button) {
-                                if (button === Qt.RightButton) { if (item.appKey.startsWith("docklet:")) dockMenu.popup(); else context.popup(); return; }
+                                if (button === Qt.RightButton) { item.openMenu(); return; }
                                 panel.select(item.index);
                                 item.activate();
                             }

@@ -68,6 +68,26 @@ function groups(windows, resolve) {
     return [...byId.values()];
 }
 
+// Windows of the ARGVUS application `name`, which a docklet opens.
+function applicationWindows(apps, name) {
+    if (!name) return [];
+    return [].concat(...apps.map(app => app.windows)).filter(window =>
+        argvusName(window.initial_class) === name || argvusName(window.app_id) === name);
+}
+
+// Running applications without those whose windows a docklet already shows.
+function withoutClaimed(apps, claimed) {
+    const addresses = new Set(claimed.map(window => window.address));
+    return apps.filter(app => !app.windows.length || app.windows.some(window => !addresses.has(window.address)));
+}
+
+// Places the docklets around the applications. The trash is always the last item.
+function placeDocklets(items, docklets, atStart) {
+    const isTrash = docklet => docklet.key === "docklet:trash";
+    const others = docklets.filter(docklet => !isTrash(docklet));
+    return (atStart ? others.concat(items) : items.concat(others)).concat(docklets.filter(isTrash));
+}
+
 function merge(previous, windows) {
     const next = groups(windows);
     const old = new Map((previous ?? []).map(app => [app.key, app]));

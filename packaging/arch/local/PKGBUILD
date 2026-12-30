@@ -37,6 +37,8 @@ depends=(
   'xdg-user-dirs'
 )
 optdepends=(
+  'argvus-files: open the trash from the Dock'
+  'gvfs: trash in the Dock'
   'kdialog: avatar image picker from the Control Panel user card'
   'nvidia-utils: NVIDIA temperature readings'
 )
