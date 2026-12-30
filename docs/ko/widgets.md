@@ -76,18 +76,24 @@ argvus config dock-reset
 
 새 설치에서는 다음 애플리케이션이 기본적으로 Dock에 고정됩니다:
 
-- ARGVUS System Monitor
 - ARGVUS Launcher
-- ARGVUS Control Center
+- ARGVUS Files
+- Kitty
+- Firefox
 - ARGVUS Calculator
 - ARGVUS Wallpapers
-- ARGVUS Clock
 - ARGVUS Focus
-- ARGVUS Disk Usage Analyzer
+- ARGVUS Weather
 - ARGVUS Theme Selector
 - ARGVUS Layout Mode
+- ARGVUS Disk Usage Analyzer
+- ARGVUS System Monitor
+- ARGVUS Control Center
+- ARGVUS Backup
 
-Clipboard 및 Devices 독릿이 기본적으로 활성화됩니다.
+고정되어 있지만 설치되지 않은 애플리케이션은 숨겨진 상태로 자리를 유지하며, 설치되면 나타납니다. 이 기본값은 새 설치와 새 프로필에 적용되며, 기존 독 구성은 변경되지 않습니다.
+
+Devices, Clipboard, 휴지통 독릿은 애플리케이션 뒤에 이 순서대로 기본적으로 활성화됩니다. 기본 독 테마는 **ARGVUS Dark**이며, 확대와 실행 애니메이션이 켜져 있습니다.
 
 `harbor.json`
 
@@ -117,6 +123,6 @@ The Dock uses the ARGVUS Clipboard and ARGVUS Removable Devices icons for the **
 
 독릿과 독릿이 여는 창은 아이콘 하나를 공유합니다. **Clipboard**, **Devices** 또는 Projects를 독릿으로 활성화하면 해당 창은 독에 아이콘을 하나 더 추가하지 않습니다. 독릿에 열린 창 표시기가 나타나며, 클릭하면 창이 활성화되고, 이미 포커스된 창이면 최소화됩니다. 창이 열려 있지 않으면 독릿을 클릭해 창을 엽니다.
 
-**휴지통** 독릿은 기본적으로 꺼져 있습니다. 독 설정 → 독 위젯에서 켜십시오. 아이콘은 휴지통이 비었는지 가득 찼는지를 보여 주며, 다른 디스크의 휴지통도 포함해 계산합니다. 독릿의 위치나 순서와 관계없이 항상 독의 마지막 항목입니다(가로 독은 오른쪽 끝, 세로 독은 아래쪽). 따라서 위로 이동하는 버튼이 없습니다. 클릭하면 ARGVUS Files에서 휴지통이 열리며, `argvus-files`가 설치되어 있지 않으면 기본 파일 관리자에서 열립니다. 오른쪽 클릭 메뉴에는 **열기**, **휴지통 비우기**(휴지통이 비었으면 비활성), **독 설정**이 있습니다. 비우기는 항상 확인을 묻고 **취소**에 초점이 있으며, 항목을 영구적으로 삭제합니다. 선택 패키지: `gvfs`(휴지통 상태)와 `argvus-files`(휴지통 열기).
+**휴지통** 독릿은 기본적으로 켜져 있습니다. 독 설정 → 독 위젯에서 끌 수 있습니다. 아이콘은 휴지통이 비었는지 가득 찼는지를 보여 주며, 다른 디스크의 휴지통도 포함해 계산합니다. 독릿의 위치나 순서와 관계없이 항상 독의 마지막 항목입니다(가로 독은 오른쪽 끝, 세로 독은 아래쪽). 따라서 위로 이동하는 버튼이 없습니다. 클릭하면 ARGVUS Files에서 휴지통이 열리며, `argvus-files`가 설치되어 있지 않으면 기본 파일 관리자에서 열립니다. 오른쪽 클릭 메뉴에는 **열기**, **휴지통 비우기**(휴지통이 비었으면 비활성), **독 설정**이 있습니다. 비우기는 항상 확인을 묻고 **취소**에 초점이 있으며, 항목을 영구적으로 삭제합니다. 선택 패키지: `gvfs`(휴지통 상태)와 `argvus-files`(휴지통 열기).
 
 Control Panel에서 알림 요약을 마우스 오른쪽 버튼으로 클릭하면 요약과 본문이 별도의 줄로 클립보드에 복사됩니다. 본문이 없으면 요약만 복사됩니다. 왼쪽 클릭은 계속 알림을 펼치거나 접습니다.

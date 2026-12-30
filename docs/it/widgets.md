@@ -76,18 +76,24 @@ argvus config dock-reset
 
 In una nuova installazione, queste applicazioni sono fissate al Dock per impostazione predefinita:
 
-- ARGVUS System Monitor
 - ARGVUS Launcher
-- ARGVUS Control Center
+- ARGVUS Files
+- Kitty
+- Firefox
 - ARGVUS Calculator
 - ARGVUS Wallpapers
-- ARGVUS Clock
 - ARGVUS Focus
-- ARGVUS Disk Usage Analyzer
+- ARGVUS Weather
 - ARGVUS Theme Selector
 - ARGVUS Layout Mode
+- ARGVUS Disk Usage Analyzer
+- ARGVUS System Monitor
+- ARGVUS Control Center
+- ARGVUS Backup
 
-I docklet Clipboard e Devices sono abilitati per impostazione predefinita.
+Un'applicazione fissata ma non installata resta nascosta, mantiene la sua posizione e compare quando viene installata. Questi valori predefiniti si applicano alle nuove installazioni e ai nuovi profili; una configurazione del Dock esistente non viene modificata.
+
+I docklet Devices, Clipboard e Cestino sono abilitati per impostazione predefinita, in quest'ordine, dopo le applicazioni. Il tema predefinito del Dock è **ARGVUS Dark**, con ingrandimento e animazione di avvio attivi.
 
 `harbor.json`
 
@@ -117,6 +123,6 @@ The Dock uses the ARGVUS Clipboard and ARGVUS Removable Devices icons for the **
 
 Un docklet e la finestra che apre condividono un'unica icona. Quando **Clipboard**, **Devices** o Projects è abilitato come docklet, la sua finestra non aggiunge una seconda icona al Dock: il docklet mostra l'indicatore di finestra aperta e un clic su di esso attiva la finestra, oppure la riduce a icona se è già la finestra in primo piano. Se la finestra non è aperta, un clic sul docklet la apre.
 
-Il docklet **Cestino** è disattivato per impostazione predefinita; abilitalo in Impostazioni Dock → Accessori del Dock. La sua icona indica se il cestino è vuoto o pieno, contando anche il cestino degli altri dischi. È sempre l'ultimo elemento del Dock, all'estremità destra o in basso in un Dock verticale, indipendentemente dalla posizione o dall'ordine dei docklet, quindi non ha un pulsante per spostarlo verso l'alto. Un clic apre il cestino in ARGVUS Files o nel gestore di file predefinito se `argvus-files` non è installato. Il clic destro offre **Apri**, **Svuota il cestino** (disattivato se è vuoto) e **Impostazioni Dock**. Lo svuotamento chiede sempre conferma, con **Annulla** selezionato, ed elimina definitivamente gli elementi. Pacchetti opzionali: `gvfs` (stato del cestino) e `argvus-files` (apertura del cestino).
+Il docklet **Cestino** è abilitato per impostazione predefinita; puoi disattivarlo in Impostazioni Dock → Accessori del Dock. La sua icona indica se il cestino è vuoto o pieno, contando anche il cestino degli altri dischi. È sempre l'ultimo elemento del Dock, all'estremità destra o in basso in un Dock verticale, indipendentemente dalla posizione o dall'ordine dei docklet, quindi non ha un pulsante per spostarlo verso l'alto. Un clic apre il cestino in ARGVUS Files o nel gestore di file predefinito se `argvus-files` non è installato. Il clic destro offre **Apri**, **Svuota il cestino** (disattivato se è vuoto) e **Impostazioni Dock**. Lo svuotamento chiede sempre conferma, con **Annulla** selezionato, ed elimina definitivamente gli elementi. Pacchetti opzionali: `gvfs` (stato del cestino) e `argvus-files` (apertura del cestino).
 
 Nel Control Panel, fai clic con il tasto destro sul riepilogo di una notifica per copiare riepilogo e corpo negli appunti su righe separate. Se il corpo è assente, viene copiato solo il riepilogo. Il clic sinistro continua a espandere o comprimere la notifica.

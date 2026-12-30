@@ -93,18 +93,24 @@ argvus config dock-reset
 
 Pada instalasi baru, aplikasi ini sudah disematkan di Dock secara default:
 
-- ARGVUS System Monitor
 - ARGVUS Launcher
-- ARGVUS Control Center
+- ARGVUS Files
+- Kitty
+- Firefox
 - ARGVUS Calculator
 - ARGVUS Wallpapers
-- ARGVUS Clock
 - ARGVUS Focus
-- ARGVUS Disk Usage Analyzer
+- ARGVUS Weather
 - ARGVUS Theme Selector
 - ARGVUS Layout Mode
+- ARGVUS Disk Usage Analyzer
+- ARGVUS System Monitor
+- ARGVUS Control Center
+- ARGVUS Backup
 
-Docklet Clipboard dan Devices diaktifkan secara default.
+Aplikasi yang disematkan tetapi belum terpasang tetap tersembunyi, mempertahankan posisinya, dan muncul saat dipasang. Default ini berlaku untuk instalasi baru dan profil baru; konfigurasi Dock yang sudah ada tidak diubah.
+
+Docklet Devices, Clipboard, dan Tempat sampah diaktifkan secara default, dengan urutan tersebut setelah aplikasi. Tema Dock default adalah **ARGVUS Dark**, dengan pembesaran dan animasi peluncuran aktif.
 
 `harbor.json`
 
@@ -134,6 +140,6 @@ The Dock uses the ARGVUS Clipboard and ARGVUS Removable Devices icons for the **
 
 Docklet dan jendela yang dibukanya berbagi satu ikon. Saat **Clipboard**, **Devices**, atau Projects diaktifkan sebagai docklet, jendelanya tidak menambahkan ikon kedua ke Dock: docklet menampilkan indikator jendela terbuka, dan mengklik docklet itu mengaktifkan jendela, atau meminimalkannya jika jendela itu sudah menjadi jendela yang difokuskan. Jika jendela belum terbuka, mengklik docklet akan membukanya.
 
-Docklet **Tempat sampah** nonaktif secara default; aktifkan di Pengaturan Dock → Aksesori Dock. Ikonnya menunjukkan apakah tempat sampah kosong atau penuh, dan juga menghitung tempat sampah disk lain. Docklet ini selalu menjadi item terakhir di Dock, di ujung kanan atau di bagian bawah Dock vertikal, apa pun posisi atau urutan docklet, sehingga tidak memiliki tombol pindah ke atas. Mengklik ikonnya membuka tempat sampah di ARGVUS Files, atau di pengelola berkas bawaan jika `argvus-files` tidak terpasang. Klik kanan menawarkan **Buka**, **Kosongkan tempat sampah** (nonaktif saat kosong), dan **Pengaturan Dock**. Pengosongan selalu meminta konfirmasi, dengan **Batal** yang difokuskan, dan menghapus item secara permanen. Paket opsional: `gvfs` (status tempat sampah) dan `argvus-files` (membuka tempat sampah).
+Docklet **Tempat sampah** aktif secara default; Anda dapat menonaktifkannya di Pengaturan Dock → Aksesori Dock. Ikonnya menunjukkan apakah tempat sampah kosong atau penuh, dan juga menghitung tempat sampah disk lain. Docklet ini selalu menjadi item terakhir di Dock, di ujung kanan atau di bagian bawah Dock vertikal, apa pun posisi atau urutan docklet, sehingga tidak memiliki tombol pindah ke atas. Mengklik ikonnya membuka tempat sampah di ARGVUS Files, atau di pengelola berkas bawaan jika `argvus-files` tidak terpasang. Klik kanan menawarkan **Buka**, **Kosongkan tempat sampah** (nonaktif saat kosong), dan **Pengaturan Dock**. Pengosongan selalu meminta konfirmasi, dengan **Batal** yang difokuskan, dan menghapus item secara permanen. Paket opsional: `gvfs` (status tempat sampah) dan `argvus-files` (membuka tempat sampah).
 
 Di Control Panel, klik kanan ringkasan notifikasi untuk menyalin ringkasan dan isi ke papan klip pada baris terpisah. Jika tidak ada isi, hanya ringkasan yang disalin. Klik kiri tetap memperluas atau menciutkan notifikasi.

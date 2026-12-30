@@ -76,18 +76,24 @@ argvus config dock-reset
 
 En una instalación nueva, estas aplicaciones vienen fijadas en el Dock de forma predeterminada:
 
-- ARGVUS System Monitor
 - ARGVUS Launcher
-- ARGVUS Control Center
+- ARGVUS Files
+- Kitty
+- Firefox
 - ARGVUS Calculator
 - ARGVUS Wallpapers
-- ARGVUS Clock
 - ARGVUS Focus
-- ARGVUS Disk Usage Analyzer
+- ARGVUS Weather
 - ARGVUS Theme Selector
 - ARGVUS Layout Mode
+- ARGVUS Disk Usage Analyzer
+- ARGVUS System Monitor
+- ARGVUS Control Center
+- ARGVUS Backup
 
-Los docklets Clipboard y Devices están habilitados de forma predeterminada.
+Una aplicación fijada que no está instalada permanece oculta, conserva su posición y aparece cuando se instala. Estos valores predeterminados se aplican a las instalaciones nuevas y a los perfiles nuevos; una configuración existente del Dock no se modifica.
+
+Los docklets Devices, Clipboard y Papelera están habilitados de forma predeterminada, en ese orden y después de las aplicaciones. El tema predeterminado del Dock es **ARGVUS Dark**, con ampliación y animación de inicio activadas.
 
 `harbor.json`
 
@@ -117,6 +123,6 @@ The Dock uses the ARGVUS Clipboard and ARGVUS Removable Devices icons for the **
 
 Un docklet y la ventana que abre comparten un icono. Cuando **Clipboard**, **Devices** o Projects está habilitado como docklet, su ventana no añade un segundo icono al Dock: el docklet muestra el indicador de ventana abierta, y al hacer clic en él se activa la ventana o se minimiza si ya es la ventana enfocada. Si la ventana no está abierta, un clic en el docklet la abre.
 
-El docklet **Papelera** está desactivado de forma predeterminada; actívalo en Ajustes del Dock → Accesorios del Dock. Su icono indica si la papelera está vacía o llena, y cuenta también la papelera de otros discos. Siempre es el último elemento del Dock, en el extremo derecho o en la parte inferior de un Dock vertical, sin importar la posición o el orden de los docklets, por lo que no tiene botón para subir. Al hacer clic se abre la papelera en ARGVUS Files o en el gestor de archivos predeterminado si `argvus-files` no está instalado. El clic derecho ofrece **Abrir**, **Vaciar la papelera** (desactivado si está vacía) y **Ajustes del Dock**. Vaciar siempre pide confirmación, con **Cancelar** enfocado, y elimina los elementos de forma permanente. Paquetes opcionales: `gvfs` (estado de la papelera) y `argvus-files` (abrir la papelera).
+El docklet **Papelera** está activado de forma predeterminada; puedes desactivarlo en Ajustes del Dock → Accesorios del Dock. Su icono indica si la papelera está vacía o llena, y cuenta también la papelera de otros discos. Siempre es el último elemento del Dock, en el extremo derecho o en la parte inferior de un Dock vertical, sin importar la posición o el orden de los docklets, por lo que no tiene botón para subir. Al hacer clic se abre la papelera en ARGVUS Files o en el gestor de archivos predeterminado si `argvus-files` no está instalado. El clic derecho ofrece **Abrir**, **Vaciar la papelera** (desactivado si está vacía) y **Ajustes del Dock**. Vaciar siempre pide confirmación, con **Cancelar** enfocado, y elimina los elementos de forma permanente. Paquetes opcionales: `gvfs` (estado de la papelera) y `argvus-files` (abrir la papelera).
 
 En Control Panel, haz clic derecho en el resumen de una notificación para copiar el resumen y el cuerpo al portapapeles en líneas separadas. Si no hay cuerpo, solo se copia el resumen. El clic izquierdo sigue expandiendo o contrayendo la notificación.

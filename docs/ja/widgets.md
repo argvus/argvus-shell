@@ -76,18 +76,24 @@ argvus config dock-reset
 
 新しいインストールでは、これらのアプリケーションが既定でドックにピン留めされます：
 
-- ARGVUS System Monitor
 - ARGVUS Launcher
-- ARGVUS Control Center
+- ARGVUS Files
+- Kitty
+- Firefox
 - ARGVUS Calculator
 - ARGVUS Wallpapers
-- ARGVUS Clock
 - ARGVUS Focus
-- ARGVUS Disk Usage Analyzer
+- ARGVUS Weather
 - ARGVUS Theme Selector
 - ARGVUS Layout Mode
+- ARGVUS Disk Usage Analyzer
+- ARGVUS System Monitor
+- ARGVUS Control Center
+- ARGVUS Backup
 
-Clipboard と Devices のドックレットは既定で有効です。
+ピン留めされているがインストールされていないアプリケーションは非表示のままになり、位置を保持し、インストールされると表示されます。これらの既定値は新しいインストールと新しいプロファイルに適用され、既存の Dock 設定は変更されません。
+
+Devices、Clipboard、ゴミ箱のドックレットは、アプリケーションの後にこの順序で既定で有効になります。既定の Dock テーマは **ARGVUS Dark** で、拡大表示と起動アニメーションが有効です。
 
 `harbor.json`
 
@@ -117,6 +123,6 @@ The Dock uses the ARGVUS Clipboard and ARGVUS Removable Devices icons for the **
 
 ドックレットとそれが開くウィンドウは、1 つのアイコンを共有します。**Clipboard**、**Devices**、Projects をドックレットとして有効にしても、そのウィンドウが Dock にアイコンを追加することはありません。ドックレットには開いているウィンドウの表示が付き、クリックするとウィンドウがアクティブになります。既にフォーカスされている場合は最小化されます。ウィンドウが開いていない場合は、クリックして開きます。
 
-**ゴミ箱**のドックレットは既定で無効です。Dock 設定 → Dock アクセサリで有効にします。アイコンはゴミ箱が空か満杯かを示し、他のディスクのゴミ箱も含めて数えます。ドックレットの位置や順序に関係なく、常に Dock の最後の項目になります（水平 Dock では右端、縦向きの Dock では下端）。そのため、上へ移動するボタンはありません。クリックするとゴミ箱が ARGVUS Files で開きます。`argvus-files` がインストールされていない場合は、既定のファイルマネージャーで開きます。右クリックで **開く**、**ゴミ箱を空にする**（空のときは無効）、**Dock 設定** が表示されます。空にする操作は必ず確認を求め、キャンセルにフォーカスがあります。項目は完全に削除されます。オプションのパッケージ: `gvfs`（ゴミ箱の状態）と `argvus-files`（ゴミ箱を開く）。
+**ゴミ箱**のドックレットは既定で有効です。Dock 設定 → Dock アクセサリで無効にできます。アイコンはゴミ箱が空か満杯かを示し、他のディスクのゴミ箱も含めて数えます。ドックレットの位置や順序に関係なく、常に Dock の最後の項目になります（水平 Dock では右端、縦向きの Dock では下端）。そのため、上へ移動するボタンはありません。クリックするとゴミ箱が ARGVUS Files で開きます。`argvus-files` がインストールされていない場合は、既定のファイルマネージャーで開きます。右クリックで **開く**、**ゴミ箱を空にする**（空のときは無効）、**Dock 設定** が表示されます。空にする操作は必ず確認を求め、キャンセルにフォーカスがあります。項目は完全に削除されます。オプションのパッケージ: `gvfs`（ゴミ箱の状態）と `argvus-files`（ゴミ箱を開く）。
 
 Control Panel で通知の概要を右クリックすると、概要と本文が別々の行としてクリップボードにコピーされます。本文がない場合は概要のみをコピーします。左クリックでは引き続き通知を展開または折りたたみます。

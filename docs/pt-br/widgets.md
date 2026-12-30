@@ -85,18 +85,24 @@ argvus config dock-reset
 
 Em uma instalação nova, estes aplicativos vêm fixados na Dock por padrão:
 
-- ARGVUS System Monitor
 - ARGVUS Launcher
-- ARGVUS Control Center
+- ARGVUS Files
+- Kitty
+- Firefox
 - ARGVUS Calculator
 - ARGVUS Wallpapers
-- ARGVUS Clock
 - ARGVUS Focus
-- ARGVUS Disk Usage Analyzer
+- ARGVUS Weather
 - ARGVUS Theme Selector
 - ARGVUS Layout Mode
+- ARGVUS Disk Usage Analyzer
+- ARGVUS System Monitor
+- ARGVUS Control Center
+- ARGVUS Backup
 
-Os docklets Clipboard e Devices vêm habilitados por padrão.
+Um aplicativo fixado que não esteja instalado permanece oculto, mantém a sua posição e aparece quando for instalado. Estes padrões se aplicam a novas instalações e a novos perfis; uma configuração existente da Dock não é alterada.
+
+Os docklets Devices, Clipboard e Lixeira vêm habilitados por padrão, nesta ordem, depois dos aplicativos. O tema padrão da Dock é o **ARGVUS Dark**, com ampliação e animação de inicialização ativadas.
 
 `harbor.json`
 
@@ -128,6 +134,6 @@ O Dock usa os ícones ARGVUS Clipboard e ARGVUS Removable Devices nos docklets *
 
 Um docklet e a janela que ele abre compartilham um único ícone. Quando **Clipboard**, **Devices** ou Projects está habilitado como docklet, a janela dele não adiciona um segundo ícone ao Dock: o docklet mostra o indicador de janela aberta, e clicar nele ativa a janela ou a minimiza, se ela já for a janela em foco. Se a janela não estiver aberta, clicar no docklet a abre.
 
-O docklet **Lixeira** vem desativado por padrão; ative-o em Configurações da Dock → Acessórios da Dock. O ícone mostra se a lixeira está vazia ou cheia, contando também a lixeira de outros discos. Ele é sempre o último item da Dock, à direita ou na parte inferior de uma Dock vertical, independentemente da posição ou da ordem dos docklets, por isso não tem botão para subir. Um clique abre a lixeira no ARGVUS Files ou no gerenciador de arquivos padrão, quando `argvus-files` não está instalado. O clique com o botão direito oferece **Abrir**, **Esvaziar a lixeira** (desativado quando ela está vazia) e **Configurações da Dock**. Esvaziar sempre pede confirmação, com **Cancelar** em foco, e exclui os itens permanentemente. Pacotes opcionais: `gvfs` (estado da lixeira) e `argvus-files` (abrir a lixeira).
+O docklet **Lixeira** vem ativado por padrão; você pode desativá-lo em Configurações da Dock → Acessórios da Dock. O ícone mostra se a lixeira está vazia ou cheia, contando também a lixeira de outros discos. Ele é sempre o último item da Dock, à direita ou na parte inferior de uma Dock vertical, independentemente da posição ou da ordem dos docklets, por isso não tem botão para subir. Um clique abre a lixeira no ARGVUS Files ou no gerenciador de arquivos padrão, quando `argvus-files` não está instalado. O clique com o botão direito oferece **Abrir**, **Esvaziar a lixeira** (desativado quando ela está vazia) e **Configurações da Dock**. Esvaziar sempre pede confirmação, com **Cancelar** em foco, e exclui os itens permanentemente. Pacotes opcionais: `gvfs` (estado da lixeira) e `argvus-files` (abrir a lixeira).
 
 No Control Panel, clique com o botão direito no resumo da notificação para copiar o resumo e o corpo para a área de transferência, em linhas separadas. Se não houver corpo, somente o resumo será copiado. O clique esquerdo continua expandindo ou recolhendo a notificação.

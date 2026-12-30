@@ -89,18 +89,24 @@ argvus config dock-reset
 
 Trong cài đặt mới, các ứng dụng này được ghim vào Dock theo mặc định:
 
-- ARGVUS System Monitor
 - ARGVUS Launcher
-- ARGVUS Control Center
+- ARGVUS Files
+- Kitty
+- Firefox
 - ARGVUS Calculator
 - ARGVUS Wallpapers
-- ARGVUS Clock
 - ARGVUS Focus
-- ARGVUS Disk Usage Analyzer
+- ARGVUS Weather
 - ARGVUS Theme Selector
 - ARGVUS Layout Mode
+- ARGVUS Disk Usage Analyzer
+- ARGVUS System Monitor
+- ARGVUS Control Center
+- ARGVUS Backup
 
-Các docklet Clipboard và Devices được bật theo mặc định.
+Ứng dụng đã ghim nhưng chưa cài đặt sẽ ẩn, giữ nguyên vị trí và hiện ra khi được cài đặt. Các mặc định này áp dụng cho cài đặt mới và hồ sơ mới; cấu hình Dock hiện có không bị thay đổi.
+
+Các docklet Devices, Clipboard và Thùng rác được bật theo mặc định, theo thứ tự này, sau các ứng dụng. Giao diện Dock mặc định là **ARGVUS Dark**, với phóng to biểu tượng và hoạt ảnh khởi chạy được bật.
 
 `harbor.json`
 
@@ -130,6 +136,6 @@ The Dock uses the ARGVUS Clipboard and ARGVUS Removable Devices icons for the **
 
 Docklet và cửa sổ mà nó mở dùng chung một biểu tượng. Khi **Clipboard**, **Devices** hoặc Projects được bật làm docklet, cửa sổ của nó không thêm biểu tượng thứ hai vào Dock: docklet hiển thị chỉ báo cửa sổ đang mở, và nhấp vào đó sẽ kích hoạt cửa sổ, hoặc thu nhỏ nếu cửa sổ đã có tiêu điểm. Nếu cửa sổ chưa mở, nhấp vào docklet sẽ mở nó.
 
-Docklet **Thùng rác** tắt theo mặc định; bật trong Cài đặt Dock → Tiện ích Dock. Biểu tượng cho biết thùng rác đang trống hay đầy, và cũng tính thùng rác của các ổ đĩa khác. Nó luôn là mục cuối cùng của Dock, ở đầu bên phải hoặc phía dưới của Dock dọc, bất kể vị trí hay thứ tự của docklet, nên không có nút di chuyển lên. Nhấp vào sẽ mở thùng rác trong ARGVUS Files, hoặc trong trình quản lý tệp mặc định nếu chưa cài `argvus-files`. Nhấp chuột phải có các mục **Mở**, **Dọn sạch thùng rác** (bị vô hiệu khi thùng rác trống) và **Cài đặt Dock**. Dọn sạch luôn yêu cầu xác nhận, với **Hủy** được chọn sẵn, và xóa vĩnh viễn các mục. Gói tùy chọn: `gvfs` (trạng thái thùng rác) và `argvus-files` (mở thùng rác).
+Docklet **Thùng rác** bật theo mặc định; có thể tắt trong Cài đặt Dock → Tiện ích Dock. Biểu tượng cho biết thùng rác đang trống hay đầy, và cũng tính thùng rác của các ổ đĩa khác. Nó luôn là mục cuối cùng của Dock, ở đầu bên phải hoặc phía dưới của Dock dọc, bất kể vị trí hay thứ tự của docklet, nên không có nút di chuyển lên. Nhấp vào sẽ mở thùng rác trong ARGVUS Files, hoặc trong trình quản lý tệp mặc định nếu chưa cài `argvus-files`. Nhấp chuột phải có các mục **Mở**, **Dọn sạch thùng rác** (bị vô hiệu khi thùng rác trống) và **Cài đặt Dock**. Dọn sạch luôn yêu cầu xác nhận, với **Hủy** được chọn sẵn, và xóa vĩnh viễn các mục. Gói tùy chọn: `gvfs` (trạng thái thùng rác) và `argvus-files` (mở thùng rác).
 
 Trong Control Panel, nhấp chuột phải vào phần tóm tắt thông báo để sao chép phần tóm tắt và nội dung vào bảng tạm trên các dòng riêng. Nếu không có nội dung, chỉ phần tóm tắt được sao chép. Nhấp chuột trái vẫn mở rộng hoặc thu gọn thông báo.

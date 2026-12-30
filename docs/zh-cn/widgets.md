@@ -76,18 +76,24 @@ argvus config dock-reset
 
 全新安装时，这些应用程序默认固定在程序坞中：
 
-- ARGVUS System Monitor
 - ARGVUS Launcher
-- ARGVUS Control Center
+- ARGVUS Files
+- Kitty
+- Firefox
 - ARGVUS Calculator
 - ARGVUS Wallpapers
-- ARGVUS Clock
 - ARGVUS Focus
-- ARGVUS Disk Usage Analyzer
+- ARGVUS Weather
 - ARGVUS Theme Selector
 - ARGVUS Layout Mode
+- ARGVUS Disk Usage Analyzer
+- ARGVUS System Monitor
+- ARGVUS Control Center
+- ARGVUS Backup
 
-Clipboard 和 Devices 挂件默认启用。
+已固定但未安装的应用程序会保持隐藏并保留其位置，安装后即会显示。这些默认值适用于全新安装和新配置文件；现有的程序坞配置不会更改。
+
+Devices、Clipboard 和回收站挂件默认启用，顺序如下，位于应用程序之后。程序坞的默认主题为 **ARGVUS Dark**，并开启放大和启动动画。
 
 `harbor.json`
 
@@ -117,6 +123,6 @@ The Dock uses the ARGVUS Clipboard and ARGVUS Removable Devices icons for the **
 
 挂件与其打开的窗口共用一个图标。将 **Clipboard**、**Devices** 或 Projects 启用为挂件后，其窗口不会在 Dock 中再添加一个图标：挂件会显示打开窗口的指示器，点击它会激活窗口；若窗口已获得焦点，则将其最小化。窗口未打开时，点击挂件会将其打开。
 
-**回收站**挂件默认关闭；请在程序坞设置 → 程序坞小工具中启用。其图标显示回收站是空的还是满的，并同时统计其他磁盘的回收站。无论挂件的位置或顺序如何，它始终是 Dock 的最后一项（水平 Dock 位于右端，垂直 Dock 位于底部），因此没有上移按钮。点击它会在 ARGVUS Files 中打开回收站；未安装 `argvus-files` 时，则使用默认文件管理器打开。右键菜单提供**打开**、**清空回收站**（回收站为空时禁用）和**程序坞设置**。清空操作始终会要求确认，默认焦点在**取消**上，且会永久删除项目。可选软件包：`gvfs`（回收站状态）和 `argvus-files`（打开回收站）。
+**回收站**挂件默认启用；可在程序坞设置 → 程序坞小工具中关闭。其图标显示回收站是空的还是满的，并同时统计其他磁盘的回收站。无论挂件的位置或顺序如何，它始终是 Dock 的最后一项（水平 Dock 位于右端，垂直 Dock 位于底部），因此没有上移按钮。点击它会在 ARGVUS Files 中打开回收站；未安装 `argvus-files` 时，则使用默认文件管理器打开。右键菜单提供**打开**、**清空回收站**（回收站为空时禁用）和**程序坞设置**。清空操作始终会要求确认，默认焦点在**取消**上，且会永久删除项目。可选软件包：`gvfs`（回收站状态）和 `argvus-files`（打开回收站）。
 
 在 Control Panel 中，右键点击通知摘要即可将摘要和正文分别复制到剪贴板的不同行中。如果没有正文，则只复制摘要。左键点击仍用于展开或折叠通知。

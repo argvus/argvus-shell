@@ -87,18 +87,24 @@ argvus config dock-reset
 
 A fresh installation pins these applications to the Dock by default:
 
-- ARGVUS System Monitor
 - ARGVUS Launcher
-- ARGVUS Control Center
+- ARGVUS Files
+- Kitty
+- Firefox
 - ARGVUS Calculator
 - ARGVUS Wallpapers
-- ARGVUS Clock
 - ARGVUS Focus
-- ARGVUS Disk Usage Analyzer
+- ARGVUS Weather
 - ARGVUS Theme Selector
 - ARGVUS Layout Mode
+- ARGVUS Disk Usage Analyzer
+- ARGVUS System Monitor
+- ARGVUS Control Center
+- ARGVUS Backup
 
-The Clipboard and Devices docklets are enabled by default.
+A pinned application that is not installed stays hidden, keeps its place, and appears when it is installed. These defaults apply to new installations and new profiles; an existing Dock configuration is not changed.
+
+The Devices, Clipboard and Trash docklets are enabled by default, in that order after the applications. The default Dock theme is **ARGVUS Dark**, with magnification and launch animation on.
 
 `harbor.json`
 
@@ -130,6 +136,6 @@ The Dock uses the ARGVUS Clipboard and ARGVUS Removable Devices icons for the **
 
 A docklet and the window it opens share one icon. When **Clipboard**, **Devices** or **Projects** is enabled as a docklet, its window does not add a second icon to the Dock. The docklet shows the open-window indicator: clicking it activates the window, or minimizes it when it is already the focused window. When the window is not open, clicking the docklet opens it.
 
-The **Trash** docklet is off by default; enable it in Dock Settings → Docklets. Its icon shows whether the trash is empty or full, counting the trash of other disks too. It is always the last item of the Dock, at the right end or at the bottom of a vertical Dock, whatever the docklet position or order, so it has no move-up button. Clicking it opens the trash in ARGVUS Files, or in the default file manager when `argvus-files` is not installed. Right-click for **Open**, **Empty the trash** (disabled when the trash is empty) and **Dock Settings**. Emptying always asks for confirmation, with **Cancel** focused, and deletes the items permanently. Optional packages: `gvfs` (trash state) and `argvus-files` (open the trash).
+The **Trash** docklet is on by default; turn it off in Dock Settings → Docklets. Its icon shows whether the trash is empty or full, counting the trash of other disks too. It is always the last item of the Dock, at the right end or at the bottom of a vertical Dock, whatever the docklet position or order, so it has no move-up button. Clicking it opens the trash in ARGVUS Files, or in the default file manager when `argvus-files` is not installed. Right-click for **Open**, **Empty the trash** (disabled when the trash is empty) and **Dock Settings**. Emptying always asks for confirmation, with **Cancel** focused, and deletes the items permanently. Optional packages: `gvfs` (trash state) and `argvus-files` (open the trash).
 
 In Control Panel, right-click a notification summary to copy the summary and body to the clipboard on separate lines. If there is no body, only the summary is copied. Left-click continues to expand or collapse the notification.

@@ -75,18 +75,24 @@ argvus config dock-reset
 
 Lors d'une nouvelle installation, ces applications sont épinglées au Dock par défaut :
 
-- ARGVUS System Monitor
 - ARGVUS Launcher
-- ARGVUS Control Center
+- ARGVUS Files
+- Kitty
+- Firefox
 - ARGVUS Calculator
 - ARGVUS Wallpapers
-- ARGVUS Clock
 - ARGVUS Focus
-- ARGVUS Disk Usage Analyzer
+- ARGVUS Weather
 - ARGVUS Theme Selector
 - ARGVUS Layout Mode
+- ARGVUS Disk Usage Analyzer
+- ARGVUS System Monitor
+- ARGVUS Control Center
+- ARGVUS Backup
 
-Les docklets Clipboard et Devices sont activés par défaut.
+Une application épinglée mais non installée reste masquée, conserve sa place et apparaît lorsqu'elle est installée. Ces valeurs par défaut s'appliquent aux nouvelles installations et aux nouveaux profils ; une configuration existante du Dock n'est pas modifiée.
+
+Les docklets Devices, Clipboard et Corbeille sont activés par défaut, dans cet ordre, après les applications. Le thème du Dock par défaut est **ARGVUS Dark**, avec l'agrandissement et l'animation de lancement activés.
 
 `harbor.json`
 
@@ -116,6 +122,6 @@ The Dock uses the ARGVUS Clipboard and ARGVUS Removable Devices icons for the **
 
 Un docklet et la fenêtre qu'il ouvre partagent une seule icône. Lorsque **Clipboard**, **Devices** ou Projects est activé comme docklet, sa fenêtre n'ajoute pas une seconde icône au Dock : le docklet affiche l'indicateur de fenêtre ouverte, et un clic dessus active la fenêtre, ou la réduit si elle est déjà la fenêtre active. Si la fenêtre n'est pas ouverte, un clic sur le docklet l'ouvre.
 
-Le docklet **Corbeille** est désactivé par défaut ; activez-le dans Paramètres du Dock → Accessoires du Dock. Son icône indique si la corbeille est vide ou pleine, et compte aussi la corbeille des autres disques. Il est toujours le dernier élément du Dock, à l'extrémité droite ou en bas d'un Dock vertical, quelle que soit la position ou l'ordre des docklets ; il n'a donc pas de bouton de déplacement vers le haut. Un clic ouvre la corbeille dans ARGVUS Files, ou dans le gestionnaire de fichiers par défaut si `argvus-files` n'est pas installé. Le clic droit propose **Ouvrir**, **Vider la corbeille** (désactivé lorsqu'elle est vide) et **Paramètres du Dock**. Le vidage demande toujours confirmation, avec **Annuler** sélectionné, et supprime définitivement les éléments. Paquets facultatifs : `gvfs` (état de la corbeille) et `argvus-files` (ouverture de la corbeille).
+Le docklet **Corbeille** est activé par défaut ; vous pouvez le désactiver dans Paramètres du Dock → Accessoires du Dock. Son icône indique si la corbeille est vide ou pleine, et compte aussi la corbeille des autres disques. Il est toujours le dernier élément du Dock, à l'extrémité droite ou en bas d'un Dock vertical, quelle que soit la position ou l'ordre des docklets ; il n'a donc pas de bouton de déplacement vers le haut. Un clic ouvre la corbeille dans ARGVUS Files, ou dans le gestionnaire de fichiers par défaut si `argvus-files` n'est pas installé. Le clic droit propose **Ouvrir**, **Vider la corbeille** (désactivé lorsqu'elle est vide) et **Paramètres du Dock**. Le vidage demande toujours confirmation, avec **Annuler** sélectionné, et supprime définitivement les éléments. Paquets facultatifs : `gvfs` (état de la corbeille) et `argvus-files` (ouverture de la corbeille).
 
 Dans Control Panel, cliquez avec le bouton droit sur le résumé d’une notification pour copier le résumé et le corps dans le presse-papiers sur des lignes distinctes. Sans corps, seul le résumé est copié. Le clic gauche continue de développer ou réduire la notification.

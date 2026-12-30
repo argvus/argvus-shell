@@ -91,18 +91,24 @@ argvus config dock-reset
 
 Yeni kurulumlarda bu uygulamalar Dock'a varsayılan olarak sabitlenir:
 
-- ARGVUS System Monitor
 - ARGVUS Launcher
-- ARGVUS Control Center
+- ARGVUS Files
+- Kitty
+- Firefox
 - ARGVUS Calculator
 - ARGVUS Wallpapers
-- ARGVUS Clock
 - ARGVUS Focus
-- ARGVUS Disk Usage Analyzer
+- ARGVUS Weather
 - ARGVUS Theme Selector
 - ARGVUS Layout Mode
+- ARGVUS Disk Usage Analyzer
+- ARGVUS System Monitor
+- ARGVUS Control Center
+- ARGVUS Backup
 
-Clipboard ve Devices docklet'leri varsayılan olarak etkindir.
+Sabitlenmiş ama kurulu olmayan bir uygulama gizli kalır, yerini korur ve kurulduğunda görünür. Bu varsayılanlar yeni kurulumlara ve yeni profillere uygulanır; mevcut Dock yapılandırması değiştirilmez.
+
+Devices, Clipboard ve Çöp kutusu docklet'leri, uygulamalardan sonra bu sırayla varsayılan olarak etkindir. Varsayılan Dock teması **ARGVUS Dark** olup büyütme ve açılış animasyonu açıktır.
 
 `harbor.json`
 
@@ -132,6 +138,6 @@ The Dock uses the ARGVUS Clipboard and ARGVUS Removable Devices icons for the **
 
 Docklet ile açtığı pencere tek bir simgeyi paylaşır. **Clipboard**, **Devices** veya Projects docklet olarak etkinleştirildiğinde penceresi Dock'a ikinci bir simge eklemez: docklet açık pencere göstergesini gösterir; üzerine tıklamak pencereyi etkinleştirir, ya da pencere zaten odaktaysa küçültür. Pencere açık değilse docklet'e tıklamak onu açar.
 
-**Çöp kutusu** docklet'i varsayılan olarak kapalıdır; Dock ayarları → Dock araçları bölümünden etkinleştirin. Simgesi çöp kutusunun boş mu dolu mu olduğunu gösterir ve diğer disklerdeki çöp kutularını da sayar. Docklet konumu veya sırası ne olursa olsun her zaman Dock'un son öğesidir (yatay Dock'ta sağ uçta, dikey Dock'ta altta), bu yüzden yukarı taşıma düğmesi yoktur. Tıklamak çöp kutusunu ARGVUS Files'ta açar; `argvus-files` kurulu değilse varsayılan dosya yöneticisinde açar. Sağ tık menüsünde **Aç**, **Çöp kutusunu boşalt** (boşsa devre dışı) ve **Dock ayarları** bulunur. Boşaltma her zaman onay ister, **İptal** odaklıdır ve öğeleri kalıcı olarak siler. İsteğe bağlı paketler: `gvfs` (çöp kutusu durumu) ve `argvus-files` (çöp kutusunu açma).
+**Çöp kutusu** docklet'i varsayılan olarak etkindir; Dock ayarları → Dock araçları bölümünden devre dışı bırakabilirsiniz. Simgesi çöp kutusunun boş mu dolu mu olduğunu gösterir ve diğer disklerdeki çöp kutularını da sayar. Docklet konumu veya sırası ne olursa olsun her zaman Dock'un son öğesidir (yatay Dock'ta sağ uçta, dikey Dock'ta altta), bu yüzden yukarı taşıma düğmesi yoktur. Tıklamak çöp kutusunu ARGVUS Files'ta açar; `argvus-files` kurulu değilse varsayılan dosya yöneticisinde açar. Sağ tık menüsünde **Aç**, **Çöp kutusunu boşalt** (boşsa devre dışı) ve **Dock ayarları** bulunur. Boşaltma her zaman onay ister, **İptal** odaklıdır ve öğeleri kalıcı olarak siler. İsteğe bağlı paketler: `gvfs` (çöp kutusu durumu) ve `argvus-files` (çöp kutusunu açma).
 
 Control Panel’de bildirim özetine sağ tıklayarak özeti ve gövdeyi ayrı satırlar hâlinde panoya kopyalayın. Gövde yoksa yalnızca özet kopyalanır. Sol tıklama bildirimi genişletip daraltmaya devam eder.

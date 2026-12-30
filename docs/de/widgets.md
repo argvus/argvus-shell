@@ -76,18 +76,24 @@ argvus config dock-reset
 
 Bei einer neuen Installation sind diese Anwendungen standardmäßig im Dock angeheftet:
 
-- ARGVUS System Monitor
 - ARGVUS Launcher
-- ARGVUS Control Center
+- ARGVUS Files
+- Kitty
+- Firefox
 - ARGVUS Calculator
 - ARGVUS Wallpapers
-- ARGVUS Clock
 - ARGVUS Focus
-- ARGVUS Disk Usage Analyzer
+- ARGVUS Weather
 - ARGVUS Theme Selector
 - ARGVUS Layout Mode
+- ARGVUS Disk Usage Analyzer
+- ARGVUS System Monitor
+- ARGVUS Control Center
+- ARGVUS Backup
 
-Die Docklets Clipboard und Devices sind standardmäßig aktiviert.
+Eine angeheftete Anwendung, die nicht installiert ist, bleibt ausgeblendet, behält ihren Platz und erscheint, sobald sie installiert wird. Diese Standardwerte gelten für neue Installationen und neue Profile; eine bestehende Dock-Konfiguration wird nicht verändert.
+
+Die Docklets Devices, Clipboard und Papierkorb sind standardmäßig aktiviert, in dieser Reihenfolge nach den Anwendungen. Das Standard-Dock-Theme ist **ARGVUS Dark**, mit aktivierter Vergrößerung und Startanimation.
 
 `harbor.json`
 
@@ -117,6 +123,6 @@ The Dock uses the ARGVUS Clipboard and ARGVUS Removable Devices icons for the **
 
 Ein Docklet und das Fenster, das es öffnet, teilen sich ein Symbol. Wenn **Clipboard**, **Devices** oder Projects als Docklet aktiviert ist, fügt sein Fenster dem Dock kein zweites Symbol hinzu. Das Docklet zeigt die Markierung für ein geöffnetes Fenster: Ein Klick aktiviert das Fenster, oder minimiert es, wenn es bereits das fokussierte Fenster ist. Ist das Fenster nicht geöffnet, öffnet ein Klick auf das Docklet es.
 
-Das Docklet **Papierkorb** ist standardmäßig deaktiviert; aktiviere es unter Dock-Einstellungen → Dock-Zubehör. Sein Symbol zeigt, ob der Papierkorb leer oder voll ist, und zählt auch den Papierkorb anderer Datenträger mit. Es ist immer das letzte Element des Docks, am rechten Ende bzw. unten bei einem vertikalen Dock, unabhängig von Position und Reihenfolge der Docklets; deshalb hat es keine Schaltfläche zum Verschieben nach oben. Ein Klick öffnet den Papierkorb in ARGVUS Files oder im Standarddateimanager, wenn `argvus-files` nicht installiert ist. Mit der rechten Maustaste erhältst du **Öffnen**, **Papierkorb leeren** (deaktiviert, wenn er leer ist) und **Dock-Einstellungen**. Das Leeren fragt immer nach einer Bestätigung, wobei **Abbrechen** den Fokus hat, und löscht die Objekte endgültig. Optionale Pakete: `gvfs` (Status des Papierkorbs) und `argvus-files` (Papierkorb öffnen).
+Das Docklet **Papierkorb** ist standardmäßig aktiviert; du kannst es unter Dock-Einstellungen → Dock-Zubehör deaktivieren. Sein Symbol zeigt, ob der Papierkorb leer oder voll ist, und zählt auch den Papierkorb anderer Datenträger mit. Es ist immer das letzte Element des Docks, am rechten Ende bzw. unten bei einem vertikalen Dock, unabhängig von Position und Reihenfolge der Docklets; deshalb hat es keine Schaltfläche zum Verschieben nach oben. Ein Klick öffnet den Papierkorb in ARGVUS Files oder im Standarddateimanager, wenn `argvus-files` nicht installiert ist. Mit der rechten Maustaste erhältst du **Öffnen**, **Papierkorb leeren** (deaktiviert, wenn er leer ist) und **Dock-Einstellungen**. Das Leeren fragt immer nach einer Bestätigung, wobei **Abbrechen** den Fokus hat, und löscht die Objekte endgültig. Optionale Pakete: `gvfs` (Status des Papierkorbs) und `argvus-files` (Papierkorb öffnen).
 
 Klicken Sie im Control Panel mit der rechten Maustaste auf die Benachrichtigungszusammenfassung, um Zusammenfassung und Textkörper in getrennten Zeilen in die Zwischenablage zu kopieren. Ohne Textkörper wird nur die Zusammenfassung kopiert. Ein Linksklick klappt die Benachrichtigung weiterhin auf oder zu.

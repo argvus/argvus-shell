@@ -87,18 +87,24 @@ argvus config dock-reset
 
 Numa instalação nova, estas aplicações vêm fixadas na Dock por predefinição:
 
-- ARGVUS System Monitor
 - ARGVUS Launcher
-- ARGVUS Control Center
+- ARGVUS Files
+- Kitty
+- Firefox
 - ARGVUS Calculator
 - ARGVUS Wallpapers
-- ARGVUS Clock
 - ARGVUS Focus
-- ARGVUS Disk Usage Analyzer
+- ARGVUS Weather
 - ARGVUS Theme Selector
 - ARGVUS Layout Mode
+- ARGVUS Disk Usage Analyzer
+- ARGVUS System Monitor
+- ARGVUS Control Center
+- ARGVUS Backup
 
-Os docklets Clipboard e Devices estão ativados por predefinição.
+Uma aplicação fixada que não esteja instalada permanece oculta, mantém o seu lugar e aparece quando for instalada. Estas predefinições aplicam-se a novas instalações e a novos perfis; uma configuração existente da Dock não é alterada.
+
+Os docklets Devices, Clipboard e Lixo ficam ativados por predefinição, por esta ordem, depois das aplicações. O tema predefinido da Dock é o **ARGVUS Dark**, com ampliação e animação de arranque ativadas.
 
 `harbor.json`
 
@@ -130,6 +136,6 @@ The Dock uses the ARGVUS Clipboard and ARGVUS Removable Devices icons for the **
 
 Um docklet e a janela que abre partilham um único ícone. Quando **Clipboard**, **Devices** ou Projects está ativado como docklet, a janela não acrescenta um segundo ícone ao Dock: o docklet mostra o indicador de janela aberta, e clicar nele ativa a janela ou minimiza-a, se já for a janela em foco. Se a janela não estiver aberta, clicar no docklet abre-a.
 
-O docklet **Lixo** está desativado por predefinição; ative-o em Definições da Dock → Acessórios da Dock. O ícone indica se o lixo está vazio ou cheio, contando também o lixo de outros discos. É sempre o último item da Dock, à direita ou na parte inferior de uma Dock vertical, independentemente da posição ou da ordem dos docklets, pelo que não tem botão para subir. Um clique abre o lixo no ARGVUS Files ou no gestor de ficheiros predefinido, quando `argvus-files` não está instalado. O clique com o botão direito oferece **Abrir**, **Esvaziar o lixo** (desativado quando está vazio) e **Definições da Dock**. Esvaziar pede sempre confirmação, com **Cancelar** em foco, e elimina os itens permanentemente. Pacotes opcionais: `gvfs` (estado do lixo) e `argvus-files` (abrir o lixo).
+O docklet **Lixo** está ativado por predefinição; pode desativá-lo em Definições da Dock → Acessórios da Dock. O ícone indica se o lixo está vazio ou cheio, contando também o lixo de outros discos. É sempre o último item da Dock, à direita ou na parte inferior de uma Dock vertical, independentemente da posição ou da ordem dos docklets, pelo que não tem botão para subir. Um clique abre o lixo no ARGVUS Files ou no gestor de ficheiros predefinido, quando `argvus-files` não está instalado. O clique com o botão direito oferece **Abrir**, **Esvaziar o lixo** (desativado quando está vazio) e **Definições da Dock**. Esvaziar pede sempre confirmação, com **Cancelar** em foco, e elimina os itens permanentemente. Pacotes opcionais: `gvfs` (estado do lixo) e `argvus-files` (abrir o lixo).
 
 No Control Panel, clique com o botão direito no resumo da notificação para copiar o resumo e o corpo para a área de transferência, em linhas separadas. Se não houver corpo, apenas o resumo será copiado. O clique esquerdo continua a expandir ou recolher a notificação.
