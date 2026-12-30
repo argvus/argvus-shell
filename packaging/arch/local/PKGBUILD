@@ -1,6 +1,6 @@
 # Maintainer: William C. Canin
 pkgname=argvus-shell
-pkgver=0.0.0
+pkgver=0.1.0
 pkgrel=1
 pkgdesc="Keyboard-first desktop shell built with Quickshell for the ARGVUS Desktop Environment"
 arch=('any')
