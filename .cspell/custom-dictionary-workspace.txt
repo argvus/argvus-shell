@@ -46,3 +46,6 @@ mapfile
 orbitbits
 ORBITBITS
 pytest
+colours
+qmltestrunner
+quickshell
