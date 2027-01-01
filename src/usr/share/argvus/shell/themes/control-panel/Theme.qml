@@ -42,7 +42,7 @@ QtObject {
     readonly property color warn:            "{{ @warn | hex }}"
     readonly property color ok:              "{{ @ok | hex }}"
 
-    // Tipography --------------------------------------------------------------
+    // Typography --------------------------------------------------------------
     readonly property string fontMono:       "IBM Plex Mono"
     readonly property string fontIcon:       "Symbols Nerd Font Mono"
 
