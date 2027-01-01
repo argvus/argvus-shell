@@ -1,6 +1,8 @@
+import QtCore
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
+import QtQuick.Dialogs
 import Quickshell.Io
 
 BaseCard {
@@ -163,13 +165,10 @@ BaseCard {
                 editStatusColor = Theme.ok
                 fullName = newName
             } else {
-                // Mostra o motivo real (ex.: "Not authorized", polkit
-                // recusado, etc.) em vez de um erro genérico, já que
-                // várias causas diferentes levam a esse mesmo code != 0.
+                // Many causes give the same exit code, so the command's own
+                // message follows the translated one when there is any.
                 var reason = (errOutput + "\n" + outOutput).trim()
-                if (reason.length === 0 && accountsBin === "/usr/lib/argvus/commands/accounts")
-                    reason = "argvus-accounts não está instalado em /usr/lib/argvus/commands (veja o console)"
-                console.warn("[UserCard] argvus-accounts name falhou (code " + code + "): " + reason)
+                console.warn("[UserCard] accounts name failed (code " + code + "): " + reason)
                 editStatus = reason.length > 0
                     ? Strings.user_name_error + ": " + reason
                     : Strings.user_name_error
@@ -206,9 +205,7 @@ BaseCard {
                 confirmPassField.text = ""
             } else {
                 var reason = (errOutput + "\n" + outOutput).trim()
-                if (reason.length === 0 && accountsBin === "/usr/lib/argvus/commands/accounts")
-                    reason = "argvus-accounts não está instalado em /usr/lib/argvus/commands (veja o console)"
-                console.warn("[UserCard] argvus-accounts passwd falhou (code " + code + "): " + reason)
+                console.warn("[UserCard] accounts passwd failed (code " + code + "): " + reason)
                 editStatus = reason.length > 0
                     ? Strings.userPasswordError + ": " + reason
                     : Strings.userPasswordError
@@ -221,18 +218,17 @@ BaseCard {
         }
     }
 
-    // ── Pick avatar file via kdialog ──
-    Process {
-        id: pickAvatarProc
-        command: ["kdialog", "--getopenfilename", "$HOME", "Images (*.png *.jpg *.jpeg *.webp)"]
-        stdout: SplitParser {
-            onRead: data => {
-                var path = data.trim()
-                if (path.length > 0) {
-                    setAvatarProc.command = [accountsBin, "self", "avatar", path]
-                    setAvatarProc.running = true
-                }
-            }
+    // ── Pick avatar file ──
+    FileDialog {
+        id: avatarDialog
+        title: Strings.userAvatarChange
+        currentFolder: StandardPaths.writableLocation(StandardPaths.PicturesLocation)
+        nameFilters: ["PNG, JPEG, WebP (*.png *.jpg *.jpeg *.webp)"]
+        onAccepted: {
+            const url = selectedFile.toString()
+            if (!url.startsWith("file:///")) return
+            setAvatarProc.command = [accountsBin, "self", "avatar", decodeURIComponent(url.slice(7))]
+            setAvatarProc.running = true
         }
     }
 
@@ -437,7 +433,7 @@ BaseCard {
                     Layout.fillWidth: true
                     iconText: "\uf030"
                     label: Strings.userAvatarChange
-                    onClicked: pickAvatarProc.running = true
+                    onClicked: avatarDialog.open()
                 }
 
                 GlassButton {
