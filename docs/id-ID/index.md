@@ -104,7 +104,7 @@ Perubahan ini mempertahankan font yang dipilih dan tindakan kartu yang ada.
 
 Tindakan hapus grup berupa ikon dengan petunjuk; tombol global tetap berlabel.
 
-**[PH000] → Warna aksen** → **ARGVUS Warna aksen** (`argvus config accent`).
+**APPEARANCE → Warna aksen** → **ARGVUS Warna aksen** (`argvus config accent`).
 
 **ARGVUS Cuaca** · `argvus weather` · `Super + Shift + W` · Sekarang · 24 jam berikutnya · 7 hari
 
