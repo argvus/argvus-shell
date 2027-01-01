@@ -1,6 +1,6 @@
 # Maintainer: William C. Canin
 pkgname=argvus-shell
-pkgver=0.1.0
+pkgver=0.1.1
 pkgrel=1
 pkgdesc="Keyboard-first desktop shell built with Quickshell for the ARGVUS Desktop Environment"
 arch=('any')
@@ -39,7 +39,6 @@ depends=(
 optdepends=(
   'argvus-files: open the trash from the Dock'
   'gvfs: trash in the Dock'
-  'kdialog: avatar image picker from the Control Panel user card'
   'nvidia-utils: NVIDIA temperature readings'
 )
 provides=('argvus-panels' 'argvus-taskbar' 'argvus-control-panel')
